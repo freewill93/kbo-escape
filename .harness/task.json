@@ -1,0 +1,51 @@
+{
+  "id": "kbo-v3-phase1-foundation",
+  "criteria": [
+    "20개 유형 제안의 ID·공통 양식·힌트 3단계를 검사한다.",
+    "채택·보류·폐기는 사용자 검토 전 pending으로 남고 Phase 1 완료로 오인하지 않는다.",
+    "11번은 핵심 자물쇠에서 제외하고 기존 게임 소스·화면·main을 바꾸지 않는다.",
+    "최신 댓글 결정과 다음 Phase의 승인·플레이테스트 게이트를 작업 문서에 기록한다."
+  ],
+  "ui_required": false,
+  "checks": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "tests/catalog.test.cjs"
+      ],
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "node",
+        "--check",
+        "js/engine.js"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "node",
+        "--check",
+        "teams/doosan.js"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "5112073",
+        "--",
+        "index.html",
+        "js",
+        "css",
+        "teams",
+        "assets"
+      ],
+      "timeout_seconds": 30
+    }
+  ]
+}

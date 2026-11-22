@@ -1,0 +1,56 @@
+{
+  "task_id": "kbo-v3-phase1-foundation",
+  "source_sha256": "6e5f47589ce9ff369697ab63cf067b42140a5d4f08e798620e6d50361fde2b5e",
+  "contract_sha256": "2147075a3a6367b71bba53218124964230cecf26fa086db1dcb3788c48f9e286",
+  "reviewer": "Implementing task agent, self-review, not independent",
+  "criteria": [
+    {
+      "criterion": "20개 유형 제안의 ID·공통 양식·힌트 3단계를 검사한다.",
+      "passed": true,
+      "reason": "Inspected all 20 authored catalog rows and validator. IDs, input/rule/uniqueness plans and three hint slots exist; 14 positive/negative tests passed. This validates metadata only.",
+      "evidence": [
+        {
+          "path": ".harness/check-00.log",
+          "sha256": "34d85c43a590c1bf6d4dbb1be979493fb9a9ef9c3817fd626eaa4c765bc2df46"
+        }
+      ]
+    },
+    {
+      "criterion": "채택·보류·폐기는 사용자 검토 전 pending으로 남고 Phase 1 완료로 오인하지 않는다.",
+      "passed": true,
+      "reason": "All catalog entries are pending. Test covers incomplete gate and annotated test-only decisions; docs explicitly keep Phase 1 curation open.",
+      "evidence": [
+        {
+          "path": "prototype/puzzle-types.json",
+          "sha256": "4379c031a6891faf1bdef2cf532759bab86d53c3ecbaa40fa09fbb218432f796"
+        }
+      ]
+    },
+    {
+      "criterion": "11번은 핵심 자물쇠에서 제외하고 기존 게임 소스·화면·main을 바꾸지 않는다.",
+      "passed": true,
+      "reason": "Type 11 is ineligible for core lock and tested. Existing game source matches 5112073, syntax checks passed. No UI changes or visual claim.",
+      "evidence": [
+        {
+          "path": "prototype/catalog.cjs",
+          "sha256": "0a4d5ddab42820e9ee1743c61449d59e6067711025eebc350c4f46416c292494"
+        }
+      ]
+    },
+    {
+      "criterion": "최신 댓글 결정과 다음 Phase의 승인·플레이테스트 게이트를 작업 문서에 기록한다.",
+      "passed": true,
+      "reason": "Reviewed docs/v3-phase1.md against this task: four comment decisions, unresolved penalty details, staged completion criteria and paper-playtest gate are recorded.",
+      "evidence": [
+        {
+          "path": "docs/v3-phase1.md",
+          "sha256": "7f02f3e08bda4e03bbc97c676ce60faf61122ba25ea1f179a4ba2858feb7bf8c"
+        }
+      ]
+    }
+  ],
+  "visual": {
+    "inspected": false,
+    "notes": "No UI changes. Existing app files unchanged. No new playable room or visual verification claimed."
+  }
+}

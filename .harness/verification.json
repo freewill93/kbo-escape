@@ -1,0 +1,62 @@
+{
+  "task_id": "kbo-v3-phase1-foundation",
+  "runtime_exclusions": [],
+  "contract_sha256": "2147075a3a6367b71bba53218124964230cecf26fa086db1dcb3788c48f9e286",
+  "source_sha256": "6e5f47589ce9ff369697ab63cf067b42140a5d4f08e798620e6d50361fde2b5e",
+  "verified_at": 1795348594.1530838,
+  "unchanged_during_checks": true,
+  "checks": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "tests/catalog.test.cjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.077,
+      "log": ".harness/check-00.log",
+      "sha256": "34d85c43a590c1bf6d4dbb1be979493fb9a9ef9c3817fd626eaa4c765bc2df46"
+    },
+    {
+      "argv": [
+        "node",
+        "--check",
+        "js/engine.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.04,
+      "log": ".harness/check-01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "node",
+        "--check",
+        "teams/doosan.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.04,
+      "log": ".harness/check-02.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "5112073",
+        "--",
+        "index.html",
+        "js",
+        "css",
+        "teams",
+        "assets"
+      ],
+      "exit_code": 0,
+      "seconds": 0.02,
+      "log": ".harness/check-03.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "passed": true
+}
