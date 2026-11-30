@@ -1,0 +1,1031 @@
+'use strict';
+/**
+ * generator.cjs — KBO 방탈출 v2 · 1단계 "생성기 v1": 방 시드 생성기 + 검증기 + CLI.
+ *
+ * 설계 요약
+ * - 한 방 = 4단계 자물쇠(unlock: safe → drawer → cabinet → exit).
+ *   단계 N의 정답 재료는 구역 1~N에만 있고, 정답 결정 정보는 자물쇠 N-1을 연 뒤
+ *   드러나는 구역 N 소품에만 둔다. 구역 1만 처음부터 보인다.
+ * - 이 단계에서 구현한 유형은 4종: 2(소거 추리), 3(순서 논리), 5(기록 셈), 12(코드표 조회).
+ *   한 방의 4단계는 이 4유형을 각각 정확히 한 번씩 배정한다(시드 기반 순열).
+ * - 방마다 "이 방만의 코드표"(항목 이름 → 3자리 숫자)를 매 판 새로 만든다.
+ *   코드표 값은 사실 DB의 자연 수치(연도·순위·기록 값·연도 끝자리 등)와 겹치지 않는다.
+ *   모든 단계의 정답은 코드표 조회 결과(항목 코드)이므로 실제 등번호·연도가 곧 정답이 되지 않는다.
+ * - 유형 12는 코드표 조회 그 자체가 퍼즐이고, 유형 2·3·5는 추리/정렬/셈의 결과로
+ *   항목 하나가 결정되면 그 항목의 코드표 값을 조회한다.
+ * - 각 유형은 (a) 사실 주입 → 문제 생성, (b) 정답 계산, (c) 힌트 3단,
+ *   (d) 유일성 점검기(열거형 솔버)를 갖는다. 검증기는 이 솔버로
+ *   (1) 단계별 정답 유일성, (2) 순차 의존(구역 1..N-1만으로는 미확정, 구역 N 필요),
+ *   (3) 힌트 정확히 3단, (4) 유형 11 미사용, (5) 코드표 경유를 검사하고,
+ *   통과한 방만 seed로 저장한다.
+ *
+ * TODO(다음 단계 유형 구현): 1 거짓말쟁이 한 명, 4 모순 찾기, 6 조건 표 맞추기,
+ *   7 초성 복원, 8 이중 읽기, 9 첫소리 모으기, 10 한자 숫자 읽기,
+ *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 13 치환 암호, 14 좌표 읽기,
+ *   15 재배열 규칙, 16 뒤집기·거울·겹치기, 17 불일치 찾기, 18 세기,
+ *   19 소리 조작, 20 연결 사슬 — 각 유형의 builder/solver를 IMPLEMENTED_TYPES에 추가한다.
+ */
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+const CATALOG = require('./puzzle-types.json');
+const {
+  createFactPool,
+  DEFAULT_FACTS_DIR,
+  VERIFICATION_GRADES,
+} = require('./factpool.cjs');
+
+// ── 상수 ────────────────────────────────────────────────────────────────────
+
+const ROOM_VERSION = 2;
+const STAGE_COUNT = 4;
+const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
+const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
+const IMPLEMENTED_TYPES = [2, 3, 5, 12];
+const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
+const FORMAT_BY_TYPE = { 2: 'elimination', 3: 'ordering', 5: 'counting', 12: 'lookup' };
+const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
+const ITEM_COUNT = 6;  // 방 코드표 항목 수
+const MAX_BUILD_ATTEMPTS = 25; // 사실 부족 등 일시적 빌드 실패 재시도 상한
+const RETRY_SEED_STRIDE = 1000003; // 재시도 시 유효 시드를 크게 벌려 놓는 간격
+
+// 카탈로그(puzzle-types.json)와의 정합성 확인: 구현 유형은 핵심 자물쇠 허용이어야 하고,
+// 유형 11은 coreEligible=false여야 한다.
+for (const id of IMPLEMENTED_TYPES) {
+  const entry = CATALOG.find((t) => t.id === id);
+  if (!entry || entry.coreEligible !== true) {
+    throw new Error(`카탈로그 불일치: 유형 ${id}가 없거나 coreEligible이 true가 아니다`);
+  }
+}
+const type11Entry = CATALOG.find((t) => t.id === 11);
+if (!type11Entry || type11Entry.coreEligible !== false) {
+  throw new Error('카탈로그 불일치: 유형 11은 coreEligible=false여야 한다');
+}
+
+const TEAM_NAMES = {
+  doosan: '두산 베어스', hanwha: '한화 이글스', kia: 'KIA 타이거즈', kiwoom: '키움 히어로즈',
+  kt: 'kt 위즈', lg: 'LG 트윈스', lotte: '롯데 자이언츠', nc: 'NC 다이노스',
+  samsung: '삼성 라이온즈', ssg: 'SSG 랜더스',
+};
+
+const ITEM_MODIFIERS = ['금색', '은색', '녹슨', '오래된', '작은', '빛바랜', '찢어진', '닳은', '각진', '손글씨', '번호표 달린', '밀봉된'];
+const ITEM_NOUNS = ['나무상자', '유리병', '브래체트', '케이스', '헬멧', '글러브', '트로피', '카세트', '포스터', '모자', '스카프', '다이어리', '배지', '깃발', '사진첩', '티켓'];
+
+class BuildError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'BuildError';
+    this.validation = null; // 검증 실패로 빌드가 중단된 경우 검증 리포트 첨부
+  }
+}
+
+// ── 시드 난수 ───────────────────────────────────────────────────────────────
+
+/** 같은 시드면 같은 방. 재시도(attempt) 시 유효 시드를 크게 벌린다. */
+function effectiveSeed(baseSeed, attempt) {
+  return baseSeed + attempt * RETRY_SEED_STRIDE;
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function next() {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function rngInt(rng, min, max) {
+  return min + Math.floor(rng() * (max - min + 1));
+}
+
+function shuffle(rng, arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function sample(rng, arr, k) {
+  return shuffle(rng, arr).slice(0, Math.max(0, Math.min(k, arr.length)));
+}
+
+// ── 표기 헬퍼 ───────────────────────────────────────────────────────────────
+
+function hasFinalConsonant(word) {
+  const code = word.charCodeAt(word.length - 1);
+  if (code < 0xac00 || code > 0xd7a3) return false;
+  return (code - 0xac00) % 28 !== 0;
+}
+
+/** 조사 고르기: josa('트로피', '이', '가') → '트로피가' */
+function josa(word, withBatchim, withoutBatchim) {
+  return word + (hasFinalConsonant(word) ? withBatchim : withoutBatchim);
+}
+
+/** 사실을 사람이 읽는 소품 문장으로. hideSeason이면 연도를 숨긴다(순서 논리용). */
+function describeFact(fact, { hideSeason = false } = {}) {
+  const year = !hideSeason && Number.isInteger(fact.season) ? `${fact.season} ` : '';
+  const team = fact.team ? `${TEAM_NAMES[fact.team] ?? fact.team} ` : '';
+  switch (fact.kind) {
+    case 'standing':
+      return `${year}${team}정규시즌 ${fact.value}위`;
+    case 'title':
+      return `${year}${fact.label} ${fact.value}${fact.person ? ` · ${fact.person}` : ''}`;
+    case 'monthly_mvp':
+      return `${year}월간 MVP${fact.extra?.월 ? `(${fact.extra.월})` : ''} ${fact.value}${fact.extra?.포지션 ? ` · ${fact.extra.포지션}` : ''}`;
+    case 'fa_move':
+      return `${year}FA 이적 ${fact.value} · ${fact.person ?? ''}`;
+    case 'slogan':
+      return `${year}${team}슬로건 "${fact.value}"`;
+    case 'season_info':
+      return `${year}${fact.label} · ${fact.value}`;
+    case 'team_profile':
+      return `${fact.label} ${fact.value}`;
+    default:
+      return `${year}${fact.label} ${fact.value}`;
+  }
+}
+
+// ── 방 코드표 ───────────────────────────────────────────────────────────────
+
+function makeItemNames(rng, count) {
+  const combos = [];
+  for (const mod of ITEM_MODIFIERS) {
+    for (const noun of ITEM_NOUNS) combos.push(`${mod} ${noun}`);
+  }
+  const picked = sample(rng, combos, count);
+  if (picked.length < count) throw new BuildError('방 항목 이름 후보가 부족하다');
+  return picked; // 조합 풀에서 중복 없이 추출
+}
+
+/** 코드표 값: 3자리 숫자. 사실의 자연 수치(금지 집합)와 겹치지 않게 뽑는다. */
+function pickCodes(rng, pool, count) {
+  const forbidden = pool.forbiddenNumbers();
+  const candidates = [];
+  for (let n = 100; n <= 999; n++) {
+    if (!forbidden.has(n)) candidates.push(String(n));
+  }
+  if (candidates.length < count) throw new BuildError('사용 가능한 코드 값이 부족하다');
+  return sample(rng, candidates, count);
+}
+
+// ── 공통 빌드 유틸 ──────────────────────────────────────────────────────────
+
+/**
+ * 제약 목록을 구역에 배분한다: 앞쪽 제약들은 이전 구역(stageN-1)에 두되,
+ * "이전 구역 정보만으로 후보가 2개 미만으로 줄어드는" 순간부터는 전부 구역 N에 둔다.
+ * → 구역 1..N-1 만으로는 정답 미확정(순차 의존 보장) + 구역 N이 반드시 필요.
+ * @returns {number[]} 제약별 배정 구역
+ */
+function distributeZones(constraints, survivorCountOf, stageN) {
+  const zones = constraints.map(() => stageN);
+  if (stageN <= 1) return zones; // 1단계는 전부 구역 1
+  const earlierZone = stageN - 1;
+  for (let j = 0; j < constraints.length; j++) {
+    const prefix = constraints.slice(0, j + 1);
+    if (survivorCountOf(prefix) >= 2) zones[j] = earlierZone;
+    else break; // 이 제약부터는 구역 N의 결정 정보
+  }
+  return zones;
+}
+
+function* permutations(arr) {
+  if (arr.length <= 1) { yield arr.slice(); return; }
+  for (let i = 0; i < arr.length; i++) {
+    const rest = arr.slice(0, i).concat(arr.slice(i + 1));
+    for (const p of permutations(rest)) yield [arr[i], ...p];
+  }
+}
+
+// ── 유형 빌더: 2 소거 추리 ──────────────────────────────────────────────────
+// 사실 주입: 후보 항목마다 실제 시즌의 기록 카드를 하나씩 배정(구역 1 목록).
+// 결정 정보: "열쇠 카드는 {시즌}년 것이 아니다" 메모들로 후보를 차례로 제거.
+
+function buildElimination(ctx) {
+  const { rng, pool, items, codeOf, stageN, takeFact } = ctx;
+  const seasons = pool.seasons();
+  if (seasons.length < 4) throw new BuildError('소거 추리: 시즌별 사실이 4종 미만이다');
+  const size = Math.min(5, seasons.length, items.length);
+  const chosenSeasons = sample(rng, seasons, size);
+  const candidates = sample(rng, items, size);
+
+  const rows = [];
+  const attributes = {};
+  for (let i = 0; i < size; i++) {
+    const fact = takeFact((f) => f.season === chosenSeasons[i]);
+    if (!fact) throw new BuildError(`소거 추리: ${chosenSeasons[i]} 시즌 사실이 없다`);
+    rows.push({ item: candidates[i], season: chosenSeasons[i], fact });
+    attributes[candidates[i]] = { season: chosenSeasons[i] };
+  }
+  // 열쇠 항목: 한 방에서 아직 열쇠로 쓰지 않은 항목을 우선한다(정답 코드 겹침 방지).
+  const freshRows = rows.filter((r) => !ctx.usedKeyItems.has(r.item));
+  const keyPool = freshRows.length ? freshRows : rows;
+  const keyRow = keyPool[rngInt(rng, 0, keyPool.length - 1)];
+  // 열쇠 시즌을 제외한 각 시즌에 "아니다" 메모 하나 → 모두 적용하면 열쇠 항목만 남는다.
+  const negatives = shuffle(
+    rng,
+    rows.filter((r) => r.item !== keyRow.item).map((r) => ({ kind: 'attrNot', attr: 'season', value: r.season }))
+  );
+  const survivorsOf = (cs) =>
+    rows.filter((r) => cs.every((c) => !(c.kind === 'attrNot' && c.attr === 'season' && c.value === r.season))).length;
+  const zones = distributeZones(negatives, survivorsOf, stageN);
+
+  const props = [{
+    id: `p${stageN}-roster`, kind: 'list', zone: 1,
+    title: '전시 항목 카드 목록',
+    content: '전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n' +
+      rows.map((r) => `· ${r.item} — ${describeFact(r.fact)}`).join('\n'),
+  }];
+  const constraints = [];
+  negatives.forEach((c, i) => {
+    const id = `p${stageN}-memo${i + 1}`;
+    props.push({
+      id, kind: 'note', zone: zones[i],
+      title: `안내 메모 ${i + 1}`,
+      content: `열쇠 항목의 카드가 ${c.value}년 것은 아니다.`,
+    });
+    constraints.push({ prop: id, kind: 'attrNot', attr: 'season', value: c.value });
+  });
+
+  const puzzle = {
+    typeId: 2,
+    format: 'elimination',
+    question: '안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.',
+    candidates,
+    attributes,
+    constraints,
+    resolve: { kind: 'codetable', via: 'elimination', keyItem: keyRow.item },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyRow.item),
+    hints: [
+      { tier: 1, text: '코드표의 항목 이름을 그대로 입력하면 안 된다. 어떤 항목 하나만 조건을 통과하는지 좁혀 보자.' },
+      { tier: 2, text: '전시 항목 카드 목록에서 항목별 카드(연도)를 확인하고, 안내 메모들의 조건으로 후보를 하나씩 지워 나가자.' },
+      { tier: 3, text: `조건을 모두 적용하면 '${keyRow.item}'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
+// ── 유형 빌더: 3 순서 논리 ──────────────────────────────────────────────────
+// 사실 주입: 항목마다 서로 다른 시즌의 기록 카드(연도는 화면에 숨김)를 배정하고,
+// 실제 연도순이 곧 참 순서. 결정 정보: 참 순서를 유일하게 만드는 관계 메모(구역 N).
+
+function buildOrdering(ctx) {
+  const { rng, pool, items, codeOf, stageN, takeFact } = ctx;
+  const seasons = pool.seasons();
+  if (seasons.length < 4) throw new BuildError('순서 논리: 시즌별 사실이 4종 미만이다');
+  const size = Math.min(5, seasons.length, items.length);
+  const chosenSeasons = sample(rng, seasons, size);
+  const candidates = sample(rng, items, size);
+
+  const rows = [];
+  for (let i = 0; i < size; i++) {
+    const fact = takeFact((f) => f.season === chosenSeasons[i]);
+    if (!fact) throw new BuildError(`순서 논리: ${chosenSeasons[i]} 시즌 사실이 없다`);
+    rows.push({ item: candidates[i], season: chosenSeasons[i], fact });
+  }
+  const order = rows.slice().sort((a, b) => a.season - b.season).map((r) => r.item); // 참 순서 = 연도순
+  // 열쇠 항목: 한 방에서 아직 열쇠로 쓰지 않은 항목을 우선한다(정답 코드 겹침 방지).
+  const freshItems = candidates.filter((it) => !ctx.usedKeyItems.has(it));
+  const keyItem = freshItems.length
+    ? freshItems[rngInt(rng, 0, freshItems.length - 1)]
+    : candidates[rngInt(rng, 0, candidates.length - 1)];
+  const answerPos = order.indexOf(keyItem) + 1;
+
+  // 참인 관계 후보 풀을 만들고, 조건을 만족하는 순열이 정확히 하나가 될 때까지 추가한다.
+  const relationPool = [];
+  for (let i = 0; i < order.length; i++) {
+    for (let j = i + 1; j < order.length; j++) relationPool.push({ kind: 'before', a: order[i], b: order[j] });
+  }
+  for (let i = 0; i + 1 < order.length; i++) {
+    relationPool.push({ kind: 'immediatelyBefore', a: order[i], b: order[i + 1] });
+  }
+  for (let p = 1; p <= size; p++) relationPool.push({ kind: 'positionIs', item: order[p - 1], pos: p });
+  for (let p = 1; p <= size; p++) {
+    for (const it of order) {
+      if (order[p - 1] !== it) relationPool.push({ kind: 'positionNot', item: it, pos: p });
+    }
+  }
+  const satisfied = (perm, c) => {
+    const posOf = new Map(perm.map((it, i) => [it, i + 1]));
+    switch (c.kind) {
+      case 'before': return posOf.get(c.a) < posOf.get(c.b);
+      case 'immediatelyBefore': return posOf.get(c.b) === posOf.get(c.a) + 1;
+      case 'positionIs': return perm[c.pos - 1] === c.item;
+      case 'positionNot': return perm[c.pos - 1] !== c.item;
+      default: throw new BuildError(`알 수 없는 순서 제약: ${c.kind}`);
+    }
+  };
+  const permsOf = (cs) => {
+    const out = [];
+    for (const perm of permutations(candidates)) {
+      if (cs.every((c) => satisfied(perm, c))) out.push(perm);
+    }
+    return out;
+  };
+
+  const chosen = [];
+  let perms = permsOf(chosen);
+  for (const c of shuffle(rng, relationPool)) {
+    if (perms.length === 1) break;
+    const next = permsOf([...chosen, c]);
+    if (next.length < perms.length) { chosen.push(c); perms = next; }
+  }
+  // 안전장치: 바로 앞 관계 사슬을 추가하면 반드시 순서가 하나로 확정된다.
+  for (let i = 0; i + 1 < order.length && perms.length > 1; i++) {
+    const c = { kind: 'immediatelyBefore', a: order[i], b: order[i + 1] };
+    if (!chosen.some((x) => x.kind === c.kind && x.a === c.a && x.b === c.b)) {
+      chosen.push(c);
+      perms = permsOf(chosen);
+    }
+  }
+  if (perms.length !== 1) throw new BuildError('순서 논리: 관계만으로 순서가 하나로 확정되지 않았다');
+
+  const answerSetOf = (cs) => new Set(permsOf(cs).map((perm) => perm[answerPos - 1]));
+  const zones = distributeZones(chosen, (cs) => answerSetOf(cs).size, stageN);
+
+  const relationText = (c) => {
+    switch (c.kind) {
+      case 'before':
+        return `${josa(c.a, '은', '는')} ${c.b}보다 먼저 진열되어 있다.`;
+      case 'immediatelyBefore':
+        return `${c.b}의 바로 앞에는 ${josa(c.a, '이', '가')} 있다.`;
+      case 'positionIs':
+        return `${josa(c.item, '이', '가')} 진열대의 ${c.pos}번째에 놓여 있다.`;
+      case 'positionNot':
+        return `진열대의 ${c.pos}번째에 오는 것은 ${josa(c.item, '이', '가')} 아니다.`;
+      default:
+        throw new BuildError(`알 수 없는 순서 제약: ${c.kind}`);
+    }
+  };
+
+  const props = [{
+    id: `p${stageN}-roster`, kind: 'list', zone: 1,
+    title: '진열 항목 보관 카드',
+    content: '각 항목에는 기록 카드가 한 장씩 들어 있다.\n' +
+      rows.map((r) => `· ${r.item} — ${describeFact(r.fact, { hideSeason: true })}`).join('\n'),
+  }];
+  const constraints = [];
+  chosen.forEach((c, i) => {
+    const id = `p${stageN}-memo${i + 1}`;
+    props.push({
+      id, kind: 'note', zone: zones[i],
+      title: `진열 메모 ${i + 1}`,
+      content: relationText(c),
+    });
+    constraints.push({ prop: id, ...c });
+  });
+
+  const puzzle = {
+    typeId: 3,
+    format: 'ordering',
+    question: `진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. ${answerPos}번째 항목의 코드표 숫자를 입력하라.`,
+    candidates,
+    itemCards: Object.fromEntries(rows.map((r) => [r.item, { factId: r.fact.id, season: r.season }])),
+    constraints,
+    resolve: { kind: 'codetable', via: 'position', position: answerPos, keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다.' },
+      { tier: 2, text: '확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다.' },
+      { tier: 3, text: `완성되는 순서에서 ${answerPos}번째는 '${keyItem}'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
+// ── 유형 빌더: 5 기록 셈 ────────────────────────────────────────────────────
+// 사실 주입: 팀의 정규시즌 순위 기록으로 진열 목록(구역 1)을 꾸민다.
+// 결정 정보: 구역 N의 규칙 카드 — 조건에 맞는 항목 수 k를 세고 k번째 항목의 코드를 조회.
+
+function buildCounting(ctx) {
+  const { rng, pool, items, codeOf, stageN } = ctx;
+  const standings = pool.standingsBySeason({ team: pool.team });
+  if (standings.length < 4) throw new BuildError('기록 셈: 팀 정규시즌 순위 사실이 4개 미만이다');
+  const size = Math.min(5, standings.length, items.length);
+  const picked = sample(rng, standings, size);
+  const candidates = sample(rng, items, size);
+  const rows = picked.map((s, i) => ({ item: candidates[i], season: s.season, rank: s.rank, fact: s.fact }));
+  const list = rows.map((r) => r.item);
+  const attributes = Object.fromEntries(rows.map((r) => [r.item, { season: r.season, rank: r.rank }]));
+
+  // 셈 규칙 후보: 결과 k가 1..size가 되는 조건만 유효. 가급적 중간 값(2..size-1)을 선호.
+  const ruleOptions = [];
+  for (let v = 1; v <= 10; v++) {
+    const cntLte = rows.filter((r) => r.rank <= v).length;
+    if (cntLte >= 1 && cntLte <= size) ruleOptions.push({ attr: 'rank', op: 'lte', value: v, count: cntLte });
+    const cntGte = rows.filter((r) => r.rank >= v).length;
+    if (cntGte >= 1 && cntGte <= size) ruleOptions.push({ attr: 'rank', op: 'gte', value: v, count: cntGte });
+  }
+  for (const row of rows) {
+    const cnt = rows.filter((r) => r.season >= row.season).length;
+    if (cnt >= 1 && cnt <= size) ruleOptions.push({ attr: 'season', op: 'gte', value: row.season, count: cnt });
+  }
+  const interior = ruleOptions.filter((o) => o.count >= 2 && o.count <= size - 1);
+  let options = interior.length ? interior : ruleOptions;
+  if (!options.length) throw new BuildError('기록 셈: 유효한 셈 규칙이 없다');
+  // 한 방에서 아직 열쇠로 쓰지 않은 항목을 정답으로 만드는 규칙을 우선한다(정답 코드 겹침 방지).
+  // 선호 범위에 없으면 전체 규칙 풀에서 찾고, 그래도 없으면 중복을 허용한다.
+  const fresh = options.filter((o) => !ctx.usedKeyItems.has(list[o.count - 1]));
+  if (!fresh.length) {
+    const freshAny = ruleOptions.filter((o) => !ctx.usedKeyItems.has(list[o.count - 1]));
+    if (freshAny.length) options = freshAny;
+  } else {
+    options = fresh;
+  }
+  const rule = options[rngInt(rng, 0, options.length - 1)];
+  const keyItem = list[rule.count - 1];
+
+  const ruleText = (() => {
+    if (rule.attr === 'rank' && rule.op === 'lte') {
+      return `목록에서 정규시즌 순위가 ${rule.value}위 이내인 항목의 개수를 세어라.`;
+    }
+    if (rule.attr === 'rank' && rule.op === 'gte') {
+      return `목록에서 정규시즌 순위가 ${rule.value}위보다 낮은(숫자가 더 큰) 항목의 개수를 세어라.`;
+    }
+    return `목록에서 ${rule.value}년 이후(그 해 포함) 카드인 항목의 개수를 세어라.`;
+  })();
+
+  const props = [{
+    id: `p${stageN}-list`, kind: 'list', zone: 1,
+    title: '진열 순서 목록',
+    content: '기록 카드가 진열대에 놓인 순서는 다음과 같다.\n' +
+      list.map((item, i) => `· ${i + 1}. ${item} — ${describeFact(rows[i].fact)}`).join('\n'),
+  }];
+  const ruleCardId = `p${stageN}-rule`;
+  props.push({
+    id: ruleCardId, kind: 'rule', zone: stageN,
+    title: '규칙 카드',
+    content: `${ruleText}\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다.`,
+  });
+
+  const puzzle = {
+    typeId: 5,
+    format: 'counting',
+    question: '규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.',
+    list,
+    attributes,
+    constraints: [{ prop: ruleCardId, kind: 'rule', rule: { attr: rule.attr, op: rule.op, value: rule.value } }],
+    resolve: { kind: 'codetable', via: 'count', keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다.' },
+      { tier: 2, text: '규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자.' },
+      { tier: 3, text: `조건에 맞는 항목은 ${rule.count}개이고, 목록의 ${rule.count}번째는 '${keyItem}'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
+// ── 유형 빌더: 12 코드표 조회 ───────────────────────────────────────────────
+// 사실 주입: 항목마다 서로 다른 기록 카드를 배정한 보관 목록(구역 1).
+// 결정 정보: 구역 N의 안내문 — 어떤 카드를 보관한 항목이 열쇠인지 하나를 가리킨다.
+
+function buildLookup(ctx) {
+  const { rng, pool, items, codeOf, stageN, factRegistry } = ctx;
+  const size = Math.min(5, items.length);
+  const candidates = sample(rng, items, size);
+
+  const rows = [];
+  const seenDesc = new Set();
+  for (const fact of shuffle(rng, pool.facts)) {
+    if (rows.length >= size) break;
+    if (factRegistry.isUsed(fact.id)) continue;
+    const desc = describeFact(fact);
+    if (seenDesc.has(desc)) continue; // 설명이 겹치면 안내문으로 항목을 가리킬 수 없다
+    factRegistry.mark(fact);
+    seenDesc.add(desc);
+    rows.push({ item: candidates[rows.length], fact, desc });
+  }
+  if (rows.length < size) throw new BuildError('코드표 조회: 서로 다른 카드 사실이 부족하다');
+  // 열쇠 항목: 한 방에서 아직 열쇠로 쓰지 않은 항목을 우선한다(정답 코드 겹침 방지).
+  const freshRows = rows.filter((r) => !ctx.usedKeyItems.has(r.item));
+  const keyPool = freshRows.length ? freshRows : rows;
+  const keyRow = keyPool[rngInt(rng, 0, keyPool.length - 1)];
+
+  const props = [{
+    id: `p${stageN}-roster`, kind: 'list', zone: 1,
+    title: '보관 카드 목록',
+    content: '항목마다 보관 중인 기록 카드는 다음과 같다.\n' +
+      rows.map((r) => `· ${r.item} — ${r.desc}`).join('\n'),
+  }];
+  const noteId = `p${stageN}-note`;
+  props.push({
+    id: noteId, kind: 'note', zone: stageN,
+    title: '안내문',
+    content: `열쇠 항목은 '${keyRow.desc}' 카드를 보관하고 있다.`,
+  });
+
+  const puzzle = {
+    typeId: 12,
+    format: 'lookup',
+    question: "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
+    candidates,
+    itemCards: Object.fromEntries(rows.map((r) => [r.item, r.desc])),
+    constraints: [{ prop: noteId, kind: 'identify', item: keyRow.item }],
+    resolve: { kind: 'codetable', via: 'identify', keyItem: keyRow.item },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyRow.item),
+    hints: [
+      { tier: 1, text: '코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다.' },
+      { tier: 2, text: '안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자.' },
+      { tier: 3, text: `그 카드를 보관한 항목은 '${keyRow.item}'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
+const BUILDERS = { 2: buildElimination, 3: buildOrdering, 5: buildCounting, 12: buildLookup };
+
+// ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
+// stage.puzzle의 구조화된 제약만 사용한다(소품 본문 텍스트를 파싱하지 않는다).
+// zoneLimit까지 보이는 구역의 소품이 전달하는 제약만 적용해 살아남은 후보 항목을 돌려준다.
+
+function compareOp(a, op, b) {
+  if (op === 'lte') return a <= b;
+  if (op === 'gte') return a >= b;
+  throw new BuildError(`알 수 없는 비교 연산: ${op}`);
+}
+
+function orderConstraintOk(perm, c) {
+  const posOf = new Map(perm.map((it, i) => [it, i + 1]));
+  switch (c.kind) {
+    case 'before': return posOf.get(c.a) < posOf.get(c.b);
+    case 'immediatelyBefore': return posOf.get(c.b) === posOf.get(c.a) + 1;
+    case 'positionIs': return perm[c.pos - 1] === c.item;
+    case 'positionNot': return perm[c.pos - 1] !== c.item;
+    default: throw new BuildError(`알 수 없는 순서 제약: ${c.kind}`);
+  }
+}
+
+function solveStage(stage, zoneLimit) {
+  const puzzle = stage.puzzle || {};
+  const zoneOf = (propId) => {
+    const prop = (stage.props || []).find((p) => p && p.id === propId);
+    return prop ? prop.zone : null;
+  };
+  const visible = (c) => {
+    const z = zoneOf(c && c.prop);
+    return z !== null && z <= zoneLimit;
+  };
+  const cs = (puzzle.constraints || []).filter(visible);
+  const attrsOf = (item) => (puzzle.attributes || {})[item] || {};
+
+  switch (puzzle.format) {
+    case 'elimination': {
+      let items = (puzzle.candidates || []).slice();
+      for (const c of cs) {
+        if (c.kind === 'attrNot') items = items.filter((it) => attrsOf(it)[c.attr] !== c.value);
+        else if (c.kind === 'attrIs') items = items.filter((it) => attrsOf(it)[c.attr] === c.value);
+        else throw new BuildError(`알 수 없는 소거 제약: ${c.kind}`);
+      }
+      return { items };
+    }
+    case 'ordering': {
+      const items = puzzle.candidates || [];
+      const pos = (puzzle.resolve && puzzle.resolve.position) || 1;
+      const answers = new Set();
+      let permCount = 0;
+      for (const perm of permutations(items)) {
+        if (cs.every((c) => orderConstraintOk(perm, c))) { permCount++; answers.add(perm[pos - 1]); }
+      }
+      return { items: [...answers], permCount };
+    }
+    case 'counting': {
+      const list = puzzle.list || [];
+      const ruleC = cs.find((c) => c.kind === 'rule');
+      if (!ruleC) return { items: list.slice() }; // 규칙 카드 미공개 → 어떤 항목도 배제할 수 없다
+      const { attr, op, value } = ruleC.rule || {};
+      const k = list.filter((it) => compareOp(attrsOf(it)[attr], op, value)).length;
+      if (!Number.isInteger(k) || k < 1 || k > list.length) return { items: [] };
+      return { items: [list[k - 1]], count: k };
+    }
+    case 'lookup': {
+      const idC = cs.find((c) => c.kind === 'identify');
+      if (idC) return { items: [idC.item] };
+      return { items: (puzzle.candidates || []).slice() }; // 안내문 미공개 → 항목 미확정
+    }
+    default:
+      throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
+  }
+}
+
+// ── 검증기 ──────────────────────────────────────────────────────────────────
+// (1) 단계별 정답 유일성 (2) 순차 의존 (3) 힌트 3단 (4) 유형 11 미사용
+// (5) 코드표 경유 — 이 다섯 가지와 스키마 정합성을 전부 검사한다.
+// opts.pool을 주면 코드표 값이 사실의 자연 수치와 겹치지 않는지도 다시 검사한다.
+
+function validateRoom(room, opts = {}) {
+  const errors = [];
+  const err = (code, message, stage) => {
+    const e = { code, message };
+    if (stage !== undefined) e.stage = stage;
+    errors.push(e);
+  };
+
+  if (!room || typeof room !== 'object' || Array.isArray(room)) {
+    return { ok: false, errors: [{ code: 'SCHEMA', message: 'room must be an object' }] };
+  }
+  if (room.version !== ROOM_VERSION) err('SCHEMA', `version은 ${ROOM_VERSION}이어야 한다`);
+  if (!room.team || typeof room.team !== 'string') err('SCHEMA', 'team이 필요하다');
+  if (!Number.isInteger(room.seed) || room.seed < 0) err('SCHEMA', 'seed는 0 이상의 정수여야 한다');
+  if (!room.difficulty || typeof room.difficulty !== 'string') err('SCHEMA', 'difficulty가 필요하다');
+  if (!Number.isInteger(room.attemptLimit) || room.attemptLimit < 1) err('SCHEMA', 'attemptLimit은 1 이상 정수여야 한다');
+
+  // 코드표 형식·중복
+  const ct = room.codeTable && typeof room.codeTable === 'object' && !Array.isArray(room.codeTable)
+    ? room.codeTable : null;
+  const ctEntries = ct ? Object.entries(ct) : null;
+  if (!ctEntries || ctEntries.length < 4) {
+    err('CODETABLE', 'codeTable에 항목이 4개 이상 필요하다');
+  } else {
+    const seenCode = new Map();
+    for (const [name, code] of ctEntries) {
+      if (typeof code !== 'string' || !new RegExp(`^\\d{${CODE_LENGTH}}$`).test(code)) {
+        err('CODETABLE', `항목 "${name}"의 코드는 ${CODE_LENGTH}자리 숫자 문자열이어야 한다`);
+      }
+      if (seenCode.has(code)) err('CODETABLE', `코드 ${code}가 중복된다(${seenCode.get(code)} / ${name})`);
+      seenCode.set(code, name);
+    }
+    if (opts.pool) {
+      const forbidden = opts.pool.forbiddenNumbers();
+      for (const [name, code] of ctEntries) {
+        if (forbidden.has(parseInt(code, 10))) {
+          err('CODETABLE', `코드 ${code}("${name}")가 사실의 자연 수치와 겹친다`);
+        }
+      }
+    }
+  }
+
+  const stages = Array.isArray(room.stages) ? room.stages : [];
+  if (stages.length !== STAGE_COUNT) err('SCHEMA', `stages는 정확히 ${STAGE_COUNT}개여야 한다`);
+
+  stages.forEach((stage, i) => {
+    const n = i + 1;
+    if (!stage || typeof stage !== 'object') { err('SCHEMA', `stage ${n}: 객체여야 한다`, n); return; }
+    if (stage.n !== n) err('SCHEMA', `stage ${n}: 순서 필드 n이 ${stage.n}이다`, n);
+    if (stage.unlock !== UNLOCKS[i]) err('SCHEMA', `stage ${n}: unlock은 "${UNLOCKS[i]}"이어야 한다`, n);
+    if (!stage.title || typeof stage.title !== 'string') err('SCHEMA', `stage ${n}: title이 필요하다`, n);
+
+    // (4) 유형 11 미사용 + 구현된 유형만
+    if (stage.typeId === 11) {
+      err('TYPE_BANNED', `stage ${n}: 유형 11(말규칙 뒤집기)은 핵심 자물쇠에 쓸 수 없다`, n);
+    } else if (!IMPLEMENTED_TYPES.includes(stage.typeId)) {
+      err('TYPE_BANNED', `stage ${n}: 유형 ${stage.typeId}는 이 생성기가 구현하지 않았다`, n);
+    }
+    if (FORMAT_BY_TYPE[stage.typeId] && (!stage.puzzle || stage.puzzle.format !== FORMAT_BY_TYPE[stage.typeId])) {
+      err('SCHEMA', `stage ${n}: 유형 ${stage.typeId}의 puzzle.format은 "${FORMAT_BY_TYPE[stage.typeId]}"이어야 한다`, n);
+    }
+
+    // 소품
+    const props = Array.isArray(stage.props) ? stage.props : [];
+    const propIds = new Set();
+    for (const p of props) {
+      if (!p || typeof p !== 'object') { err('PROPS', `stage ${n}: 소품이 객체가 아니다`, n); continue; }
+      for (const key of ['id', 'kind', 'title', 'content', 'zone']) {
+        if (p[key] === undefined) err('PROPS', `stage ${n}: 소품에 필드 "${key}"가 없다`, n);
+      }
+      if (p.id !== undefined) {
+        if (propIds.has(p.id)) err('PROPS', `stage ${n}: 소품 id "${p.id}"가 중복된다`, n);
+        propIds.add(p.id);
+      }
+      if (!Number.isInteger(p.zone) || p.zone < 1 || p.zone > n) {
+        err('PROPS', `stage ${n}: 소품 "${p.id}"의 zone은 1..${n}이어야 한다`, n);
+      }
+    }
+
+    // 퍼즐 + 제약이 실제 소품을 가리키는지
+    const puzzle = stage.puzzle;
+    if (!puzzle || typeof puzzle !== 'object') { err('SCHEMA', `stage ${n}: puzzle이 필요하다`, n); return; }
+    const constraints = Array.isArray(puzzle.constraints) ? puzzle.constraints : [];
+    for (const c of constraints) {
+      if (!c || typeof c !== 'object' || !c.prop || !propIds.has(c.prop)) {
+        err('PROPS', `stage ${n}: 제약이 존재하지 않는 소품을 가리킨다`, n);
+      }
+    }
+
+    // (3) 힌트 정확히 3단
+    const hints = Array.isArray(stage.hints) ? stage.hints : [];
+    const tiersOk = hints.length === 3 && hints.every((h, j) => h && h.tier === j + 1 && typeof h.text === 'string' && h.text.trim());
+    if (!tiersOk) err('HINTS', `stage ${n}: 힌트는 tier 1,2,3 세 개이고 비어 있지 않아야 한다`, n);
+
+    // factsUsed 기록(verification, source.url)
+    const factsUsed = Array.isArray(stage.factsUsed) ? stage.factsUsed : [];
+    if (!factsUsed.length) err('FACTS', `stage ${n}: factsUsed가 비어 있다(사실 주입 누락)`, n);
+    for (const f of factsUsed) {
+      if (!f || typeof f !== 'object' || f.id == null) {
+        err('FACTS', `stage ${n}: factsUsed 항목에 id가 없다`, n);
+        continue;
+      }
+      if (!VERIFICATION_GRADES.includes(f.verification)) {
+        err('FACTS', `stage ${n}: factsUsed id ${f.id}의 verification "${f.verification}"를 알 수 없다`, n);
+      }
+      if (typeof f.source !== 'string' || !/^https?:\/\//.test(f.source)) {
+        err('FACTS', `stage ${n}: factsUsed id ${f.id}에 출처 url이 없다`, n);
+      }
+    }
+
+    // 정답 형식 + (5) 코드표 경유
+    const answer = stage.answer;
+    const answerFormatOk = typeof answer === 'string' && new RegExp(`^\\d{${CODE_LENGTH}}$`).test(answer);
+    if (!answerFormatOk) err('SCHEMA', `stage ${n}: answer은 ${CODE_LENGTH}자리 숫자 문자열이어야 한다`, n);
+    if (ct && answerFormatOk && !Object.values(ct).includes(answer)) {
+      err('CODETABLE', `stage ${n}: 정답 ${answer}는 코드표 값이 아니다(코드표 경유 실패)`, n);
+    }
+    if (puzzle.resolve && puzzle.resolve.kind !== 'codetable') {
+      err('CODETABLE', `stage ${n}: 정답 산출은 코드표 조회를 거쳐야 한다(resolve.kind)`, n);
+    }
+    if (puzzle.resolve && puzzle.resolve.keyItem !== undefined && ct && !ct[puzzle.resolve.keyItem]) {
+      err('CODETABLE', `stage ${n}: resolve.keyItem "${puzzle.resolve.keyItem}"가 코드표에 없다`, n);
+    }
+
+    // (1) 정답 유일성 + (2) 순차 의존 — 구조가 온전할 때만 열거 솔버로 검사
+    const structuralProblem = errors.some((e) => e.stage === n && (e.code === 'SCHEMA' || e.code === 'PROPS'));
+    if (!structuralProblem) {
+      try {
+        const full = solveStage(stage, n);
+        const items = full.items || [];
+        if (items.length !== 1) {
+          err('ANSWER_UNIQUE', `stage ${n}: 구역 1..${n} 정보로 후보가 ${items.length}개 남는다(정답 미확정)`, n);
+        } else if (!ct || ct[items[0]] !== stage.answer) {
+          err('ANSWER_UNIQUE', `stage ${n}: 유일 후보 "${items[0]}"의 코드가 answer(${stage.answer})와 다르다`, n);
+        } else if (puzzle.resolve && puzzle.resolve.keyItem !== undefined && puzzle.resolve.keyItem !== items[0]) {
+          err('ANSWER_UNIQUE', `stage ${n}: resolve.keyItem이 솔버 결과와 다르다`, n);
+        }
+        if (n >= 2) {
+          const partial = solveStage(stage, n - 1);
+          const distinctAnswers = new Set((partial.items || []).map((it) => (ct && ct[it]) || it));
+          if (distinctAnswers.size < 2) {
+            err('SEQ_DEPENDENCY', `stage ${n}: 구역 1..${n - 1} 정보만으로 정답이 확정된다(구역 ${n} 소품이 불필요)`, n);
+          }
+        }
+      } catch (e) {
+        err('ANSWER_UNIQUE', `stage ${n}: 솔버 오류 — ${e.message}`, n);
+      }
+    }
+  });
+
+  return { ok: errors.length === 0, errors };
+}
+
+// ── 방 생성 ─────────────────────────────────────────────────────────────────
+
+function buildRoom(seed, { pool, team, attempt }) {
+  const rng = mulberry32(seed);
+  const items = makeItemNames(rng, ITEM_COUNT);
+  const codes = pickCodes(rng, pool, ITEM_COUNT);
+  const codeTable = {};
+  items.forEach((name, i) => { codeTable[name] = codes[i]; });
+  const codeOf = (name) => codeTable[name];
+
+  const usedFactIds = new Set();
+  const factRegistry = {
+    isUsed: (id) => usedFactIds.has(id),
+    mark: (fact) => usedFactIds.add(fact.id),
+  };
+  const takeFact = (pred) => {
+    const fact = pool.pickFact(rng, (f) => !usedFactIds.has(f.id) && pred(f));
+    if (fact) usedFactIds.add(fact.id);
+    return fact;
+  };
+
+  const codeProp = {
+    id: 'prop-codetable', kind: 'codetable', zone: 1,
+    title: '방 코드표',
+    content: '이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n' +
+      items.map((it) => `· ${it} → ${codeOf(it)}`).join('\n'),
+  };
+
+  // 이미 그 단계의 열쇠로 쓴 항목 — 한 방 안에서 자물쇠 정답 코드가 겹치지 않게 한다.
+  const usedKeyItems = new Set();
+
+  // 4단계 = 구현한 4유형의 시드 기반 순열 (같은 시드면 같은 배정)
+  const types = shuffle(rng, [...IMPLEMENTED_TYPES]);
+  const stages = [];
+  for (let n = 1; n <= STAGE_COUNT; n++) {
+    const typeId = types[n - 1];
+    const built = BUILDERS[typeId]({
+      rng, pool, items, codeOf, stageN: n, takeFact, factRegistry, usedKeyItems,
+    });
+    usedKeyItems.add(built.puzzle.resolve.keyItem);
+    stages.push({
+      n,
+      typeId,
+      unlock: UNLOCKS[n - 1],
+      title: STAGE_TITLES[UNLOCKS[n - 1]],
+      props: [{ ...codeProp }, ...built.props],
+      puzzle: built.puzzle,
+      answer: built.answer,
+      hints: built.hints,
+      factsUsed: built.factsUsed,
+    });
+  }
+
+  const room = {
+    version: ROOM_VERSION,
+    seed,
+    team,
+    difficulty: 'easy',
+    attemptLimit: 5,
+    codeTable,
+    stages,
+  };
+
+  const report = validateRoom(room, { pool });
+  if (!report.ok) {
+    const failure = new BuildError(
+      `생성한 방(seed ${seed})이 검증을 통과하지 못했다: ${report.errors.map((e) => `[${e.code}] ${e.message}`).join(' / ')}`
+    );
+    failure.validation = report;
+    throw failure; // 검증 실패는 재시도로 덮지 않고 즉시 드러낸다(생성기 버그 신호)
+  }
+  return room;
+}
+
+/** 단일 방 생성. 같은 seed면 항상 같은 방을 돌려준다. 검증 실패 시 BuildError. */
+function generateRoom(seed, opts = {}) {
+  if (!Number.isInteger(seed) || seed < 0) throw new BuildError('seed는 0 이상의 정수여야 한다');
+  const pool = opts.pool || createFactPool({
+    team: opts.team || 'doosan',
+    factsDir: opts.factsDir,
+    allowedVerifications: opts.allowedVerifications,
+  });
+  return buildRoom(seed, { pool, team: opts.team || 'doosan', attempt: opts.attempt || 0 });
+}
+
+/**
+ * 연속 생성. 각 방은 seed+i-1(i는 1부터)로 만들고, 사실 부족 등 빌드 오류는
+ * 유효 시드를 바꿔 최대 MAX_BUILD_ATTEMPTS번 재시도한다. 검증 실패는 재시도하지 않는다.
+ * @returns {{pool, rooms: object[], failures: {index, seed, reason}[]}}
+ */
+function generateRooms({ team = 'doosan', count = 1, seed = 1, factsDir, allowedVerifications } = {}) {
+  const pool = createFactPool({ team, factsDir, allowedVerifications });
+  const rooms = [];
+  const failures = [];
+  for (let i = 1; i <= count; i++) {
+    const baseSeed = seed + i - 1;
+    let room = null;
+    let lastError = null;
+    for (let attempt = 0; attempt < MAX_BUILD_ATTEMPTS; attempt++) {
+      const trySeed = effectiveSeed(baseSeed, attempt);
+      try {
+        room = generateRoom(trySeed, { pool, team, attempt: 0 });
+        break;
+      } catch (e) {
+        lastError = e;
+        if (e.validation) throw e; // 검증 실패 = 생성기 결함, 재시도로 가리지 않는다
+      }
+    }
+    if (!room) {
+      failures.push({
+        index: i,
+        seed: baseSeed,
+        reason: lastError ? lastError.message : '알 수 없는 빌드 오류',
+      });
+      break;
+    }
+    rooms.push(room);
+  }
+  return { pool, rooms, failures };
+}
+
+// ── CLI ─────────────────────────────────────────────────────────────────────
+
+function usage() {
+  return [
+    '사용법:',
+    '  node prototype/generator.cjs generate --team doosan --count 10 --seed 42 --out build/rooms',
+    '      [--facts-dir <dir>] (기본: ' + DEFAULT_FACTS_DIR + ', 환경변수 KBO_FACTS_DIR)',
+    '      [--verification corroborated,partial,single_source] (기본: 세 등급 모두)',
+    '  node prototype/generator.cjs help',
+  ].join('\n');
+}
+
+function parseArgs(argv) {
+  const args = { _: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const token = argv[i];
+    if (token.startsWith('--')) {
+      const key = token.slice(2);
+      const next = argv[i + 1];
+      if (next === undefined || next.startsWith('--')) args[key] = true;
+      else { args[key] = next; i++; }
+    } else {
+      args._.push(token);
+    }
+  }
+  return args;
+}
+
+function intOption(args, name, fallback, { min = 0, max = 1000000000 } = {}) {
+  const raw = args[name];
+  if (raw === undefined || raw === true) return fallback;
+  const n = Number(String(raw).trim());
+  if (!Number.isInteger(n) || n < min || n > max) {
+    throw new BuildError(`--${name} 옵션은 ${min}~${max} 사이의 정수여야 한다 (입력: ${raw})`);
+  }
+  return n;
+}
+
+function main(argv = process.argv.slice(2)) {
+  const args = parseArgs(argv);
+  const command = args._[0];
+
+  if (command === 'help' || args.help) {
+    console.log(usage());
+    return 0;
+  }
+  if (command !== 'generate') {
+    console.error(usage());
+    return 1;
+  }
+
+  let count;
+  let seed;
+  try {
+    count = intOption(args, 'count', 1, { min: 1, max: 500 });
+    seed = intOption(args, 'seed', 1, { min: 0, max: 1000000000 });
+  } catch (e) {
+    console.error(`[오류] ${e.message}`);
+    return 1;
+  }
+  const team = String(args.team || 'doosan');
+  const out = String(args.out || 'build/rooms');
+  const factsDir = typeof args['facts-dir'] === 'string' ? args['facts-dir'] : undefined;
+  const allowedVerifications = typeof args.verification === 'string' && args.verification.trim()
+    ? args.verification.split(',').map((s) => s.trim()).filter(Boolean)
+    : undefined;
+
+  let result;
+  try {
+    result = generateRooms({ team, count, seed, factsDir, allowedVerifications });
+  } catch (e) {
+    console.error(`[오류] ${e.message}`);
+    if (e.validation) {
+      for (const err of e.validation.errors) console.error(`  - [${err.code}] ${err.message}`);
+    }
+    return 1;
+  }
+
+  let saved = 0;
+  try {
+    fs.mkdirSync(out, { recursive: true });
+    result.rooms.forEach((room, i) => {
+      const fileName = `room-${String(i + 1).padStart(3, '0')}.json`;
+      fs.writeFileSync(path.join(out, fileName), JSON.stringify(room, null, 2) + '\n', 'utf8');
+      saved++;
+    });
+  } catch (e) {
+    console.error(`[오류] 저장 실패 — ${e.message}`);
+    return 1;
+  }
+
+  console.log(`[생성기 v1] 팀=${team} 요청=${count} 기준시드=${seed}`);
+  console.log(`  사실 풀: ${result.pool.counts.used}건 (전체 ${result.pool.counts.total}, 등급 필터 제외 ${result.pool.counts.droppedByVerification}; 등급 ${result.pool.grades.join('/')})`);
+  result.rooms.forEach((room, i) => {
+    const types = room.stages.map((s) => s.typeId).join('-');
+    console.log(`  room-${String(i + 1).padStart(3, '0')}.json  seed=${room.seed}  단계유형=${types}  판정=통과`);
+  });
+  for (const f of result.failures) {
+    console.log(`  [실패] ${f.index}번 방(기준시드 ${f.seed}): ${f.reason}`);
+  }
+  console.log(`요약: 통과 ${result.rooms.length}/${count} · 실패 ${result.failures.length} · 저장 ${saved}개 → ${out}`);
+  return result.failures.length ? 1 : 0;
+}
+
+if (require.main === module) {
+  process.exit(main());
+}
+
+module.exports = {
+  ROOM_VERSION,
+  STAGE_COUNT,
+  UNLOCKS,
+  IMPLEMENTED_TYPES,
+  CORE_BANNED_TYPES,
+  BuildError,
+  generateRoom,
+  generateRooms,
+  validateRoom,
+  solveStage,
+  main,
+};

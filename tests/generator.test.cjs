@@ -1,0 +1,178 @@
+'use strict';
+/** 생성기 v1 테스트 — node --test tests/generator.test.cjs */
+
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+
+const { generateRooms, validateRoom, IMPLEMENTED_TYPES } = require('../prototype/generator.cjs');
+const { createFactPool, VERIFICATION_GRADES } = require('../prototype/factpool.cjs');
+
+const REPO_ROOT = path.join(__dirname, '..');
+
+test('같은 시드는 같은 방을 만든다 (재현성)', () => {
+  const a = generateRooms({ team: 'doosan', seed: 42, count: 2 });
+  const b = generateRooms({ team: 'doosan', seed: 42, count: 2 });
+  assert.deepEqual(a.failures, []);
+  assert.equal(JSON.stringify(a.rooms), JSON.stringify(b.rooms));
+  // 앞쪽 방은 count와 무관하게 동일해야 한다
+  const c = generateRooms({ team: 'doosan', seed: 42, count: 3 });
+  assert.equal(JSON.stringify(c.rooms.slice(0, 2)), JSON.stringify(a.rooms));
+});
+
+test('시드 42로 10방 연속 생성·검증 통과', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  assert.deepEqual(failures, []);
+  assert.equal(rooms.length, 10);
+  for (const room of rooms) {
+    const report = validateRoom(room);
+    assert.deepEqual(report.errors, [], `seed=${room.seed}: ${JSON.stringify(report.errors)}`);
+  }
+});
+
+test('모든 방이 4단계·힌트 3단·코드표 경유를 충족한다', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  assert.deepEqual(failures, []);
+  const codesSeenAcrossRooms = new Set();
+  for (const room of rooms) {
+    assert.equal(room.version, 2);
+    assert.equal(room.difficulty, 'easy');
+    assert.equal(room.attemptLimit, 5);
+    assert.equal(room.stages.length, 4);
+    assert.deepEqual(room.stages.map((s) => s.unlock), ['safe', 'drawer', 'cabinet', 'exit']);
+    // 유형 11 미사용 + 한 방에서 구현 유형 4종이 각각 한 번씩 배정된다
+    const typeIds = room.stages.map((s) => s.typeId);
+    for (const id of typeIds) assert.ok(id !== 11 && IMPLEMENTED_TYPES.includes(id));
+    assert.deepEqual(typeIds.slice().sort((a, b) => a - b), [2, 3, 5, 12]);
+    // 코드표: 값 중복 없음, 정답은 반드시 코드표 조회 결과
+    const codes = Object.values(room.codeTable);
+    assert.equal(new Set(codes).size, codes.length);
+    assert.equal(codes.length, 6);
+    for (const stage of room.stages) {
+      assert.deepEqual(stage.hints.map((h) => h.tier), [1, 2, 3]);
+      assert.ok(stage.hints.every((h) => h.text.trim().length > 0));
+      assert.equal(stage.puzzle.resolve.kind, 'codetable');
+      assert.ok(codes.includes(stage.answer), `stage ${stage.n} answer ${stage.answer}는 코드표 값이어야 한다`);
+      assert.ok(stage.props.some((p) => p.kind === 'codetable'), '코드표 소품이 방 안에 있어야 한다');
+    }
+    // 한 방 안의 4개 자물쇠 정답 코드는 서로 겹치지 않는다
+    assert.equal(new Set(room.stages.map((s) => s.answer)).size, 4);
+    for (const code of codes) codesSeenAcrossRooms.add(code);
+  }
+});
+
+test('코드표 값은 사실의 자연 수치(연도·순위·기록 값·연도 끝자리)와 겹치지 않는다', () => {
+  const pool = createFactPool({ team: 'doosan' });
+  const forbidden = pool.forbiddenNumbers();
+  const { rooms } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  for (const room of rooms) {
+    for (const code of Object.values(room.codeTable)) {
+      const n = parseInt(code, 10);
+      assert.ok(!forbidden.has(n), `코드 ${code}가 사실 유래 숫자와 겹친다`);
+    }
+  }
+});
+
+test('순차 의존 위반 방을 만들면 검증기가 잡아낸다', () => {
+  const { rooms } = generateRooms({ team: 'doosan', seed: 42, count: 1 });
+  const room = rooms[0];
+  assert.deepEqual(validateRoom(room).errors, []);
+
+  // 3단계의 결정 정보(구역 3 소품)를 구역 1로 옮겨 "구역 1~2만으로 정답 확정" 위반을 만든다
+  const stage = room.stages[2];
+  const decidingProps = stage.props.filter(
+    (p) => stage.puzzle.constraints.some((c) => c.prop === p.id) && p.zone === stage.n
+  );
+  assert.ok(decidingProps.length >= 1, '3단계는 구역 3에 결정 정보 소품을 가져야 한다');
+  for (const p of decidingProps) p.zone = 1;
+
+  const report = validateRoom(room);
+  assert.ok(
+    report.errors.some((e) => e.code === 'SEQ_DEPENDENCY' && e.stage === 3),
+    `순차 의존 위반이 잡혀야 한다: ${JSON.stringify(report.errors)}`
+  );
+});
+
+test('힌트 사다리가 깨진 방은 검증기가 잡아낸다', () => {
+  const { rooms } = generateRooms({ team: 'doosan', seed: 7, count: 1 });
+  const room = rooms[0];
+  room.stages[0].hints.splice(1, 1); // 2단 힌트 제거
+  const report = validateRoom(room);
+  assert.ok(report.errors.some((e) => e.code === 'HINTS'), JSON.stringify(report.errors));
+});
+
+test('유형 11을 핵심 자물쇠에 쓰면 검증기가 잡아낸다', () => {
+  const { rooms } = generateRooms({ team: 'doosan', seed: 7, count: 1 });
+  const room = rooms[0];
+  room.stages[0].typeId = 11;
+  const report = validateRoom(room);
+  assert.ok(report.errors.some((e) => e.code === 'TYPE_BANNED'), JSON.stringify(report.errors));
+});
+
+test('코드표를 우회한 정답은 검증기가 잡아낸다', () => {
+  const { rooms } = generateRooms({ team: 'doosan', seed: 7, count: 1 });
+  const room = rooms[0];
+  const stage = room.stages[0];
+  const outsider = '000';
+  assert.ok(!Object.values(room.codeTable).includes(outsider));
+  stage.answer = outsider;
+  const report = validateRoom(room);
+  assert.ok(report.errors.some((e) => e.code === 'CODETABLE'), JSON.stringify(report.errors));
+});
+
+test('factsUsed에 verification과 source.url이 기록된다', () => {
+  const { rooms } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  for (const room of rooms) {
+    for (const stage of room.stages) {
+      assert.ok(stage.factsUsed.length >= 1, `stage ${stage.n}: factsUsed가 비어 있다`);
+      for (const f of stage.factsUsed) {
+        assert.equal(typeof f.id, 'number');
+        assert.ok(VERIFICATION_GRADES.includes(f.verification), `알 수 없는 등급: ${f.verification}`);
+        assert.match(f.source, /^https?:\/\//);
+      }
+    }
+  }
+});
+
+test('verification 등급 옵션이 사실 풀을 제한한다', () => {
+  const pool = createFactPool({ team: 'doosan', allowedVerifications: ['corroborated'] });
+  assert.ok(pool.facts.length > 0);
+  assert.ok(pool.facts.every((f) => f.verification === 'corroborated'));
+  assert.throws(() => createFactPool({ team: 'doosan', allowedVerifications: ['bogus'] }), /알 수 없는 verification 등급/);
+});
+
+test('CLI generate는 10방을 저장하고 exit 0으로 끝난다', { timeout: 120000 }, () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kbo-escape-gen-'));
+  try {
+    const outDir = path.join(tmp, 'rooms');
+    const stdout = execFileSync(
+      process.execPath,
+      ['prototype/generator.cjs', 'generate', '--team', 'doosan', '--count', '10', '--seed', '42', '--out', outDir],
+      { cwd: REPO_ROOT, encoding: 'utf8' }
+    );
+    assert.match(stdout, /통과 10\/10/);
+    const files = fs.readdirSync(outDir).filter((f) => /^room-\d{3}\.json$/.test(f)).sort();
+    assert.equal(files.length, 10);
+    assert.equal(files[0], 'room-001.json');
+    const room = JSON.parse(fs.readFileSync(path.join(outDir, files[0]), 'utf8'));
+    assert.equal(room.version, 2);
+    assert.equal(room.team, 'doosan');
+    assert.equal(room.stages.length, 4);
+    assert.deepEqual(validateRoom(room).errors, []);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('CLI는 존재하지 않는 팀에서 exit 1로 실패한다', () => {
+  assert.throws(() =>
+    execFileSync(
+      process.execPath,
+      ['prototype/generator.cjs', 'generate', '--team', 'nonsense', '--count', '1', '--seed', '1', '--out', path.join(os.tmpdir(), 'kbo-escape-gen-fail')],
+      { cwd: REPO_ROOT, encoding: 'utf8' }
+    )
+  );
+});
