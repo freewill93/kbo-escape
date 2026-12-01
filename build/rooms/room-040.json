@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 10,
+      "typeId": 20,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,62 +27,89 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 헬멧 → 126\n· 빛바랜 헬멧 → 941\n· 찢어진 포스터 → 804\n· 은색 브래체트 → 372\n· 찢어진 나무상자 → 601\n· 은색 배지 → 560"
         },
         {
-          "id": "p1-cards",
+          "id": "p1-chainboard",
           "kind": "list",
           "zone": 1,
-          "title": "기록 카드 목록",
-          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 은색 브래체트 — 2022년 정규시즌 第九位\n· 2. 은색 배지 — 2025년 정규시즌 第九位\n· 3. 찢어진 나무상자 — 2024년 정규시즌 第四位\n· 4. 번호표 달린 헬멧 — 2023년 정규시즌 第五位\n· 5. 빛바랜 헬멧 — 2026년 정규시즌 第五位"
+          "title": "사슬판",
+          "content": "사슬판에 여섯 자리가 있고 자리마다 기록이 새겨져 있다.\n자리 1: 2026년 KIA 타이거즈 정규시즌 순위 3위\n자리 2: 2024년 KIA 타이거즈 정규시즌 순위 1위\n자리 3: 2026년 두산 베어스 정규시즌 순위 5위\n자리 4: 2022년 NC 다이노스 정규시즌 순위 6위\n자리 5: 2022년 KIA 타이거즈 정규시즌 순위 5위\n자리 6: 2025년 LG 트윈스 정규시즌 순위 1위"
         },
         {
-          "id": "p1-rule",
+          "id": "p1-chainrule",
           "kind": "rule",
           "zone": 1,
-          "title": "읽기 규칙 카드",
-          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
+          "title": "사슬 규칙 카드",
+          "content": "사슬 규칙: 각 자리 기록의 끝자리가 다음에 갈 자리 번호다. 자리 4에서 시작해 사슬을 3번 따라가라. 도착한 자리의 항목이 열쇠다. 그 항목의 코드표 숫자가 답이다."
         }
       ],
       "puzzle": {
-        "typeId": 10,
-        "format": "hanja",
-        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
-        "list": [
-          "은색 브래체트",
-          "은색 배지",
-          "찢어진 나무상자",
+        "typeId": 20,
+        "format": "chain",
+        "question": "규칙 카드대로 사슬판의 사슬을 따라가, 도착한 자리 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
           "번호표 달린 헬멧",
+          "빛바랜 헬멧",
+          "찢어진 포스터",
+          "은색 브래체트",
+          "찢어진 나무상자",
+          "은색 배지"
+        ],
+        "board": [
+          "찢어진 포스터",
+          "번호표 달린 헬멧",
+          "은색 배지",
+          "은색 브래체트",
+          "찢어진 나무상자",
           "빛바랜 헬멧"
         ],
-        "cards": {
-          "은색 브래체트": {
-            "season": 2022,
-            "rank": 9
-          },
-          "은색 배지": {
-            "season": 2025,
-            "rank": 9
-          },
-          "찢어진 나무상자": {
-            "season": 2024,
-            "rank": 4
-          },
-          "번호표 달린 헬멧": {
-            "season": 2023,
-            "rank": 5
-          },
-          "빛바랜 헬멧": {
+        "slots": [
+          {
+            "digit": 3,
             "season": 2026,
+            "team": "kia",
+            "rank": 3
+          },
+          {
+            "digit": 1,
+            "season": 2024,
+            "team": "kia",
+            "rank": 1
+          },
+          {
+            "digit": 5,
+            "season": 2026,
+            "team": "doosan",
             "rank": 5
+          },
+          {
+            "digit": 6,
+            "season": 2022,
+            "team": "nc",
+            "rank": 6
+          },
+          {
+            "digit": 5,
+            "season": 2022,
+            "team": "kia",
+            "rank": 5
+          },
+          {
+            "digit": 1,
+            "season": 2025,
+            "team": "lg",
+            "rank": 1
           }
-        },
+        ],
         "constraints": [
           {
-            "prop": "p1-rule",
-            "kind": "hanjaRule"
+            "prop": "p1-chainrule",
+            "kind": "chain",
+            "start": 4,
+            "steps": 3
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "hanja",
+          "via": "chain",
           "keyItem": "은색 배지"
         }
       },
@@ -90,42 +117,47 @@
       "hints": [
         {
           "tier": 1,
-          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
+          "text": "사슬판의 자리들은 서로 이어져 있다. 규칙 카드에서 시작 자리와 따라갈 횟수를 확인하자."
         },
         {
           "tier": 2,
-          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
+          "text": "각 자리 기록의 끝자리가 다음 자리 번호다. 시작 자리에서 한 자리씩 따라가 보자."
         },
         {
           "tier": 3,
-          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '은색 배지'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "자리 4에서 3번 따라가면 자리 3의 '은색 배지'에 도착한다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+          "id": 692,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 832,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 643,
+          "id": 640,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 592,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
           "id": 694,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 541,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 540,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 824,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
@@ -147,14 +179,14 @@
           "kind": "list",
           "zone": 1,
           "title": "유리판",
-          "content": "유리판에 글자가 적혀 있다.\n끝자리 0(2024년 키움 히어로즈 정규시즌 순위) 자리의 유리판 글자: 트색 브래체은\n끝자리 8(2025년 KIA 타이거즈 정규시즌 순위) 자리의 유리판 글자: 터어진 포스찢\n끝자리 1(2026년 kt 위즈 정규시즌 순위) 자리의 유리판 글자: 지색 배은\n끝자리 6(2026년 SSG 랜더스 정규시즌 순위) 자리의 유리판 글자: 멧바랜 헬빛\n끝자리 2(2024년 삼성 라이온즈 정규시즌 순위) 자리의 유리판 글자: 멧호표 달린 헬번\n끝자리 4(2022년 kt 위즈 정규시즌 순위) 자리의 유리판 글자: 자어진 나무상찢"
+          "content": "유리판에 글자가 적혀 있다.\n끝자리 7(2024년 롯데 자이언츠 정규시즌 순위) 자리의 유리판 글자: 터스포 진어찢\n끝자리 3(2022년 키움 히어로즈 정규시즌 순위) 자리의 유리판 글자: 자상무나 진어찢\n끝자리 5(2023년 두산 베어스 정규시즌 순위) 자리의 유리판 글자: 지배 색은\n끝자리 1(2026년 kt 위즈 정규시즌 순위) 자리의 유리판 글자: 멧헬 린달 표호번\n끝자리 4(2024년 두산 베어스 정규시즌 순위) 자리의 유리판 글자: 멧헬 랜바빛\n끝자리 6(2024년 SSG 랜더스 정규시즌 순위) 자리의 유리판 글자: 트체래브 색은"
         },
         {
           "id": "p2-mirror",
           "kind": "rule",
           "zone": 2,
           "title": "읽기 규칙 카드",
-          "content": "유리판 글자는 조작되어 있다: 첫 글자와 끝 글자를 맞바꿔 놓았다(다시 맞바꿔 읽어라) 끝자리가 2인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
+          "content": "유리판 글자는 조작되어 있다: 글자를 거꾸로 뒤집어 놓았다(거울에 비추듯 읽어라) 끝자리가 7인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
@@ -170,31 +202,36 @@
           "은색 배지"
         ],
         "board": [
-          "은색 브래체트",
           "찢어진 포스터",
+          "찢어진 나무상자",
           "은색 배지",
-          "빛바랜 헬멧",
           "번호표 달린 헬멧",
-          "찢어진 나무상자"
+          "빛바랜 헬멧",
+          "은색 브래체트"
         ],
         "entries": [
-          "트색 브래체은",
-          "터어진 포스찢",
-          "지색 배은",
-          "멧바랜 헬빛",
-          "멧호표 달린 헬번",
-          "자어진 나무상찢"
+          "터스포 진어찢",
+          "자상무나 진어찢",
+          "지배 색은",
+          "멧헬 린달 표호번",
+          "멧헬 랜바빛",
+          "트체래브 색은"
         ],
         "slots": [
           {
-            "digit": 0,
+            "digit": 7,
             "season": 2024,
+            "team": "lotte"
+          },
+          {
+            "digit": 3,
+            "season": 2022,
             "team": "kiwoom"
           },
           {
-            "digit": 8,
-            "season": 2025,
-            "team": "kia"
+            "digit": 5,
+            "season": 2023,
+            "team": "doosan"
           },
           {
             "digit": 1,
@@ -202,36 +239,31 @@
             "team": "kt"
           },
           {
-            "digit": 6,
-            "season": 2026,
-            "team": "ssg"
-          },
-          {
-            "digit": 2,
-            "season": 2024,
-            "team": "samsung"
-          },
-          {
             "digit": 4,
-            "season": 2022,
-            "team": "kt"
+            "season": 2024,
+            "team": "doosan"
+          },
+          {
+            "digit": 6,
+            "season": 2024,
+            "team": "ssg"
           }
         ],
         "constraints": [
           {
             "prop": "p2-mirror",
             "kind": "mirror",
-            "transform": "swap-ends",
-            "digit": 2
+            "transform": "mirror",
+            "digit": 7
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "mirror",
-          "keyItem": "번호표 달린 헬멧"
+          "keyItem": "찢어진 포스터"
         }
       },
-      "answer": "126",
+      "answer": "804",
       "hints": [
         {
           "tier": 1,
@@ -243,19 +275,24 @@
         },
         {
           "tier": 3,
-          "text": "끝자리 2 자리의 글자를 원래대로 읽으면 '번호표 달린 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "끝자리 7 자리의 글자를 원래대로 읽으면 '찢어진 포스터'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 649,
+          "id": 646,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 831,
+          "id": 538,
           "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
           "id": 690,
@@ -263,25 +300,20 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 695,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 641,
+          "id": 643,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 539,
+          "id": 645,
           "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 9,
+      "typeId": 6,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -293,16 +325,127 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 헬멧 → 126\n· 빛바랜 헬멧 → 941\n· 찢어진 포스터 → 804\n· 은색 브래체트 → 372\n· 찢어진 나무상자 → 601\n· 은색 배지 → 560"
         },
         {
-          "id": "p3-names",
+          "id": "p3-envelopes",
+          "kind": "list",
+          "zone": 1,
+          "title": "봉투 목록",
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 번호표 달린 헬멧의 봉투\n· 빛바랜 헬멧의 봉투\n· 은색 브래체트의 봉투\n· 찢어진 나무상자의 봉투\n· 찢어진 포스터의 봉투"
+        },
+        {
+          "id": "p3-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2025 상대한 타자 수 786 · 후라도\n· 2023 타율 0.339 · 손아섭 (NC 다이노스)\n· 2026 롯데 자이언츠 정규시즌 7위\n· 2022 타율 0.349 · 이정후 (키움 히어로즈)\n· 2024 홈런 46 · 데이비슨"
+        },
+        {
+          "id": "p3-clue1",
+          "kind": "note",
+          "zone": 3,
+          "title": "배정 메모 1",
+          "content": "찢어진 나무상자의 봉투에는 2022년 기록 카드가 들어 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 6,
+        "format": "gridmatch",
+        "question": "배정 메모를 모두 적용하면 2022년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "번호표 달린 헬멧",
+          "빛바랜 헬멧",
+          "은색 브래체트",
+          "찢어진 나무상자",
+          "찢어진 포스터"
+        ],
+        "seasons": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "constraints": [
+          {
+            "prop": "p3-clue1",
+            "kind": "pair",
+            "item": "찢어진 나무상자",
+            "season": 2022
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "gridmatch",
+          "season": 2022,
+          "keyItem": "찢어진 나무상자"
+        }
+      },
+      "answer": "601",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "배정 메모를 표에 옮겨 적으며 2022년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
+        },
+        {
+          "tier": 3,
+          "text": "2022년 카드가 든 봉투는 '찢어진 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 913,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 598,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 696,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 546,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 651,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 9,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 헬멧 → 126\n· 빛바랜 헬멧 → 941\n· 찢어진 포스터 → 804\n· 은색 브래체트 → 372\n· 찢어진 나무상자 → 601\n· 은색 배지 → 560"
+        },
+        {
+          "id": "p4-names",
           "kind": "list",
           "zone": 1,
           "title": "선수 카드 목록",
-          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 나균안\n· 2. 문보경\n· 3. 송성문\n· 4. 정현수"
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 노시환\n· 2. 문보경\n· 3. 신민재\n· 4. 정해영"
         },
         {
-          "id": "p3-rule",
+          "id": "p4-rule",
           "kind": "rule",
-          "zone": 3,
+          "zone": 4,
           "title": "규칙 카드",
           "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
         }
@@ -320,20 +463,20 @@
           "은색 배지"
         ],
         "nameList": [
-          "나균안",
+          "노시환",
           "문보경",
-          "송성문",
-          "정현수"
+          "신민재",
+          "정해영"
         ],
         "constraints": [
           {
-            "prop": "p3-rule",
+            "prop": "p4-rule",
             "kind": "firstSounds",
             "names": [
-              "나균안",
+              "노시환",
               "문보경",
-              "송성문",
-              "정현수"
+              "신민재",
+              "정해영"
             ]
           }
         ],
@@ -360,7 +503,7 @@
       ],
       "factsUsed": [
         {
-          "id": 949,
+          "id": 884,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
@@ -370,162 +513,14 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 834,
+          "id": 882,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 894,
+          "id": 661,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 20,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 헬멧 → 126\n· 빛바랜 헬멧 → 941\n· 찢어진 포스터 → 804\n· 은색 브래체트 → 372\n· 찢어진 나무상자 → 601\n· 은색 배지 → 560"
-        },
-        {
-          "id": "p4-chainboard",
-          "kind": "list",
-          "zone": 1,
-          "title": "사슬판",
-          "content": "사슬판에 여섯 자리가 있고 자리마다 기록이 새겨져 있다.\n자리 1: 2024년 KIA 타이거즈 정규시즌 순위 1위\n자리 2: 2022년 KIA 타이거즈 정규시즌 순위 5위\n자리 3: 2025년 NC 다이노스 정규시즌 순위 5위\n자리 4: 2024년 kt 위즈 정규시즌 순위 5위\n자리 5: 2024년 SSG 랜더스 정규시즌 순위 6위\n자리 6: 2022년 LG 트윈스 정규시즌 순위 2위"
-        },
-        {
-          "id": "p4-chainrule",
-          "kind": "rule",
-          "zone": 4,
-          "title": "사슬 규칙 카드",
-          "content": "사슬 규칙: 각 자리 기록의 끝자리가 다음에 갈 자리 번호다. 자리 4에서 시작해 사슬을 3번 따라가라. 도착한 자리의 항목이 열쇠다. 그 항목의 코드표 숫자가 답이다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 20,
-        "format": "chain",
-        "question": "규칙 카드대로 사슬판의 사슬을 따라가, 도착한 자리 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "번호표 달린 헬멧",
-          "빛바랜 헬멧",
-          "찢어진 포스터",
-          "은색 브래체트",
-          "찢어진 나무상자",
-          "은색 배지"
-        ],
-        "board": [
-          "은색 배지",
-          "은색 브래체트",
-          "찢어진 포스터",
-          "빛바랜 헬멧",
-          "번호표 달린 헬멧",
-          "찢어진 나무상자"
-        ],
-        "slots": [
-          {
-            "digit": 1,
-            "season": 2024,
-            "team": "kia",
-            "rank": 1
-          },
-          {
-            "digit": 5,
-            "season": 2022,
-            "team": "kia",
-            "rank": 5
-          },
-          {
-            "digit": 5,
-            "season": 2025,
-            "team": "nc",
-            "rank": 5
-          },
-          {
-            "digit": 5,
-            "season": 2024,
-            "team": "kt",
-            "rank": 5
-          },
-          {
-            "digit": 6,
-            "season": 2024,
-            "team": "ssg",
-            "rank": 6
-          },
-          {
-            "digit": 2,
-            "season": 2022,
-            "team": "lg",
-            "rank": 2
-          }
-        ],
-        "constraints": [
-          {
-            "prop": "p4-chainrule",
-            "kind": "chain",
-            "start": 4,
-            "steps": 3
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "chain",
-          "keyItem": "은색 브래체트"
-        }
-      },
-      "answer": "372",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "사슬판의 자리들은 서로 이어져 있다. 규칙 카드에서 시작 자리와 따라갈 횟수를 확인하자."
-        },
-        {
-          "tier": 2,
-          "text": "각 자리 기록의 끝자리가 다음 자리 번호다. 시작 자리에서 한 자리씩 따라가 보자."
-        },
-        {
-          "tier": 3,
-          "text": "자리 4에서 3번 따라가면 자리 2의 '은색 브래체트'에 도착한다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 640,
-          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 540,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 828,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 644,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 645,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 537,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     }

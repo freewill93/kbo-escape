@@ -31,14 +31,14 @@
           "kind": "list",
           "zone": 1,
           "title": "자리표",
-          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 빛바랜 티켓 — 끝자리 0(2023년 키움 히어로즈 정규시즌 순위)\n2번 자리: 손글씨 사진첩 — 끝자리 2(2026년 삼성 라이온즈 정규시즌 순위)\n3번 자리: 번호표 달린 유리병 — 끝자리 3(2025년 SSG 랜더스 정규시즌 순위)\n4번 자리: 금색 트로피 — 끝자리 6(2023년 KIA 타이거즈 정규시즌 순위)\n5번 자리: 밀봉된 티켓 — 끝자리 7(2024년 롯데 자이언츠 정규시즌 순위)\n6번 자리: 금색 케이스 — 끝자리 9(2025년 두산 베어스 정규시즌 순위)"
+          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 손글씨 사진첩 — 끝자리 3(2025년 SSG 랜더스 정규시즌 순위)\n2번 자리: 빛바랜 티켓 — 끝자리 5(2022년 KIA 타이거즈 정규시즌 순위)\n3번 자리: 번호표 달린 유리병 — 끝자리 6(2023년 KIA 타이거즈 정규시즌 순위)\n4번 자리: 금색 케이스 — 끝자리 7(2025년 롯데 자이언츠 정규시즌 순위)\n5번 자리: 금색 트로피 — 끝자리 8(2025년 KIA 타이거즈 정규시즌 순위)\n6번 자리: 밀봉된 티켓 — 끝자리 9(2022년 두산 베어스 정규시즌 순위)"
         },
         {
           "id": "p1-rearrange",
           "kind": "rule",
           "zone": 1,
           "title": "재배열 규칙 카드",
-          "content": "재배열 규칙: 순서를 통째로 뒤집는다. 규칙을 한 번 적용한 뒤 4번째 항목의 코드표 숫자가 열쇠다."
+          "content": "재배열 규칙: 홀수 번째 항목들을 앞으로, 짝수 번째 항목들을 뒤로 옮긴다(상대 순서 유지). 규칙을 한 번 적용한 뒤 4번째 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
@@ -54,28 +54,28 @@
           "손글씨 사진첩"
         ],
         "initialOrder": [
-          "빛바랜 티켓",
           "손글씨 사진첩",
+          "빛바랜 티켓",
           "번호표 달린 유리병",
+          "금색 케이스",
           "금색 트로피",
-          "밀봉된 티켓",
-          "금색 케이스"
+          "밀봉된 티켓"
         ],
         "constraints": [
           {
             "prop": "p1-rearrange",
             "kind": "rearrange",
-            "rule": "reverse",
+            "rule": "odds-first",
             "target": 4
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "rearrange",
-          "keyItem": "번호표 달린 유리병"
+          "keyItem": "빛바랜 티켓"
         }
       },
-      "answer": "979",
+      "answer": "671",
       "hints": [
         {
           "tier": 1,
@@ -87,24 +87,19 @@
         },
         {
           "tier": 3,
-          "text": "재배열하면 4번째는 '번호표 달린 유리병'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "재배열하면 4번째는 '빛바랜 티켓'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 597,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 691,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
           "id": 826,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 540,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
           "id": 593,
@@ -112,20 +107,25 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 646,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 832,
+          "id": 830,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 831,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 12,
+      "typeId": 9,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -137,48 +137,51 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 티켓 → 671\n· 밀봉된 티켓 → 983\n· 번호표 달린 유리병 → 979\n· 금색 트로피 → 999\n· 금색 케이스 → 379\n· 손글씨 사진첩 → 232"
         },
         {
-          "id": "p2-roster",
+          "id": "p2-names",
           "kind": "list",
           "zone": 1,
-          "title": "보관 카드 목록",
-          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 번호표 달린 유리병 — 2024 월간 MVP(5월) 곽빈 · 투수\n· 빛바랜 티켓 — 2022 장타율 0.575 · 이정후 (키움 히어로즈)\n· 손글씨 사진첩 — 2025 그라운드 홈런 1 · 김규성\n· 밀봉된 티켓 — 2025 논인플레이타석 비율 44.5 · 앤더슨\n· 금색 케이스 — 2024 안타 202 · 레예스"
+          "title": "선수 카드 목록",
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 신민재\n· 2. 장성우\n· 3. 치리노스"
         },
         {
-          "id": "p2-note",
-          "kind": "note",
+          "id": "p2-rule",
+          "kind": "rule",
           "zone": 2,
-          "title": "안내문",
-          "content": "열쇠 항목은 '2025 그라운드 홈런 1 · 김규성' 카드를 보관하고 있다."
+          "title": "규칙 카드",
+          "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 12,
-        "format": "lookup",
-        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 9,
+        "format": "firstsounds",
+        "question": "선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.",
         "candidates": [
-          "번호표 달린 유리병",
           "빛바랜 티켓",
-          "손글씨 사진첩",
           "밀봉된 티켓",
-          "금색 케이스"
+          "번호표 달린 유리병",
+          "금색 트로피",
+          "금색 케이스",
+          "손글씨 사진첩"
         ],
-        "itemCards": {
-          "번호표 달린 유리병": "2024 월간 MVP(5월) 곽빈 · 투수",
-          "빛바랜 티켓": "2022 장타율 0.575 · 이정후 (키움 히어로즈)",
-          "손글씨 사진첩": "2025 그라운드 홈런 1 · 김규성",
-          "밀봉된 티켓": "2025 논인플레이타석 비율 44.5 · 앤더슨",
-          "금색 케이스": "2024 안타 202 · 레예스"
-        },
+        "nameList": [
+          "신민재",
+          "장성우",
+          "치리노스"
+        ],
         "constraints": [
           {
-            "prop": "p2-note",
-            "kind": "identify",
-            "item": "손글씨 사진첩"
+            "prop": "p2-rule",
+            "kind": "firstSounds",
+            "names": [
+              "신민재",
+              "장성우",
+              "치리노스"
+            ]
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "identify",
+          "via": "firstsounds",
           "keyItem": "손글씨 사진첩"
         }
       },
@@ -186,48 +189,38 @@
       "hints": [
         {
           "tier": 1,
-          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
+          "text": "선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다."
         },
         {
           "tier": 2,
-          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
+          "text": "목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다."
         },
         {
           "tier": 3,
-          "text": "그 카드를 보관한 항목은 '손글씨 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "모은 소리는 'ㅅㅈㅊ'이고 이 초성의 물건은 '손글씨 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 665,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 552,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 851,
+          "id": 882,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 933,
+          "id": 880,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 654,
+          "id": 921,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 7,
+      "typeId": 12,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -239,97 +232,97 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 티켓 → 671\n· 밀봉된 티켓 → 983\n· 번호표 달린 유리병 → 979\n· 금색 트로피 → 999\n· 금색 케이스 → 379\n· 손글씨 사진첩 → 232"
         },
         {
-          "id": "p3-persons",
+          "id": "p3-roster",
           "kind": "list",
           "zone": 1,
-          "title": "선수 카드 목록",
-          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 손글씨 사진첩 — 레이예스 선수 카드\n· 번호표 달린 유리병 — 노시환 선수 카드\n· 빛바랜 티켓 — 장성우 선수 카드\n· 금색 케이스 — 디아즈 선수 카드\n· 밀봉된 티켓 — 권희동 선수 카드"
+          "title": "보관 카드 목록",
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 빛바랜 티켓 — 2024 kt 위즈 정규시즌 5위\n· 밀봉된 티켓 — 2022 kt 위즈 정규시즌 4위\n· 손글씨 사진첩 — 2024 최우수 신인 · 김택연\n· 번호표 달린 유리병 — 2023 두산 베어스 정규시즌 5위\n· 금색 트로피 — 2024 LG 트윈스 정규시즌 3위"
         },
         {
-          "id": "p3-choseong",
+          "id": "p3-note",
           "kind": "note",
           "zone": 3,
-          "title": "초성 카드",
-          "content": "초성 카드: ㄱㅎㄷ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+          "title": "안내문",
+          "content": "열쇠 항목은 '2024 LG 트윈스 정규시즌 3위' 카드를 보관하고 있다."
         }
       ],
       "puzzle": {
-        "typeId": 7,
-        "format": "choseong",
-        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 12,
+        "format": "lookup",
+        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
+          "빛바랜 티켓",
+          "밀봉된 티켓",
           "손글씨 사진첩",
           "번호표 달린 유리병",
-          "빛바랜 티켓",
-          "금색 케이스",
-          "밀봉된 티켓"
+          "금색 트로피"
         ],
-        "personCards": {
-          "손글씨 사진첩": "레이예스",
-          "번호표 달린 유리병": "노시환",
-          "빛바랜 티켓": "장성우",
-          "금색 케이스": "디아즈",
-          "밀봉된 티켓": "권희동"
+        "itemCards": {
+          "빛바랜 티켓": "2024 kt 위즈 정규시즌 5위",
+          "밀봉된 티켓": "2022 kt 위즈 정규시즌 4위",
+          "손글씨 사진첩": "2024 최우수 신인 · 김택연",
+          "번호표 달린 유리병": "2023 두산 베어스 정규시즌 5위",
+          "금색 트로피": "2024 LG 트윈스 정규시즌 3위"
         },
         "constraints": [
           {
-            "prop": "p3-choseong",
-            "kind": "choseongMatch",
-            "text": "ㄱㅎㄷ"
+            "prop": "p3-note",
+            "kind": "identify",
+            "item": "금색 트로피"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "choseong",
-          "keyItem": "밀봉된 티켓"
+          "via": "identify",
+          "keyItem": "금색 트로피"
         }
       },
-      "answer": "983",
+      "answer": "999",
       "hints": [
         {
           "tier": 1,
-          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
         },
         {
           "tier": 2,
-          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
+          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
         },
         {
           "tier": 3,
-          "text": "초성이 일치하는 선수는 '권희동'이고 그 카드를 가진 항목은 '밀봉된 티켓'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "그 카드를 보관한 항목은 '금색 트로피'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 863,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 644,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 615,
+          "id": 539,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 633,
           "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 880,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 840,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 875,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 642,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 17,
+      "typeId": 3,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -341,145 +334,173 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 티켓 → 671\n· 밀봉된 티켓 → 983\n· 번호표 달린 유리병 → 979\n· 금색 트로피 → 999\n· 금색 케이스 → 379\n· 손글씨 사진첩 → 232"
         },
         {
-          "id": "p4-listA",
+          "id": "p4-roster",
           "kind": "list",
           "zone": 1,
-          "title": "A 명단",
-          "content": "A 명단 1번 자리(끝자리 4, 2025년 삼성 라이온즈 정규시즌 순위): 금색 트로피\nA 명단 2번 자리(끝자리 7, 2022년 삼성 라이온즈 정규시즌 순위): 번호표 달린 유리병\nA 명단 3번 자리(끝자리 5, 2026년 두산 베어스 정규시즌 순위): 빛바랜 티켓\nA 명단 4번 자리(끝자리 2, 2023년 kt 위즈 정규시즌 순위): 금색 케이스\nA 명단 5번 자리(끝자리 8, 2026년 NC 다이노스 정규시즌 순위): 손글씨 사진첩\nA 명단 6번 자리(끝자리 6, 2026년 SSG 랜더스 정규시즌 순위): 밀봉된 티켓"
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 빛바랜 티켓 — 한국시리즈우승팀 · 삼성\n· 금색 트로피 — 키움 히어로즈 정규시즌 3위\n· 금색 케이스 — 한화 이글스 슬로건 \"DIFFERENT US : 2024\"\n· 번호표 달린 유리병 — 롯데 자이언츠 정규시즌 7위\n· 밀봉된 티켓 — 공격 WAR 7.54 · 송성문"
         },
         {
-          "id": "p4-listB",
-          "kind": "list",
-          "zone": 1,
-          "title": "B 명단",
-          "content": "B 명단 1번 자리(끝자리 4, 2025년 삼성 라이온즈 정규시즌 순위): 금색 트로피\nB 명단 2번 자리(끝자리 7, 2022년 삼성 라이온즈 정규시즌 순위): 번호표 달린 유리병\nB 명단 3번 자리(끝자리 5, 2026년 두산 베어스 정규시즌 순위): 빛바랜 티켓\nB 명단 4번 자리(끝자리 2, 2023년 kt 위즈 정규시즌 순위): 금색 케이스\nB 명단 5번 자리(끝자리 8, 2026년 NC 다이노스 정규시즌 순위): 빛바랜 티켓\nB 명단 6번 자리(끝자리 6, 2026년 SSG 랜더스 정규시즌 순위): 밀봉된 티켓"
+          "id": "p4-memo1",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 1",
+          "content": "진열대의 3번째에 오는 것은 밀봉된 티켓이 아니다."
         },
         {
-          "id": "p4-mismatch",
+          "id": "p4-memo2",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 2",
+          "content": "금색 케이스는 밀봉된 티켓보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p4-memo3",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 3",
+          "content": "진열대의 4번째에 오는 것은 금색 케이스가 아니다."
+        },
+        {
+          "id": "p4-memo4",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 4",
+          "content": "번호표 달린 유리병은 금색 케이스보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p4-memo5",
           "kind": "note",
           "zone": 4,
-          "title": "쪽지",
-          "content": "두 명단을 같은 자리끼리 견주면 한 자리만 다르다. 그 자리의 A 명단 항목의 코드표 숫자가 열쇠다."
+          "title": "진열 메모 5",
+          "content": "금색 트로피는 번호표 달린 유리병보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p4-memo6",
+          "kind": "note",
+          "zone": 4,
+          "title": "진열 메모 6",
+          "content": "밀봉된 티켓의 바로 앞에는 금색 케이스가 있다."
         }
       ],
       "puzzle": {
-        "typeId": 17,
-        "format": "mismatch",
-        "question": "두 명단에서 서로 다른 한 자리를 찾아, 쪽지가 가리키는 쪽 항목의 코드표 숫자를 입력하라.",
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 2번째 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "빛바랜 티켓",
-          "밀봉된 티켓",
-          "번호표 달린 유리병",
           "금색 트로피",
           "금색 케이스",
-          "손글씨 사진첩"
-        ],
-        "listA": [
-          "금색 트로피",
           "번호표 달린 유리병",
-          "빛바랜 티켓",
-          "금색 케이스",
-          "손글씨 사진첩",
           "밀봉된 티켓"
         ],
-        "listB": [
-          "금색 트로피",
-          "번호표 달린 유리병",
-          "빛바랜 티켓",
-          "금색 케이스",
-          "빛바랜 티켓",
-          "밀봉된 티켓"
-        ],
-        "slots": [
-          {
-            "digit": 4,
-            "season": 2025,
-            "team": "samsung"
+        "itemCards": {
+          "빛바랜 티켓": {
+            "factId": 688,
+            "season": 2026
           },
-          {
-            "digit": 7,
-            "season": 2022,
-            "team": "samsung"
+          "금색 트로피": {
+            "factId": 538,
+            "season": 2022
           },
-          {
-            "digit": 5,
-            "season": 2026,
-            "team": "doosan"
+          "금색 케이스": {
+            "factId": 678,
+            "season": 2024
           },
-          {
-            "digit": 2,
-            "season": 2023,
-            "team": "kt"
+          "번호표 달린 유리병": {
+            "factId": 594,
+            "season": 2023
           },
-          {
-            "digit": 8,
-            "season": 2026,
-            "team": "nc"
-          },
-          {
-            "digit": 6,
-            "season": 2026,
-            "team": "ssg"
+          "밀봉된 티켓": {
+            "factId": 836,
+            "season": 2025
           }
-        ],
+        },
         "constraints": [
           {
-            "prop": "p4-mismatch",
-            "kind": "mismatch",
-            "side": "A"
+            "prop": "p4-memo1",
+            "kind": "positionNot",
+            "item": "밀봉된 티켓",
+            "pos": 3
+          },
+          {
+            "prop": "p4-memo2",
+            "kind": "before",
+            "a": "금색 케이스",
+            "b": "밀봉된 티켓"
+          },
+          {
+            "prop": "p4-memo3",
+            "kind": "positionNot",
+            "item": "금색 케이스",
+            "pos": 4
+          },
+          {
+            "prop": "p4-memo4",
+            "kind": "before",
+            "a": "번호표 달린 유리병",
+            "b": "금색 케이스"
+          },
+          {
+            "prop": "p4-memo5",
+            "kind": "before",
+            "a": "금색 트로피",
+            "b": "번호표 달린 유리병"
+          },
+          {
+            "prop": "p4-memo6",
+            "kind": "immediatelyBefore",
+            "a": "금색 케이스",
+            "b": "밀봉된 티켓"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "mismatch",
-          "keyItem": "손글씨 사진첩"
+          "via": "position",
+          "position": 2,
+          "keyItem": "번호표 달린 유리병"
         }
       },
-      "answer": "232",
+      "answer": "979",
       "hints": [
         {
           "tier": 1,
-          "text": "두 명단을 따로 보지 말고, 같은 자리 번호끼리 견주어 보자."
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
         },
         {
           "tier": 2,
-          "text": "다른 자리는 정확히 하나다. 그 자리를 찾은 뒤 쪽지가 가리키는 쪽 명단을 읽자."
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
         },
         {
           "tier": 3,
-          "text": "다른 자리는 5번 자리이고, A 명단에는 '손글씨 사진첩'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "완성되는 순서에서 2번째는 '번호표 달린 유리병'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 827,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 688,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 542,
+          "id": 538,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+          "id": 678,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 589,
+          "id": 594,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 697,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 695,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+          "id": 836,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     }

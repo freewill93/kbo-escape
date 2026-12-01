@@ -272,6 +272,24 @@ test('유형 20 규칙 카드 텍스트 변조(구조는 그대로, 소품 본�
   assert.ok(codes(rep).includes('PROP_TEXT'), JSON.stringify(rep.errors));
 });
 
+test('유형 8 용어판 텍스트 변조(구조는 그대로, 소품 본문만 손댐)는 PROP_TEXT로 잡는다', () => {
+  // 유형 8 단계를 가진 방을 찾는다
+  let found = null;
+  for (let seed = 42; seed < 92 && !found; seed++) {
+    const res = g.generateRooms({ team: 'doosan', count: 1, seed });
+    const r = (res.rooms || [])[0];
+    if (r && r.stages.some((s) => s.typeId === 8)) found = r;
+  }
+  assert.ok(found, '시드 42~91 중 유형 8 방이 있어야 한다');
+  const r = clone(found);
+  const s = r.stages.find((st) => st.typeId === 8);
+  // 용어판 소품 본문의 첫 해석 값을 바꾼다(구조화된 terms는 그대로)
+  const termsProp = s.props.find((p) => p.title === '용어판');
+  termsProp.content = termsProp.content.replace(/→ [0-9]/, '→ 9');
+  const rep = g.validateRoom(r);
+  assert.ok(codes(rep).includes('PROP_TEXT'), JSON.stringify(rep.errors));
+});
+
 test('유일성 위반(결정 제약 하나를 지우되 소품 id는 유지: 후보 2개 이상)', () => {
   // 단계마다 제약을 하나씩 지워 본다. 중복 제약이 있는 단계는 하나를 지워도 여전히
   // 유일할 수 있으므로, "어느 단계든 제거 하나가 반드시 잡힌다"를 확인한다.

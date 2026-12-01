@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 18,
+      "typeId": 9,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,315 +27,16 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 753\n· 손글씨 다이어리 → 814\n· 금색 유리병 → 684\n· 빛바랜 케이스 → 652\n· 금색 나무상자 → 372\n· 작은 포스터 → 998"
         },
         {
-          "id": "p1-board",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열대",
-          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 6, 2026년 SSG 랜더스 정규시즌 순위): 작은 모자 — 빨간 꼬리표\n2번 자리(끝자리 3, 2023년 SSG 랜더스 정규시즌 순위): 작은 포스터 — 빨간 꼬리표\n3번 자리(끝자리 9, 2023년 한화 이글스 정규시즌 순위): 빛바랜 케이스 — 빨간 꼬리표\n4번 자리(끝자리 8, 2025년 KIA 타이거즈 정규시즌 순위): 금색 유리병 — 빨간 꼬리표\n5번 자리(끝자리 5, 2026년 두산 베어스 정규시즌 순위): 손글씨 다이어리 — 빨간 꼬리표\n6번 자리(끝자리 0, 2023년 키움 히어로즈 정규시즌 순위): 금색 나무상자 — 빨간 꼬리표"
-        },
-        {
-          "id": "p1-counttags",
-          "kind": "note",
-          "zone": 1,
-          "title": "쪽지",
-          "content": "빨간 꼬리표가 붙은 항목의 개수를 세어라. 그 개수가 가리키는 번째 자리(위에서부터) 항목의 코드표 숫자가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 18,
-        "format": "counttags",
-        "question": "쪽지가 가리키는 색의 꼬리표 개수를 세어, 그 번째 자리 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "작은 모자",
-          "손글씨 다이어리",
-          "금색 유리병",
-          "빛바랜 케이스",
-          "금색 나무상자",
-          "작은 포스터"
-        ],
-        "board": [
-          "작은 모자",
-          "작은 포스터",
-          "빛바랜 케이스",
-          "금색 유리병",
-          "손글씨 다이어리",
-          "금색 나무상자"
-        ],
-        "tags": {
-          "작은 모자": "빨간",
-          "작은 포스터": "빨간",
-          "빛바랜 케이스": "빨간",
-          "금색 유리병": "빨간",
-          "손글씨 다이어리": "빨간",
-          "금색 나무상자": "빨간"
-        },
-        "slots": [
-          {
-            "digit": 6,
-            "season": 2026,
-            "team": "ssg"
-          },
-          {
-            "digit": 3,
-            "season": 2023,
-            "team": "ssg"
-          },
-          {
-            "digit": 9,
-            "season": 2023,
-            "team": "hanwha"
-          },
-          {
-            "digit": 8,
-            "season": 2025,
-            "team": "kia"
-          },
-          {
-            "digit": 5,
-            "season": 2026,
-            "team": "doosan"
-          },
-          {
-            "digit": 0,
-            "season": 2023,
-            "team": "kiwoom"
-          }
-        ],
-        "constraints": [
-          {
-            "prop": "p1-counttags",
-            "kind": "counttags",
-            "color": "빨간"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "counttags",
-          "keyItem": "금색 나무상자"
-        }
-      },
-      "answer": "372",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "모든 항목이 대상은 아니다. 쪽지가 가리키는 색의 꼬리표만 세어야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "세어 나온 개수는 그 자체가 답이 아니라, 진열대에서 읽을 자리 번호다."
-        },
-        {
-          "tier": 3,
-          "text": "빨간 꼬리표는 6개이고 6번 자리에는 '금색 나무상자'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 695,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 590,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 596,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 831,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 597,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "typeId": 16,
-      "unlock": "drawer",
-      "title": "잠긴 서랍",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 753\n· 손글씨 다이어리 → 814\n· 금색 유리병 → 684\n· 빛바랜 케이스 → 652\n· 금색 나무상자 → 372\n· 작은 포스터 → 998"
-        },
-        {
-          "id": "p2-glass",
-          "kind": "list",
-          "zone": 1,
-          "title": "유리판",
-          "content": "유리판에 글자가 적혀 있다.\n끝자리 7(2025년 롯데 자이언츠 정규시즌 순위) 자리의 유리판 글자: 자색 나무상금\n끝자리 8(2026년 NC 다이노스 정규시즌 순위) 자리의 유리판 글자: 스바랜 케이빛\n끝자리 0(2024년 키움 히어로즈 정규시즌 순위) 자리의 유리판 글자: 자은 모작\n끝자리 9(2026년 한화 이글스 정규시즌 순위) 자리의 유리판 글자: 리글씨 다이어손\n끝자리 5(2022년 KIA 타이거즈 정규시즌 순위) 자리의 유리판 글자: 병색 유리금\n끝자리 1(2025년 LG 트윈스 정규시즌 순위) 자리의 유리판 글자: 터은 포스작"
-        },
-        {
-          "id": "p2-mirror",
-          "kind": "rule",
-          "zone": 2,
-          "title": "읽기 규칙 카드",
-          "content": "유리판 글자는 조작되어 있다: 첫 글자와 끝 글자를 맞바꿔 놓았다(다시 맞바꿔 읽어라) 끝자리가 5인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 16,
-        "format": "mirror",
-        "question": "규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "작은 모자",
-          "손글씨 다이어리",
-          "금색 유리병",
-          "빛바랜 케이스",
-          "금색 나무상자",
-          "작은 포스터"
-        ],
-        "board": [
-          "금색 나무상자",
-          "빛바랜 케이스",
-          "작은 모자",
-          "손글씨 다이어리",
-          "금색 유리병",
-          "작은 포스터"
-        ],
-        "entries": [
-          "자색 나무상금",
-          "스바랜 케이빛",
-          "자은 모작",
-          "리글씨 다이어손",
-          "병색 유리금",
-          "터은 포스작"
-        ],
-        "slots": [
-          {
-            "digit": 7,
-            "season": 2025,
-            "team": "lotte"
-          },
-          {
-            "digit": 8,
-            "season": 2026,
-            "team": "nc"
-          },
-          {
-            "digit": 0,
-            "season": 2024,
-            "team": "kiwoom"
-          },
-          {
-            "digit": 9,
-            "season": 2026,
-            "team": "hanwha"
-          },
-          {
-            "digit": 5,
-            "season": 2022,
-            "team": "kia"
-          },
-          {
-            "digit": 1,
-            "season": 2025,
-            "team": "lg"
-          }
-        ],
-        "constraints": [
-          {
-            "prop": "p2-mirror",
-            "kind": "mirror",
-            "transform": "swap-ends",
-            "digit": 5
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "mirror",
-          "keyItem": "금색 유리병"
-        }
-      },
-      "answer": "684",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자."
-        },
-        {
-          "tier": 2,
-          "text": "규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자."
-        },
-        {
-          "tier": 3,
-          "text": "끝자리 5 자리의 글자를 원래대로 읽으면 '금색 유리병'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 830,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 697,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 649,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 698,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 540,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 824,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 9,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 753\n· 손글씨 다이어리 → 814\n· 금색 유리병 → 684\n· 빛바랜 케이스 → 652\n· 금색 나무상자 → 372\n· 작은 포스터 → 998"
-        },
-        {
-          "id": "p3-names",
+          "id": "p1-names",
           "kind": "list",
           "zone": 1,
           "title": "선수 카드 목록",
-          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 문보경\n· 2. 장현식"
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 안현민\n· 2. 레이예스\n· 3. 박성한"
         },
         {
-          "id": "p3-rule",
+          "id": "p1-rule",
           "kind": "rule",
-          "zone": 3,
+          "zone": 1,
           "title": "규칙 카드",
           "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
         }
@@ -353,26 +54,28 @@
           "작은 포스터"
         ],
         "nameList": [
-          "문보경",
-          "장현식"
+          "안현민",
+          "레이예스",
+          "박성한"
         ],
         "constraints": [
           {
-            "prop": "p3-rule",
+            "prop": "p1-rule",
             "kind": "firstSounds",
             "names": [
-              "문보경",
-              "장현식"
+              "안현민",
+              "레이예스",
+              "박성한"
             ]
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "firstsounds",
-          "keyItem": "작은 모자"
+          "keyItem": "금색 유리병"
         }
       },
-      "answer": "753",
+      "answer": "684",
       "hints": [
         {
           "tier": 1,
@@ -384,27 +87,32 @@
         },
         {
           "tier": 3,
-          "text": "모은 소리는 'ㅁㅈ'이고 이 초성의 물건은 '작은 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "모은 소리는 'ㅇㄹㅂ'이고 이 초성의 물건은 '금색 유리병'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 860,
+          "id": 954,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 967,
+          "id": 863,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 861,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
-      "n": 4,
+      "n": 2,
       "typeId": 12,
-      "unlock": "exit",
-      "title": "출구 도어락",
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
       "props": [
         {
           "id": "prop-codetable",
@@ -414,18 +122,18 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 753\n· 손글씨 다이어리 → 814\n· 금색 유리병 → 684\n· 빛바랜 케이스 → 652\n· 금색 나무상자 → 372\n· 작은 포스터 → 998"
         },
         {
-          "id": "p4-roster",
+          "id": "p2-roster",
           "kind": "list",
           "zone": 1,
           "title": "보관 카드 목록",
-          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 작은 포스터 — 2025 마무리등판 55 · 조병현\n· 손글씨 다이어리 — 2022 두산 베어스 정규시즌 9위\n· 작은 모자 — 2024 도루 64 · 조수행\n· 금색 나무상자 — 2025 다승 17 · 폰세\n· 빛바랜 케이스 — 2025 완투 3 · 후라도"
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 빛바랜 케이스 — 2024 득점 143 · 김도영\n· 손글씨 다이어리 — 2023 득점 109 · 홍창기 (LG 트윈스)\n· 작은 포스터 — 2025 피안타율 0.193 · 앤더슨\n· 작은 모자 — 2025 WHIP 0.94 · 폰세\n· 금색 유리병 — 2025 파워-기교 지수 1.72 · 앤더슨"
         },
         {
-          "id": "p4-note",
+          "id": "p2-note",
           "kind": "note",
-          "zone": 4,
+          "zone": 2,
           "title": "안내문",
-          "content": "열쇠 항목은 '2025 마무리등판 55 · 조병현' 카드를 보관하고 있다."
+          "content": "열쇠 항목은 '2025 WHIP 0.94 · 폰세' 카드를 보관하고 있다."
         }
       ],
       "puzzle": {
@@ -433,33 +141,33 @@
         "format": "lookup",
         "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "작은 포스터",
+          "빛바랜 케이스",
           "손글씨 다이어리",
+          "작은 포스터",
           "작은 모자",
-          "금색 나무상자",
-          "빛바랜 케이스"
+          "금색 유리병"
         ],
         "itemCards": {
-          "작은 포스터": "2025 마무리등판 55 · 조병현",
-          "손글씨 다이어리": "2022 두산 베어스 정규시즌 9위",
-          "작은 모자": "2024 도루 64 · 조수행",
-          "금색 나무상자": "2025 다승 17 · 폰세",
-          "빛바랜 케이스": "2025 완투 3 · 후라도"
+          "빛바랜 케이스": "2024 득점 143 · 김도영",
+          "손글씨 다이어리": "2023 득점 109 · 홍창기 (LG 트윈스)",
+          "작은 포스터": "2025 피안타율 0.193 · 앤더슨",
+          "작은 모자": "2025 WHIP 0.94 · 폰세",
+          "금색 유리병": "2025 파워-기교 지수 1.72 · 앤더슨"
         },
         "constraints": [
           {
-            "prop": "p4-note",
+            "prop": "p2-note",
             "kind": "identify",
-            "item": "작은 포스터"
+            "item": "작은 모자"
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "identify",
-          "keyItem": "작은 포스터"
+          "keyItem": "작은 모자"
         }
       },
-      "answer": "998",
+      "answer": "753",
       "hints": [
         {
           "tier": 1,
@@ -471,14 +179,323 @@
         },
         {
           "tier": 3,
-          "text": "그 카드를 보관한 항목은 '작은 포스터'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "그 카드를 보관한 항목은 '작은 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 897,
+          "id": 653,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 601,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 924,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 917,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 932,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 16,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 753\n· 손글씨 다이어리 → 814\n· 금색 유리병 → 684\n· 빛바랜 케이스 → 652\n· 금색 나무상자 → 372\n· 작은 포스터 → 998"
+        },
+        {
+          "id": "p3-glass",
+          "kind": "list",
+          "zone": 1,
+          "title": "유리판",
+          "content": "유리판에 글자가 적혀 있다.\n끝자리 9(2023년 한화 이글스 정규시즌 순위) 자리의 유리판 글자: 자색 나무상금\n끝자리 4(2025년 삼성 라이온즈 정규시즌 순위) 자리의 유리판 글자: 스바랜 케이빛\n끝자리 5(2026년 두산 베어스 정규시즌 순위) 자리의 유리판 글자: 병색 유리금\n끝자리 1(2026년 kt 위즈 정규시즌 순위) 자리의 유리판 글자: 자은 모작\n끝자리 6(2024년 SSG 랜더스 정규시즌 순위) 자리의 유리판 글자: 터은 포스작\n끝자리 2(2025년 한화 이글스 정규시즌 순위) 자리의 유리판 글자: 리글씨 다이어손"
+        },
+        {
+          "id": "p3-mirror",
+          "kind": "rule",
+          "zone": 3,
+          "title": "읽기 규칙 카드",
+          "content": "유리판 글자는 조작되어 있다: 첫 글자와 끝 글자를 맞바꿔 놓았다(다시 맞바꿔 읽어라) 끝자리가 9인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 16,
+        "format": "mirror",
+        "question": "규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "작은 모자",
+          "손글씨 다이어리",
+          "금색 유리병",
+          "빛바랜 케이스",
+          "금색 나무상자",
+          "작은 포스터"
+        ],
+        "board": [
+          "금색 나무상자",
+          "빛바랜 케이스",
+          "금색 유리병",
+          "작은 모자",
+          "작은 포스터",
+          "손글씨 다이어리"
+        ],
+        "entries": [
+          "자색 나무상금",
+          "스바랜 케이빛",
+          "병색 유리금",
+          "자은 모작",
+          "터은 포스작",
+          "리글씨 다이어손"
+        ],
+        "slots": [
+          {
+            "digit": 9,
+            "season": 2023,
+            "team": "hanwha"
+          },
+          {
+            "digit": 4,
+            "season": 2025,
+            "team": "samsung"
+          },
+          {
+            "digit": 5,
+            "season": 2026,
+            "team": "doosan"
+          },
+          {
+            "digit": 1,
+            "season": 2026,
+            "team": "kt"
+          },
+          {
+            "digit": 6,
+            "season": 2024,
+            "team": "ssg"
+          },
+          {
+            "digit": 2,
+            "season": 2025,
+            "team": "hanwha"
+          }
+        ],
+        "constraints": [
+          {
+            "prop": "p3-mirror",
+            "kind": "mirror",
+            "transform": "swap-ends",
+            "digit": 9
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "mirror",
+          "keyItem": "금색 나무상자"
+        }
+      },
+      "answer": "372",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자."
+        },
+        {
+          "tier": 2,
+          "text": "규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자."
+        },
+        {
+          "tier": 3,
+          "text": "끝자리 9 자리의 글자를 원래대로 읽으면 '금색 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 596,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 827,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 690,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 645,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 825,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 18,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 753\n· 손글씨 다이어리 → 814\n· 금색 유리병 → 684\n· 빛바랜 케이스 → 652\n· 금색 나무상자 → 372\n· 작은 포스터 → 998"
+        },
+        {
+          "id": "p4-board",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열대",
+          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 2, 2024년 삼성 라이온즈 정규시즌 순위): 빛바랜 케이스 — 빨간 꼬리표\n2번 자리(끝자리 4, 2023년 NC 다이노스 정규시즌 순위): 금색 유리병 — 빨간 꼬리표\n3번 자리(끝자리 1, 2023년 LG 트윈스 정규시즌 순위): 손글씨 다이어리 — 빨간 꼬리표\n4번 자리(끝자리 3, 2024년 LG 트윈스 정규시즌 순위): 금색 나무상자 — 빨간 꼬리표\n5번 자리(끝자리 9, 2022년 두산 베어스 정규시즌 순위): 작은 모자 — 빨간 꼬리표\n6번 자리(끝자리 7, 2022년 삼성 라이온즈 정규시즌 순위): 작은 포스터 — 빨간 꼬리표"
+        },
+        {
+          "id": "p4-counttags",
+          "kind": "note",
+          "zone": 4,
+          "title": "쪽지",
+          "content": "빨간 꼬리표가 붙은 항목의 개수를 세어라. 그 개수가 가리키는 번째 자리(위에서부터) 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 18,
+        "format": "counttags",
+        "question": "쪽지가 가리키는 색의 꼬리표 개수를 세어, 그 번째 자리 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "작은 모자",
+          "손글씨 다이어리",
+          "금색 유리병",
+          "빛바랜 케이스",
+          "금색 나무상자",
+          "작은 포스터"
+        ],
+        "board": [
+          "빛바랜 케이스",
+          "금색 유리병",
+          "손글씨 다이어리",
+          "금색 나무상자",
+          "작은 모자",
+          "작은 포스터"
+        ],
+        "tags": {
+          "빛바랜 케이스": "빨간",
+          "금색 유리병": "빨간",
+          "손글씨 다이어리": "빨간",
+          "금색 나무상자": "빨간",
+          "작은 모자": "빨간",
+          "작은 포스터": "빨간"
+        },
+        "slots": [
+          {
+            "digit": 2,
+            "season": 2024,
+            "team": "samsung"
+          },
+          {
+            "digit": 4,
+            "season": 2023,
+            "team": "nc"
+          },
+          {
+            "digit": 1,
+            "season": 2023,
+            "team": "lg"
+          },
+          {
+            "digit": 3,
+            "season": 2024,
+            "team": "lg"
+          },
+          {
+            "digit": 9,
+            "season": 2022,
+            "team": "doosan"
+          },
+          {
+            "digit": 7,
+            "season": 2022,
+            "team": "samsung"
+          }
+        ],
+        "constraints": [
+          {
+            "prop": "p4-counttags",
+            "kind": "counttags",
+            "color": "빨간"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "counttags",
+          "keyItem": "작은 포스터"
+        }
+      },
+      "answer": "998",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "모든 항목이 대상은 아니다. 쪽지가 가리키는 색의 꼬리표만 세어야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "세어 나온 개수는 그 자체가 답이 아니라, 진열대에서 읽을 자리 번호다."
+        },
+        {
+          "tier": 3,
+          "text": "빨간 꼬리표는 6개이고 6번 자리에는 '작은 포스터'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 641,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 591,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 588,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 642,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
           "id": 544,
@@ -486,19 +503,9 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 657,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 901,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 898,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 542,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     }

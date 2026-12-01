@@ -31,14 +31,14 @@
           "kind": "list",
           "zone": 1,
           "title": "A 명단",
-          "content": "A 명단 1번 자리(끝자리 0, 2026년 키움 히어로즈 정규시즌 순위): 금색 티켓\nA 명단 2번 자리(끝자리 9, 2026년 한화 이글스 정규시즌 순위): 은색 글러브\nA 명단 3번 자리(끝자리 1, 2026년 kt 위즈 정규시즌 순위): 작은 포스터\nA 명단 4번 자리(끝자리 8, 2024년 한화 이글스 정규시즌 순위): 오래된 스카프\nA 명단 5번 자리(끝자리 4, 2026년 LG 트윈스 정규시즌 순위): 녹슨 배지\nA 명단 6번 자리(끝자리 5, 2026년 두산 베어스 정규시즌 순위): 빛바랜 글러브"
+          "content": "A 명단 1번 자리(끝자리 3, 2025년 SSG 랜더스 정규시즌 순위): 빛바랜 글러브\nA 명단 2번 자리(끝자리 1, 2026년 kt 위즈 정규시즌 순위): 금색 티켓\nA 명단 3번 자리(끝자리 2, 2026년 삼성 라이온즈 정규시즌 순위): 작은 포스터\nA 명단 4번 자리(끝자리 7, 2026년 롯데 자이언츠 정규시즌 순위): 오래된 스카프\nA 명단 5번 자리(끝자리 6, 2023년 KIA 타이거즈 정규시즌 순위): 은색 글러브\nA 명단 6번 자리(끝자리 5, 2026년 두산 베어스 정규시즌 순위): 녹슨 배지"
         },
         {
           "id": "p1-listB",
           "kind": "list",
           "zone": 1,
           "title": "B 명단",
-          "content": "B 명단 1번 자리(끝자리 0, 2026년 키움 히어로즈 정규시즌 순위): 금색 티켓\nB 명단 2번 자리(끝자리 9, 2026년 한화 이글스 정규시즌 순위): 빛바랜 글러브\nB 명단 3번 자리(끝자리 1, 2026년 kt 위즈 정규시즌 순위): 작은 포스터\nB 명단 4번 자리(끝자리 8, 2024년 한화 이글스 정규시즌 순위): 오래된 스카프\nB 명단 5번 자리(끝자리 4, 2026년 LG 트윈스 정규시즌 순위): 녹슨 배지\nB 명단 6번 자리(끝자리 5, 2026년 두산 베어스 정규시즌 순위): 빛바랜 글러브"
+          "content": "B 명단 1번 자리(끝자리 3, 2025년 SSG 랜더스 정규시즌 순위): 빛바랜 글러브\nB 명단 2번 자리(끝자리 1, 2026년 kt 위즈 정규시즌 순위): 녹슨 배지\nB 명단 3번 자리(끝자리 2, 2026년 삼성 라이온즈 정규시즌 순위): 작은 포스터\nB 명단 4번 자리(끝자리 7, 2026년 롯데 자이언츠 정규시즌 순위): 오래된 스카프\nB 명단 5번 자리(끝자리 6, 2023년 KIA 타이거즈 정규시즌 순위): 은색 글러브\nB 명단 6번 자리(끝자리 5, 2026년 두산 베어스 정규시즌 순위): 녹슨 배지"
         },
         {
           "id": "p1-mismatch",
@@ -61,31 +61,26 @@
           "은색 글러브"
         ],
         "listA": [
+          "빛바랜 글러브",
           "금색 티켓",
-          "은색 글러브",
           "작은 포스터",
           "오래된 스카프",
-          "녹슨 배지",
-          "빛바랜 글러브"
+          "은색 글러브",
+          "녹슨 배지"
         ],
         "listB": [
-          "금색 티켓",
           "빛바랜 글러브",
+          "녹슨 배지",
           "작은 포스터",
           "오래된 스카프",
-          "녹슨 배지",
-          "빛바랜 글러브"
+          "은색 글러브",
+          "녹슨 배지"
         ],
         "slots": [
           {
-            "digit": 0,
-            "season": 2026,
-            "team": "kiwoom"
-          },
-          {
-            "digit": 9,
-            "season": 2026,
-            "team": "hanwha"
+            "digit": 3,
+            "season": 2025,
+            "team": "ssg"
           },
           {
             "digit": 1,
@@ -93,14 +88,19 @@
             "team": "kt"
           },
           {
-            "digit": 8,
-            "season": 2024,
-            "team": "hanwha"
+            "digit": 2,
+            "season": 2026,
+            "team": "samsung"
           },
           {
-            "digit": 4,
+            "digit": 7,
             "season": 2026,
-            "team": "lg"
+            "team": "lotte"
+          },
+          {
+            "digit": 6,
+            "season": 2023,
+            "team": "kia"
           },
           {
             "digit": 5,
@@ -118,10 +118,10 @@
         "resolve": {
           "kind": "codetable",
           "via": "mismatch",
-          "keyItem": "은색 글러브"
+          "keyItem": "금색 티켓"
         }
       },
-      "answer": "662",
+      "answer": "681",
       "hints": [
         {
           "tier": 1,
@@ -133,19 +133,14 @@
         },
         {
           "tier": 3,
-          "text": "다른 자리는 2번 자리이고, A 명단에는 '은색 글러브'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "다른 자리는 2번 자리이고, A 명단에는 '금색 티켓'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 699,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 698,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+          "id": 826,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
           "id": 690,
@@ -153,14 +148,19 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 647,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 693,
+          "id": 691,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 696,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 593,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
           "id": 694,
@@ -171,7 +171,7 @@
     },
     {
       "n": 2,
-      "typeId": 5,
+      "typeId": 6,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -183,18 +183,267 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 오래된 스카프 → 614\n· 녹슨 배지 → 608\n· 빛바랜 글러브 → 623\n· 작은 포스터 → 516\n· 금색 티켓 → 681\n· 은색 글러브 → 662"
         },
         {
-          "id": "p2-list",
+          "id": "p2-envelopes",
+          "kind": "list",
+          "zone": 1,
+          "title": "봉투 목록",
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 은색 글러브의 봉투\n· 빛바랜 글러브의 봉투\n· 작은 포스터의 봉투\n· 금색 티켓의 봉투\n· 오래된 스카프의 봉투"
+        },
+        {
+          "id": "p2-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2025 소화 포지션 수 7 · 이유찬\n· 2023 월간 MVP(7월) 노시환 · 내야수\n· 2026 한국시리즈우승팀 · 삼성\n· 2024 kt 위즈 슬로건 \"WE ARE GREAT MAGIC WINNING KT\"\n· 2022 NC 다이노스 정규시즌 6위"
+        },
+        {
+          "id": "p2-clue1",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 1",
+          "content": "은색 글러브의 봉투에는 2023년 기록 카드가 들어 있지 않다."
+        },
+        {
+          "id": "p2-clue2",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 2",
+          "content": "작은 포스터의 봉투에는 2023년 기록 카드가 들어 있지 않다."
+        },
+        {
+          "id": "p2-clue3",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 3",
+          "content": "오래된 스카프의 봉투에는 2022년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p2-clue4",
+          "kind": "note",
+          "zone": 2,
+          "title": "배정 메모 4",
+          "content": "빛바랜 글러브의 봉투에는 2023년 기록 카드가 들어 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 6,
+        "format": "gridmatch",
+        "question": "배정 메모를 모두 적용하면 2023년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "은색 글러브",
+          "빛바랜 글러브",
+          "작은 포스터",
+          "금색 티켓",
+          "오래된 스카프"
+        ],
+        "seasons": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "constraints": [
+          {
+            "prop": "p2-clue1",
+            "kind": "pairNot",
+            "item": "은색 글러브",
+            "season": 2023
+          },
+          {
+            "prop": "p2-clue2",
+            "kind": "pairNot",
+            "item": "작은 포스터",
+            "season": 2023
+          },
+          {
+            "prop": "p2-clue3",
+            "kind": "pair",
+            "item": "오래된 스카프",
+            "season": 2022
+          },
+          {
+            "prop": "p2-clue4",
+            "kind": "pair",
+            "item": "빛바랜 글러브",
+            "season": 2023
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "gridmatch",
+          "season": 2023,
+          "keyItem": "빛바랜 글러브"
+        }
+      },
+      "answer": "623",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "배정 메모를 표에 옮겨 적으며 2023년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
+        },
+        {
+          "tier": 3,
+          "text": "2023년 카드가 든 봉투는 '빛바랜 글러브'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 890,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 615,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 688,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 671,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 541,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 14,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 오래된 스카프 → 614\n· 녹슨 배지 → 608\n· 빛바랜 글러브 → 623\n· 작은 포스터 → 516\n· 금색 티켓 → 681\n· 은색 글러브 → 662"
+        },
+        {
+          "id": "p3-grid",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 표",
+          "content": "항목들이 다음 표에 놓여 있다.\n2024년 행: 가열 은색 글러브 · 나열 작은 포스터 · 다열 오래된 스카프\n2023년 행: 가열 빛바랜 글러브 · 나열 금색 티켓 · 다열 녹슨 배지"
+        },
+        {
+          "id": "p3-coordinate",
+          "kind": "note",
+          "zone": 3,
+          "title": "좌표 카드",
+          "content": "2024년 행, 다열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 14,
+        "format": "coordinate",
+        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "오래된 스카프",
+          "녹슨 배지",
+          "빛바랜 글러브",
+          "작은 포스터",
+          "금색 티켓",
+          "은색 글러브"
+        ],
+        "cols": [
+          "가",
+          "나",
+          "다"
+        ],
+        "grid": {
+          "2023": [
+            "빛바랜 글러브",
+            "금색 티켓",
+            "녹슨 배지"
+          ],
+          "2024": [
+            "은색 글러브",
+            "작은 포스터",
+            "오래된 스카프"
+          ]
+        },
+        "constraints": [
+          {
+            "prop": "p3-coordinate",
+            "kind": "coordinate",
+            "season": 2024,
+            "col": "다"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "coordinate",
+          "keyItem": "오래된 스카프"
+        }
+      },
+      "answer": "614",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
+        },
+        {
+          "tier": 2,
+          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
+        },
+        {
+          "tier": 3,
+          "text": "그 칸에는 '오래된 스카프'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 640,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 589,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 5,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 오래된 스카프 → 614\n· 녹슨 배지 → 608\n· 빛바랜 글러브 → 623\n· 작은 포스터 → 516\n· 금색 티켓 → 681\n· 은색 글러브 → 662"
+        },
+        {
+          "id": "p4-list",
           "kind": "list",
           "zone": 1,
           "title": "진열 순서 목록",
-          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 은색 글러브 — 2025 두산 베어스 정규시즌 9위\n· 2. 빛바랜 글러브 — 2023 두산 베어스 정규시즌 5위\n· 3. 작은 포스터 — 2026 두산 베어스 정규시즌 5위\n· 4. 금색 티켓 — 2024 두산 베어스 정규시즌 4위\n· 5. 오래된 스카프 — 2022 두산 베어스 정규시즌 9위"
+          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 은색 글러브 — 2025 두산 베어스 정규시즌 9위\n· 2. 빛바랜 글러브 — 2022 두산 베어스 정규시즌 9위\n· 3. 오래된 스카프 — 2026 두산 베어스 정규시즌 5위\n· 4. 금색 티켓 — 2024 두산 베어스 정규시즌 4위\n· 5. 녹슨 배지 — 2023 두산 베어스 정규시즌 5위"
         },
         {
-          "id": "p2-rule",
+          "id": "p4-rule",
           "kind": "rule",
-          "zone": 2,
+          "zone": 4,
           "title": "규칙 카드",
-          "content": "목록에서 정규시즌 순위가 5위 이내인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
+          "content": "목록에서 정규시즌 순위가 2위보다 낮은(숫자가 더 큰) 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
         }
       ],
       "puzzle": {
@@ -204,9 +453,9 @@
         "list": [
           "은색 글러브",
           "빛바랜 글러브",
-          "작은 포스터",
+          "오래된 스카프",
           "금색 티켓",
-          "오래된 스카프"
+          "녹슨 배지"
         ],
         "attributes": {
           "은색 글러브": {
@@ -214,10 +463,10 @@
             "rank": 9
           },
           "빛바랜 글러브": {
-            "season": 2023,
-            "rank": 5
+            "season": 2022,
+            "rank": 9
           },
-          "작은 포스터": {
+          "오래된 스카프": {
             "season": 2026,
             "rank": 5
           },
@@ -225,29 +474,29 @@
             "season": 2024,
             "rank": 4
           },
-          "오래된 스카프": {
-            "season": 2022,
-            "rank": 9
+          "녹슨 배지": {
+            "season": 2023,
+            "rank": 5
           }
         },
         "constraints": [
           {
-            "prop": "p2-rule",
+            "prop": "p4-rule",
             "kind": "rule",
             "rule": {
               "attr": "rank",
-              "op": "lte",
-              "value": 5
+              "op": "gte",
+              "value": 2
             }
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "count",
-          "keyItem": "작은 포스터"
+          "keyItem": "녹슨 배지"
         }
       },
-      "answer": "516",
+      "answer": "608",
       "hints": [
         {
           "tier": 1,
@@ -259,7 +508,7 @@
         },
         {
           "tier": 3,
-          "text": "조건에 맞는 항목은 3개이고, 목록의 3번째는 '작은 포스터'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "조건에 맞는 항목은 5개이고, 목록의 5번째는 '녹슨 배지'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
@@ -269,9 +518,9 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 592,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
           "id": 694,
@@ -284,259 +533,9 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 12,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 오래된 스카프 → 614\n· 녹슨 배지 → 608\n· 빛바랜 글러브 → 623\n· 작은 포스터 → 516\n· 금색 티켓 → 681\n· 은색 글러브 → 662"
-        },
-        {
-          "id": "p3-roster",
-          "kind": "list",
-          "zone": 1,
-          "title": "보관 카드 목록",
-          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 오래된 스카프 — 2026 KIA 타이거즈 정규시즌 3위\n· 금색 티켓 — 2024 장타율 0.647 · 김도영\n· 작은 포스터 — 2023 타율 0.339 · 손아섭 (NC 다이노스)\n· 녹슨 배지 — 2025 3연투 7 · 정현수\n· 은색 글러브 — 2023 평균자책점 2.00 · 에릭 페디 (NC 다이노스)"
-        },
-        {
-          "id": "p3-note",
-          "kind": "note",
-          "zone": 3,
-          "title": "안내문",
-          "content": "열쇠 항목은 '2024 장타율 0.647 · 김도영' 카드를 보관하고 있다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 12,
-        "format": "lookup",
-        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "오래된 스카프",
-          "금색 티켓",
-          "작은 포스터",
-          "녹슨 배지",
-          "은색 글러브"
-        ],
-        "itemCards": {
-          "오래된 스카프": "2026 KIA 타이거즈 정규시즌 3위",
-          "금색 티켓": "2024 장타율 0.647 · 김도영",
-          "작은 포스터": "2023 타율 0.339 · 손아섭 (NC 다이노스)",
-          "녹슨 배지": "2025 3연투 7 · 정현수",
-          "은색 글러브": "2023 평균자책점 2.00 · 에릭 페디 (NC 다이노스)"
-        },
-        "constraints": [
-          {
-            "prop": "p3-note",
-            "kind": "identify",
-            "item": "금색 티켓"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "identify",
-          "keyItem": "금색 티켓"
-        }
-      },
-      "answer": "681",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
-        },
-        {
-          "tier": 3,
-          "text": "그 카드를 보관한 항목은 '금색 티켓'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 692,
+          "id": 592,
           "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 656,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 598,
-          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 939,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 607,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 20,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 오래된 스카프 → 614\n· 녹슨 배지 → 608\n· 빛바랜 글러브 → 623\n· 작은 포스터 → 516\n· 금색 티켓 → 681\n· 은색 글러브 → 662"
-        },
-        {
-          "id": "p4-chainboard",
-          "kind": "list",
-          "zone": 1,
-          "title": "사슬판",
-          "content": "사슬판에 여섯 자리가 있고 자리마다 기록이 새겨져 있다.\n자리 1: 2022년 kt 위즈 정규시즌 순위 4위\n자리 2: 2022년 키움 히어로즈 정규시즌 순위 3위\n자리 3: 2025년 삼성 라이온즈 정규시즌 순위 4위\n자리 4: 2025년 kt 위즈 정규시즌 순위 6위\n자리 5: 2024년 삼성 라이온즈 정규시즌 순위 2위\n자리 6: 2022년 NC 다이노스 정규시즌 순위 6위"
-        },
-        {
-          "id": "p4-chainrule",
-          "kind": "rule",
-          "zone": 4,
-          "title": "사슬 규칙 카드",
-          "content": "사슬 규칙: 각 자리 기록의 끝자리가 다음에 갈 자리 번호다. 자리 5에서 시작해 사슬을 3번 따라가라. 도착한 자리의 항목이 열쇠다. 그 항목의 코드표 숫자가 답이다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 20,
-        "format": "chain",
-        "question": "규칙 카드대로 사슬판의 사슬을 따라가, 도착한 자리 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "오래된 스카프",
-          "녹슨 배지",
-          "빛바랜 글러브",
-          "작은 포스터",
-          "금색 티켓",
-          "은색 글러브"
-        ],
-        "board": [
-          "오래된 스카프",
-          "금색 티켓",
-          "은색 글러브",
-          "빛바랜 글러브",
-          "녹슨 배지",
-          "작은 포스터"
-        ],
-        "slots": [
-          {
-            "digit": 4,
-            "season": 2022,
-            "team": "kt",
-            "rank": 4
-          },
-          {
-            "digit": 3,
-            "season": 2022,
-            "team": "kiwoom",
-            "rank": 3
-          },
-          {
-            "digit": 4,
-            "season": 2025,
-            "team": "samsung",
-            "rank": 4
-          },
-          {
-            "digit": 6,
-            "season": 2025,
-            "team": "kt",
-            "rank": 6
-          },
-          {
-            "digit": 2,
-            "season": 2024,
-            "team": "samsung",
-            "rank": 2
-          },
-          {
-            "digit": 6,
-            "season": 2022,
-            "team": "nc",
-            "rank": 6
-          }
-        ],
-        "constraints": [
-          {
-            "prop": "p4-chainrule",
-            "kind": "chain",
-            "start": 5,
-            "steps": 3
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "chain",
-          "keyItem": "빛바랜 글러브"
-        }
-      },
-      "answer": "623",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "사슬판의 자리들은 서로 이어져 있다. 규칙 카드에서 시작 자리와 따라갈 횟수를 확인하자."
-        },
-        {
-          "tier": 2,
-          "text": "각 자리 기록의 끝자리가 다음 자리 번호다. 시작 자리에서 한 자리씩 따라가 보자."
-        },
-        {
-          "tier": 3,
-          "text": "자리 5에서 3번 따라가면 자리 4의 '빛바랜 글러브'에 도착한다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 539,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 538,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 827,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 829,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 641,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 541,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     }

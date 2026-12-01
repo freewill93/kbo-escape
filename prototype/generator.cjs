@@ -21,7 +21,6 @@
  *   통과한 방만 seed로 저장한다.
  *
  * TODO(다음 단계 유형 구현):
- *   8 이중 읽기,
  *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용),
  *   19 소리 조작 — builder/solver를 IMPLEMENTED_TYPES에 추가한다.
  */
@@ -42,11 +41,11 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18, 20];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 20];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
 const FORMAT_BY_TYPE = {
   1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch',
-  7: 'choseong', 9: 'firstsounds', 10: 'hanja', 12: 'lookup', 13: 'substitution', 14: 'coordinate',
+  7: 'choseong', 8: 'doubleread', 9: 'firstsounds', 10: 'hanja', 12: 'lookup', 13: 'substitution', 14: 'coordinate',
   15: 'rearrange', 16: 'mirror', 17: 'mismatch', 18: 'counttags', 20: 'chain',
 };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
@@ -1816,9 +1815,141 @@ function buildChain(ctx) {
   };
 }
 
+// ── 유형 빌더: 8 이중 읽기 ──────────────────────────────────────────────
+// 기획서: "사구"를 공 4개로 읽기처럼 야구 용어의 다른 뜻. 방 안 그림이 어느 뜻인지 지정.
+// 사실 주입: 진열대(구역 1) — 자리마다 실제 순위 기록을 단다.
+//   용어판(구역 1) — 두 가지 뜻(각각 다른 수)을 가진 용어 낙서 6줄.
+// 결정 정보: 그림 카드(구역 N) — 장면 묘사가 어느 용어의 어느 뜻인지 가리킨다.
+//   그림 없이는 12개 해석 모두가 후보라 순차 의존이 성립한다.
+
+// 용어 후보: 한 용어의 두 뜻은 반드시 다른 수(1~6)를 낸다. 장면은 뜻마다 하나씩, 서로 겹치지 않는다.
+const DOUBLE_READ_TERMS = [
+  { term: '사구', readings: [
+    { desc: '사구(四球, 볼넷)로 읽으면 공 4개', value: 4, scene: '심판이 볼넷을 선언하고 타자가 1루로 걸어가는 그림' },
+    { desc: '사구(死球, 몸에 맞는 공)로 읽으면 1루로 향하는 타자 1명', value: 1, scene: '타자가 팔꿈치에 공을 맞고 주춤하는 그림' },
+  ] },
+  { term: '퀄리티 스타트', readings: [
+    { desc: '이닝 기준으로 읽으면 6이닝 이상', value: 6, scene: '선발 투수가 6회에도 마운드를 지키는 그림' },
+    { desc: '자책점 기준으로 읽으면 3점 이하', value: 3, scene: '기록지의 자책점 칸에 3이 적힌 그림' },
+  ] },
+  { term: '사이클링 히트', readings: [
+    { desc: '야구 기록으로 읽으면 단타·2루타·3루타·홈런 4종류', value: 4, scene: '한 타자가 네 가지 안타를 순서대로 치는 그림' },
+    { desc: '사이클(자전거)로 읽으면 바퀴 2개', value: 2, scene: '자전거 두 바퀴가 나란히 굴러가는 그림' },
+  ] },
+  { term: '배터리', readings: [
+    { desc: '야구 배터리로 읽으면 투수·포수 2명', value: 2, scene: '투수와 포수가 사인을 주고받는 그림' },
+    { desc: '건전지로 읽으면 스마트폰 속 배터리 1개', value: 1, scene: '스마트폰 배터리 잔량이 깜빡이는 그림' },
+  ] },
+  { term: '플라이', readings: [
+    { desc: '뜬공으로 읽으면 아웃카운트 1개', value: 1, scene: '외야수가 뜬공을 잡아 아웃시키는 그림' },
+    { desc: '파리로 읽으면 곤충 다리 6개', value: 6, scene: '파리 한 마리가 창틀을 기어다니는 그림' },
+  ] },
+  { term: '베이스', readings: [
+    { desc: '야구 베이스로 읽으면 홈을 뺀 루 3개', value: 3, scene: '1루·2루·3루 베이스가 하얗게 놓인 그림' },
+    { desc: '베이스 기타로 읽으면 줄 4개', value: 4, scene: '무대 위 베이스 기타의 줄이 진동하는 그림' },
+  ] },
+  { term: '코치', readings: [
+    { desc: '야구 코치로 읽으면 1루·3루 코치 2명', value: 2, scene: '1루와 3루 코치 박스에 코치가 서 있는 그림' },
+    { desc: '지도자로 읽으면 팀을 이끄는 사령탑 1명', value: 1, scene: '덕아웃에서 지도자가 홀로 팔짱을 끼고 있는 그림' },
+  ] },
+  { term: '팬', readings: [
+    { desc: '선풍기로 읽으면 날개 3개', value: 3, scene: '선풍기 날개가 빙글빙글 돌아가는 그림' },
+    { desc: '프라이팬으로 읽으면 손잡이 1개', value: 1, scene: '프라이팬 손잡이를 잡고 요리하는 그림' },
+  ] },
+];
+
+/** 용어판 한 줄 / 진열대 한 줄 / 그림 카드 본문. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderDoubleReadTermRow(i, t) {
+  const [a, b] = t.readings;
+  return `${i}번 낙서: "${t.term}" — ㄱ) ${a.desc} → ${a.value} / ㄴ) ${b.desc} → ${b.value}`;
+}
+function renderDoubleReadShelfRow(pos, digit, fact, item) {
+  const team = fact.team ? `${TEAM_NAMES[fact.team] ?? fact.team} ` : '';
+  return `${pos}번 자리(끝자리 ${digit}, ${fact.season}년 ${team}정규시즌 순위): ${item}`;
+}
+function renderDoubleReadClue({ scene }) {
+  return `그림 카드: ${scene}. 그림이 가리키는 뜻으로 낙서를 읽어 나오는 수의 번째 자리(진열대 위에서부터) 항목의 코드표 숫자가 열쇠다.`;
+}
+
+function buildDoubleRead(ctx) {
+  const { rng, pool, items, codeOf, stageN, takeFact } = ctx;
+  const size = items.length; // 6개 항목
+  // 진열대: 자리별로 끝자리가 겹치지 않는 실제 순위 기록
+  const usedDigits = new Set();
+  const rows = [];
+  for (let i = 0; i < size; i++) {
+    const fact = takeFact((f) => {
+      if (f.kind !== 'standing' || !Number.isInteger(f.season)) return false;
+      const rank = parseInt(String(f.value).trim(), 10);
+      return Number.isInteger(rank) && !usedDigits.has(rank % 10);
+    });
+    if (!fact) throw new BuildError('이중 읽기: 끝자리가 겹치지 않는 순위 기록이 부족하다');
+    const rank = parseInt(String(fact.value).trim(), 10);
+    usedDigits.add(rank % 10);
+    rows.push({ fact, digit: rank % 10 });
+  }
+
+  const board = shuffle(rng, items.slice());
+  const terms = sample(rng, DOUBLE_READ_TERMS, size);
+
+  // 열쇠 후보: (용어, 뜻) 12쌍. 아직 열쇠로 쓰지 않은 항목에 이르는 쌍을 우선한다(정답 코드 겹침 방지).
+  const options = [];
+  for (const t of terms) {
+    t.readings.forEach((r, wi) => {
+      options.push({ term: t.term, reading: wi, value: r.value, scene: r.scene, keyItem: board[r.value - 1] });
+    });
+  }
+  const fresh = options.filter((o) => !ctx.usedKeyItems.has(o.keyItem));
+  const eligible = fresh.length ? fresh : options;
+  const chosen = eligible[rngInt(rng, 0, eligible.length - 1)];
+  const keyItem = chosen.keyItem;
+
+  const props = [{
+    id: `p${stageN}-shelf`, kind: 'list', zone: 1,
+    title: '진열대',
+    content: '진열대에 항목들이 놓여 있다.\n' +
+      rows.map((r, i) => renderDoubleReadShelfRow(i + 1, r.digit, r.fact, board[i])).join('\n'),
+  }, {
+    id: `p${stageN}-terms`, kind: 'list', zone: 1,
+    title: '용어판',
+    content: '두 가지로 읽히는 낙서들이 붙어 있다.\n' +
+      terms.map((t, i) => renderDoubleReadTermRow(i + 1, t)).join('\n'),
+  }];
+  const clueId = `p${stageN}-picture`;
+  props.push({
+    id: clueId, kind: 'rule', zone: stageN,
+    title: '그림 카드',
+    content: renderDoubleReadClue({ scene: chosen.scene }),
+  });
+
+  const chosenDesc = terms.find((t) => t.term === chosen.term).readings[chosen.reading].desc;
+  const puzzle = {
+    typeId: 8,
+    format: 'doubleread',
+    question: '그림 카드가 가리키는 뜻으로 낙서를 읽어, 나오는 수의 번째 진열대 항목의 코드표 숫자를 입력하라.',
+    candidates: items.slice(),
+    board,
+    slots: rows.map((r) => ({ digit: r.digit, season: r.fact.season, team: r.fact.team || null })),
+    terms,
+    constraints: [{ prop: clueId, kind: 'doubleread', term: chosen.term, reading: chosen.reading }],
+    resolve: { kind: 'codetable', via: 'doubleread', keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '낙서는 한 가지로만 읽는 것이 아니다. 그림 카드가 어느 뜻으로 읽을지 알려 준다.' },
+      { tier: 2, text: '그림 속 장면과 어울리는 낙서의 뜻을 찾아, 그 뜻 옆에 적힌 수를 확인하자.' },
+      { tier: 3, text: `그림은 "${chosen.term}"의 '${chosenDesc}' 뜻을 가리킨다. ${chosen.value}번 자리의 '${keyItem}'을 코드표에서 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
 const BUILDERS = {
   1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction,
-  5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 9: buildFirstSounds,
+  5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 8: buildDoubleRead, 9: buildFirstSounds,
   10: buildHanja, 12: buildLookup, 13: buildSubstitution, 14: buildCoordinate,
   15: buildRearrange, 16: buildMirror, 17: buildMismatch, 18: buildCountTags,
   20: buildChain,
@@ -2050,6 +2181,21 @@ function solveStage(stage, zoneLimit) {
       if (!c0) return { items: board.slice() }; // 규칙 카드 미공개 → 시작 자리·횟수를 모른다
       const idx = walkChain(board.length, slots, c0.start, c0.steps);
       return { items: [board[idx]] };
+    }
+    case 'doubleread': {
+      const board = Array.isArray(puzzle.board) ? puzzle.board : [];
+      const terms = Array.isArray(puzzle.terms) ? puzzle.terms : [];
+      const c0 = cs.find((c) => c.kind === 'doubleread');
+      if (!c0) return { items: board.slice() }; // 그림 카드 미공개 → 어느 뜻인지 모른다
+      const row = terms.find((t) => t && t.term === c0.term);
+      if (!row || !Array.isArray(row.readings)) {
+        throw new BuildError(`이중 읽기: 용어 "${c0.term}"이 용어판에 없다`);
+      }
+      const r = row.readings[c0.reading];
+      if (!r || !Number.isInteger(r.value) || r.value < 1 || r.value > board.length) {
+        throw new BuildError(`이중 읽기: "${c0.term}"의 해석 값이 진열대 범위(1~${board.length})를 벗어났다`);
+      }
+      return { items: [board[r.value - 1]] };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -2504,6 +2650,50 @@ function validateRoom(room, opts = {}) {
         }
         if (!prop.content.includes(renderChainClue(c))) {
           err('PROP_TEXT', `stage ${n}: 규칙 카드 소품 본문이 구조화된 시작 자리·횟수와 다르다`, n);
+        }
+      }
+    }
+
+    // 용어판·진열대·그림 카드 텍스트와 구조화된 데이터의 일치(유형 8): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'doubleread') {
+      const board = Array.isArray(puzzle.board) ? puzzle.board : [];
+      const slots = Array.isArray(puzzle.slots) ? puzzle.slots : [];
+      const terms = Array.isArray(puzzle.terms) ? puzzle.terms : [];
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      for (let i = 0; i < terms.length; i++) {
+        const t = terms[i];
+        if (!t || !Array.isArray(t.readings) || t.readings.length !== 2) {
+          err('SCHEMA', `stage ${n}: 용어 "${t && t.term}"의 뜻이 정확히 2개가 아니다`, n);
+          continue;
+        }
+        const [a, b] = t.readings;
+        if (a.value === b.value) {
+          err('SCHEMA', `stage ${n}: 용어 "${t.term}"의 두 뜻이 같은 수(${a.value})를 낸다`, n);
+        }
+        const line = renderDoubleReadTermRow(i + 1, t);
+        if (!bodyText.includes(line)) {
+          err('PROP_TEXT', `stage ${n}: 용어판 ${i + 1}번 낙서가 소품 본문과 다르다(기대: "${line}")`, n);
+        }
+      }
+      if (slots.length === board.length) {
+        for (let i = 0; i < slots.length; i++) {
+          const line = renderDoubleReadShelfRow(i + 1, slots[i].digit, slots[i], board[i]);
+          if (!bodyText.includes(line)) {
+            err('PROP_TEXT', `stage ${n}: 진열대 ${i + 1}번 자리가 소품 본문과 다르다(기대: "${line}")`, n);
+          }
+        }
+      }
+      for (const c of constraints.filter((x) => x && x.kind === 'doubleread')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || typeof prop.content !== 'string') continue;
+        const row = terms.find((t) => t && t.term === c.term);
+        const r = row && Array.isArray(row.readings) ? row.readings[c.reading] : null;
+        if (!r || !Number.isInteger(r.value) || r.value < 1 || r.value > board.length) {
+          err('SCHEMA', `stage ${n}: 그림 카드의 용어·뜻이 용어판과 맞지 않거나 범위를 벗어났다`, n);
+          continue;
+        }
+        if (!prop.content.includes(renderDoubleReadClue({ scene: r.scene }))) {
+          err('PROP_TEXT', `stage ${n}: 그림 카드 소품 본문이 구조화된 장면 정보와 다르다`, n);
         }
       }
     }

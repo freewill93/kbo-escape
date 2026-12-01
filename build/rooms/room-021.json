@@ -31,54 +31,54 @@
           "kind": "list",
           "zone": 1,
           "title": "봉투 목록",
-          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 오래된 유리병의 봉투\n· 오래된 사진첩의 봉투\n· 닳은 글러브의 봉투\n· 녹슨 배지의 봉투\n· 찢어진 나무상자의 봉투"
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 닳은 글러브의 봉투\n· 녹슨 배지의 봉투\n· 오래된 유리병의 봉투\n· 밀봉된 모자의 봉투\n· 오래된 사진첩의 봉투"
         },
         {
           "id": "p1-cards",
           "kind": "list",
           "zone": 1,
           "title": "기록 카드 목록",
-          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2023 한화 이글스 정규시즌 9위\n· 2026 삼성 라이온즈 정규시즌 2위\n· 2024 두산 베어스 정규시즌 4위\n· 2025 준플레이오프 · 삼성 3 - 1 SSG\n· 2022 참가팀수 · 10"
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2023 월간 MVP(7월) 노시환 · 내야수\n· 2024 정규 시즌 우승팀 · KIA\n· 2022 월간 MVP(9월) 이정후 · 외야수\n· 2025 FA 이적 두산 → KT · 허경민\n· 2026 한화 이글스 슬로건 \"IT IS OUR TURN\""
         },
         {
           "id": "p1-clue1",
           "kind": "note",
           "zone": 1,
           "title": "배정 메모 1",
-          "content": "오래된 유리병의 봉투에는 2023년 기록 카드가 들어 있다."
+          "content": "닳은 글러브의 봉투에는 2022년 기록 카드가 들어 있지 않다."
         },
         {
           "id": "p1-clue2",
           "kind": "note",
           "zone": 1,
           "title": "배정 메모 2",
-          "content": "닳은 글러브의 봉투에는 2024년 기록 카드가 들어 있다."
+          "content": "녹슨 배지의 봉투에는 2022년 기록 카드가 들어 있지 않다."
         },
         {
           "id": "p1-clue3",
           "kind": "note",
           "zone": 1,
           "title": "배정 메모 3",
-          "content": "찢어진 나무상자의 봉투에는 2025년 기록 카드가 들어 있지 않다."
+          "content": "오래된 사진첩의 봉투에는 2026년 기록 카드가 들어 있다."
         },
         {
           "id": "p1-clue4",
           "kind": "note",
           "zone": 1,
           "title": "배정 메모 4",
-          "content": "오래된 사진첩의 봉투에는 2026년 기록 카드가 들어 있다."
+          "content": "오래된 유리병의 봉투에는 2022년 기록 카드가 들어 있다."
         }
       ],
       "puzzle": {
         "typeId": 6,
         "format": "gridmatch",
-        "question": "배정 메모를 모두 적용하면 2025년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
+        "question": "배정 메모를 모두 적용하면 2022년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "오래된 유리병",
-          "오래된 사진첩",
           "닳은 글러브",
           "녹슨 배지",
-          "찢어진 나무상자"
+          "오래된 유리병",
+          "밀봉된 모자",
+          "오래된 사진첩"
         ],
         "seasons": [
           2022,
@@ -90,37 +90,37 @@
         "constraints": [
           {
             "prop": "p1-clue1",
-            "kind": "pair",
-            "item": "오래된 유리병",
-            "season": 2023
+            "kind": "pairNot",
+            "item": "닳은 글러브",
+            "season": 2022
           },
           {
             "prop": "p1-clue2",
-            "kind": "pair",
-            "item": "닳은 글러브",
-            "season": 2024
+            "kind": "pairNot",
+            "item": "녹슨 배지",
+            "season": 2022
           },
           {
             "prop": "p1-clue3",
-            "kind": "pairNot",
-            "item": "찢어진 나무상자",
-            "season": 2025
+            "kind": "pair",
+            "item": "오래된 사진첩",
+            "season": 2026
           },
           {
             "prop": "p1-clue4",
             "kind": "pair",
-            "item": "오래된 사진첩",
-            "season": 2026
+            "item": "오래된 유리병",
+            "season": 2022
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "gridmatch",
-          "season": 2025,
-          "keyItem": "녹슨 배지"
+          "season": 2022,
+          "keyItem": "오래된 유리병"
         }
       },
-      "answer": "967",
+      "answer": "487",
       "hints": [
         {
           "tier": 1,
@@ -128,44 +128,44 @@
         },
         {
           "tier": 2,
-          "text": "배정 메모를 표에 옮겨 적으며 2025년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
+          "text": "배정 메모를 표에 옮겨 적으며 2022년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
         },
         {
           "tier": 3,
-          "text": "2025년 카드가 든 봉투는 '녹슨 배지'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "2022년 카드가 든 봉투는 '오래된 유리병'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 596,
-          "verification": "corroborated",
+          "id": 615,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 691,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 643,
-          "verification": "partial",
+          "id": 631,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 819,
+          "id": 565,
           "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 970,
+          "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 526,
+          "id": 757,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 5,
+      "typeId": 15,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -177,238 +177,18 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 나무상자 → 345\n· 닳은 글러브 → 285\n· 밀봉된 모자 → 700\n· 녹슨 배지 → 967\n· 오래된 사진첩 → 192\n· 오래된 유리병 → 487"
         },
         {
-          "id": "p2-list",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열 순서 목록",
-          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 밀봉된 모자 — 2022 두산 베어스 정규시즌 9위\n· 2. 녹슨 배지 — 2023 두산 베어스 정규시즌 5위\n· 3. 찢어진 나무상자 — 2025 두산 베어스 정규시즌 9위\n· 4. 닳은 글러브 — 2024 두산 베어스 정규시즌 4위\n· 5. 오래된 유리병 — 2026 두산 베어스 정규시즌 5위"
-        },
-        {
-          "id": "p2-rule",
-          "kind": "rule",
-          "zone": 2,
-          "title": "규칙 카드",
-          "content": "목록에서 2024년 이후(그 해 포함) 카드인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 5,
-        "format": "counting",
-        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
-        "list": [
-          "밀봉된 모자",
-          "녹슨 배지",
-          "찢어진 나무상자",
-          "닳은 글러브",
-          "오래된 유리병"
-        ],
-        "attributes": {
-          "밀봉된 모자": {
-            "season": 2022,
-            "rank": 9
-          },
-          "녹슨 배지": {
-            "season": 2023,
-            "rank": 5
-          },
-          "찢어진 나무상자": {
-            "season": 2025,
-            "rank": 9
-          },
-          "닳은 글러브": {
-            "season": 2024,
-            "rank": 4
-          },
-          "오래된 유리병": {
-            "season": 2026,
-            "rank": 5
-          }
-        },
-        "constraints": [
-          {
-            "prop": "p2-rule",
-            "kind": "rule",
-            "rule": {
-              "attr": "season",
-              "op": "gte",
-              "value": 2024
-            }
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "count",
-          "keyItem": "찢어진 나무상자"
-        }
-      },
-      "answer": "345",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
-        },
-        {
-          "tier": 3,
-          "text": "조건에 맞는 항목은 3개이고, 목록의 3번째는 '찢어진 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 592,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 832,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 14,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 나무상자 → 345\n· 닳은 글러브 → 285\n· 밀봉된 모자 → 700\n· 녹슨 배지 → 967\n· 오래된 사진첩 → 192\n· 오래된 유리병 → 487"
-        },
-        {
-          "id": "p3-grid",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2023년 행: 가열 찢어진 나무상자 · 나열 오래된 사진첩 · 다열 닳은 글러브\n2026년 행: 가열 밀봉된 모자 · 나열 녹슨 배지 · 다열 오래된 유리병"
-        },
-        {
-          "id": "p3-coordinate",
-          "kind": "note",
-          "zone": 3,
-          "title": "좌표 카드",
-          "content": "2026년 행, 다열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 14,
-        "format": "coordinate",
-        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "찢어진 나무상자",
-          "닳은 글러브",
-          "밀봉된 모자",
-          "녹슨 배지",
-          "오래된 사진첩",
-          "오래된 유리병"
-        ],
-        "cols": [
-          "가",
-          "나",
-          "다"
-        ],
-        "grid": {
-          "2023": [
-            "찢어진 나무상자",
-            "오래된 사진첩",
-            "닳은 글러브"
-          ],
-          "2026": [
-            "밀봉된 모자",
-            "녹슨 배지",
-            "오래된 유리병"
-          ]
-        },
-        "constraints": [
-          {
-            "prop": "p3-coordinate",
-            "kind": "coordinate",
-            "season": 2026,
-            "col": "다"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "coordinate",
-          "keyItem": "오래된 유리병"
-        }
-      },
-      "answer": "487",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
-        },
-        {
-          "tier": 2,
-          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
-        },
-        {
-          "tier": 3,
-          "text": "그 칸에는 '오래된 유리병'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 597,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 757,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 15,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 나무상자 → 345\n· 닳은 글러브 → 285\n· 밀봉된 모자 → 700\n· 녹슨 배지 → 967\n· 오래된 사진첩 → 192\n· 오래된 유리병 → 487"
-        },
-        {
-          "id": "p4-slots",
+          "id": "p2-slots",
           "kind": "list",
           "zone": 1,
           "title": "자리표",
-          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 찢어진 나무상자 — 끝자리 1(2023년 LG 트윈스 정규시즌 순위)\n2번 자리: 오래된 사진첩 — 끝자리 2(2023년 kt 위즈 정규시즌 순위)\n3번 자리: 밀봉된 모자 — 끝자리 5(2022년 KIA 타이거즈 정규시즌 순위)\n4번 자리: 녹슨 배지 — 끝자리 6(2025년 kt 위즈 정규시즌 순위)\n5번 자리: 닳은 글러브 — 끝자리 7(2023년 롯데 자이언츠 정규시즌 순위)\n6번 자리: 오래된 유리병 — 끝자리 8(2023년 삼성 라이온즈 정규시즌 순위)"
+          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 닳은 글러브 — 끝자리 1(2023년 LG 트윈스 정규시즌 순위)\n2번 자리: 오래된 사진첩 — 끝자리 2(2022년 LG 트윈스 정규시즌 순위)\n3번 자리: 밀봉된 모자 — 끝자리 4(2022년 kt 위즈 정규시즌 순위)\n4번 자리: 찢어진 나무상자 — 끝자리 6(2026년 SSG 랜더스 정규시즌 순위)\n5번 자리: 녹슨 배지 — 끝자리 7(2022년 삼성 라이온즈 정규시즌 순위)\n6번 자리: 오래된 유리병 — 끝자리 9(2023년 한화 이글스 정규시즌 순위)"
         },
         {
-          "id": "p4-rearrange",
+          "id": "p2-rearrange",
           "kind": "rule",
-          "zone": 4,
+          "zone": 2,
           "title": "재배열 규칙 카드",
-          "content": "재배열 규칙: 순서를 통째로 뒤집는다. 규칙을 한 번 적용한 뒤 5번째 항목의 코드표 숫자가 열쇠다."
+          "content": "재배열 규칙: 짝수 번째 항목들을 앞으로, 홀수 번째 항목들을 뒤로 옮긴다(상대 순서 유지). 규칙을 한 번 적용한 뒤 5번째 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
@@ -424,28 +204,28 @@
           "오래된 유리병"
         ],
         "initialOrder": [
-          "찢어진 나무상자",
+          "닳은 글러브",
           "오래된 사진첩",
           "밀봉된 모자",
+          "찢어진 나무상자",
           "녹슨 배지",
-          "닳은 글러브",
           "오래된 유리병"
         ],
         "constraints": [
           {
-            "prop": "p4-rearrange",
+            "prop": "p2-rearrange",
             "kind": "rearrange",
-            "rule": "reverse",
+            "rule": "evens-first",
             "target": 5
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "rearrange",
-          "keyItem": "오래된 사진첩"
+          "keyItem": "밀봉된 모자"
         }
       },
-      "answer": "192",
+      "answer": "700",
       "hints": [
         {
           "tier": 1,
@@ -457,7 +237,7 @@
         },
         {
           "tier": 3,
-          "text": "재배열하면 5번째는 '오래된 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "재배열하면 5번째는 '밀봉된 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
@@ -467,29 +247,236 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 589,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 540,
+          "id": 537,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 829,
+          "id": 539,
           "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 695,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 542,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 596,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 7,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 나무상자 → 345\n· 닳은 글러브 → 285\n· 밀봉된 모자 → 700\n· 녹슨 배지 → 967\n· 오래된 사진첩 → 192\n· 오래된 유리병 → 487"
+        },
+        {
+          "id": "p3-persons",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 밀봉된 모자 — 김규성 선수 카드\n· 닳은 글러브 — 폰세 선수 카드\n· 오래된 유리병 — 구본혁 선수 카드\n· 찢어진 나무상자 — 하트 선수 카드\n· 오래된 사진첩 — 노시환 선수 카드"
+        },
+        {
+          "id": "p3-choseong",
+          "kind": "note",
+          "zone": 3,
+          "title": "초성 카드",
+          "content": "초성 카드: ㄴㅅㅎ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 7,
+        "format": "choseong",
+        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "밀봉된 모자",
+          "닳은 글러브",
+          "오래된 유리병",
+          "찢어진 나무상자",
+          "오래된 사진첩"
+        ],
+        "personCards": {
+          "밀봉된 모자": "김규성",
+          "닳은 글러브": "폰세",
+          "오래된 유리병": "구본혁",
+          "찢어진 나무상자": "하트",
+          "오래된 사진첩": "노시환"
+        },
+        "constraints": [
+          {
+            "prop": "p3-choseong",
+            "kind": "choseongMatch",
+            "text": "ㄴㅅㅎ"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "choseong",
+          "keyItem": "오래된 사진첩"
+        }
+      },
+      "answer": "192",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
+        },
+        {
+          "tier": 2,
+          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
+        },
+        {
+          "tier": 3,
+          "text": "초성이 일치하는 선수는 '노시환'이고 그 카드를 가진 항목은 '오래된 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 851,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 594,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "id": 931,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 595,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "id": 837,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 660,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 884,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 1,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 나무상자 → 345\n· 닳은 글러브 → 285\n· 밀봉된 모자 → 700\n· 녹슨 배지 → 967\n· 오래된 사진첩 → 192\n· 오래된 유리병 → 487"
+        },
+        {
+          "id": "p4-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "항목 카드 문장 목록",
+          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 녹슨 배지 — \"기준 카드의 정규시즌 순위 숫자는 1보다 크거나 같다.\"\n· 찢어진 나무상자 — \"기준 카드의 시즌은 2025년이다.\"\n· 오래된 유리병 — \"기준 카드의 시즌은 2020년 이후(그 해도 포함)이다.\"\n· 밀봉된 모자 — \"기준 카드의 정규시즌 순위는 9위이다.\"\n· 닳은 글러브 — \"기준 카드의 정규시즌 순위는 6위이다.\""
+        },
+        {
+          "id": "p4-reference",
+          "kind": "note",
+          "zone": 4,
+          "title": "기준 카드 실물",
+          "content": "기준 카드: 2025년 정규시즌 9위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 1,
+        "format": "liar",
+        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "녹슨 배지",
+          "찢어진 나무상자",
+          "오래된 유리병",
+          "밀봉된 모자",
+          "닳은 글러브"
+        ],
+        "statements": {
+          "녹슨 배지": {
+            "attr": "rank",
+            "op": "gte",
+            "value": 1
+          },
+          "찢어진 나무상자": {
+            "attr": "season",
+            "op": "eq",
+            "value": 2025
+          },
+          "오래된 유리병": {
+            "attr": "season",
+            "op": "gte",
+            "value": 2020
+          },
+          "밀봉된 모자": {
+            "attr": "rank",
+            "op": "eq",
+            "value": 9
+          },
+          "닳은 글러브": {
+            "attr": "rank",
+            "op": "eq",
+            "value": 6
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p4-reference",
+            "kind": "referenceFact",
+            "fact": {
+              "season": 2025,
+              "rank": 9
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "liar",
+          "keyItem": "닳은 글러브"
+        }
+      },
+      "answer": "285",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "기준 카드와 다른 문장은 '닳은 글러브'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     }

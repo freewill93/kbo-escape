@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 16,
+      "typeId": 13,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,24 +27,24 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 케이스 → 464\n· 은색 포스터 → 432\n· 작은 모자 → 427\n· 금색 트로피 → 216\n· 밀봉된 카세트 → 673\n· 오래된 깃발 → 137"
         },
         {
-          "id": "p1-glass",
+          "id": "p1-cipherkey",
           "kind": "list",
           "zone": 1,
-          "title": "유리판",
-          "content": "유리판에 글자가 적혀 있다.\n끝자리 1(2025년 LG 트윈스 정규시즌 순위) 자리의 유리판 글자: 자모 은작\n끝자리 5(2025년 NC 다이노스 정규시즌 순위) 자리의 유리판 글자: 발깃 된래오\n끝자리 9(2024년 NC 다이노스 정규시즌 순위) 자리의 유리판 글자: 트세카 된봉밀\n끝자리 2(2022년 LG 트윈스 정규시즌 순위) 자리의 유리판 글자: 터스포 색은\n끝자리 0(2024년 키움 히어로즈 정규시즌 순위) 자리의 유리판 글자: 스이케 린달 표호번\n끝자리 3(2025년 SSG 랜더스 정규시즌 순위) 자리의 유리판 글자: 피로트 색금"
+          "title": "아이콘 대응표",
+          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 🎯 — 2022년 NC 다이노스 정규시즌 순위의 끝자리와 같은 수\n· 🧤 — 2023년 롯데 자이언츠 정규시즌 순위의 끝자리와 같은 수\n· 🏆 — 2026년 KIA 타이거즈 정규시즌 순위의 끝자리와 같은 수"
         },
         {
-          "id": "p1-mirror",
-          "kind": "rule",
+          "id": "p1-cipher",
+          "kind": "note",
           "zone": 1,
-          "title": "읽기 규칙 카드",
-          "content": "유리판 글자는 조작되어 있다: 글자를 거꾸로 뒤집어 놓았다(거울에 비추듯 읽어라) 끝자리가 3인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
+          "title": "암호문 쪽지",
+          "content": "암호문: 🎯 🧤 🏆\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 16,
-        "format": "mirror",
-        "question": "규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 13,
+        "format": "substitution",
+        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
         "candidates": [
           "번호표 달린 케이스",
           "은색 포스터",
@@ -53,113 +53,78 @@
           "밀봉된 카세트",
           "오래된 깃발"
         ],
-        "board": [
-          "작은 모자",
-          "오래된 깃발",
-          "밀봉된 카세트",
-          "은색 포스터",
-          "번호표 달린 케이스",
-          "금색 트로피"
-        ],
-        "entries": [
-          "자모 은작",
-          "발깃 된래오",
-          "트세카 된봉밀",
-          "터스포 색은",
-          "스이케 린달 표호번",
-          "피로트 색금"
-        ],
-        "slots": [
-          {
-            "digit": 1,
-            "season": 2025,
-            "team": "lg"
-          },
-          {
-            "digit": 5,
-            "season": 2025,
-            "team": "nc"
-          },
-          {
-            "digit": 9,
-            "season": 2024,
-            "team": "nc"
-          },
-          {
-            "digit": 2,
+        "mapping": {
+          "🎯": {
+            "digit": 6,
             "season": 2022,
-            "team": "lg"
+            "team": "nc"
           },
-          {
-            "digit": 0,
-            "season": 2024,
-            "team": "kiwoom"
+          "🧤": {
+            "digit": 7,
+            "season": 2023,
+            "team": "lotte"
           },
-          {
+          "🏆": {
             "digit": 3,
-            "season": 2025,
-            "team": "ssg"
+            "season": 2026,
+            "team": "kia"
           }
-        ],
+        },
+        "itemCodes": {
+          "번호표 달린 케이스": "464",
+          "은색 포스터": "432",
+          "작은 모자": "427",
+          "금색 트로피": "216",
+          "밀봉된 카세트": "673",
+          "오래된 깃발": "137"
+        },
         "constraints": [
           {
-            "prop": "p1-mirror",
-            "kind": "mirror",
-            "transform": "mirror",
-            "digit": 3
+            "prop": "p1-cipher",
+            "kind": "cipherText",
+            "icons": [
+              "🎯",
+              "🧤",
+              "🏆"
+            ]
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "mirror",
-          "keyItem": "금색 트로피"
+          "via": "substitution",
+          "keyItem": "밀봉된 카세트"
         }
       },
-      "answer": "216",
+      "answer": "673",
       "hints": [
         {
           "tier": 1,
-          "text": "유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자."
+          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
         },
         {
           "tier": 2,
-          "text": "규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자."
+          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
         },
         {
           "tier": 3,
-          "text": "끝자리 3 자리의 글자를 원래대로 읽으면 '금색 트로피'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "암호문은 673로 풀리고 코드표에서 그 숫자를 가진 항목은 '밀봉된 카세트'이다. 그 숫자를 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 824,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 828,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 648,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 537,
+          "id": 541,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 649,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "id": 594,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 826,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 692,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     },
@@ -181,14 +146,14 @@
           "kind": "list",
           "zone": 1,
           "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2026년 행: 가열 밀봉된 카세트 · 나열 작은 모자 · 다열 번호표 달린 케이스\n2025년 행: 가열 은색 포스터 · 나열 오래된 깃발 · 다열 금색 트로피"
+          "content": "항목들이 다음 표에 놓여 있다.\n2024년 행: 가열 작은 모자 · 나열 번호표 달린 케이스 · 다열 밀봉된 카세트\n2023년 행: 가열 오래된 깃발 · 나열 은색 포스터 · 다열 금색 트로피"
         },
         {
           "id": "p2-coordinate",
           "kind": "note",
           "zone": 2,
           "title": "좌표 카드",
-          "content": "2026년 행, 다열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+          "content": "2023년 행, 가열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
@@ -209,32 +174,32 @@
           "다"
         ],
         "grid": {
-          "2025": [
-            "은색 포스터",
+          "2023": [
             "오래된 깃발",
+            "은색 포스터",
             "금색 트로피"
           ],
-          "2026": [
-            "밀봉된 카세트",
+          "2024": [
             "작은 모자",
-            "번호표 달린 케이스"
+            "번호표 달린 케이스",
+            "밀봉된 카세트"
           ]
         },
         "constraints": [
           {
             "prop": "p2-coordinate",
             "kind": "coordinate",
-            "season": 2026,
-            "col": "다"
+            "season": 2023,
+            "col": "가"
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "coordinate",
-          "keyItem": "번호표 달린 케이스"
+          "keyItem": "오래된 깃발"
         }
       },
-      "answer": "464",
+      "answer": "137",
       "hints": [
         {
           "tier": 1,
@@ -246,25 +211,25 @@
         },
         {
           "tier": 3,
-          "text": "그 칸에는 '번호표 달린 케이스'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "그 칸에는 '오래된 깃발'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 693,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+          "id": 651,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 816,
+          "id": 615,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 15,
+      "typeId": 5,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -276,128 +241,18 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 케이스 → 464\n· 은색 포스터 → 432\n· 작은 모자 → 427\n· 금색 트로피 → 216\n· 밀봉된 카세트 → 673\n· 오래된 깃발 → 137"
         },
         {
-          "id": "p3-slots",
-          "kind": "list",
-          "zone": 1,
-          "title": "자리표",
-          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 금색 트로피 — 끝자리 0(2023년 키움 히어로즈 정규시즌 순위)\n2번 자리: 밀봉된 카세트 — 끝자리 4(2024년 두산 베어스 정규시즌 순위)\n3번 자리: 작은 모자 — 끝자리 5(2022년 KIA 타이거즈 정규시즌 순위)\n4번 자리: 번호표 달린 케이스 — 끝자리 6(2023년 KIA 타이거즈 정규시즌 순위)\n5번 자리: 은색 포스터 — 끝자리 7(2026년 롯데 자이언츠 정규시즌 순위)\n6번 자리: 오래된 깃발 — 끝자리 9(2023년 한화 이글스 정규시즌 순위)"
-        },
-        {
-          "id": "p3-rearrange",
-          "kind": "rule",
-          "zone": 3,
-          "title": "재배열 규칙 카드",
-          "content": "재배열 규칙: 앞쪽 절반과 뒤쪽 절반의 자리를 통째로 바꾼다. 규칙을 한 번 적용한 뒤 5번째 항목의 코드표 숫자가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 15,
-        "format": "rearrange",
-        "question": "자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "번호표 달린 케이스",
-          "은색 포스터",
-          "작은 모자",
-          "금색 트로피",
-          "밀봉된 카세트",
-          "오래된 깃발"
-        ],
-        "initialOrder": [
-          "금색 트로피",
-          "밀봉된 카세트",
-          "작은 모자",
-          "번호표 달린 케이스",
-          "은색 포스터",
-          "오래된 깃발"
-        ],
-        "constraints": [
-          {
-            "prop": "p3-rearrange",
-            "kind": "rearrange",
-            "rule": "swap-halves",
-            "target": 5
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "rearrange",
-          "keyItem": "밀봉된 카세트"
-        }
-      },
-      "answer": "673",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다."
-        },
-        {
-          "tier": 3,
-          "text": "재배열하면 5번째는 '밀봉된 카세트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 597,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 540,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 593,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 696,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 596,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 5,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 케이스 → 464\n· 은색 포스터 → 432\n· 작은 모자 → 427\n· 금색 트로피 → 216\n· 밀봉된 카세트 → 673\n· 오래된 깃발 → 137"
-        },
-        {
-          "id": "p4-list",
+          "id": "p3-list",
           "kind": "list",
           "zone": 1,
           "title": "진열 순서 목록",
-          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 오래된 깃발 — 2024 두산 베어스 정규시즌 4위\n· 2. 번호표 달린 케이스 — 2023 두산 베어스 정규시즌 5위\n· 3. 작은 모자 — 2025 두산 베어스 정규시즌 9위\n· 4. 밀봉된 카세트 — 2022 두산 베어스 정규시즌 9위\n· 5. 금색 트로피 — 2026 두산 베어스 정규시즌 5위"
+          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 금색 트로피 — 2026 두산 베어스 정규시즌 5위\n· 2. 번호표 달린 케이스 — 2023 두산 베어스 정규시즌 5위\n· 3. 밀봉된 카세트 — 2024 두산 베어스 정규시즌 4위\n· 4. 은색 포스터 — 2022 두산 베어스 정규시즌 9위\n· 5. 작은 모자 — 2025 두산 베어스 정규시즌 9위"
         },
         {
-          "id": "p4-rule",
+          "id": "p3-rule",
           "kind": "rule",
-          "zone": 4,
+          "zone": 3,
           "title": "규칙 카드",
-          "content": "목록에서 정규시즌 순위가 8위 이내인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
+          "content": "목록에서 2023년 이후(그 해 포함) 카드인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
         }
       ],
       "puzzle": {
@@ -405,52 +260,52 @@
         "format": "counting",
         "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
         "list": [
-          "오래된 깃발",
+          "금색 트로피",
           "번호표 달린 케이스",
-          "작은 모자",
           "밀봉된 카세트",
-          "금색 트로피"
+          "은색 포스터",
+          "작은 모자"
         ],
         "attributes": {
-          "오래된 깃발": {
-            "season": 2024,
-            "rank": 4
+          "금색 트로피": {
+            "season": 2026,
+            "rank": 5
           },
           "번호표 달린 케이스": {
             "season": 2023,
             "rank": 5
           },
-          "작은 모자": {
-            "season": 2025,
-            "rank": 9
-          },
           "밀봉된 카세트": {
+            "season": 2024,
+            "rank": 4
+          },
+          "은색 포스터": {
             "season": 2022,
             "rank": 9
           },
-          "금색 트로피": {
-            "season": 2026,
-            "rank": 5
+          "작은 모자": {
+            "season": 2025,
+            "rank": 9
           }
         },
         "constraints": [
           {
-            "prop": "p4-rule",
+            "prop": "p3-rule",
             "kind": "rule",
             "rule": {
-              "attr": "rank",
-              "op": "lte",
-              "value": 8
+              "attr": "season",
+              "op": "gte",
+              "value": 2023
             }
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "count",
-          "keyItem": "작은 모자"
+          "keyItem": "은색 포스터"
         }
       },
-      "answer": "427",
+      "answer": "432",
       "hints": [
         {
           "tier": 1,
@@ -462,14 +317,14 @@
         },
         {
           "tier": 3,
-          "text": "조건에 맞는 항목은 3개이고, 목록의 3번째는 '작은 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "조건에 맞는 항목은 4개이고, 목록의 4번째는 '은색 포스터'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
           "id": 592,
@@ -477,9 +332,9 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 832,
+          "id": 643,
           "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
           "id": 544,
@@ -487,9 +342,250 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 694,
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 8,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 케이스 → 464\n· 은색 포스터 → 432\n· 작은 모자 → 427\n· 금색 트로피 → 216\n· 밀봉된 카세트 → 673\n· 오래된 깃발 → 137"
+        },
+        {
+          "id": "p4-shelf",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열대",
+          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 2, 2024년 삼성 라이온즈 정규시즌 순위): 오래된 깃발\n2번 자리(끝자리 4, 2022년 kt 위즈 정규시즌 순위): 금색 트로피\n3번 자리(끝자리 7, 2025년 롯데 자이언츠 정규시즌 순위): 작은 모자\n4번 자리(끝자리 5, 2023년 두산 베어스 정규시즌 순위): 밀봉된 카세트\n5번 자리(끝자리 9, 2026년 한화 이글스 정규시즌 순위): 번호표 달린 케이스\n6번 자리(끝자리 0, 2025년 키움 히어로즈 정규시즌 순위): 은색 포스터"
+        },
+        {
+          "id": "p4-terms",
+          "kind": "list",
+          "zone": 1,
+          "title": "용어판",
+          "content": "두 가지로 읽히는 낙서들이 붙어 있다.\n1번 낙서: \"사구\" — ㄱ) 사구(四球, 볼넷)로 읽으면 공 4개 → 4 / ㄴ) 사구(死球, 몸에 맞는 공)로 읽으면 1루로 향하는 타자 1명 → 1\n2번 낙서: \"팬\" — ㄱ) 선풍기로 읽으면 날개 3개 → 3 / ㄴ) 프라이팬으로 읽으면 손잡이 1개 → 1\n3번 낙서: \"배터리\" — ㄱ) 야구 배터리로 읽으면 투수·포수 2명 → 2 / ㄴ) 건전지로 읽으면 스마트폰 속 배터리 1개 → 1\n4번 낙서: \"코치\" — ㄱ) 야구 코치로 읽으면 1루·3루 코치 2명 → 2 / ㄴ) 지도자로 읽으면 팀을 이끄는 사령탑 1명 → 1\n5번 낙서: \"사이클링 히트\" — ㄱ) 야구 기록으로 읽으면 단타·2루타·3루타·홈런 4종류 → 4 / ㄴ) 사이클(자전거)로 읽으면 바퀴 2개 → 2\n6번 낙서: \"퀄리티 스타트\" — ㄱ) 이닝 기준으로 읽으면 6이닝 이상 → 6 / ㄴ) 자책점 기준으로 읽으면 3점 이하 → 3"
+        },
+        {
+          "id": "p4-picture",
+          "kind": "rule",
+          "zone": 4,
+          "title": "그림 카드",
+          "content": "그림 카드: 1루와 3루 코치 박스에 코치가 서 있는 그림. 그림이 가리키는 뜻으로 낙서를 읽어 나오는 수의 번째 자리(진열대 위에서부터) 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 8,
+        "format": "doubleread",
+        "question": "그림 카드가 가리키는 뜻으로 낙서를 읽어, 나오는 수의 번째 진열대 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "번호표 달린 케이스",
+          "은색 포스터",
+          "작은 모자",
+          "금색 트로피",
+          "밀봉된 카세트",
+          "오래된 깃발"
+        ],
+        "board": [
+          "오래된 깃발",
+          "금색 트로피",
+          "작은 모자",
+          "밀봉된 카세트",
+          "번호표 달린 케이스",
+          "은색 포스터"
+        ],
+        "slots": [
+          {
+            "digit": 2,
+            "season": 2024,
+            "team": "samsung"
+          },
+          {
+            "digit": 4,
+            "season": 2022,
+            "team": "kt"
+          },
+          {
+            "digit": 7,
+            "season": 2025,
+            "team": "lotte"
+          },
+          {
+            "digit": 5,
+            "season": 2023,
+            "team": "doosan"
+          },
+          {
+            "digit": 9,
+            "season": 2026,
+            "team": "hanwha"
+          },
+          {
+            "digit": 0,
+            "season": 2025,
+            "team": "kiwoom"
+          }
+        ],
+        "terms": [
+          {
+            "term": "사구",
+            "readings": [
+              {
+                "desc": "사구(四球, 볼넷)로 읽으면 공 4개",
+                "value": 4,
+                "scene": "심판이 볼넷을 선언하고 타자가 1루로 걸어가는 그림"
+              },
+              {
+                "desc": "사구(死球, 몸에 맞는 공)로 읽으면 1루로 향하는 타자 1명",
+                "value": 1,
+                "scene": "타자가 팔꿈치에 공을 맞고 주춤하는 그림"
+              }
+            ]
+          },
+          {
+            "term": "팬",
+            "readings": [
+              {
+                "desc": "선풍기로 읽으면 날개 3개",
+                "value": 3,
+                "scene": "선풍기 날개가 빙글빙글 돌아가는 그림"
+              },
+              {
+                "desc": "프라이팬으로 읽으면 손잡이 1개",
+                "value": 1,
+                "scene": "프라이팬 손잡이를 잡고 요리하는 그림"
+              }
+            ]
+          },
+          {
+            "term": "배터리",
+            "readings": [
+              {
+                "desc": "야구 배터리로 읽으면 투수·포수 2명",
+                "value": 2,
+                "scene": "투수와 포수가 사인을 주고받는 그림"
+              },
+              {
+                "desc": "건전지로 읽으면 스마트폰 속 배터리 1개",
+                "value": 1,
+                "scene": "스마트폰 배터리 잔량이 깜빡이는 그림"
+              }
+            ]
+          },
+          {
+            "term": "코치",
+            "readings": [
+              {
+                "desc": "야구 코치로 읽으면 1루·3루 코치 2명",
+                "value": 2,
+                "scene": "1루와 3루 코치 박스에 코치가 서 있는 그림"
+              },
+              {
+                "desc": "지도자로 읽으면 팀을 이끄는 사령탑 1명",
+                "value": 1,
+                "scene": "덕아웃에서 지도자가 홀로 팔짱을 끼고 있는 그림"
+              }
+            ]
+          },
+          {
+            "term": "사이클링 히트",
+            "readings": [
+              {
+                "desc": "야구 기록으로 읽으면 단타·2루타·3루타·홈런 4종류",
+                "value": 4,
+                "scene": "한 타자가 네 가지 안타를 순서대로 치는 그림"
+              },
+              {
+                "desc": "사이클(자전거)로 읽으면 바퀴 2개",
+                "value": 2,
+                "scene": "자전거 두 바퀴가 나란히 굴러가는 그림"
+              }
+            ]
+          },
+          {
+            "term": "퀄리티 스타트",
+            "readings": [
+              {
+                "desc": "이닝 기준으로 읽으면 6이닝 이상",
+                "value": 6,
+                "scene": "선발 투수가 6회에도 마운드를 지키는 그림"
+              },
+              {
+                "desc": "자책점 기준으로 읽으면 3점 이하",
+                "value": 3,
+                "scene": "기록지의 자책점 칸에 3이 적힌 그림"
+              }
+            ]
+          }
+        ],
+        "constraints": [
+          {
+            "prop": "p4-picture",
+            "kind": "doubleread",
+            "term": "코치",
+            "reading": 0
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "doubleread",
+          "keyItem": "금색 트로피"
+        }
+      },
+      "answer": "216",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "낙서는 한 가지로만 읽는 것이 아니다. 그림 카드가 어느 뜻으로 읽을지 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "그림 속 장면과 어울리는 낙서의 뜻을 찾아, 그 뜻 옆에 적힌 수를 확인하자."
+        },
+        {
+          "tier": 3,
+          "text": "그림은 \"코치\"의 '야구 코치로 읽으면 1루·3루 코치 2명' 뜻을 가리킨다. 2번 자리의 '금색 트로피'을 코드표에서 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 641,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 539,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 830,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 698,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 833,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     }

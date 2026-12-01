@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 5,
+      "typeId": 6,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,67 +27,96 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 다이어리 → 740\n· 밀봉된 나무상자 → 175\n· 오래된 스카프 → 300\n· 오래된 헬멧 → 838\n· 각진 헬멧 → 146\n· 찢어진 모자 → 597"
         },
         {
-          "id": "p1-list",
+          "id": "p1-envelopes",
           "kind": "list",
           "zone": 1,
-          "title": "진열 순서 목록",
-          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 금색 다이어리 — 2024 두산 베어스 정규시즌 4위\n· 2. 밀봉된 나무상자 — 2022 두산 베어스 정규시즌 9위\n· 3. 오래된 헬멧 — 2026 두산 베어스 정규시즌 5위\n· 4. 각진 헬멧 — 2025 두산 베어스 정규시즌 9위\n· 5. 찢어진 모자 — 2023 두산 베어스 정규시즌 5위"
+          "title": "봉투 목록",
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 오래된 헬멧의 봉투\n· 금색 다이어리의 봉투\n· 밀봉된 나무상자의 봉투\n· 각진 헬멧의 봉투\n· 찢어진 모자의 봉투"
         },
         {
-          "id": "p1-rule",
-          "kind": "rule",
+          "id": "p1-cards",
+          "kind": "list",
           "zone": 1,
-          "title": "규칙 카드",
-          "content": "목록에서 정규시즌 순위가 6위 이내인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
+          "title": "기록 카드 목록",
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2024 NC 다이노스 정규시즌 9위\n· 2022 한국시리즈우승팀 · SSG 랜더스\n· 2025 참가팀수 · 10\n· 2023 플레이오프우승팀 · NC 2 - 3 kt\n· 2026 LG 트윈스 슬로건 \"무적 LG! 끝까지트윈스! 승리를 향해, 하나의 트윈스!\""
+        },
+        {
+          "id": "p1-clue1",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 1",
+          "content": "각진 헬멧의 봉투에는 2024년 기록 카드가 들어 있지 않다."
+        },
+        {
+          "id": "p1-clue2",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 2",
+          "content": "찢어진 모자의 봉투에는 2026년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p1-clue3",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 3",
+          "content": "금색 다이어리의 봉투에는 2024년 기록 카드가 들어 있지 않다."
+        },
+        {
+          "id": "p1-clue4",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 4",
+          "content": "밀봉된 나무상자의 봉투에는 2024년 기록 카드가 들어 있지 않다."
         }
       ],
       "puzzle": {
-        "typeId": 5,
-        "format": "counting",
-        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
-        "list": [
+        "typeId": 6,
+        "format": "gridmatch",
+        "question": "배정 메모를 모두 적용하면 2024년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "오래된 헬멧",
           "금색 다이어리",
           "밀봉된 나무상자",
-          "오래된 헬멧",
           "각진 헬멧",
           "찢어진 모자"
         ],
-        "attributes": {
-          "금색 다이어리": {
-            "season": 2024,
-            "rank": 4
-          },
-          "밀봉된 나무상자": {
-            "season": 2022,
-            "rank": 9
-          },
-          "오래된 헬멧": {
-            "season": 2026,
-            "rank": 5
-          },
-          "각진 헬멧": {
-            "season": 2025,
-            "rank": 9
-          },
-          "찢어진 모자": {
-            "season": 2023,
-            "rank": 5
-          }
-        },
+        "seasons": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
         "constraints": [
           {
-            "prop": "p1-rule",
-            "kind": "rule",
-            "rule": {
-              "attr": "rank",
-              "op": "lte",
-              "value": 6
-            }
+            "prop": "p1-clue1",
+            "kind": "pairNot",
+            "item": "각진 헬멧",
+            "season": 2024
+          },
+          {
+            "prop": "p1-clue2",
+            "kind": "pair",
+            "item": "찢어진 모자",
+            "season": 2026
+          },
+          {
+            "prop": "p1-clue3",
+            "kind": "pairNot",
+            "item": "금색 다이어리",
+            "season": 2024
+          },
+          {
+            "prop": "p1-clue4",
+            "kind": "pairNot",
+            "item": "밀봉된 나무상자",
+            "season": 2024
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "count",
+          "via": "gridmatch",
+          "season": 2024,
           "keyItem": "오래된 헬멧"
         }
       },
@@ -95,48 +124,48 @@
       "hints": [
         {
           "tier": 1,
-          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
+          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
         },
         {
           "tier": 2,
-          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
+          "text": "배정 메모를 표에 옮겨 적으며 2024년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
         },
         {
           "tier": 3,
-          "text": "조건에 맞는 항목은 3개이고, 목록의 3번째는 '오래된 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "2024년 카드가 든 봉투는 '오래된 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 643,
+          "id": 648,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 544,
-          "verification": "partial",
+          "id": 534,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 832,
-          "verification": "partial",
+          "id": 814,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 592,
-          "verification": "corroborated",
+          "id": 584,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 756,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 14,
+      "typeId": 3,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -148,18 +177,189 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 다이어리 → 740\n· 밀봉된 나무상자 → 175\n· 오래된 스카프 → 300\n· 오래된 헬멧 → 838\n· 각진 헬멧 → 146\n· 찢어진 모자 → 597"
         },
         {
-          "id": "p2-grid",
+          "id": "p2-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 밀봉된 나무상자 — 한국시리즈우승팀 · LG 트윈스\n· 각진 헬멧 — 이닝 197.1 · 후라도\n· 금색 다이어리 — 정규 시즌 우승팀 · KIA\n· 오래된 헬멧 — 삼성 라이온즈 정규시즌 2위\n· 찢어진 모자 — KIA 타이거즈 슬로건 \"포효하라_ALWAYS KIA TIGERS\""
+        },
+        {
+          "id": "p2-memo1",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 1",
+          "content": "진열대의 4번째에 오는 것은 금색 다이어리가 아니다."
+        },
+        {
+          "id": "p2-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 2",
+          "content": "오래된 헬멧의 바로 앞에는 각진 헬멧이 있다."
+        },
+        {
+          "id": "p2-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 3",
+          "content": "금색 다이어리의 바로 앞에는 밀봉된 나무상자가 있다."
+        },
+        {
+          "id": "p2-memo4",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 4",
+          "content": "진열대의 3번째에 오는 것은 오래된 헬멧이 아니다."
+        },
+        {
+          "id": "p2-memo5",
+          "kind": "note",
+          "zone": 2,
+          "title": "진열 메모 5",
+          "content": "금색 다이어리가 진열대의 3번째에 놓여 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 1번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "밀봉된 나무상자",
+          "각진 헬멧",
+          "금색 다이어리",
+          "오래된 헬멧",
+          "찢어진 모자"
+        ],
+        "itemCards": {
+          "밀봉된 나무상자": {
+            "factId": 586,
+            "season": 2023
+          },
+          "각진 헬멧": {
+            "factId": 910,
+            "season": 2025
+          },
+          "금색 다이어리": {
+            "factId": 631,
+            "season": 2024
+          },
+          "오래된 헬멧": {
+            "factId": 691,
+            "season": 2026
+          },
+          "찢어진 모자": {
+            "factId": 574,
+            "season": 2022
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p2-memo1",
+            "kind": "positionNot",
+            "item": "금색 다이어리",
+            "pos": 4
+          },
+          {
+            "prop": "p2-memo2",
+            "kind": "immediatelyBefore",
+            "a": "각진 헬멧",
+            "b": "오래된 헬멧"
+          },
+          {
+            "prop": "p2-memo3",
+            "kind": "immediatelyBefore",
+            "a": "밀봉된 나무상자",
+            "b": "금색 다이어리"
+          },
+          {
+            "prop": "p2-memo4",
+            "kind": "positionNot",
+            "item": "오래된 헬멧",
+            "pos": 3
+          },
+          {
+            "prop": "p2-memo5",
+            "kind": "positionIs",
+            "item": "금색 다이어리",
+            "pos": 3
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "position",
+          "position": 1,
+          "keyItem": "찢어진 모자"
+        }
+      },
+      "answer": "597",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
+        },
+        {
+          "tier": 3,
+          "text": "완성되는 순서에서 1번째는 '찢어진 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 586,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 910,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 631,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 691,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 574,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 14,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 다이어리 → 740\n· 밀봉된 나무상자 → 175\n· 오래된 스카프 → 300\n· 오래된 헬멧 → 838\n· 각진 헬멧 → 146\n· 찢어진 모자 → 597"
+        },
+        {
+          "id": "p3-grid",
           "kind": "list",
           "zone": 1,
           "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2024년 행: 가열 오래된 헬멧 · 나열 밀봉된 나무상자 · 다열 오래된 스카프\n2023년 행: 가열 각진 헬멧 · 나열 찢어진 모자 · 다열 금색 다이어리"
+          "content": "항목들이 다음 표에 놓여 있다.\n2023년 행: 가열 오래된 헬멧 · 나열 오래된 스카프 · 다열 금색 다이어리\n2025년 행: 가열 각진 헬멧 · 나열 찢어진 모자 · 다열 밀봉된 나무상자"
         },
         {
-          "id": "p2-coordinate",
+          "id": "p3-coordinate",
           "kind": "note",
-          "zone": 2,
+          "zone": 3,
           "title": "좌표 카드",
-          "content": "2024년 행, 나열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+          "content": "2025년 행, 가열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
@@ -181,31 +381,31 @@
         ],
         "grid": {
           "2023": [
-            "각진 헬멧",
-            "찢어진 모자",
+            "오래된 헬멧",
+            "오래된 스카프",
             "금색 다이어리"
           ],
-          "2024": [
-            "오래된 헬멧",
-            "밀봉된 나무상자",
-            "오래된 스카프"
+          "2025": [
+            "각진 헬멧",
+            "찢어진 모자",
+            "밀봉된 나무상자"
           ]
         },
         "constraints": [
           {
-            "prop": "p2-coordinate",
+            "prop": "p3-coordinate",
             "kind": "coordinate",
-            "season": 2024,
-            "col": "나"
+            "season": 2025,
+            "col": "가"
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "coordinate",
-          "keyItem": "밀봉된 나무상자"
+          "keyItem": "각진 헬멧"
         }
       },
-      "answer": "175",
+      "answer": "146",
       "hints": [
         {
           "tier": 1,
@@ -217,27 +417,27 @@
         },
         {
           "tier": 3,
-          "text": "그 칸에는 '밀봉된 나무상자'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "그 칸에는 '각진 헬멧'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 674,
+          "id": 576,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 595,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "id": 943,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
-      "n": 3,
+      "n": 4,
       "typeId": 16,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
+      "unlock": "exit",
+      "title": "출구 도어락",
       "props": [
         {
           "id": "prop-codetable",
@@ -247,16 +447,16 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 다이어리 → 740\n· 밀봉된 나무상자 → 175\n· 오래된 스카프 → 300\n· 오래된 헬멧 → 838\n· 각진 헬멧 → 146\n· 찢어진 모자 → 597"
         },
         {
-          "id": "p3-glass",
+          "id": "p4-glass",
           "kind": "list",
           "zone": 1,
           "title": "유리판",
-          "content": "유리판에 글자가 적혀 있다.\n끝자리 4(2022년 kt 위즈 정규시즌 순위) 자리의 유리판 글자: 멧헬 진각\n끝자리 7(2025년 롯데 자이언츠 정규시즌 순위) 자리의 유리판 글자: 멧헬 된래오\n끝자리 0(2022년 한화 이글스 정규시즌 순위) 자리의 유리판 글자: 프카스 된래오\n끝자리 6(2025년 kt 위즈 정규시즌 순위) 자리의 유리판 글자: 리어이다 색금\n끝자리 8(2025년 KIA 타이거즈 정규시즌 순위) 자리의 유리판 글자: 자모 진어찢\n끝자리 1(2024년 KIA 타이거즈 정규시즌 순위) 자리의 유리판 글자: 자상무나 된봉밀"
+          "content": "유리판에 글자가 적혀 있다.\n끝자리 8(2022년 롯데 자이언츠 정규시즌 순위) 자리의 유리판 글자: 자상무나 된봉밀\n끝자리 7(2023년 롯데 자이언츠 정규시즌 순위) 자리의 유리판 글자: 멧헬 된래오\n끝자리 3(2026년 KIA 타이거즈 정규시즌 순위) 자리의 유리판 글자: 프카스 된래오\n끝자리 6(2023년 KIA 타이거즈 정규시즌 순위) 자리의 유리판 글자: 자모 진어찢\n끝자리 5(2022년 KIA 타이거즈 정규시즌 순위) 자리의 유리판 글자: 멧헬 진각\n끝자리 9(2025년 두산 베어스 정규시즌 순위) 자리의 유리판 글자: 리어이다 색금"
         },
         {
-          "id": "p3-mirror",
+          "id": "p4-mirror",
           "kind": "rule",
-          "zone": 3,
+          "zone": 4,
           "title": "읽기 규칙 카드",
           "content": "유리판 글자는 조작되어 있다: 글자를 거꾸로 뒤집어 놓았다(거울에 비추듯 읽어라) 끝자리가 8인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
         }
@@ -274,56 +474,56 @@
           "찢어진 모자"
         ],
         "board": [
-          "각진 헬멧",
+          "밀봉된 나무상자",
           "오래된 헬멧",
           "오래된 스카프",
-          "금색 다이어리",
           "찢어진 모자",
-          "밀봉된 나무상자"
+          "각진 헬멧",
+          "금색 다이어리"
         ],
         "entries": [
-          "멧헬 진각",
+          "자상무나 된봉밀",
           "멧헬 된래오",
           "프카스 된래오",
-          "리어이다 색금",
           "자모 진어찢",
-          "자상무나 된봉밀"
+          "멧헬 진각",
+          "리어이다 색금"
         ],
         "slots": [
           {
-            "digit": 4,
+            "digit": 8,
             "season": 2022,
-            "team": "kt"
-          },
-          {
-            "digit": 7,
-            "season": 2025,
             "team": "lotte"
           },
           {
-            "digit": 0,
-            "season": 2022,
-            "team": "hanwha"
+            "digit": 7,
+            "season": 2023,
+            "team": "lotte"
+          },
+          {
+            "digit": 3,
+            "season": 2026,
+            "team": "kia"
           },
           {
             "digit": 6,
-            "season": 2025,
-            "team": "kt"
-          },
-          {
-            "digit": 8,
-            "season": 2025,
+            "season": 2023,
             "team": "kia"
           },
           {
-            "digit": 1,
-            "season": 2024,
+            "digit": 5,
+            "season": 2022,
             "team": "kia"
+          },
+          {
+            "digit": 9,
+            "season": 2025,
+            "team": "doosan"
           }
         ],
         "constraints": [
           {
-            "prop": "p3-mirror",
+            "prop": "p4-mirror",
             "kind": "mirror",
             "transform": "mirror",
             "digit": 8
@@ -332,10 +532,10 @@
         "resolve": {
           "kind": "codetable",
           "via": "mirror",
-          "keyItem": "찢어진 모자"
+          "keyItem": "밀봉된 나무상자"
         }
       },
-      "answer": "597",
+      "answer": "175",
       "hints": [
         {
           "tier": 1,
@@ -347,187 +547,39 @@
         },
         {
           "tier": 3,
-          "text": "끝자리 8 자리의 글자를 원래대로 읽으면 '찢어진 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "끝자리 8 자리의 글자를 원래대로 읽으면 '밀봉된 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 539,
+          "id": 543,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 830,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 545,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 829,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 831,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 640,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 20,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 다이어리 → 740\n· 밀봉된 나무상자 → 175\n· 오래된 스카프 → 300\n· 오래된 헬멧 → 838\n· 각진 헬멧 → 146\n· 찢어진 모자 → 597"
-        },
-        {
-          "id": "p4-chainboard",
-          "kind": "list",
-          "zone": 1,
-          "title": "사슬판",
-          "content": "사슬판에 여섯 자리가 있고 자리마다 기록이 새겨져 있다.\n자리 1: 2024년 두산 베어스 정규시즌 순위 4위\n자리 2: 2026년 LG 트윈스 정규시즌 순위 4위\n자리 3: 2022년 SSG 랜더스 정규시즌 순위 1위\n자리 4: 2025년 삼성 라이온즈 정규시즌 순위 4위\n자리 5: 2023년 두산 베어스 정규시즌 순위 5위\n자리 6: 2026년 두산 베어스 정규시즌 순위 5위"
-        },
-        {
-          "id": "p4-chainrule",
-          "kind": "rule",
-          "zone": 4,
-          "title": "사슬 규칙 카드",
-          "content": "사슬 규칙: 각 자리 기록의 끝자리가 다음에 갈 자리 번호다. 자리 3에서 시작해 사슬을 2번 따라가라. 도착한 자리의 항목이 열쇠다. 그 항목의 코드표 숫자가 답이다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 20,
-        "format": "chain",
-        "question": "규칙 카드대로 사슬판의 사슬을 따라가, 도착한 자리 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "금색 다이어리",
-          "밀봉된 나무상자",
-          "오래된 스카프",
-          "오래된 헬멧",
-          "각진 헬멧",
-          "찢어진 모자"
-        ],
-        "board": [
-          "찢어진 모자",
-          "밀봉된 나무상자",
-          "오래된 헬멧",
-          "각진 헬멧",
-          "오래된 스카프",
-          "금색 다이어리"
-        ],
-        "slots": [
-          {
-            "digit": 4,
-            "season": 2024,
-            "team": "doosan",
-            "rank": 4
-          },
-          {
-            "digit": 4,
-            "season": 2026,
-            "team": "lg",
-            "rank": 4
-          },
-          {
-            "digit": 1,
-            "season": 2022,
-            "team": "ssg",
-            "rank": 1
-          },
-          {
-            "digit": 4,
-            "season": 2025,
-            "team": "samsung",
-            "rank": 4
-          },
-          {
-            "digit": 5,
-            "season": 2023,
-            "team": "doosan",
-            "rank": 5
-          },
-          {
-            "digit": 5,
-            "season": 2026,
-            "team": "doosan",
-            "rank": 5
-          }
-        ],
-        "constraints": [
-          {
-            "prop": "p4-chainrule",
-            "kind": "chain",
-            "start": 3,
-            "steps": 2
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "chain",
-          "keyItem": "각진 헬멧"
-        }
-      },
-      "answer": "146",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "사슬판의 자리들은 서로 이어져 있다. 규칙 카드에서 시작 자리와 따라갈 횟수를 확인하자."
-        },
-        {
-          "tier": 2,
-          "text": "각 자리 기록의 끝자리가 다음 자리 번호다. 시작 자리에서 한 자리씩 따라가 보자."
-        },
-        {
-          "tier": 3,
-          "text": "자리 3에서 2번 따라가면 자리 4의 '각진 헬멧'에 도착한다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 693,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 536,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 827,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 592,
+          "id": 594,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 694,
+          "id": 692,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 593,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 540,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     }

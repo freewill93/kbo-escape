@@ -31,14 +31,14 @@
           "kind": "list",
           "zone": 1,
           "title": "사슬판",
-          "content": "사슬판에 여섯 자리가 있고 자리마다 기록이 새겨져 있다.\n자리 1: 2025년 kt 위즈 정규시즌 순위 6위\n자리 2: 2025년 SSG 랜더스 정규시즌 순위 3위\n자리 3: 2022년 키움 히어로즈 정규시즌 순위 3위\n자리 4: 2026년 SSG 랜더스 정규시즌 순위 6위\n자리 5: 2023년 NC 다이노스 정규시즌 순위 4위\n자리 6: 2024년 kt 위즈 정규시즌 순위 5위"
+          "content": "사슬판에 여섯 자리가 있고 자리마다 기록이 새겨져 있다.\n자리 1: 2022년 LG 트윈스 정규시즌 순위 2위\n자리 2: 2024년 KIA 타이거즈 정규시즌 순위 1위\n자리 3: 2026년 SSG 랜더스 정규시즌 순위 6위\n자리 4: 2022년 KIA 타이거즈 정규시즌 순위 5위\n자리 5: 2023년 kt 위즈 정규시즌 순위 2위\n자리 6: 2024년 SSG 랜더스 정규시즌 순위 6위"
         },
         {
           "id": "p1-chainrule",
           "kind": "rule",
           "zone": 1,
           "title": "사슬 규칙 카드",
-          "content": "사슬 규칙: 각 자리 기록의 끝자리가 다음에 갈 자리 번호다. 자리 1에서 시작해 사슬을 3번 따라가라. 도착한 자리의 항목이 열쇠다. 그 항목의 코드표 숫자가 답이다."
+          "content": "사슬 규칙: 각 자리 기록의 끝자리가 다음에 갈 자리 번호다. 자리 4에서 시작해 사슬을 3번 따라가라. 도착한 자리의 항목이 열쇠다. 그 항목의 코드표 숫자가 답이다."
         }
       ],
       "puzzle": {
@@ -54,31 +54,25 @@
           "작은 브래체트"
         ],
         "board": [
-          "밀봉된 깃발",
+          "번호표 달린 트로피",
           "녹슨 트로피",
-          "오래된 브래체트",
           "작은 브래체트",
+          "오래된 브래체트",
           "닳은 티켓",
-          "번호표 달린 트로피"
+          "밀봉된 깃발"
         ],
         "slots": [
           {
-            "digit": 6,
-            "season": 2025,
-            "team": "kt",
-            "rank": 6
-          },
-          {
-            "digit": 3,
-            "season": 2025,
-            "team": "ssg",
-            "rank": 3
-          },
-          {
-            "digit": 3,
+            "digit": 2,
             "season": 2022,
-            "team": "kiwoom",
-            "rank": 3
+            "team": "lg",
+            "rank": 2
+          },
+          {
+            "digit": 1,
+            "season": 2024,
+            "team": "kia",
+            "rank": 1
           },
           {
             "digit": 6,
@@ -87,33 +81,39 @@
             "rank": 6
           },
           {
-            "digit": 4,
-            "season": 2023,
-            "team": "nc",
-            "rank": 4
+            "digit": 5,
+            "season": 2022,
+            "team": "kia",
+            "rank": 5
           },
           {
-            "digit": 5,
-            "season": 2024,
+            "digit": 2,
+            "season": 2023,
             "team": "kt",
-            "rank": 5
+            "rank": 2
+          },
+          {
+            "digit": 6,
+            "season": 2024,
+            "team": "ssg",
+            "rank": 6
           }
         ],
         "constraints": [
           {
             "prop": "p1-chainrule",
             "kind": "chain",
-            "start": 1,
+            "start": 4,
             "steps": 3
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "chain",
-          "keyItem": "작은 브래체트"
+          "keyItem": "번호표 달린 트로피"
         }
       },
-      "answer": "696",
+      "answer": "815",
       "hints": [
         {
           "tier": 1,
@@ -125,24 +125,19 @@
         },
         {
           "tier": 3,
-          "text": "자리 1에서 3번 따라가면 자리 4의 '작은 브래체트'에 도착한다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "자리 4에서 3번 따라가면 자리 1의 '번호표 달린 트로피'에 도착한다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 829,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 826,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 538,
+          "id": 537,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 640,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
           "id": 695,
@@ -150,12 +145,17 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 591,
+          "id": 540,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 589,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 644,
+          "id": 645,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
@@ -163,7 +163,7 @@
     },
     {
       "n": 2,
-      "typeId": 14,
+      "typeId": 2,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -175,86 +175,139 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 오래된 브래체트 → 727\n· 닳은 티켓 → 940\n· 밀봉된 깃발 → 136\n· 녹슨 트로피 → 407\n· 번호표 달린 트로피 → 815\n· 작은 브래체트 → 696"
         },
         {
-          "id": "p2-grid",
+          "id": "p2-roster",
           "kind": "list",
           "zone": 1,
-          "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2025년 행: 가열 작은 브래체트 · 나열 녹슨 트로피 · 다열 번호표 달린 트로피\n2024년 행: 가열 닳은 티켓 · 나열 오래된 브래체트 · 다열 밀봉된 깃발"
+          "title": "전시 항목 카드 목록",
+          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 녹슨 트로피 — 2025 BB/K 6.15 · 폰세\n· 작은 브래체트 — 2026 kt 위즈 정규시즌 1위\n· 밀봉된 깃발 — 2022 날짜 · 4월 2일 ~ 10월 11일\n· 번호표 달린 트로피 — 2023 SSG 랜더스 슬로건 \"NO LIMITS AMAZING LANDERS\"\n· 닳은 티켓 — 2024 월간 MVP(5월) 곽빈 · 투수"
         },
         {
-          "id": "p2-coordinate",
+          "id": "p2-memo1",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 1",
+          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
+        },
+        {
+          "id": "p2-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 2",
+          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
+        },
+        {
+          "id": "p2-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 3",
+          "content": "열쇠 항목의 카드가 2026년 것은 아니다."
+        },
+        {
+          "id": "p2-memo4",
           "kind": "note",
           "zone": 2,
-          "title": "좌표 카드",
-          "content": "2024년 행, 가열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+          "title": "안내 메모 4",
+          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
         }
       ],
       "puzzle": {
-        "typeId": 14,
-        "format": "coordinate",
-        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 2,
+        "format": "elimination",
+        "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "오래된 브래체트",
-          "닳은 티켓",
-          "밀봉된 깃발",
           "녹슨 트로피",
+          "작은 브래체트",
+          "밀봉된 깃발",
           "번호표 달린 트로피",
-          "작은 브래체트"
+          "닳은 티켓"
         ],
-        "cols": [
-          "가",
-          "나",
-          "다"
-        ],
-        "grid": {
-          "2024": [
-            "닳은 티켓",
-            "오래된 브래체트",
-            "밀봉된 깃발"
-          ],
-          "2025": [
-            "작은 브래체트",
-            "녹슨 트로피",
-            "번호표 달린 트로피"
-          ]
+        "attributes": {
+          "녹슨 트로피": {
+            "season": 2025
+          },
+          "작은 브래체트": {
+            "season": 2026
+          },
+          "밀봉된 깃발": {
+            "season": 2022
+          },
+          "번호표 달린 트로피": {
+            "season": 2023
+          },
+          "닳은 티켓": {
+            "season": 2024
+          }
         },
         "constraints": [
           {
-            "prop": "p2-coordinate",
-            "kind": "coordinate",
-            "season": 2024,
-            "col": "가"
+            "prop": "p2-memo1",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2023
+          },
+          {
+            "prop": "p2-memo2",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2024
+          },
+          {
+            "prop": "p2-memo3",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2026
+          },
+          {
+            "prop": "p2-memo4",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2022
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "coordinate",
-          "keyItem": "닳은 티켓"
+          "via": "elimination",
+          "keyItem": "녹슨 트로피"
         }
       },
-      "answer": "940",
+      "answer": "407",
       "hints": [
         {
           "tier": 1,
-          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 어떤 항목 하나만 조건을 통과하는지 좁혀 보자."
         },
         {
           "tier": 2,
-          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
+          "text": "전시 항목 카드 목록에서 항목별 카드(연도)를 확인하고, 안내 메모들의 조건으로 후보를 하나씩 지워 나가자."
         },
         {
           "tier": 3,
-          "text": "그 칸에는 '닳은 티켓'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "조건을 모두 적용하면 '녹슨 트로피'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 919,
+          "id": 920,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 657,
+          "id": 690,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 525,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 618,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 665,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
@@ -278,7 +331,7 @@
           "kind": "list",
           "zone": 1,
           "title": "선수 카드 목록",
-          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 김광현\n· 2. 박성한"
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 김성윤\n· 2. 박성한"
         },
         {
           "id": "p3-rule",
@@ -301,7 +354,7 @@
           "작은 브래체트"
         ],
         "nameList": [
-          "김광현",
+          "김성윤",
           "박성한"
         ],
         "constraints": [
@@ -309,7 +362,7 @@
             "prop": "p3-rule",
             "kind": "firstSounds",
             "names": [
-              "김광현",
+              "김성윤",
               "박성한"
             ]
           }
@@ -337,7 +390,7 @@
       ],
       "factsUsed": [
         {
-          "id": 929,
+          "id": 847,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
@@ -350,7 +403,7 @@
     },
     {
       "n": 4,
-      "typeId": 2,
+      "typeId": 8,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -362,141 +415,230 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 오래된 브래체트 → 727\n· 닳은 티켓 → 940\n· 밀봉된 깃발 → 136\n· 녹슨 트로피 → 407\n· 번호표 달린 트로피 → 815\n· 작은 브래체트 → 696"
         },
         {
-          "id": "p4-roster",
+          "id": "p4-shelf",
           "kind": "list",
           "zone": 1,
-          "title": "전시 항목 카드 목록",
-          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 오래된 브래체트 — 2026 LG 트윈스 슬로건 \"무적 LG! 끝까지트윈스! 승리를 향해, 하나의 트윈스!\"\n· 번호표 달린 트로피 — 2022 승리 16 · 케이시 켈리 (LG 트윈스)\n· 작은 브래체트 — 2024 NC 다이노스 슬로건 \"THE ROAD TO GREATNESS\"\n· 밀봉된 깃발 — 2023 한국시리즈우승팀 · LG 트윈스\n· 닳은 티켓 — 2025 다승 17 · 라일리"
+          "title": "진열대",
+          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 1, 2022년 SSG 랜더스 정규시즌 순위): 밀봉된 깃발\n2번 자리(끝자리 3, 2024년 LG 트윈스 정규시즌 순위): 오래된 브래체트\n3번 자리(끝자리 8, 2023년 삼성 라이온즈 정규시즌 순위): 번호표 달린 트로피\n4번 자리(끝자리 0, 2025년 키움 히어로즈 정규시즌 순위): 닳은 티켓\n5번 자리(끝자리 9, 2026년 한화 이글스 정규시즌 순위): 작은 브래체트\n6번 자리(끝자리 2, 2026년 삼성 라이온즈 정규시즌 순위): 녹슨 트로피"
         },
         {
-          "id": "p4-memo1",
-          "kind": "note",
-          "zone": 3,
-          "title": "안내 메모 1",
-          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
+          "id": "p4-terms",
+          "kind": "list",
+          "zone": 1,
+          "title": "용어판",
+          "content": "두 가지로 읽히는 낙서들이 붙어 있다.\n1번 낙서: \"팬\" — ㄱ) 선풍기로 읽으면 날개 3개 → 3 / ㄴ) 프라이팬으로 읽으면 손잡이 1개 → 1\n2번 낙서: \"코치\" — ㄱ) 야구 코치로 읽으면 1루·3루 코치 2명 → 2 / ㄴ) 지도자로 읽으면 팀을 이끄는 사령탑 1명 → 1\n3번 낙서: \"플라이\" — ㄱ) 뜬공으로 읽으면 아웃카운트 1개 → 1 / ㄴ) 파리로 읽으면 곤충 다리 6개 → 6\n4번 낙서: \"베이스\" — ㄱ) 야구 베이스로 읽으면 홈을 뺀 루 3개 → 3 / ㄴ) 베이스 기타로 읽으면 줄 4개 → 4\n5번 낙서: \"배터리\" — ㄱ) 야구 배터리로 읽으면 투수·포수 2명 → 2 / ㄴ) 건전지로 읽으면 스마트폰 속 배터리 1개 → 1\n6번 낙서: \"사구\" — ㄱ) 사구(四球, 볼넷)로 읽으면 공 4개 → 4 / ㄴ) 사구(死球, 몸에 맞는 공)로 읽으면 1루로 향하는 타자 1명 → 1"
         },
         {
-          "id": "p4-memo2",
-          "kind": "note",
-          "zone": 3,
-          "title": "안내 메모 2",
-          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
-        },
-        {
-          "id": "p4-memo3",
-          "kind": "note",
-          "zone": 3,
-          "title": "안내 메모 3",
-          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
-        },
-        {
-          "id": "p4-memo4",
-          "kind": "note",
+          "id": "p4-picture",
+          "kind": "rule",
           "zone": 4,
-          "title": "안내 메모 4",
-          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
+          "title": "그림 카드",
+          "content": "그림 카드: 심판이 볼넷을 선언하고 타자가 1루로 걸어가는 그림. 그림이 가리키는 뜻으로 낙서를 읽어 나오는 수의 번째 자리(진열대 위에서부터) 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 2,
-        "format": "elimination",
-        "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 8,
+        "format": "doubleread",
+        "question": "그림 카드가 가리키는 뜻으로 낙서를 읽어, 나오는 수의 번째 진열대 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "오래된 브래체트",
-          "번호표 달린 트로피",
-          "작은 브래체트",
+          "닳은 티켓",
           "밀봉된 깃발",
-          "닳은 티켓"
+          "녹슨 트로피",
+          "번호표 달린 트로피",
+          "작은 브래체트"
         ],
-        "attributes": {
-          "오래된 브래체트": {
-            "season": 2026
+        "board": [
+          "밀봉된 깃발",
+          "오래된 브래체트",
+          "번호표 달린 트로피",
+          "닳은 티켓",
+          "작은 브래체트",
+          "녹슨 트로피"
+        ],
+        "slots": [
+          {
+            "digit": 1,
+            "season": 2022,
+            "team": "ssg"
           },
-          "번호표 달린 트로피": {
-            "season": 2022
+          {
+            "digit": 3,
+            "season": 2024,
+            "team": "lg"
           },
-          "작은 브래체트": {
-            "season": 2024
+          {
+            "digit": 8,
+            "season": 2023,
+            "team": "samsung"
           },
-          "밀봉된 깃발": {
-            "season": 2023
+          {
+            "digit": 0,
+            "season": 2025,
+            "team": "kiwoom"
           },
-          "닳은 티켓": {
-            "season": 2025
+          {
+            "digit": 9,
+            "season": 2026,
+            "team": "hanwha"
+          },
+          {
+            "digit": 2,
+            "season": 2026,
+            "team": "samsung"
           }
-        },
+        ],
+        "terms": [
+          {
+            "term": "팬",
+            "readings": [
+              {
+                "desc": "선풍기로 읽으면 날개 3개",
+                "value": 3,
+                "scene": "선풍기 날개가 빙글빙글 돌아가는 그림"
+              },
+              {
+                "desc": "프라이팬으로 읽으면 손잡이 1개",
+                "value": 1,
+                "scene": "프라이팬 손잡이를 잡고 요리하는 그림"
+              }
+            ]
+          },
+          {
+            "term": "코치",
+            "readings": [
+              {
+                "desc": "야구 코치로 읽으면 1루·3루 코치 2명",
+                "value": 2,
+                "scene": "1루와 3루 코치 박스에 코치가 서 있는 그림"
+              },
+              {
+                "desc": "지도자로 읽으면 팀을 이끄는 사령탑 1명",
+                "value": 1,
+                "scene": "덕아웃에서 지도자가 홀로 팔짱을 끼고 있는 그림"
+              }
+            ]
+          },
+          {
+            "term": "플라이",
+            "readings": [
+              {
+                "desc": "뜬공으로 읽으면 아웃카운트 1개",
+                "value": 1,
+                "scene": "외야수가 뜬공을 잡아 아웃시키는 그림"
+              },
+              {
+                "desc": "파리로 읽으면 곤충 다리 6개",
+                "value": 6,
+                "scene": "파리 한 마리가 창틀을 기어다니는 그림"
+              }
+            ]
+          },
+          {
+            "term": "베이스",
+            "readings": [
+              {
+                "desc": "야구 베이스로 읽으면 홈을 뺀 루 3개",
+                "value": 3,
+                "scene": "1루·2루·3루 베이스가 하얗게 놓인 그림"
+              },
+              {
+                "desc": "베이스 기타로 읽으면 줄 4개",
+                "value": 4,
+                "scene": "무대 위 베이스 기타의 줄이 진동하는 그림"
+              }
+            ]
+          },
+          {
+            "term": "배터리",
+            "readings": [
+              {
+                "desc": "야구 배터리로 읽으면 투수·포수 2명",
+                "value": 2,
+                "scene": "투수와 포수가 사인을 주고받는 그림"
+              },
+              {
+                "desc": "건전지로 읽으면 스마트폰 속 배터리 1개",
+                "value": 1,
+                "scene": "스마트폰 배터리 잔량이 깜빡이는 그림"
+              }
+            ]
+          },
+          {
+            "term": "사구",
+            "readings": [
+              {
+                "desc": "사구(四球, 볼넷)로 읽으면 공 4개",
+                "value": 4,
+                "scene": "심판이 볼넷을 선언하고 타자가 1루로 걸어가는 그림"
+              },
+              {
+                "desc": "사구(死球, 몸에 맞는 공)로 읽으면 1루로 향하는 타자 1명",
+                "value": 1,
+                "scene": "타자가 팔꿈치에 공을 맞고 주춤하는 그림"
+              }
+            ]
+          }
+        ],
         "constraints": [
           {
-            "prop": "p4-memo1",
-            "kind": "attrNot",
-            "attr": "season",
-            "value": 2022
-          },
-          {
-            "prop": "p4-memo2",
-            "kind": "attrNot",
-            "attr": "season",
-            "value": 2024
-          },
-          {
-            "prop": "p4-memo3",
-            "kind": "attrNot",
-            "attr": "season",
-            "value": 2025
-          },
-          {
-            "prop": "p4-memo4",
-            "kind": "attrNot",
-            "attr": "season",
-            "value": 2023
+            "prop": "p4-picture",
+            "kind": "doubleread",
+            "term": "사구",
+            "reading": 0
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "elimination",
-          "keyItem": "오래된 브래체트"
+          "via": "doubleread",
+          "keyItem": "닳은 티켓"
         }
       },
-      "answer": "727",
+      "answer": "940",
       "hints": [
         {
           "tier": 1,
-          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 어떤 항목 하나만 조건을 통과하는지 좁혀 보자."
+          "text": "낙서는 한 가지로만 읽는 것이 아니다. 그림 카드가 어느 뜻으로 읽을지 알려 준다."
         },
         {
           "tier": 2,
-          "text": "전시 항목 카드 목록에서 항목별 카드(연도)를 확인하고, 안내 메모들의 조건으로 후보를 하나씩 지워 나가자."
+          "text": "그림 속 장면과 어울리는 낙서의 뜻을 찾아, 그 뜻 옆에 적힌 수를 확인하자."
         },
         {
           "tier": 3,
-          "text": "조건을 모두 적용하면 '오래된 브래체트'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "그림은 \"사구\"의 '사구(四球, 볼넷)로 읽으면 공 4개' 뜻을 가리킨다. 4번 자리의 '닳은 티켓'을 코드표에서 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 756,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 554,
-          "verification": "single_source",
+          "id": 536,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 673,
-          "verification": "single_source",
+          "id": 642,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 586,
-          "verification": "single_source",
+          "id": 595,
+          "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 900,
-          "verification": "single_source",
+          "id": 833,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 698,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 691,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     }

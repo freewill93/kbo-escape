@@ -31,7 +31,7 @@
           "kind": "list",
           "zone": 1,
           "title": "선수 카드 목록",
-          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 디아즈\n· 2. 에레디아\n· 3. 이주형\n· 4. 레예스"
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 디아즈\n· 2. 유영찬\n· 3. 오스틴\n· 4. 레이예스"
         },
         {
           "id": "p1-rule",
@@ -55,9 +55,9 @@
         ],
         "nameList": [
           "디아즈",
-          "에레디아",
-          "이주형",
-          "레예스"
+          "유영찬",
+          "오스틴",
+          "레이예스"
         ],
         "constraints": [
           {
@@ -65,9 +65,9 @@
             "kind": "firstSounds",
             "names": [
               "디아즈",
-              "에레디아",
-              "이주형",
-              "레예스"
+              "유영찬",
+              "오스틴",
+              "레이예스"
             ]
           }
         ],
@@ -94,30 +94,30 @@
       ],
       "factsUsed": [
         {
-          "id": 876,
+          "id": 854,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 877,
+          "id": 909,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 862,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 654,
+          "id": 652,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 841,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 12,
+      "typeId": 15,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -129,276 +129,18 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 포스터 → 886\n· 빛바랜 나무상자 → 229\n· 빛바랜 다이어리 → 368\n· 손글씨 깃발 → 362\n· 닳은 깃발 → 544\n· 녹슨 케이스 → 953"
         },
         {
-          "id": "p2-roster",
-          "kind": "list",
-          "zone": 1,
-          "title": "보관 카드 목록",
-          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 작은 포스터 — 2025 견제 아웃 4 · 원태인\n· 닳은 깃발 — 2023 SSG 랜더스 정규시즌 3위\n· 빛바랜 나무상자 — 2025 퀄리티 스타트 23 · 후라도\n· 빛바랜 다이어리 — 2022 타점 113 · 이정후 (키움 히어로즈)\n· 녹슨 케이스 — 2025 도루 49 · 박해민"
-        },
-        {
-          "id": "p2-note",
-          "kind": "note",
-          "zone": 2,
-          "title": "안내문",
-          "content": "열쇠 항목은 '2023 SSG 랜더스 정규시즌 3위' 카드를 보관하고 있다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 12,
-        "format": "lookup",
-        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "작은 포스터",
-          "닳은 깃발",
-          "빛바랜 나무상자",
-          "빛바랜 다이어리",
-          "녹슨 케이스"
-        ],
-        "itemCards": {
-          "작은 포스터": "2025 견제 아웃 4 · 원태인",
-          "닳은 깃발": "2023 SSG 랜더스 정규시즌 3위",
-          "빛바랜 나무상자": "2025 퀄리티 스타트 23 · 후라도",
-          "빛바랜 다이어리": "2022 타점 113 · 이정후 (키움 히어로즈)",
-          "녹슨 케이스": "2025 도루 49 · 박해민"
-        },
-        "constraints": [
-          {
-            "prop": "p2-note",
-            "kind": "identify",
-            "item": "닳은 깃발"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "identify",
-          "keyItem": "닳은 깃발"
-        }
-      },
-      "answer": "544",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
-        },
-        {
-          "tier": 3,
-          "text": "그 카드를 보관한 항목은 '닳은 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 935,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 590,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 936,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 548,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 858,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 17,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 포스터 → 886\n· 빛바랜 나무상자 → 229\n· 빛바랜 다이어리 → 368\n· 손글씨 깃발 → 362\n· 닳은 깃발 → 544\n· 녹슨 케이스 → 953"
-        },
-        {
-          "id": "p3-listA",
-          "kind": "list",
-          "zone": 1,
-          "title": "A 명단",
-          "content": "A 명단 1번 자리(끝자리 6, 2026년 SSG 랜더스 정규시즌 순위): 닳은 깃발\nA 명단 2번 자리(끝자리 7, 2022년 삼성 라이온즈 정규시즌 순위): 손글씨 깃발\nA 명단 3번 자리(끝자리 9, 2024년 NC 다이노스 정규시즌 순위): 빛바랜 나무상자\nA 명단 4번 자리(끝자리 0, 2023년 키움 히어로즈 정규시즌 순위): 녹슨 케이스\nA 명단 5번 자리(끝자리 4, 2023년 NC 다이노스 정규시즌 순위): 작은 포스터\nA 명단 6번 자리(끝자리 2, 2025년 한화 이글스 정규시즌 순위): 빛바랜 다이어리"
-        },
-        {
-          "id": "p3-listB",
-          "kind": "list",
-          "zone": 1,
-          "title": "B 명단",
-          "content": "B 명단 1번 자리(끝자리 6, 2026년 SSG 랜더스 정규시즌 순위): 닳은 깃발\nB 명단 2번 자리(끝자리 7, 2022년 삼성 라이온즈 정규시즌 순위): 손글씨 깃발\nB 명단 3번 자리(끝자리 9, 2024년 NC 다이노스 정규시즌 순위): 빛바랜 나무상자\nB 명단 4번 자리(끝자리 0, 2023년 키움 히어로즈 정규시즌 순위): 녹슨 케이스\nB 명단 5번 자리(끝자리 4, 2023년 NC 다이노스 정규시즌 순위): 빛바랜 나무상자\nB 명단 6번 자리(끝자리 2, 2025년 한화 이글스 정규시즌 순위): 빛바랜 다이어리"
-        },
-        {
-          "id": "p3-mismatch",
-          "kind": "note",
-          "zone": 3,
-          "title": "쪽지",
-          "content": "두 명단을 같은 자리끼리 견주면 한 자리만 다르다. 그 자리의 B 명단 항목의 코드표 숫자가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 17,
-        "format": "mismatch",
-        "question": "두 명단에서 서로 다른 한 자리를 찾아, 쪽지가 가리키는 쪽 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "작은 포스터",
-          "빛바랜 나무상자",
-          "빛바랜 다이어리",
-          "손글씨 깃발",
-          "닳은 깃발",
-          "녹슨 케이스"
-        ],
-        "listA": [
-          "닳은 깃발",
-          "손글씨 깃발",
-          "빛바랜 나무상자",
-          "녹슨 케이스",
-          "작은 포스터",
-          "빛바랜 다이어리"
-        ],
-        "listB": [
-          "닳은 깃발",
-          "손글씨 깃발",
-          "빛바랜 나무상자",
-          "녹슨 케이스",
-          "빛바랜 나무상자",
-          "빛바랜 다이어리"
-        ],
-        "slots": [
-          {
-            "digit": 6,
-            "season": 2026,
-            "team": "ssg"
-          },
-          {
-            "digit": 7,
-            "season": 2022,
-            "team": "samsung"
-          },
-          {
-            "digit": 9,
-            "season": 2024,
-            "team": "nc"
-          },
-          {
-            "digit": 0,
-            "season": 2023,
-            "team": "kiwoom"
-          },
-          {
-            "digit": 4,
-            "season": 2023,
-            "team": "nc"
-          },
-          {
-            "digit": 2,
-            "season": 2025,
-            "team": "hanwha"
-          }
-        ],
-        "constraints": [
-          {
-            "prop": "p3-mismatch",
-            "kind": "mismatch",
-            "side": "B"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "mismatch",
-          "keyItem": "빛바랜 나무상자"
-        }
-      },
-      "answer": "229",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "두 명단을 따로 보지 말고, 같은 자리 번호끼리 견주어 보자."
-        },
-        {
-          "tier": 2,
-          "text": "다른 자리는 정확히 하나다. 그 자리를 찾은 뒤 쪽지가 가리키는 쪽 명단을 읽자."
-        },
-        {
-          "tier": 3,
-          "text": "다른 자리는 5번 자리이고, B 명단에는 '빛바랜 나무상자'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 695,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 542,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 648,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 597,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 591,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 825,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 15,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 포스터 → 886\n· 빛바랜 나무상자 → 229\n· 빛바랜 다이어리 → 368\n· 손글씨 깃발 → 362\n· 닳은 깃발 → 544\n· 녹슨 케이스 → 953"
-        },
-        {
-          "id": "p4-slots",
+          "id": "p2-slots",
           "kind": "list",
           "zone": 1,
           "title": "자리표",
-          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 빛바랜 다이어리 — 끝자리 0(2026년 키움 히어로즈 정규시즌 순위)\n2번 자리: 작은 포스터 — 끝자리 1(2022년 SSG 랜더스 정규시즌 순위)\n3번 자리: 닳은 깃발 — 끝자리 3(2024년 LG 트윈스 정규시즌 순위)\n4번 자리: 녹슨 케이스 — 끝자리 5(2024년 kt 위즈 정규시즌 순위)\n5번 자리: 손글씨 깃발 — 끝자리 6(2023년 KIA 타이거즈 정규시즌 순위)\n6번 자리: 빛바랜 나무상자 — 끝자리 9(2025년 두산 베어스 정규시즌 순위)"
+          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 작은 포스터 — 끝자리 0(2022년 한화 이글스 정규시즌 순위)\n2번 자리: 녹슨 케이스 — 끝자리 3(2023년 SSG 랜더스 정규시즌 순위)\n3번 자리: 빛바랜 나무상자 — 끝자리 4(2022년 kt 위즈 정규시즌 순위)\n4번 자리: 닳은 깃발 — 끝자리 6(2023년 KIA 타이거즈 정규시즌 순위)\n5번 자리: 손글씨 깃발 — 끝자리 7(2024년 롯데 자이언츠 정규시즌 순위)\n6번 자리: 빛바랜 다이어리 — 끝자리 8(2022년 롯데 자이언츠 정규시즌 순위)"
         },
         {
-          "id": "p4-rearrange",
+          "id": "p2-rearrange",
           "kind": "rule",
-          "zone": 4,
+          "zone": 2,
           "title": "재배열 규칙 카드",
-          "content": "재배열 규칙: 앞쪽 절반과 뒤쪽 절반의 자리를 통째로 바꾼다. 규칙을 한 번 적용한 뒤 1번째 항목의 코드표 숫자가 열쇠다."
+          "content": "재배열 규칙: 홀수 번째 항목들을 앞으로, 짝수 번째 항목들을 뒤로 옮긴다(상대 순서 유지). 규칙을 한 번 적용한 뒤 4번째 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
@@ -414,19 +156,19 @@
           "녹슨 케이스"
         ],
         "initialOrder": [
-          "빛바랜 다이어리",
           "작은 포스터",
-          "닳은 깃발",
           "녹슨 케이스",
+          "빛바랜 나무상자",
+          "닳은 깃발",
           "손글씨 깃발",
-          "빛바랜 나무상자"
+          "빛바랜 다이어리"
         ],
         "constraints": [
           {
-            "prop": "p4-rearrange",
+            "prop": "p2-rearrange",
             "kind": "rearrange",
-            "rule": "swap-halves",
-            "target": 1
+            "rule": "odds-first",
+            "target": 4
           }
         ],
         "resolve": {
@@ -447,29 +189,24 @@
         },
         {
           "tier": 3,
-          "text": "재배열하면 1번째는 '녹슨 케이스'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "재배열하면 4번째는 '녹슨 케이스'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 699,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 536,
+          "id": 545,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 642,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "id": 590,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 644,
+          "id": 539,
           "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
           "id": 593,
@@ -477,9 +214,221 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 832,
+          "id": 646,
           "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 543,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 1,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 포스터 → 886\n· 빛바랜 나무상자 → 229\n· 빛바랜 다이어리 → 368\n· 손글씨 깃발 → 362\n· 닳은 깃발 → 544\n· 녹슨 케이스 → 953"
+        },
+        {
+          "id": "p3-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "항목 카드 문장 목록",
+          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 빛바랜 나무상자 — \"기준 카드의 정규시즌 순위는 5위이다.\"\n· 닳은 깃발 — \"기준 카드의 시즌은 2021년 이후(그 해도 포함)이다.\"\n· 손글씨 깃발 — \"기준 카드의 정규시즌 순위는 4위 이내이다.\"\n· 작은 포스터 — \"기준 카드의 시즌은 2023년이 아니다.\"\n· 녹슨 케이스 — \"기준 카드의 시즌은 2026년이다.\""
+        },
+        {
+          "id": "p3-reference",
+          "kind": "note",
+          "zone": 3,
+          "title": "기준 카드 실물",
+          "content": "기준 카드: 2026년 정규시즌 5위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 1,
+        "format": "liar",
+        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "빛바랜 나무상자",
+          "닳은 깃발",
+          "손글씨 깃발",
+          "작은 포스터",
+          "녹슨 케이스"
+        ],
+        "statements": {
+          "빛바랜 나무상자": {
+            "attr": "rank",
+            "op": "eq",
+            "value": 5
+          },
+          "닳은 깃발": {
+            "attr": "season",
+            "op": "gte",
+            "value": 2021
+          },
+          "손글씨 깃발": {
+            "attr": "rank",
+            "op": "lte",
+            "value": 4
+          },
+          "작은 포스터": {
+            "attr": "season",
+            "op": "neq",
+            "value": 2023
+          },
+          "녹슨 케이스": {
+            "attr": "season",
+            "op": "eq",
+            "value": 2026
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p3-reference",
+            "kind": "referenceFact",
+            "fact": {
+              "season": 2026,
+              "rank": 5
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "liar",
+          "keyItem": "손글씨 깃발"
+        }
+      },
+      "answer": "362",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "기준 카드와 다른 문장은 '손글씨 깃발'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 12,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 포스터 → 886\n· 빛바랜 나무상자 → 229\n· 빛바랜 다이어리 → 368\n· 손글씨 깃발 → 362\n· 닳은 깃발 → 544\n· 녹슨 케이스 → 953"
+        },
+        {
+          "id": "p4-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "보관 카드 목록",
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 손글씨 깃발 — 2022 삼성 라이온즈 슬로건 \"ONE TEAM ONE BODY 渾然1體(혼연일체)\"\n· 빛바랜 나무상자 — 2023 주관 · KBO\n· 빛바랜 다이어리 — 2025 LG 트윈스 슬로건 \"무적 LG! 끝까지 TWINS! 승리를 향해, 하나의 트윈스!\"\n· 닳은 깃발 — 2025 출장(타자) 144 · 노시환\n· 녹슨 케이스 — 2022 한국시리즈 · 키움 2 -  4 SSG"
+        },
+        {
+          "id": "p4-note",
+          "kind": "note",
+          "zone": 4,
+          "title": "안내문",
+          "content": "열쇠 항목은 '2023 주관 · KBO' 카드를 보관하고 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 12,
+        "format": "lookup",
+        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "손글씨 깃발",
+          "빛바랜 나무상자",
+          "빛바랜 다이어리",
+          "닳은 깃발",
+          "녹슨 케이스"
+        ],
+        "itemCards": {
+          "손글씨 깃발": "2022 삼성 라이온즈 슬로건 \"ONE TEAM ONE BODY 渾然1體(혼연일체)\"",
+          "빛바랜 나무상자": "2023 주관 · KBO",
+          "빛바랜 다이어리": "2025 LG 트윈스 슬로건 \"무적 LG! 끝까지 TWINS! 승리를 향해, 하나의 트윈스!\"",
+          "닳은 깃발": "2025 출장(타자) 144 · 노시환",
+          "녹슨 케이스": "2022 한국시리즈 · 키움 2 -  4 SSG"
+        },
+        "constraints": [
+          {
+            "prop": "p4-note",
+            "kind": "identify",
+            "item": "빛바랜 나무상자"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "identify",
+          "keyItem": "빛바랜 나무상자"
+        }
+      },
+      "answer": "229",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
+        },
+        {
+          "tier": 3,
+          "text": "그 카드를 보관한 항목은 '빛바랜 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 568,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 576,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 959,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 839,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 533,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     }

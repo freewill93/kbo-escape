@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 1,
+      "typeId": 2,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,92 +27,139 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 트로피 → 415\n· 오래된 유리병 → 936\n· 닳은 사진첩 → 372\n· 금색 브래체트 → 368\n· 손글씨 카세트 → 541\n· 작은 스카프 → 371"
         },
         {
-          "id": "p1-cards",
+          "id": "p1-roster",
           "kind": "list",
           "zone": 1,
-          "title": "항목 카드 문장 목록",
-          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 손글씨 카세트 — \"기준 카드의 정규시즌 순위 숫자는 1보다 크거나 같다.\"\n· 작은 스카프 — \"기준 카드의 시즌은 2024년이 아니다.\"\n· 닳은 사진첩 — \"기준 카드의 시즌은 2024년 이후(그 해도 포함)이다.\"\n· 금색 브래체트 — \"기준 카드의 정규시즌 순위는 5위이다.\"\n· 오래된 유리병 — \"기준 카드의 시즌은 2023년이다.\""
+          "title": "전시 항목 카드 목록",
+          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 금색 브래체트 — 2026 SSG 랜더스 슬로건 \"NO LIMITS AMAZING LANDERS\"\n· 밀봉된 트로피 — 2022 롯데 자이언츠 슬로건 \"READY TO WIN, WIN THE MOMENT\"\n· 작은 스카프 — 2024 시즌 MVP · 김도영\n· 손글씨 카세트 — 2025 피안타율 0.193 · 앤더슨\n· 오래된 유리병 — 2023 kt 위즈 정규시즌 2위"
         },
         {
-          "id": "p1-reference",
+          "id": "p1-memo1",
           "kind": "note",
           "zone": 1,
-          "title": "기준 카드 실물",
-          "content": "기준 카드: 2023년 정규시즌 5위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+          "title": "안내 메모 1",
+          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
+        },
+        {
+          "id": "p1-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 2",
+          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
+        },
+        {
+          "id": "p1-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 3",
+          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
+        },
+        {
+          "id": "p1-memo4",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 4",
+          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
         }
       ],
       "puzzle": {
-        "typeId": 1,
-        "format": "liar",
-        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "typeId": 2,
+        "format": "elimination",
+        "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "손글씨 카세트",
-          "작은 스카프",
-          "닳은 사진첩",
           "금색 브래체트",
+          "밀봉된 트로피",
+          "작은 스카프",
+          "손글씨 카세트",
           "오래된 유리병"
         ],
-        "statements": {
-          "손글씨 카세트": {
-            "attr": "rank",
-            "op": "gte",
-            "value": 1
+        "attributes": {
+          "금색 브래체트": {
+            "season": 2026
+          },
+          "밀봉된 트로피": {
+            "season": 2022
           },
           "작은 스카프": {
-            "attr": "season",
-            "op": "neq",
-            "value": 2024
+            "season": 2024
           },
-          "닳은 사진첩": {
-            "attr": "season",
-            "op": "gte",
-            "value": 2024
-          },
-          "금색 브래체트": {
-            "attr": "rank",
-            "op": "eq",
-            "value": 5
+          "손글씨 카세트": {
+            "season": 2025
           },
           "오래된 유리병": {
-            "attr": "season",
-            "op": "eq",
-            "value": 2023
+            "season": 2023
           }
         },
         "constraints": [
           {
-            "prop": "p1-reference",
-            "kind": "referenceFact",
-            "fact": {
-              "season": 2023,
-              "rank": 5
-            }
+            "prop": "p1-memo1",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2025
+          },
+          {
+            "prop": "p1-memo2",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2022
+          },
+          {
+            "prop": "p1-memo3",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2023
+          },
+          {
+            "prop": "p1-memo4",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2024
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "liar",
-          "keyItem": "닳은 사진첩"
+          "via": "elimination",
+          "keyItem": "금색 브래체트"
         }
       },
-      "answer": "372",
+      "answer": "368",
       "hints": [
         {
           "tier": 1,
-          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 어떤 항목 하나만 조건을 통과하는지 좁혀 보자."
         },
         {
           "tier": 2,
-          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+          "text": "전시 항목 카드 목록에서 항목별 카드(연도)를 확인하고, 안내 메모들의 조건으로 후보를 하나씩 지워 나가자."
         },
         {
           "tier": 3,
-          "text": "기준 카드와 다른 문장은 '닳은 사진첩'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "조건을 모두 적용하면 '금색 브래체트'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 592,
+          "id": 758,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 573,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 632,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 924,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 589,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
@@ -120,7 +167,7 @@
     },
     {
       "n": 2,
-      "typeId": 15,
+      "typeId": 1,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -132,97 +179,92 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 트로피 → 415\n· 오래된 유리병 → 936\n· 닳은 사진첩 → 372\n· 금색 브래체트 → 368\n· 손글씨 카세트 → 541\n· 작은 스카프 → 371"
         },
         {
-          "id": "p2-slots",
+          "id": "p2-cards",
           "kind": "list",
           "zone": 1,
-          "title": "자리표",
-          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 작은 스카프 — 끝자리 0(2024년 키움 히어로즈 정규시즌 순위)\n2번 자리: 손글씨 카세트 — 끝자리 1(2024년 KIA 타이거즈 정규시즌 순위)\n3번 자리: 금색 브래체트 — 끝자리 4(2023년 NC 다이노스 정규시즌 순위)\n4번 자리: 닳은 사진첩 — 끝자리 5(2022년 KIA 타이거즈 정규시즌 순위)\n5번 자리: 밀봉된 트로피 — 끝자리 6(2023년 KIA 타이거즈 정규시즌 순위)\n6번 자리: 오래된 유리병 — 끝자리 8(2025년 KIA 타이거즈 정규시즌 순위)"
+          "title": "항목 카드 문장 목록",
+          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 닳은 사진첩 — \"기준 카드의 시즌은 2023년이 아니다.\"\n· 오래된 유리병 — \"기준 카드의 시즌은 2023년이다.\"\n· 밀봉된 트로피 — \"기준 카드의 정규시즌 순위는 9위이다.\"\n· 손글씨 카세트 — \"기준 카드의 정규시즌 순위 숫자는 1보다 크거나 같다.\"\n· 금색 브래체트 — \"기준 카드의 시즌은 2020년 이후(그 해도 포함)이다.\""
         },
         {
-          "id": "p2-rearrange",
-          "kind": "rule",
+          "id": "p2-reference",
+          "kind": "note",
           "zone": 2,
-          "title": "재배열 규칙 카드",
-          "content": "재배열 규칙: 짝수 번째 항목들을 앞으로, 홀수 번째 항목들을 뒤로 옮긴다(상대 순서 유지). 규칙을 한 번 적용한 뒤 1번째 항목의 코드표 숫자가 열쇠다."
+          "title": "기준 카드 실물",
+          "content": "기준 카드: 2025년 정규시즌 9위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 15,
-        "format": "rearrange",
-        "question": "자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.",
+        "typeId": 1,
+        "format": "liar",
+        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "밀봉된 트로피",
+          "닳은 사진첩",
           "오래된 유리병",
-          "닳은 사진첩",
-          "금색 브래체트",
-          "손글씨 카세트",
-          "작은 스카프"
-        ],
-        "initialOrder": [
-          "작은 스카프",
-          "손글씨 카세트",
-          "금색 브래체트",
-          "닳은 사진첩",
           "밀봉된 트로피",
-          "오래된 유리병"
+          "손글씨 카세트",
+          "금색 브래체트"
         ],
+        "statements": {
+          "닳은 사진첩": {
+            "attr": "season",
+            "op": "neq",
+            "value": 2023
+          },
+          "오래된 유리병": {
+            "attr": "season",
+            "op": "eq",
+            "value": 2023
+          },
+          "밀봉된 트로피": {
+            "attr": "rank",
+            "op": "eq",
+            "value": 9
+          },
+          "손글씨 카세트": {
+            "attr": "rank",
+            "op": "gte",
+            "value": 1
+          },
+          "금색 브래체트": {
+            "attr": "season",
+            "op": "gte",
+            "value": 2020
+          }
+        },
         "constraints": [
           {
-            "prop": "p2-rearrange",
-            "kind": "rearrange",
-            "rule": "evens-first",
-            "target": 1
+            "prop": "p2-reference",
+            "kind": "referenceFact",
+            "fact": {
+              "season": 2025,
+              "rank": 9
+            }
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "rearrange",
-          "keyItem": "손글씨 카세트"
+          "via": "liar",
+          "keyItem": "오래된 유리병"
         }
       },
-      "answer": "541",
+      "answer": "936",
       "hints": [
         {
           "tier": 1,
-          "text": "자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다."
+          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
         },
         {
           "tier": 2,
-          "text": "규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다."
+          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
         },
         {
           "tier": 3,
-          "text": "재배열하면 1번째는 '손글씨 카세트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "기준 카드와 다른 문장은 '오래된 유리병'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 649,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 640,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 591,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 540,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 593,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 831,
+          "id": 832,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
@@ -230,7 +272,7 @@
     },
     {
       "n": 3,
-      "typeId": 3,
+      "typeId": 20,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -242,130 +284,89 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 트로피 → 415\n· 오래된 유리병 → 936\n· 닳은 사진첩 → 372\n· 금색 브래체트 → 368\n· 손글씨 카세트 → 541\n· 작은 스카프 → 371"
         },
         {
-          "id": "p3-roster",
+          "id": "p3-chainboard",
           "kind": "list",
           "zone": 1,
-          "title": "진열 항목 보관 카드",
-          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 오래된 유리병 — 두산 베어스 슬로건 \"TEAM DOOSAN! 2023\"\n· 작은 스카프 — 와일드카드 결정전 · NC 1 - 2 삼성\n· 손글씨 카세트 — 키움 히어로즈 슬로건 \"BE THE HEROES\"\n· 닳은 사진첩 — 롯데 자이언츠 정규시즌 7위\n· 금색 브래체트 — 삼성 라이온즈 정규시즌 2위"
+          "title": "사슬판",
+          "content": "사슬판에 여섯 자리가 있고 자리마다 기록이 새겨져 있다.\n자리 1: 2024년 두산 베어스 정규시즌 순위 4위\n자리 2: 2023년 LG 트윈스 정규시즌 순위 1위\n자리 3: 2026년 KIA 타이거즈 정규시즌 순위 3위\n자리 4: 2025년 NC 다이노스 정규시즌 순위 5위\n자리 5: 2026년 kt 위즈 정규시즌 순위 1위\n자리 6: 2023년 SSG 랜더스 정규시즌 순위 3위"
         },
         {
-          "id": "p3-memo1",
-          "kind": "note",
-          "zone": 2,
-          "title": "진열 메모 1",
-          "content": "손글씨 카세트는 작은 스카프보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p3-memo2",
-          "kind": "note",
-          "zone": 2,
-          "title": "진열 메모 2",
-          "content": "오래된 유리병은 작은 스카프보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p3-memo3",
-          "kind": "note",
-          "zone": 2,
-          "title": "진열 메모 3",
-          "content": "닳은 사진첩의 바로 앞에는 작은 스카프가 있다."
-        },
-        {
-          "id": "p3-memo4",
-          "kind": "note",
-          "zone": 2,
-          "title": "진열 메모 4",
-          "content": "오래된 유리병이 진열대의 2번째에 놓여 있다."
-        },
-        {
-          "id": "p3-memo5",
-          "kind": "note",
+          "id": "p3-chainrule",
+          "kind": "rule",
           "zone": 3,
-          "title": "진열 메모 5",
-          "content": "금색 브래체트는 닳은 사진첩보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p3-memo6",
-          "kind": "note",
-          "zone": 3,
-          "title": "진열 메모 6",
-          "content": "진열대의 1번째에 오는 것은 금색 브래체트가 아니다."
+          "title": "사슬 규칙 카드",
+          "content": "사슬 규칙: 각 자리 기록의 끝자리가 다음에 갈 자리 번호다. 자리 2에서 시작해 사슬을 3번 따라가라. 도착한 자리의 항목이 열쇠다. 그 항목의 코드표 숫자가 답이다."
         }
       ],
       "puzzle": {
-        "typeId": 3,
-        "format": "ordering",
-        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 4번째 항목의 코드표 숫자를 입력하라.",
+        "typeId": 20,
+        "format": "chain",
+        "question": "규칙 카드대로 사슬판의 사슬을 따라가, 도착한 자리 항목의 코드표 숫자를 입력하라.",
         "candidates": [
+          "밀봉된 트로피",
           "오래된 유리병",
-          "작은 스카프",
-          "손글씨 카세트",
           "닳은 사진첩",
-          "금색 브래체트"
+          "금색 브래체트",
+          "손글씨 카세트",
+          "작은 스카프"
         ],
-        "itemCards": {
-          "오래된 유리병": {
-            "factId": 626,
-            "season": 2023
+        "board": [
+          "손글씨 카세트",
+          "오래된 유리병",
+          "닳은 사진첩",
+          "금색 브래체트",
+          "작은 스카프",
+          "밀봉된 트로피"
+        ],
+        "slots": [
+          {
+            "digit": 4,
+            "season": 2024,
+            "team": "doosan",
+            "rank": 4
           },
-          "작은 스카프": {
-            "factId": 818,
-            "season": 2025
+          {
+            "digit": 1,
+            "season": 2023,
+            "team": "lg",
+            "rank": 1
           },
-          "손글씨 카세트": {
-            "factId": 570,
-            "season": 2022
+          {
+            "digit": 3,
+            "season": 2026,
+            "team": "kia",
+            "rank": 3
           },
-          "닳은 사진첩": {
-            "factId": 696,
-            "season": 2026
+          {
+            "digit": 5,
+            "season": 2025,
+            "team": "nc",
+            "rank": 5
           },
-          "금색 브래체트": {
-            "factId": 641,
-            "season": 2024
+          {
+            "digit": 1,
+            "season": 2026,
+            "team": "kt",
+            "rank": 1
+          },
+          {
+            "digit": 3,
+            "season": 2023,
+            "team": "ssg",
+            "rank": 3
           }
-        },
+        ],
         "constraints": [
           {
-            "prop": "p3-memo1",
-            "kind": "before",
-            "a": "손글씨 카세트",
-            "b": "작은 스카프"
-          },
-          {
-            "prop": "p3-memo2",
-            "kind": "before",
-            "a": "오래된 유리병",
-            "b": "작은 스카프"
-          },
-          {
-            "prop": "p3-memo3",
-            "kind": "immediatelyBefore",
-            "a": "작은 스카프",
-            "b": "닳은 사진첩"
-          },
-          {
-            "prop": "p3-memo4",
-            "kind": "positionIs",
-            "item": "오래된 유리병",
-            "pos": 2
-          },
-          {
-            "prop": "p3-memo5",
-            "kind": "before",
-            "a": "금색 브래체트",
-            "b": "닳은 사진첩"
-          },
-          {
-            "prop": "p3-memo6",
-            "kind": "positionNot",
-            "item": "금색 브래체트",
-            "pos": 1
+            "prop": "p3-chainrule",
+            "kind": "chain",
+            "start": 2,
+            "steps": 3
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "position",
-          "position": 4,
+          "via": "chain",
           "keyItem": "작은 스카프"
         }
       },
@@ -373,48 +374,53 @@
       "hints": [
         {
           "tier": 1,
-          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
+          "text": "사슬판의 자리들은 서로 이어져 있다. 규칙 카드에서 시작 자리와 따라갈 횟수를 확인하자."
         },
         {
           "tier": 2,
-          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
+          "text": "각 자리 기록의 끝자리가 다음 자리 번호다. 시작 자리에서 한 자리씩 따라가 보자."
         },
         {
           "tier": 3,
-          "text": "완성되는 순서에서 4번째는 '작은 스카프'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "자리 2에서 3번 따라가면 자리 5의 '작은 스카프'에 도착한다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 626,
-          "verification": "single_source",
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 588,
+          "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 818,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 570,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 696,
+          "id": 692,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 641,
+          "id": 828,
           "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 690,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 590,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 13,
+      "typeId": 16,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -426,24 +432,24 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 트로피 → 415\n· 오래된 유리병 → 936\n· 닳은 사진첩 → 372\n· 금색 브래체트 → 368\n· 손글씨 카세트 → 541\n· 작은 스카프 → 371"
         },
         {
-          "id": "p4-cipherkey",
+          "id": "p4-glass",
           "kind": "list",
           "zone": 1,
-          "title": "아이콘 대응표",
-          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 🥎 — 2026년 한화 이글스 정규시즌 순위의 끝자리와 같은 수\n· 🏟 — 2023년 SSG 랜더스 정규시즌 순위의 끝자리와 같은 수\n· 🎫 — 2023년 KIA 타이거즈 정규시즌 순위의 끝자리와 같은 수"
+          "title": "유리판",
+          "content": "유리판에 글자가 적혀 있다.\n끝자리 8(2022년 롯데 자이언츠 정규시즌 순위) 자리의 유리판 글자: 트세카 씨글손\n끝자리 1(2024년 KIA 타이거즈 정규시즌 순위) 자리의 유리판 글자: 피로트 된봉밀\n끝자리 2(2022년 LG 트윈스 정규시즌 순위) 자리의 유리판 글자: 프카스 은작\n끝자리 6(2025년 kt 위즈 정규시즌 순위) 자리의 유리판 글자: 첩진사 은닳\n끝자리 5(2026년 두산 베어스 정규시즌 순위) 자리의 유리판 글자: 병리유 된래오\n끝자리 0(2022년 한화 이글스 정규시즌 순위) 자리의 유리판 글자: 트체래브 색금"
         },
         {
-          "id": "p4-cipher",
-          "kind": "note",
+          "id": "p4-mirror",
+          "kind": "rule",
           "zone": 4,
-          "title": "암호문 쪽지",
-          "content": "암호문: 🥎 🏟 🎫\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
+          "title": "읽기 규칙 카드",
+          "content": "유리판 글자는 조작되어 있다: 글자를 거꾸로 뒤집어 놓았다(거울에 비추듯 읽어라) 끝자리가 1인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 13,
-        "format": "substitution",
-        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
+        "typeId": 16,
+        "format": "mirror",
+        "question": "규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "밀봉된 트로피",
           "오래된 유리병",
@@ -452,78 +458,113 @@
           "손글씨 카세트",
           "작은 스카프"
         ],
-        "mapping": {
-          "🥎": {
-            "digit": 9,
-            "season": 2026,
-            "team": "hanwha"
+        "board": [
+          "손글씨 카세트",
+          "밀봉된 트로피",
+          "작은 스카프",
+          "닳은 사진첩",
+          "오래된 유리병",
+          "금색 브래체트"
+        ],
+        "entries": [
+          "트세카 씨글손",
+          "피로트 된봉밀",
+          "프카스 은작",
+          "첩진사 은닳",
+          "병리유 된래오",
+          "트체래브 색금"
+        ],
+        "slots": [
+          {
+            "digit": 8,
+            "season": 2022,
+            "team": "lotte"
           },
-          "🏟": {
-            "digit": 3,
-            "season": 2023,
-            "team": "ssg"
-          },
-          "🎫": {
-            "digit": 6,
-            "season": 2023,
+          {
+            "digit": 1,
+            "season": 2024,
             "team": "kia"
+          },
+          {
+            "digit": 2,
+            "season": 2022,
+            "team": "lg"
+          },
+          {
+            "digit": 6,
+            "season": 2025,
+            "team": "kt"
+          },
+          {
+            "digit": 5,
+            "season": 2026,
+            "team": "doosan"
+          },
+          {
+            "digit": 0,
+            "season": 2022,
+            "team": "hanwha"
           }
-        },
-        "itemCodes": {
-          "밀봉된 트로피": "415",
-          "오래된 유리병": "936",
-          "닳은 사진첩": "372",
-          "금색 브래체트": "368",
-          "손글씨 카세트": "541",
-          "작은 스카프": "371"
-        },
+        ],
         "constraints": [
           {
-            "prop": "p4-cipher",
-            "kind": "cipherText",
-            "icons": [
-              "🥎",
-              "🏟",
-              "🎫"
-            ]
+            "prop": "p4-mirror",
+            "kind": "mirror",
+            "transform": "mirror",
+            "digit": 1
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "substitution",
-          "keyItem": "오래된 유리병"
+          "via": "mirror",
+          "keyItem": "밀봉된 트로피"
         }
       },
-      "answer": "936",
+      "answer": "415",
       "hints": [
         {
           "tier": 1,
-          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
+          "text": "유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자."
         },
         {
           "tier": 2,
-          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
+          "text": "규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자."
         },
         {
           "tier": 3,
-          "text": "암호문은 936로 풀리고 코드표에서 그 숫자를 가진 항목은 '오래된 유리병'이다. 그 숫자를 입력하자."
+          "text": "끝자리 1 자리의 글자를 원래대로 읽으면 '밀봉된 트로피'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 698,
+          "id": 543,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 640,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 537,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 829,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 694,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 590,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 593,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "id": 545,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     }
