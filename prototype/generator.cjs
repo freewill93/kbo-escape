@@ -22,7 +22,7 @@
  *
  * TODO(다음 단계 유형 구현):
  *   8 이중 읽기,
- *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 16 뒤집기·거울·겹치기, 18 세기,
+ *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 16 뒤집기·거울·겹치기,
  *   19 소리 조작, 20 연결 사슬 — 각 유형의 builder/solver를 IMPLEMENTED_TYPES에 추가한다.
  */
 
@@ -42,12 +42,12 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 17];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 17, 18];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
 const FORMAT_BY_TYPE = {
   1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch',
   7: 'choseong', 9: 'firstsounds', 10: 'hanja', 12: 'lookup', 13: 'substitution', 14: 'coordinate',
-  15: 'rearrange', 17: 'mismatch',
+  15: 'rearrange', 17: 'mismatch', 18: 'counttags',
 };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
@@ -1502,11 +1502,90 @@ function buildMismatch(ctx) {
   };
 }
 
+// ── 유형 빌더: 18 세기 ───────────────────────────────────────────────────
+// 사실 주입: 진열대 목록(구역 1) — 자리마다 실제 기록 끝자리를 달고, 항목에 빨간/파란 꼬리표.
+// 결정 정보: 쪽지(구역 N) — 셀 꼬리표 색을 가리킨다. 개수 = 목록에서 읽을 번째.
+
+/** 진열대 한 줄 / 쪽지 본문. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderCountTagsRow(pos, digit, fact, item, tag) {
+  const team = fact.team ? `${TEAM_NAMES[fact.team] ?? fact.team} ` : '';
+  return `${pos}번 자리(끝자리 ${digit}, ${fact.season}년 ${team}정규시즌 순위): ${item} — ${tag} 꼬리표`;
+}
+function renderCountTagsClue({ color }) {
+  return `${color} 꼬리표가 붙은 항목의 개수를 세어라. 그 개수가 가리키는 번째 자리(위에서부터) 항목의 코드표 숫자가 열쇠다.`;
+}
+
+function buildCountTags(ctx) {
+  const { rng, pool, items, codeOf, stageN, takeFact } = ctx;
+  const size = items.length; // 6개 항목
+  // 자리별로 끝자리가 겹치지 않는 실제 순위 기록
+  const usedDigits = new Set();
+  const rows = [];
+  for (let i = 0; i < size; i++) {
+    const fact = takeFact((f) => {
+      if (f.kind !== 'standing' || !Number.isInteger(f.season)) return false;
+      const rank = parseInt(String(f.value).trim(), 10);
+      return Number.isInteger(rank) && !usedDigits.has(rank % 10);
+    });
+    if (!fact) throw new BuildError('세기: 끝자리가 겹치지 않는 순위 기록이 부족하다');
+    const rank = parseInt(String(fact.value).trim(), 10);
+    usedDigits.add(rank % 10);
+    rows.push({ fact, digit: rank % 10 });
+  }
+
+  const board = shuffle(rng, items.slice());
+  // 열쇠 항목: 아직 열쇠로 쓰지 않은 항목을 우선한다(정답 코드 겹침 방지).
+  const freshItems = board.filter((it) => !ctx.usedKeyItems.has(it));
+  const keyPool = freshItems.length ? freshItems : board;
+  const keyItem = keyPool[rngInt(rng, 0, keyPool.length - 1)];
+  const count = board.indexOf(keyItem) + 1; // 세면 나와야 하는 개수 = 열쇠 항목의 자리 번호
+  // 빨간 꼬리표를 정확히 count개 달고 나머지는 파란 꼬리표(제외 대상)
+  const redSet = new Set(shuffle(rng, board.slice()).slice(0, count));
+  const tags = Object.fromEntries(board.map((it) => [it, redSet.has(it) ? '빨간' : '파란']));
+  const color = '빨간';
+
+  const props = [{
+    id: `p${stageN}-board`, kind: 'list', zone: 1,
+    title: '진열대',
+    content: '진열대에 항목들이 놓여 있다.\n' +
+      rows.map((r, i) => renderCountTagsRow(i + 1, r.digit, r.fact, board[i], tags[board[i]])).join('\n'),
+  }];
+  const clueId = `p${stageN}-counttags`;
+  props.push({
+    id: clueId, kind: 'note', zone: stageN,
+    title: '쪽지',
+    content: renderCountTagsClue({ color }),
+  });
+
+  const puzzle = {
+    typeId: 18,
+    format: 'counttags',
+    question: '쪽지가 가리키는 색의 꼬리표 개수를 세어, 그 번째 자리 항목의 코드표 숫자를 입력하라.',
+    candidates: items.slice(),
+    board,
+    tags,
+    slots: rows.map((r) => ({ digit: r.digit, season: r.fact.season, team: r.fact.team || null })),
+    constraints: [{ prop: clueId, kind: 'counttags', color }],
+    resolve: { kind: 'codetable', via: 'counttags', keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '모든 항목이 대상은 아니다. 쪽지가 가리키는 색의 꼬리표만 세어야 한다.' },
+      { tier: 2, text: '세어 나온 개수는 그 자체가 답이 아니라, 진열대에서 읽을 자리 번호다.' },
+      { tier: 3, text: `빨간 꼬리표는 ${count}개이고 ${count}번 자리에는 '${keyItem}'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
 const BUILDERS = {
   1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction,
   5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 9: buildFirstSounds,
   10: buildHanja, 12: buildLookup, 13: buildSubstitution, 14: buildCoordinate,
-  15: buildRearrange, 17: buildMismatch,
+  15: buildRearrange, 17: buildMismatch, 18: buildCountTags,
 };
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
@@ -1705,6 +1784,15 @@ function solveStage(stage, zoneLimit) {
       if (!c0) return { items: [listA[diffs[0]], listB[diffs[0]]] }; // 쪽지 미공개 → 어느 쪽인지 미확정
       if (c0.side !== 'A' && c0.side !== 'B') throw new BuildError(`불일치 찾기: 알 수 없는 쪽 ${c0.side}`);
       return { items: [c0.side === 'A' ? listA[diffs[0]] : listB[diffs[0]]] };
+    }
+    case 'counttags': {
+      const board = Array.isArray(puzzle.board) ? puzzle.board : [];
+      const tags = puzzle.tags && typeof puzzle.tags === 'object' ? puzzle.tags : {};
+      const c0 = cs.find((c) => c.kind === 'counttags');
+      if (!c0) return { items: board.slice() }; // 쪽지 미공개 → 셀 색을 모른다
+      const count = board.filter((it) => tags[it] === c0.color).length;
+      if (count < 1 || count > board.length) throw new BuildError(`세기: 개수 ${count}가 진열대 범위를 벗어났다`);
+      return { items: [board[count - 1]] };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -2058,6 +2146,38 @@ function validateRoom(room, opts = {}) {
         }
         if (!prop.content.includes(renderMismatchClue(c))) {
           err('PROP_TEXT', `stage ${n}: 쪽지 소품 본문이 구조화된 쪽 정보와 다르다`, n);
+        }
+      }
+    }
+
+    // 진열대·쪽지 텍스트와 구조화된 데이터의 일치(유형 18): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'counttags') {
+      const board = Array.isArray(puzzle.board) ? puzzle.board : [];
+      const tags = puzzle.tags && typeof puzzle.tags === 'object' ? puzzle.tags : {};
+      const slots = Array.isArray(puzzle.slots) ? puzzle.slots : [];
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      if (slots.length === board.length) {
+        for (let i = 0; i < board.length; i++) {
+          if (!tags[board[i]]) {
+            err('SCHEMA', `stage ${n}: '${board[i]}'에 꼬리표가 없다`, n);
+            continue;
+          }
+          const line = renderCountTagsRow(i + 1, slots[i].digit, slots[i], board[i], tags[board[i]]);
+          if (!bodyText.includes(line)) {
+            err('PROP_TEXT', `stage ${n}: 진열대 ${i + 1}번 자리가 소품 본문과 다르다(기대: "${line}")`, n);
+          }
+        }
+      }
+      for (const c of constraints.filter((x) => x && x.kind === 'counttags')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || typeof prop.content !== 'string') continue;
+        const count = board.filter((it) => tags[it] === c.color).length;
+        if (count < 1 || count > board.length) {
+          err('SCHEMA', `stage ${n}: 세어 나온 개수 ${count}가 진열대 범위를 벗어났다`, n);
+          continue;
+        }
+        if (!prop.content.includes(renderCountTagsClue(c))) {
+          err('PROP_TEXT', `stage ${n}: 쪽지 소품 본문이 구조화된 색 정보와 다르다`, n);
         }
       }
     }
