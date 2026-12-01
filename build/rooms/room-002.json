@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 5,
+      "typeId": 13,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,241 +27,18 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 배지 → 176\n· 밀봉된 티켓 → 753\n· 찢어진 유리병 → 617\n· 손글씨 나무상자 → 893\n· 찢어진 스카프 → 167\n· 오래된 브래체트 → 830"
         },
         {
-          "id": "p1-list",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열 순서 목록",
-          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 오래된 브래체트 — 2022 두산 베어스 정규시즌 9위\n· 2. 손글씨 나무상자 — 2026 두산 베어스 정규시즌 5위\n· 3. 찢어진 유리병 — 2023 두산 베어스 정규시즌 5위\n· 4. 찢어진 스카프 — 2024 두산 베어스 정규시즌 4위\n· 5. 찢어진 배지 — 2025 두산 베어스 정규시즌 9위"
-        },
-        {
-          "id": "p1-rule",
-          "kind": "rule",
-          "zone": 1,
-          "title": "규칙 카드",
-          "content": "목록에서 2023년 이후(그 해 포함) 카드인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 5,
-        "format": "counting",
-        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
-        "list": [
-          "오래된 브래체트",
-          "손글씨 나무상자",
-          "찢어진 유리병",
-          "찢어진 스카프",
-          "찢어진 배지"
-        ],
-        "attributes": {
-          "오래된 브래체트": {
-            "season": 2022,
-            "rank": 9
-          },
-          "손글씨 나무상자": {
-            "season": 2026,
-            "rank": 5
-          },
-          "찢어진 유리병": {
-            "season": 2023,
-            "rank": 5
-          },
-          "찢어진 스카프": {
-            "season": 2024,
-            "rank": 4
-          },
-          "찢어진 배지": {
-            "season": 2025,
-            "rank": 9
-          }
-        },
-        "constraints": [
-          {
-            "prop": "p1-rule",
-            "kind": "rule",
-            "rule": {
-              "attr": "season",
-              "op": "gte",
-              "value": 2023
-            }
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "count",
-          "keyItem": "찢어진 스카프"
-        }
-      },
-      "answer": "167",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
-        },
-        {
-          "tier": 3,
-          "text": "조건에 맞는 항목은 4개이고, 목록의 4번째는 '찢어진 스카프'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 592,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 832,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "typeId": 12,
-      "unlock": "drawer",
-      "title": "잠긴 서랍",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 배지 → 176\n· 밀봉된 티켓 → 753\n· 찢어진 유리병 → 617\n· 손글씨 나무상자 → 893\n· 찢어진 스카프 → 167\n· 오래된 브래체트 → 830"
-        },
-        {
-          "id": "p2-roster",
-          "kind": "list",
-          "zone": 1,
-          "title": "보관 카드 목록",
-          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 찢어진 유리병 — 2022 KIA 타이거즈 슬로건 \"포효하라_ALWAYS KIA TIGERS\"\n· 손글씨 나무상자 — 2025 타자 WAR 8.58 · 송성문\n· 찢어진 배지 — 2022 KIA 타이거즈 정규시즌 5위\n· 밀봉된 티켓 — 2022 시즌 MVP · 이정후\n· 찢어진 스카프 — 2024 플레이오프우승팀 · LG 1 - 3 삼성"
-        },
-        {
-          "id": "p2-note",
-          "kind": "note",
-          "zone": 2,
-          "title": "안내문",
-          "content": "열쇠 항목은 '2025 타자 WAR 8.58 · 송성문' 카드를 보관하고 있다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 12,
-        "format": "lookup",
-        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "찢어진 유리병",
-          "손글씨 나무상자",
-          "찢어진 배지",
-          "밀봉된 티켓",
-          "찢어진 스카프"
-        ],
-        "itemCards": {
-          "찢어진 유리병": "2022 KIA 타이거즈 슬로건 \"포효하라_ALWAYS KIA TIGERS\"",
-          "손글씨 나무상자": "2025 타자 WAR 8.58 · 송성문",
-          "찢어진 배지": "2022 KIA 타이거즈 정규시즌 5위",
-          "밀봉된 티켓": "2022 시즌 MVP · 이정후",
-          "찢어진 스카프": "2024 플레이오프우승팀 · LG 1 - 3 삼성"
-        },
-        "constraints": [
-          {
-            "prop": "p2-note",
-            "kind": "identify",
-            "item": "손글씨 나무상자"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "identify",
-          "keyItem": "손글씨 나무상자"
-        }
-      },
-      "answer": "893",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
-        },
-        {
-          "tier": 3,
-          "text": "그 카드를 보관한 항목은 '손글씨 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 574,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 835,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 540,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 528,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 636,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 13,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 배지 → 176\n· 밀봉된 티켓 → 753\n· 찢어진 유리병 → 617\n· 손글씨 나무상자 → 893\n· 찢어진 스카프 → 167\n· 오래된 브래체트 → 830"
-        },
-        {
-          "id": "p3-cipherkey",
+          "id": "p1-cipherkey",
           "kind": "list",
           "zone": 1,
           "title": "아이콘 대응표",
-          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 🏆 — 2022년 삼성 라이온즈 정규시즌 순위의 끝자리와 같은 수\n· 🎫 — 2025년 NC 다이노스 정규시즌 순위의 끝자리와 같은 수\n· 🎯 — 2022년 키움 히어로즈 정규시즌 순위의 끝자리와 같은 수"
+          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 🎫 — 2026년 kt 위즈 정규시즌 순위의 끝자리와 같은 수\n· 📯 — 2024년 SSG 랜더스 정규시즌 순위의 끝자리와 같은 수\n· 🥎 — 2022년 삼성 라이온즈 정규시즌 순위의 끝자리와 같은 수"
         },
         {
-          "id": "p3-cipher",
+          "id": "p1-cipher",
           "kind": "note",
-          "zone": 3,
+          "zone": 1,
           "title": "암호문 쪽지",
-          "content": "암호문: 🏆 🎫 🎯\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
+          "content": "암호문: 🎫 📯 🥎\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
         }
       ],
       "puzzle": {
@@ -277,20 +54,20 @@
           "오래된 브래체트"
         ],
         "mapping": {
-          "🏆": {
+          "🎫": {
+            "digit": 1,
+            "season": 2026,
+            "team": "kt"
+          },
+          "📯": {
+            "digit": 6,
+            "season": 2024,
+            "team": "ssg"
+          },
+          "🥎": {
             "digit": 7,
             "season": 2022,
             "team": "samsung"
-          },
-          "🎫": {
-            "digit": 5,
-            "season": 2025,
-            "team": "nc"
-          },
-          "🎯": {
-            "digit": 3,
-            "season": 2022,
-            "team": "kiwoom"
           }
         },
         "itemCodes": {
@@ -303,22 +80,22 @@
         },
         "constraints": [
           {
-            "prop": "p3-cipher",
+            "prop": "p1-cipher",
             "kind": "cipherText",
             "icons": [
-              "🏆",
               "🎫",
-              "🎯"
+              "📯",
+              "🥎"
             ]
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "substitution",
-          "keyItem": "밀봉된 티켓"
+          "keyItem": "찢어진 스카프"
         }
       },
-      "answer": "753",
+      "answer": "167",
       "hints": [
         {
           "tier": 1,
@@ -330,24 +107,272 @@
         },
         {
           "tier": 3,
-          "text": "암호문은 753로 풀리고 코드표에서 그 숫자를 가진 항목은 '밀봉된 티켓'이다. 그 숫자를 입력하자."
+          "text": "암호문은 167로 풀리고 코드표에서 그 숫자를 가진 항목은 '찢어진 스카프'이다. 그 숫자를 입력하자."
         }
       ],
       "factsUsed": [
+        {
+          "id": 690,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 645,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 542,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 18,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 배지 → 176\n· 밀봉된 티켓 → 753\n· 찢어진 유리병 → 617\n· 손글씨 나무상자 → 893\n· 찢어진 스카프 → 167\n· 오래된 브래체트 → 830"
+        },
+        {
+          "id": "p2-board",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열대",
+          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 5, 2022년 KIA 타이거즈 정규시즌 순위): 밀봉된 티켓 — 파란 꼬리표\n2번 자리(끝자리 6, 2023년 KIA 타이거즈 정규시즌 순위): 찢어진 배지 — 파란 꼬리표\n3번 자리(끝자리 4, 2023년 NC 다이노스 정규시즌 순위): 손글씨 나무상자 — 빨간 꼬리표\n4번 자리(끝자리 7, 2022년 삼성 라이온즈 정규시즌 순위): 찢어진 유리병 — 빨간 꼬리표\n5번 자리(끝자리 0, 2023년 키움 히어로즈 정규시즌 순위): 찢어진 스카프 — 빨간 꼬리표\n6번 자리(끝자리 1, 2024년 KIA 타이거즈 정규시즌 순위): 오래된 브래체트 — 빨간 꼬리표"
+        },
+        {
+          "id": "p2-counttags",
+          "kind": "note",
+          "zone": 2,
+          "title": "쪽지",
+          "content": "빨간 꼬리표가 붙은 항목의 개수를 세어라. 그 개수가 가리키는 번째 자리(위에서부터) 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 18,
+        "format": "counttags",
+        "question": "쪽지가 가리키는 색의 꼬리표 개수를 세어, 그 번째 자리 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "찢어진 배지",
+          "밀봉된 티켓",
+          "찢어진 유리병",
+          "손글씨 나무상자",
+          "찢어진 스카프",
+          "오래된 브래체트"
+        ],
+        "board": [
+          "밀봉된 티켓",
+          "찢어진 배지",
+          "손글씨 나무상자",
+          "찢어진 유리병",
+          "찢어진 스카프",
+          "오래된 브래체트"
+        ],
+        "tags": {
+          "밀봉된 티켓": "파란",
+          "찢어진 배지": "파란",
+          "손글씨 나무상자": "빨간",
+          "찢어진 유리병": "빨간",
+          "찢어진 스카프": "빨간",
+          "오래된 브래체트": "빨간"
+        },
+        "slots": [
+          {
+            "digit": 5,
+            "season": 2022,
+            "team": "kia"
+          },
+          {
+            "digit": 6,
+            "season": 2023,
+            "team": "kia"
+          },
+          {
+            "digit": 4,
+            "season": 2023,
+            "team": "nc"
+          },
+          {
+            "digit": 7,
+            "season": 2022,
+            "team": "samsung"
+          },
+          {
+            "digit": 0,
+            "season": 2023,
+            "team": "kiwoom"
+          },
+          {
+            "digit": 1,
+            "season": 2024,
+            "team": "kia"
+          }
+        ],
+        "constraints": [
+          {
+            "prop": "p2-counttags",
+            "kind": "counttags",
+            "color": "빨간"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "counttags",
+          "keyItem": "찢어진 유리병"
+        }
+      },
+      "answer": "617",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "모든 항목이 대상은 아니다. 쪽지가 가리키는 색의 꼬리표만 세어야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "세어 나온 개수는 그 자체가 답이 아니라, 진열대에서 읽을 자리 번호다."
+        },
+        {
+          "tier": 3,
+          "text": "빨간 꼬리표는 4개이고 4번 자리에는 '찢어진 유리병'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 540,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 593,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 591,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
         {
           "id": 542,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 828,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 597,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 538,
+          "id": 640,
           "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 14,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 배지 → 176\n· 밀봉된 티켓 → 753\n· 찢어진 유리병 → 617\n· 손글씨 나무상자 → 893\n· 찢어진 스카프 → 167\n· 오래된 브래체트 → 830"
+        },
+        {
+          "id": "p3-grid",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 표",
+          "content": "항목들이 다음 표에 놓여 있다.\n2026년 행: 가열 찢어진 배지 · 나열 찢어진 유리병 · 다열 밀봉된 티켓\n2025년 행: 가열 찢어진 스카프 · 나열 오래된 브래체트 · 다열 손글씨 나무상자"
+        },
+        {
+          "id": "p3-coordinate",
+          "kind": "note",
+          "zone": 3,
+          "title": "좌표 카드",
+          "content": "2025년 행, 나열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 14,
+        "format": "coordinate",
+        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "찢어진 배지",
+          "밀봉된 티켓",
+          "찢어진 유리병",
+          "손글씨 나무상자",
+          "찢어진 스카프",
+          "오래된 브래체트"
+        ],
+        "cols": [
+          "가",
+          "나",
+          "다"
+        ],
+        "grid": {
+          "2025": [
+            "찢어진 스카프",
+            "오래된 브래체트",
+            "손글씨 나무상자"
+          ],
+          "2026": [
+            "찢어진 배지",
+            "찢어진 유리병",
+            "밀봉된 티켓"
+          ]
+        },
+        "constraints": [
+          {
+            "prop": "p3-coordinate",
+            "kind": "coordinate",
+            "season": 2025,
+            "col": "나"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "coordinate",
+          "keyItem": "오래된 브래체트"
+        }
+      },
+      "answer": "830",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
+        },
+        {
+          "tier": 2,
+          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
+        },
+        {
+          "tier": 3,
+          "text": "그 칸에는 '오래된 브래체트'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 764,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 954,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
@@ -369,21 +394,42 @@
           "kind": "list",
           "zone": 1,
           "title": "봉투 목록",
-          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 찢어진 스카프의 봉투\n· 손글씨 나무상자의 봉투\n· 찢어진 배지의 봉투\n· 밀봉된 티켓의 봉투\n· 오래된 브래체트의 봉투"
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 손글씨 나무상자의 봉투\n· 밀봉된 티켓의 봉투\n· 오래된 브래체트의 봉투\n· 찢어진 스카프의 봉투\n· 찢어진 배지의 봉투"
         },
         {
           "id": "p4-cards",
           "kind": "list",
           "zone": 1,
           "title": "기록 카드 목록",
-          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2022 한국시리즈우승팀 · SSG 랜더스\n· 2023 세이브 42 · 서진용 (SSG 랜더스)\n· 2026 키움 히어로즈 정규시즌 10위\n· 2025 구원승 8 · 정철원\n· 2024 평균자책점 2.53 · 네일"
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2022 정규 시즌 우승팀 · SSG 랜더스\n· 2024 롯데 자이언츠 정규시즌 7위\n· 2023 한화 이글스 정규시즌 9위\n· 2025 구원등판 82 · 정현수\n· 2026 키움 히어로즈 정규시즌 10위"
         },
         {
           "id": "p4-clue1",
           "kind": "note",
-          "zone": 4,
+          "zone": 3,
           "title": "배정 메모 1",
-          "content": "찢어진 배지의 봉투에는 2026년 기록 카드가 들어 있다."
+          "content": "손글씨 나무상자의 봉투에는 2026년 기록 카드가 들어 있지 않다."
+        },
+        {
+          "id": "p4-clue2",
+          "kind": "note",
+          "zone": 3,
+          "title": "배정 메모 2",
+          "content": "밀봉된 티켓의 봉투에는 2024년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p4-clue3",
+          "kind": "note",
+          "zone": 3,
+          "title": "배정 메모 3",
+          "content": "오래된 브래체트의 봉투에는 2026년 기록 카드가 들어 있지 않다."
+        },
+        {
+          "id": "p4-clue4",
+          "kind": "note",
+          "zone": 4,
+          "title": "배정 메모 4",
+          "content": "찢어진 스카프의 봉투에는 2025년 기록 카드가 들어 있다."
         }
       ],
       "puzzle": {
@@ -391,11 +437,11 @@
         "format": "gridmatch",
         "question": "배정 메모를 모두 적용하면 2026년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "찢어진 스카프",
           "손글씨 나무상자",
-          "찢어진 배지",
           "밀봉된 티켓",
-          "오래된 브래체트"
+          "오래된 브래체트",
+          "찢어진 스카프",
+          "찢어진 배지"
         ],
         "seasons": [
           2022,
@@ -407,9 +453,27 @@
         "constraints": [
           {
             "prop": "p4-clue1",
-            "kind": "pair",
-            "item": "찢어진 배지",
+            "kind": "pairNot",
+            "item": "손글씨 나무상자",
             "season": 2026
+          },
+          {
+            "prop": "p4-clue2",
+            "kind": "pair",
+            "item": "밀봉된 티켓",
+            "season": 2024
+          },
+          {
+            "prop": "p4-clue3",
+            "kind": "pairNot",
+            "item": "오래된 브래체트",
+            "season": 2026
+          },
+          {
+            "prop": "p4-clue4",
+            "kind": "pair",
+            "item": "찢어진 스카프",
+            "season": 2025
           }
         ],
         "resolve": {
@@ -436,29 +500,29 @@
       ],
       "factsUsed": [
         {
-          "id": 534,
+          "id": 527,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 609,
-          "verification": "single_source",
+          "id": 646,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 596,
+          "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 896,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
           "id": 699,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 904,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 659,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
       ]
     }

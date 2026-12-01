@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 8,
+      "typeId": 16,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,31 +27,24 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 카세트 → 862\n· 작은 깃발 → 513\n· 녹슨 다이어리 → 902\n· 손글씨 나무상자 → 350\n· 은색 유리병 → 688\n· 녹슨 깃발 → 857"
         },
         {
-          "id": "p1-shelf",
+          "id": "p1-glass",
           "kind": "list",
           "zone": 1,
-          "title": "진열대",
-          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 0, 2022년 한화 이글스 정규시즌 순위): 녹슨 깃발\n2번 자리(끝자리 8, 2024년 한화 이글스 정규시즌 순위): 은색 유리병\n3번 자리(끝자리 9, 2024년 NC 다이노스 정규시즌 순위): 손글씨 나무상자\n4번 자리(끝자리 2, 2024년 삼성 라이온즈 정규시즌 순위): 작은 깃발\n5번 자리(끝자리 4, 2025년 삼성 라이온즈 정규시즌 순위): 녹슨 다이어리\n6번 자리(끝자리 6, 2025년 kt 위즈 정규시즌 순위): 찢어진 카세트"
+          "title": "유리판",
+          "content": "유리판에 글자가 적혀 있다.\n끝자리 1(2025년 LG 트윈스 정규시즌 순위) 자리의 유리판 글자: 트세카 진어찢\n끝자리 4(2022년 kt 위즈 정규시즌 순위) 자리의 유리판 글자: 발깃 슨녹\n끝자리 9(2025년 두산 베어스 정규시즌 순위) 자리의 유리판 글자: 병리유 색은\n끝자리 2(2025년 한화 이글스 정규시즌 순위) 자리의 유리판 글자: 발깃 은작\n끝자리 7(2026년 롯데 자이언츠 정규시즌 순위) 자리의 유리판 글자: 리어이다 슨녹\n끝자리 0(2023년 키움 히어로즈 정규시즌 순위) 자리의 유리판 글자: 자상무나 씨글손"
         },
         {
-          "id": "p1-terms",
-          "kind": "list",
-          "zone": 1,
-          "title": "용어판",
-          "content": "두 가지로 읽히는 낙서들이 붙어 있다.\n1번 낙서: \"퀄리티 스타트\" — ㄱ) 이닝 기준으로 읽으면 6이닝 이상 → 6 / ㄴ) 자책점 기준으로 읽으면 3점 이하 → 3\n2번 낙서: \"팬\" — ㄱ) 선풍기로 읽으면 날개 3개 → 3 / ㄴ) 프라이팬으로 읽으면 손잡이 1개 → 1\n3번 낙서: \"베이스\" — ㄱ) 야구 베이스로 읽으면 홈을 뺀 루 3개 → 3 / ㄴ) 베이스 기타로 읽으면 줄 4개 → 4\n4번 낙서: \"사구\" — ㄱ) 사구(四球, 볼넷)로 읽으면 공 4개 → 4 / ㄴ) 사구(死球, 몸에 맞는 공)로 읽으면 1루로 향하는 타자 1명 → 1\n5번 낙서: \"플라이\" — ㄱ) 뜬공으로 읽으면 아웃카운트 1개 → 1 / ㄴ) 파리로 읽으면 곤충 다리 6개 → 6\n6번 낙서: \"배터리\" — ㄱ) 야구 배터리로 읽으면 투수·포수 2명 → 2 / ㄴ) 건전지로 읽으면 스마트폰 속 배터리 1개 → 1"
-        },
-        {
-          "id": "p1-picture",
+          "id": "p1-mirror",
           "kind": "rule",
           "zone": 1,
-          "title": "그림 카드",
-          "content": "그림 카드: 기록지의 자책점 칸에 3이 적힌 그림. 그림이 가리키는 뜻으로 낙서를 읽어 나오는 수의 번째 자리(진열대 위에서부터) 항목의 코드표 숫자가 열쇠다."
+          "title": "읽기 규칙 카드",
+          "content": "유리판 글자는 조작되어 있다: 글자를 거꾸로 뒤집어 놓았다(거울에 비추듯 읽어라) 끝자리가 9인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 8,
-        "format": "doubleread",
-        "question": "그림 카드가 가리키는 뜻으로 낙서를 읽어, 나오는 수의 번째 진열대 항목의 코드표 숫자를 입력하라.",
+        "typeId": 16,
+        "format": "mirror",
+        "question": "규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "찢어진 카세트",
           "작은 깃발",
@@ -61,196 +54,112 @@
           "녹슨 깃발"
         ],
         "board": [
+          "찢어진 카세트",
           "녹슨 깃발",
           "은색 유리병",
-          "손글씨 나무상자",
           "작은 깃발",
           "녹슨 다이어리",
-          "찢어진 카세트"
+          "손글씨 나무상자"
+        ],
+        "entries": [
+          "트세카 진어찢",
+          "발깃 슨녹",
+          "병리유 색은",
+          "발깃 은작",
+          "리어이다 슨녹",
+          "자상무나 씨글손"
         ],
         "slots": [
           {
-            "digit": 0,
-            "season": 2022,
-            "team": "hanwha"
-          },
-          {
-            "digit": 8,
-            "season": 2024,
-            "team": "hanwha"
-          },
-          {
-            "digit": 9,
-            "season": 2024,
-            "team": "nc"
-          },
-          {
-            "digit": 2,
-            "season": 2024,
-            "team": "samsung"
+            "digit": 1,
+            "season": 2025,
+            "team": "lg"
           },
           {
             "digit": 4,
-            "season": 2025,
-            "team": "samsung"
-          },
-          {
-            "digit": 6,
-            "season": 2025,
+            "season": 2022,
             "team": "kt"
-          }
-        ],
-        "terms": [
-          {
-            "term": "퀄리티 스타트",
-            "readings": [
-              {
-                "desc": "이닝 기준으로 읽으면 6이닝 이상",
-                "value": 6,
-                "scene": "선발 투수가 6회에도 마운드를 지키는 그림"
-              },
-              {
-                "desc": "자책점 기준으로 읽으면 3점 이하",
-                "value": 3,
-                "scene": "기록지의 자책점 칸에 3이 적힌 그림"
-              }
-            ]
           },
           {
-            "term": "팬",
-            "readings": [
-              {
-                "desc": "선풍기로 읽으면 날개 3개",
-                "value": 3,
-                "scene": "선풍기 날개가 빙글빙글 돌아가는 그림"
-              },
-              {
-                "desc": "프라이팬으로 읽으면 손잡이 1개",
-                "value": 1,
-                "scene": "프라이팬 손잡이를 잡고 요리하는 그림"
-              }
-            ]
+            "digit": 9,
+            "season": 2025,
+            "team": "doosan"
           },
           {
-            "term": "베이스",
-            "readings": [
-              {
-                "desc": "야구 베이스로 읽으면 홈을 뺀 루 3개",
-                "value": 3,
-                "scene": "1루·2루·3루 베이스가 하얗게 놓인 그림"
-              },
-              {
-                "desc": "베이스 기타로 읽으면 줄 4개",
-                "value": 4,
-                "scene": "무대 위 베이스 기타의 줄이 진동하는 그림"
-              }
-            ]
+            "digit": 2,
+            "season": 2025,
+            "team": "hanwha"
           },
           {
-            "term": "사구",
-            "readings": [
-              {
-                "desc": "사구(四球, 볼넷)로 읽으면 공 4개",
-                "value": 4,
-                "scene": "심판이 볼넷을 선언하고 타자가 1루로 걸어가는 그림"
-              },
-              {
-                "desc": "사구(死球, 몸에 맞는 공)로 읽으면 1루로 향하는 타자 1명",
-                "value": 1,
-                "scene": "타자가 팔꿈치에 공을 맞고 주춤하는 그림"
-              }
-            ]
+            "digit": 7,
+            "season": 2026,
+            "team": "lotte"
           },
           {
-            "term": "플라이",
-            "readings": [
-              {
-                "desc": "뜬공으로 읽으면 아웃카운트 1개",
-                "value": 1,
-                "scene": "외야수가 뜬공을 잡아 아웃시키는 그림"
-              },
-              {
-                "desc": "파리로 읽으면 곤충 다리 6개",
-                "value": 6,
-                "scene": "파리 한 마리가 창틀을 기어다니는 그림"
-              }
-            ]
-          },
-          {
-            "term": "배터리",
-            "readings": [
-              {
-                "desc": "야구 배터리로 읽으면 투수·포수 2명",
-                "value": 2,
-                "scene": "투수와 포수가 사인을 주고받는 그림"
-              },
-              {
-                "desc": "건전지로 읽으면 스마트폰 속 배터리 1개",
-                "value": 1,
-                "scene": "스마트폰 배터리 잔량이 깜빡이는 그림"
-              }
-            ]
+            "digit": 0,
+            "season": 2023,
+            "team": "kiwoom"
           }
         ],
         "constraints": [
           {
-            "prop": "p1-picture",
-            "kind": "doubleread",
-            "term": "퀄리티 스타트",
-            "reading": 1
+            "prop": "p1-mirror",
+            "kind": "mirror",
+            "transform": "mirror",
+            "digit": 9
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "doubleread",
-          "keyItem": "손글씨 나무상자"
+          "via": "mirror",
+          "keyItem": "은색 유리병"
         }
       },
-      "answer": "350",
+      "answer": "688",
       "hints": [
         {
           "tier": 1,
-          "text": "낙서는 한 가지로만 읽는 것이 아니다. 그림 카드가 어느 뜻으로 읽을지 알려 준다."
+          "text": "유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자."
         },
         {
           "tier": 2,
-          "text": "그림 속 장면과 어울리는 낙서의 뜻을 찾아, 그 뜻 옆에 적힌 수를 확인하자."
+          "text": "규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자."
         },
         {
           "tier": 3,
-          "text": "그림은 \"퀄리티 스타트\"의 '자책점 기준으로 읽으면 3점 이하' 뜻을 가리킨다. 3번 자리의 '손글씨 나무상자'을 코드표에서 찾아 입력하자."
+          "text": "끝자리 9 자리의 글자를 원래대로 읽으면 '은색 유리병'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 545,
+          "id": 824,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 539,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 647,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 648,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 641,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 827,
+          "id": 832,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 829,
+          "id": 825,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 696,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 597,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     },
@@ -272,7 +181,7 @@
           "kind": "list",
           "zone": 1,
           "title": "진열대",
-          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 9, 2022년 두산 베어스 정규시즌 순위): 작은 깃발 — 파란 꼬리표\n2번 자리(끝자리 1, 2023년 LG 트윈스 정규시즌 순위): 손글씨 나무상자 — 파란 꼬리표\n3번 자리(끝자리 6, 2023년 KIA 타이거즈 정규시즌 순위): 찢어진 카세트 — 빨간 꼬리표\n4번 자리(끝자리 3, 2023년 SSG 랜더스 정규시즌 순위): 녹슨 깃발 — 빨간 꼬리표\n5번 자리(끝자리 0, 2024년 키움 히어로즈 정규시즌 순위): 녹슨 다이어리 — 파란 꼬리표\n6번 자리(끝자리 2, 2022년 LG 트윈스 정규시즌 순위): 은색 유리병 — 빨간 꼬리표"
+          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 7, 2024년 롯데 자이언츠 정규시즌 순위): 손글씨 나무상자 — 빨간 꼬리표\n2번 자리(끝자리 6, 2023년 KIA 타이거즈 정규시즌 순위): 녹슨 다이어리 — 빨간 꼬리표\n3번 자리(끝자리 1, 2023년 LG 트윈스 정규시즌 순위): 작은 깃발 — 파란 꼬리표\n4번 자리(끝자리 2, 2024년 삼성 라이온즈 정규시즌 순위): 녹슨 깃발 — 파란 꼬리표\n5번 자리(끝자리 5, 2025년 NC 다이노스 정규시즌 순위): 찢어진 카세트 — 빨간 꼬리표\n6번 자리(끝자리 3, 2025년 SSG 랜더스 정규시즌 순위): 은색 유리병 — 빨간 꼬리표"
         },
         {
           "id": "p2-counttags",
@@ -295,31 +204,26 @@
           "녹슨 깃발"
         ],
         "board": [
-          "작은 깃발",
           "손글씨 나무상자",
-          "찢어진 카세트",
-          "녹슨 깃발",
           "녹슨 다이어리",
+          "작은 깃발",
+          "녹슨 깃발",
+          "찢어진 카세트",
           "은색 유리병"
         ],
         "tags": {
+          "손글씨 나무상자": "빨간",
+          "녹슨 다이어리": "빨간",
           "작은 깃발": "파란",
-          "손글씨 나무상자": "파란",
+          "녹슨 깃발": "파란",
           "찢어진 카세트": "빨간",
-          "녹슨 깃발": "빨간",
-          "녹슨 다이어리": "파란",
           "은색 유리병": "빨간"
         },
         "slots": [
           {
-            "digit": 9,
-            "season": 2022,
-            "team": "doosan"
-          },
-          {
-            "digit": 1,
-            "season": 2023,
-            "team": "lg"
+            "digit": 7,
+            "season": 2024,
+            "team": "lotte"
           },
           {
             "digit": 6,
@@ -327,19 +231,24 @@
             "team": "kia"
           },
           {
-            "digit": 3,
+            "digit": 1,
             "season": 2023,
-            "team": "ssg"
-          },
-          {
-            "digit": 0,
-            "season": 2024,
-            "team": "kiwoom"
+            "team": "lg"
           },
           {
             "digit": 2,
-            "season": 2022,
-            "team": "lg"
+            "season": 2024,
+            "team": "samsung"
+          },
+          {
+            "digit": 5,
+            "season": 2025,
+            "team": "nc"
+          },
+          {
+            "digit": 3,
+            "season": 2025,
+            "team": "ssg"
           }
         ],
         "constraints": [
@@ -352,10 +261,10 @@
         "resolve": {
           "kind": "codetable",
           "via": "counttags",
-          "keyItem": "찢어진 카세트"
+          "keyItem": "녹슨 깃발"
         }
       },
-      "answer": "862",
+      "answer": "857",
       "hints": [
         {
           "tier": 1,
@@ -367,19 +276,14 @@
         },
         {
           "tier": 3,
-          "text": "빨간 꼬리표는 3개이고 3번 자리에는 '찢어진 카세트'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "빨간 꼬리표는 4개이고 4번 자리에는 '녹슨 깃발'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 544,
+          "id": 646,
           "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 588,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
           "id": 593,
@@ -387,25 +291,30 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 590,
+          "id": 588,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 649,
+          "id": 641,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 537,
+          "id": 828,
           "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 826,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 17,
+      "typeId": 5,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -417,151 +326,116 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 카세트 → 862\n· 작은 깃발 → 513\n· 녹슨 다이어리 → 902\n· 손글씨 나무상자 → 350\n· 은색 유리병 → 688\n· 녹슨 깃발 → 857"
         },
         {
-          "id": "p3-listA",
+          "id": "p3-list",
           "kind": "list",
           "zone": 1,
-          "title": "A 명단",
-          "content": "A 명단 1번 자리(끝자리 8, 2023년 삼성 라이온즈 정규시즌 순위): 은색 유리병\nA 명단 2번 자리(끝자리 0, 2026년 키움 히어로즈 정규시즌 순위): 작은 깃발\nA 명단 3번 자리(끝자리 6, 2022년 NC 다이노스 정규시즌 순위): 손글씨 나무상자\nA 명단 4번 자리(끝자리 9, 2026년 한화 이글스 정규시즌 순위): 찢어진 카세트\nA 명단 5번 자리(끝자리 2, 2023년 kt 위즈 정규시즌 순위): 녹슨 깃발\nA 명단 6번 자리(끝자리 7, 2026년 롯데 자이언츠 정규시즌 순위): 녹슨 다이어리"
+          "title": "진열 순서 목록",
+          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 작은 깃발 — 2025 두산 베어스 정규시즌 9위\n· 2. 녹슨 깃발 — 2024 두산 베어스 정규시즌 4위\n· 3. 찢어진 카세트 — 2023 두산 베어스 정규시즌 5위\n· 4. 은색 유리병 — 2026 두산 베어스 정규시즌 5위\n· 5. 녹슨 다이어리 — 2022 두산 베어스 정규시즌 9위"
         },
         {
-          "id": "p3-listB",
-          "kind": "list",
-          "zone": 1,
-          "title": "B 명단",
-          "content": "B 명단 1번 자리(끝자리 8, 2023년 삼성 라이온즈 정규시즌 순위): 은색 유리병\nB 명단 2번 자리(끝자리 0, 2026년 키움 히어로즈 정규시즌 순위): 작은 깃발\nB 명단 3번 자리(끝자리 6, 2022년 NC 다이노스 정규시즌 순위): 손글씨 나무상자\nB 명단 4번 자리(끝자리 9, 2026년 한화 이글스 정규시즌 순위): 찢어진 카세트\nB 명단 5번 자리(끝자리 2, 2023년 kt 위즈 정규시즌 순위): 녹슨 깃발\nB 명단 6번 자리(끝자리 7, 2026년 롯데 자이언츠 정규시즌 순위): 은색 유리병"
-        },
-        {
-          "id": "p3-mismatch",
-          "kind": "note",
+          "id": "p3-rule",
+          "kind": "rule",
           "zone": 3,
-          "title": "쪽지",
-          "content": "두 명단을 같은 자리끼리 견주면 한 자리만 다르다. 그 자리의 A 명단 항목의 코드표 숫자가 열쇠다."
+          "title": "규칙 카드",
+          "content": "목록에서 2024년 이후(그 해 포함) 카드인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 17,
-        "format": "mismatch",
-        "question": "두 명단에서 서로 다른 한 자리를 찾아, 쪽지가 가리키는 쪽 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "찢어진 카세트",
+        "typeId": 5,
+        "format": "counting",
+        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
+        "list": [
           "작은 깃발",
-          "녹슨 다이어리",
-          "손글씨 나무상자",
-          "은색 유리병",
-          "녹슨 깃발"
-        ],
-        "listA": [
-          "은색 유리병",
-          "작은 깃발",
-          "손글씨 나무상자",
-          "찢어진 카세트",
           "녹슨 깃발",
+          "찢어진 카세트",
+          "은색 유리병",
           "녹슨 다이어리"
         ],
-        "listB": [
-          "은색 유리병",
-          "작은 깃발",
-          "손글씨 나무상자",
-          "찢어진 카세트",
-          "녹슨 깃발",
-          "은색 유리병"
-        ],
-        "slots": [
-          {
-            "digit": 8,
+        "attributes": {
+          "작은 깃발": {
+            "season": 2025,
+            "rank": 9
+          },
+          "녹슨 깃발": {
+            "season": 2024,
+            "rank": 4
+          },
+          "찢어진 카세트": {
             "season": 2023,
-            "team": "samsung"
+            "rank": 5
           },
-          {
-            "digit": 0,
+          "은색 유리병": {
             "season": 2026,
-            "team": "kiwoom"
+            "rank": 5
           },
-          {
-            "digit": 6,
+          "녹슨 다이어리": {
             "season": 2022,
-            "team": "nc"
-          },
-          {
-            "digit": 9,
-            "season": 2026,
-            "team": "hanwha"
-          },
-          {
-            "digit": 2,
-            "season": 2023,
-            "team": "kt"
-          },
-          {
-            "digit": 7,
-            "season": 2026,
-            "team": "lotte"
+            "rank": 9
           }
-        ],
+        },
         "constraints": [
           {
-            "prop": "p3-mismatch",
-            "kind": "mismatch",
-            "side": "A"
+            "prop": "p3-rule",
+            "kind": "rule",
+            "rule": {
+              "attr": "season",
+              "op": "gte",
+              "value": 2024
+            }
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "mismatch",
-          "keyItem": "녹슨 다이어리"
+          "via": "count",
+          "keyItem": "찢어진 카세트"
         }
       },
-      "answer": "902",
+      "answer": "862",
       "hints": [
         {
           "tier": 1,
-          "text": "두 명단을 따로 보지 말고, 같은 자리 번호끼리 견주어 보자."
+          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
         },
         {
           "tier": 2,
-          "text": "다른 자리는 정확히 하나다. 그 자리를 찾은 뒤 쪽지가 가리키는 쪽 명단을 읽자."
+          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
         },
         {
           "tier": 3,
-          "text": "다른 자리는 6번 자리이고, A 명단에는 '녹슨 다이어리'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "조건에 맞는 항목은 3개이고, 목록의 3번째는 '찢어진 카세트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 595,
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 592,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 699,
+          "id": 694,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 541,
+          "id": 544,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 698,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 589,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 696,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 10,
+      "typeId": 13,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -573,62 +447,71 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 카세트 → 862\n· 작은 깃발 → 513\n· 녹슨 다이어리 → 902\n· 손글씨 나무상자 → 350\n· 은색 유리병 → 688\n· 녹슨 깃발 → 857"
         },
         {
-          "id": "p4-cards",
+          "id": "p4-cipherkey",
           "kind": "list",
           "zone": 1,
-          "title": "기록 카드 목록",
-          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 녹슨 깃발 — 2024년 정규시즌 第四位\n· 2. 작은 깃발 — 2026년 정규시즌 第五位\n· 3. 은색 유리병 — 2023년 정규시즌 第五位\n· 4. 찢어진 카세트 — 2022년 정규시즌 第九位\n· 5. 녹슨 다이어리 — 2025년 정규시즌 第九位"
+          "title": "아이콘 대응표",
+          "content": "아이콘과 숫자는 일대일로 대응한다.\n· ⚾ — 2026년 두산 베어스 정규시즌 순위의 끝자리와 같은 수\n· 🧤 — 2026년 kt 위즈 정규시즌 순위의 끝자리와 같은 수\n· 📯 — 2025년 SSG 랜더스 정규시즌 순위의 끝자리와 같은 수"
         },
         {
-          "id": "p4-rule",
-          "kind": "rule",
+          "id": "p4-cipher",
+          "kind": "note",
           "zone": 4,
-          "title": "읽기 규칙 카드",
-          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
+          "title": "암호문 쪽지",
+          "content": "암호문: ⚾ 🧤 📯\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 10,
-        "format": "hanja",
-        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
-        "list": [
-          "녹슨 깃발",
-          "작은 깃발",
-          "은색 유리병",
+        "typeId": 13,
+        "format": "substitution",
+        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
+        "candidates": [
           "찢어진 카세트",
-          "녹슨 다이어리"
+          "작은 깃발",
+          "녹슨 다이어리",
+          "손글씨 나무상자",
+          "은색 유리병",
+          "녹슨 깃발"
         ],
-        "cards": {
-          "녹슨 깃발": {
-            "season": 2024,
-            "rank": 4
-          },
-          "작은 깃발": {
+        "mapping": {
+          "⚾": {
+            "digit": 5,
             "season": 2026,
-            "rank": 5
+            "team": "doosan"
           },
-          "은색 유리병": {
-            "season": 2023,
-            "rank": 5
+          "🧤": {
+            "digit": 1,
+            "season": 2026,
+            "team": "kt"
           },
-          "찢어진 카세트": {
-            "season": 2022,
-            "rank": 9
-          },
-          "녹슨 다이어리": {
+          "📯": {
+            "digit": 3,
             "season": 2025,
-            "rank": 9
+            "team": "ssg"
           }
+        },
+        "itemCodes": {
+          "찢어진 카세트": "862",
+          "작은 깃발": "513",
+          "녹슨 다이어리": "902",
+          "손글씨 나무상자": "350",
+          "은색 유리병": "688",
+          "녹슨 깃발": "857"
         },
         "constraints": [
           {
-            "prop": "p4-rule",
-            "kind": "hanjaRule"
+            "prop": "p4-cipher",
+            "kind": "cipherText",
+            "icons": [
+              "⚾",
+              "🧤",
+              "📯"
+            ]
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "hanja",
+          "via": "substitution",
           "keyItem": "작은 깃발"
         }
       },
@@ -636,40 +519,30 @@
       "hints": [
         {
           "tier": 1,
-          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
+          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
         },
         {
           "tier": 2,
-          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
+          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
         },
         {
           "tier": 3,
-          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '작은 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "암호문은 513로 풀리고 코드표에서 그 숫자를 가진 항목은 '작은 깃발'이다. 그 숫자를 입력하자."
         }
       ],
       "factsUsed": [
-        {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
         {
           "id": 694,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 592,
+          "id": 690,
           "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 832,
+          "id": 826,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }

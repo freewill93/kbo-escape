@@ -20,9 +20,8 @@
  *   (3) 힌트 정확히 3단, (4) 유형 11 미사용, (5) 코드표 경유를 검사하고,
  *   통과한 방만 seed로 저장한다.
  *
- * TODO(다음 단계 유형 구현):
- *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용),
- *   19 소리 조작 — builder/solver를 IMPLEMENTED_TYPES에 추가한다.
+ * 비고: 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지(seasoning 전용)라 생성기가 배정하지 않는다.
+ * 유형 19(소리 조작)는 실제 오디오 없이 텍스트 심(녹음기 박자열 + 재생 규칙 카드)으로 구현했다(사용자 결정, 실제 오디오는 추후).
  */
 
 const fs = require('node:fs');
@@ -41,12 +40,12 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 20];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
 const FORMAT_BY_TYPE = {
   1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch',
   7: 'choseong', 8: 'doubleread', 9: 'firstsounds', 10: 'hanja', 12: 'lookup', 13: 'substitution', 14: 'coordinate',
-  15: 'rearrange', 16: 'mirror', 17: 'mismatch', 18: 'counttags', 20: 'chain',
+  15: 'rearrange', 16: 'mirror', 17: 'mismatch', 18: 'counttags', 19: 'soundops', 20: 'chain',
 };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
@@ -1947,12 +1946,134 @@ function buildDoubleRead(ctx) {
   };
 }
 
+// ── 유형 빌더: 19 소리 조작(텍스트 심) ──────────────────────────────────
+// 기획서: 느리게 재생, 거꾸로 재생, n번째 박자. 실제 오디오는 추후 — 텍스트 심으로 구현.
+// 사실 주입: 진열대(구역 1) — 자리마다 실제 순위 기록을 단다.
+//   녹음기(구역 1) — 소리 대조표(소리 → 수, 판마다 새로 섞음)와 번호 매긴 박자열.
+// 결정 정보: 재생 규칙 카드(구역 N) — 재생 방식과 몇 번째 박자인지 가리킨다.
+
+const SOUND_NAMES = ['박수', '타구음', '함성', '북소리', '호각', '휘파람'];
+const SOUND_MODES = {
+  forward: {
+    label: '정방향 재생',
+    clue: (k) => `정방향으로 재생할 때 ${k}번째 박자`,
+    apply: (seq) => seq.slice(),
+  },
+  reverse: {
+    label: '거꾸로 재생',
+    clue: (k) => `거꾸로 재생할 때 ${k}번째 박자`,
+    apply: (seq) => seq.slice().reverse(),
+  },
+  slow: {
+    label: '두 배로 느리게 재생',
+    clue: (k) => `두 배로 느리게 재생할 때 ${k}번째 박자(느리게 하면 같은 박자가 두 번씩 들린다)`,
+    apply: (seq) => seq.flatMap((s) => [s, s]),
+  },
+};
+
+/** 소리 대조표 한 줄 / 박자열 / 규칙 카드 본문. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderSoundMapRow(sound, n) {
+  return `${sound} → ${n}`;
+}
+function renderSoundSeqRow(seq) {
+  return `녹음된 박자: ${seq.map((s, i) => `${i + 1}번째 ${s}`).join(' · ')}`;
+}
+function renderSoundOpsClue({ mode, k }) {
+  return `재생 규칙: ${SOUND_MODES[mode].clue(k)}의 소리를 소리 대조표에서 찾아라. 그 수의 번째 자리(진열대 위에서부터) 항목의 코드표 숫자가 열쇠다.`;
+}
+
+function buildSoundOps(ctx) {
+  const { rng, pool, items, codeOf, stageN, takeFact } = ctx;
+  const size = items.length; // 6개 항목
+  // 진열대: 자리별로 끝자리가 겹치지 않는 실제 순위 기록
+  const usedDigits = new Set();
+  const rows = [];
+  for (let i = 0; i < size; i++) {
+    const fact = takeFact((f) => {
+      if (f.kind !== 'standing' || !Number.isInteger(f.season)) return false;
+      const rank = parseInt(String(f.value).trim(), 10);
+      return Number.isInteger(rank) && !usedDigits.has(rank % 10);
+    });
+    if (!fact) throw new BuildError('소리 조작: 끝자리가 겹치지 않는 순위 기록이 부족하다');
+    const rank = parseInt(String(fact.value).trim(), 10);
+    usedDigits.add(rank % 10);
+    rows.push({ fact, digit: rank % 10 });
+  }
+
+  const board = shuffle(rng, items.slice());
+  // 소리 대조표: 6개 소리를 1~6에 무작위로 대응한다(판마다 새로)
+  const sounds = shuffle(rng, SOUND_NAMES.slice());
+  const soundMap = {};
+  sounds.forEach((s, i) => { soundMap[s] = i + 1; });
+  // 박자열 6개(소리는 겹쳐도 된다)
+  const seq = [];
+  for (let i = 0; i < size; i++) seq.push(sounds[rngInt(rng, 0, sounds.length - 1)]);
+
+  // 규칙 후보: (재생 방식, 몇 번째) — 아직 열쇠로 쓰지 않은 항목에 이르는 것을 우선한다
+  const options = [];
+  for (const mode of Object.keys(SOUND_MODES)) {
+    const eff = SOUND_MODES[mode].apply(seq);
+    for (let k = 1; k <= eff.length; k++) {
+      const value = soundMap[eff[k - 1]];
+      options.push({ mode, k, value, keyItem: board[value - 1] });
+    }
+  }
+  const fresh = options.filter((o) => !ctx.usedKeyItems.has(o.keyItem));
+  const eligible = fresh.length ? fresh : options;
+  const chosen = eligible[rngInt(rng, 0, eligible.length - 1)];
+  const keyItem = chosen.keyItem;
+
+  const props = [{
+    id: `p${stageN}-sshelf`, kind: 'list', zone: 1,
+    title: '진열대',
+    content: '진열대에 항목들이 놓여 있다.\n' +
+      rows.map((r, i) => renderDoubleReadShelfRow(i + 1, r.digit, r.fact, board[i])).join('\n'),
+  }, {
+    id: `p${stageN}-recorder`, kind: 'list', zone: 1,
+    title: '녹음기',
+    content: '녹음기에 박자가 녹음되어 있고 옆에 소리 대조표가 붙어 있다.\n' +
+      sounds.map((s) => renderSoundMapRow(s, soundMap[s])).join('\n') + '\n' +
+      renderSoundSeqRow(seq),
+  }];
+  const clueId = `p${stageN}-playrule`;
+  props.push({
+    id: clueId, kind: 'rule', zone: stageN,
+    title: '재생 규칙 카드',
+    content: renderSoundOpsClue({ mode: chosen.mode, k: chosen.k }),
+  });
+
+  const sound = SOUND_MODES[chosen.mode].apply(seq)[chosen.k - 1];
+  const puzzle = {
+    typeId: 19,
+    format: 'soundops',
+    question: '재생 규칙 카드대로 녹음을 재생해 나오는 소리를 대조표에서 찾아, 그 수의 번째 진열대 항목의 코드표 숫자를 입력하라.',
+    candidates: items.slice(),
+    board,
+    slots: rows.map((r) => ({ digit: r.digit, season: r.fact.season, team: r.fact.team || null })),
+    seq,
+    soundMap,
+    constraints: [{ prop: clueId, kind: 'soundops', mode: chosen.mode, k: chosen.k }],
+    resolve: { kind: 'codetable', via: 'soundops', keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '녹음기의 박자를 그대로 세면 안 된다. 재생 규칙 카드가 재생 방식을 바꾼다.' },
+      { tier: 2, text: '규칙대로 재생했을 때의 박자 순서를 적어 보고, 그 번째 박자의 소리를 소리 대조표에서 찾자.' },
+      { tier: 3, text: `${SOUND_MODES[chosen.mode].label} ${chosen.k}번째 박자는 '${sound}'이고 대조표에서 ${chosen.value}이다. ${chosen.value}번 자리의 '${keyItem}'을 코드표에서 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
 const BUILDERS = {
   1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction,
   5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 8: buildDoubleRead, 9: buildFirstSounds,
   10: buildHanja, 12: buildLookup, 13: buildSubstitution, 14: buildCoordinate,
   15: buildRearrange, 16: buildMirror, 17: buildMismatch, 18: buildCountTags,
-  20: buildChain,
+  19: buildSoundOps, 20: buildChain,
 };
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
@@ -2196,6 +2317,24 @@ function solveStage(stage, zoneLimit) {
         throw new BuildError(`이중 읽기: "${c0.term}"의 해석 값이 진열대 범위(1~${board.length})를 벗어났다`);
       }
       return { items: [board[r.value - 1]] };
+    }
+    case 'soundops': {
+      const board = Array.isArray(puzzle.board) ? puzzle.board : [];
+      const seq = Array.isArray(puzzle.seq) ? puzzle.seq : [];
+      const soundMap = puzzle.soundMap && typeof puzzle.soundMap === 'object' ? puzzle.soundMap : {};
+      const c0 = cs.find((c) => c.kind === 'soundops');
+      if (!c0) return { items: board.slice() }; // 규칙 카드 미공개 → 재생 방식을 모른다
+      const mode = SOUND_MODES[c0.mode];
+      if (!mode) throw new BuildError(`소리 조작: 알 수 없는 재생 방식 ${c0.mode}`);
+      const eff = mode.apply(seq);
+      if (!Number.isInteger(c0.k) || c0.k < 1 || c0.k > eff.length) {
+        throw new BuildError(`소리 조작: ${c0.k}번째 박자가 재생 범위(1~${eff.length})를 벗어났다`);
+      }
+      const value = soundMap[eff[c0.k - 1]];
+      if (!Number.isInteger(value) || value < 1 || value > board.length) {
+        throw new BuildError(`소리 조작: 소리 "${eff[c0.k - 1]}"의 대조표 값이 진열대 범위를 벗어났다`);
+      }
+      return { items: [board[value - 1]] };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -2694,6 +2833,56 @@ function validateRoom(room, opts = {}) {
         }
         if (!prop.content.includes(renderDoubleReadClue({ scene: r.scene }))) {
           err('PROP_TEXT', `stage ${n}: 그림 카드 소품 본문이 구조화된 장면 정보와 다르다`, n);
+        }
+      }
+    }
+
+    // 녹음기·진열대·규칙 카드 텍스트와 구조화된 데이터의 일치(유형 19): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'soundops') {
+      const board = Array.isArray(puzzle.board) ? puzzle.board : [];
+      const slots = Array.isArray(puzzle.slots) ? puzzle.slots : [];
+      const seq = Array.isArray(puzzle.seq) ? puzzle.seq : [];
+      const soundMap = puzzle.soundMap && typeof puzzle.soundMap === 'object' ? puzzle.soundMap : {};
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      const mapVals = Object.values(soundMap);
+      const mapOk = mapVals.length === SOUND_NAMES.length &&
+        new Set(mapVals).size === mapVals.length && mapVals.every((v) => Number.isInteger(v) && v >= 1 && v <= board.length);
+      if (!mapOk) {
+        err('SCHEMA', `stage ${n}: 소리 대조표가 1~${board.length}의 순열이 아니다`, n);
+      } else {
+        for (const s of Object.keys(soundMap)) {
+          const line = renderSoundMapRow(s, soundMap[s]);
+          if (!bodyText.includes(line)) {
+            err('PROP_TEXT', `stage ${n}: 소리 대조표의 "${s}" 줄이 소품 본문과 다르다(기대: "${line}")`, n);
+          }
+        }
+      }
+      if (seq.length && !bodyText.includes(renderSoundSeqRow(seq))) {
+        err('PROP_TEXT', `stage ${n}: 녹음된 박자열이 소품 본문과 다르다`, n);
+      }
+      if (slots.length === board.length) {
+        for (let i = 0; i < slots.length; i++) {
+          const line = renderDoubleReadShelfRow(i + 1, slots[i].digit, slots[i], board[i]);
+          if (!bodyText.includes(line)) {
+            err('PROP_TEXT', `stage ${n}: 진열대 ${i + 1}번 자리가 소품 본문과 다르다(기대: "${line}")`, n);
+          }
+        }
+      }
+      for (const c of constraints.filter((x) => x && x.kind === 'soundops')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || typeof prop.content !== 'string') continue;
+        const mode = SOUND_MODES[c.mode];
+        if (!mode) {
+          err('SCHEMA', `stage ${n}: 알 수 없는 재생 방식 ${c.mode}`, n);
+          continue;
+        }
+        const eff = mode.apply(seq);
+        if (!Number.isInteger(c.k) || c.k < 1 || c.k > eff.length || !mapOk) {
+          err('SCHEMA', `stage ${n}: 규칙 카드의 박자 번호가 재생 범위를 벗어났다`, n);
+          continue;
+        }
+        if (!prop.content.includes(renderSoundOpsClue(c))) {
+          err('PROP_TEXT', `stage ${n}: 재생 규칙 카드 소품 본문이 구조화된 방식·번호와 다르다`, n);
         }
       }
     }

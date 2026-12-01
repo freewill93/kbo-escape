@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 10,
+      "typeId": 12,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,134 +27,18 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 모자 → 131\n· 녹슨 나무상자 → 669\n· 금색 사진첩 → 853\n· 녹슨 브래체트 → 680\n· 번호표 달린 헬멧 → 233\n· 밀봉된 깃발 → 155"
         },
         {
-          "id": "p1-cards",
-          "kind": "list",
-          "zone": 1,
-          "title": "기록 카드 목록",
-          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 번호표 달린 헬멧 — 2023년 정규시즌 第五位\n· 2. 밀봉된 깃발 — 2022년 정규시즌 第九位\n· 3. 녹슨 나무상자 — 2024년 정규시즌 第四位\n· 4. 금색 사진첩 — 2026년 정규시즌 第五位\n· 5. 금색 모자 — 2025년 정규시즌 第九位"
-        },
-        {
-          "id": "p1-rule",
-          "kind": "rule",
-          "zone": 1,
-          "title": "읽기 규칙 카드",
-          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 10,
-        "format": "hanja",
-        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
-        "list": [
-          "번호표 달린 헬멧",
-          "밀봉된 깃발",
-          "녹슨 나무상자",
-          "금색 사진첩",
-          "금색 모자"
-        ],
-        "cards": {
-          "번호표 달린 헬멧": {
-            "season": 2023,
-            "rank": 5
-          },
-          "밀봉된 깃발": {
-            "season": 2022,
-            "rank": 9
-          },
-          "녹슨 나무상자": {
-            "season": 2024,
-            "rank": 4
-          },
-          "금색 사진첩": {
-            "season": 2026,
-            "rank": 5
-          },
-          "금색 모자": {
-            "season": 2025,
-            "rank": 9
-          }
-        },
-        "constraints": [
-          {
-            "prop": "p1-rule",
-            "kind": "hanjaRule"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "hanja",
-          "keyItem": "밀봉된 깃발"
-        }
-      },
-      "answer": "155",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
-        },
-        {
-          "tier": 3,
-          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '밀봉된 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 592,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 832,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "typeId": 12,
-      "unlock": "drawer",
-      "title": "잠긴 서랍",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 모자 → 131\n· 녹슨 나무상자 → 669\n· 금색 사진첩 → 853\n· 녹슨 브래체트 → 680\n· 번호표 달린 헬멧 → 233\n· 밀봉된 깃발 → 155"
-        },
-        {
-          "id": "p2-roster",
+          "id": "p1-roster",
           "kind": "list",
           "zone": 1,
           "title": "보관 카드 목록",
-          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 금색 모자 — 2023 날짜 · 4월 1일 ~ 10월 17일\n· 녹슨 나무상자 — 2026 KIA 타이거즈 슬로건 \"다시, 뜨겁게 ALWAYS KIA TIGERS\"\n· 금색 사진첩 — 2022 플레이오프우승팀 · 키움 3 - 1 LG\n· 번호표 달린 헬멧 — 2022 참가팀수 · 10\n· 녹슨 브래체트 — 2023 월간 MVP(4월) 나균안 · 투수"
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 금색 사진첩 — 2022 날짜 · 4월 2일 ~ 10월 11일\n· 금색 모자 — 2024 두산 베어스 정규시즌 4위\n· 번호표 달린 헬멧 — 2025 선발승 17 · 폰세\n· 녹슨 나무상자 — 2025 한국시리즈우승팀 · LG\n· 녹슨 브래체트 — 2025 풋아웃 1013 · 디아즈"
         },
         {
-          "id": "p2-note",
+          "id": "p1-note",
           "kind": "note",
-          "zone": 2,
+          "zone": 1,
           "title": "안내문",
-          "content": "열쇠 항목은 '2026 KIA 타이거즈 슬로건 \"다시, 뜨겁게 ALWAYS KIA TIGERS\"' 카드를 보관하고 있다."
+          "content": "열쇠 항목은 '2025 선발승 17 · 폰세' 카드를 보관하고 있다."
         }
       ],
       "puzzle": {
@@ -162,33 +46,33 @@
         "format": "lookup",
         "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "금색 모자",
-          "녹슨 나무상자",
           "금색 사진첩",
+          "금색 모자",
           "번호표 달린 헬멧",
+          "녹슨 나무상자",
           "녹슨 브래체트"
         ],
         "itemCards": {
-          "금색 모자": "2023 날짜 · 4월 1일 ~ 10월 17일",
-          "녹슨 나무상자": "2026 KIA 타이거즈 슬로건 \"다시, 뜨겁게 ALWAYS KIA TIGERS\"",
-          "금색 사진첩": "2022 플레이오프우승팀 · 키움 3 - 1 LG",
-          "번호표 달린 헬멧": "2022 참가팀수 · 10",
-          "녹슨 브래체트": "2023 월간 MVP(4월) 나균안 · 투수"
+          "금색 사진첩": "2022 날짜 · 4월 2일 ~ 10월 11일",
+          "금색 모자": "2024 두산 베어스 정규시즌 4위",
+          "번호표 달린 헬멧": "2025 선발승 17 · 폰세",
+          "녹슨 나무상자": "2025 한국시리즈우승팀 · LG",
+          "녹슨 브래체트": "2025 풋아웃 1013 · 디아즈"
         },
         "constraints": [
           {
-            "prop": "p2-note",
+            "prop": "p1-note",
             "kind": "identify",
-            "item": "녹슨 나무상자"
+            "item": "번호표 달린 헬멧"
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "identify",
-          "keyItem": "녹슨 나무상자"
+          "keyItem": "번호표 달린 헬멧"
         }
       },
-      "answer": "669",
+      "answer": "233",
       "hints": [
         {
           "tier": 1,
@@ -200,40 +84,135 @@
         },
         {
           "tier": 3,
-          "text": "그 카드를 보관한 항목은 '녹슨 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "그 카드를 보관한 항목은 '번호표 달린 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 577,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 763,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 532,
+          "id": 525,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 526,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 612,
+          "id": 903,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 822,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 886,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 9,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 모자 → 131\n· 녹슨 나무상자 → 669\n· 금색 사진첩 → 853\n· 녹슨 브래체트 → 680\n· 번호표 달린 헬멧 → 233\n· 밀봉된 깃발 → 155"
+        },
+        {
+          "id": "p2-names",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 송성문\n· 2. 조수행\n· 3. 치리노스"
+        },
+        {
+          "id": "p2-rule",
+          "kind": "rule",
+          "zone": 2,
+          "title": "규칙 카드",
+          "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 9,
+        "format": "firstsounds",
+        "question": "선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "금색 모자",
+          "녹슨 나무상자",
+          "금색 사진첩",
+          "녹슨 브래체트",
+          "번호표 달린 헬멧",
+          "밀봉된 깃발"
+        ],
+        "nameList": [
+          "송성문",
+          "조수행",
+          "치리노스"
+        ],
+        "constraints": [
+          {
+            "prop": "p2-rule",
+            "kind": "firstSounds",
+            "names": [
+              "송성문",
+              "조수행",
+              "치리노스"
+            ]
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "firstsounds",
+          "keyItem": "금색 사진첩"
+        }
+      },
+      "answer": "853",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다."
+        },
+        {
+          "tier": 2,
+          "text": "목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다."
+        },
+        {
+          "tier": 3,
+          "text": "모은 소리는 'ㅅㅈㅊ'이고 이 초성의 물건은 '금색 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 843,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 657,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 921,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 7,
+      "typeId": 17,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -245,97 +224,151 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 모자 → 131\n· 녹슨 나무상자 → 669\n· 금색 사진첩 → 853\n· 녹슨 브래체트 → 680\n· 번호표 달린 헬멧 → 233\n· 밀봉된 깃발 → 155"
         },
         {
-          "id": "p3-persons",
+          "id": "p3-listA",
           "kind": "list",
           "zone": 1,
-          "title": "선수 카드 목록",
-          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 밀봉된 깃발 — 감보아 선수 카드\n· 금색 사진첩 — 안현민 선수 카드\n· 번호표 달린 헬멧 — 에레디아 선수 카드\n· 금색 모자 — 유영찬 선수 카드\n· 녹슨 브래체트 — 네일 선수 카드"
+          "title": "A 명단",
+          "content": "A 명단 1번 자리(끝자리 4, 2025년 삼성 라이온즈 정규시즌 순위): 금색 모자\nA 명단 2번 자리(끝자리 5, 2023년 두산 베어스 정규시즌 순위): 번호표 달린 헬멧\nA 명단 3번 자리(끝자리 1, 2026년 kt 위즈 정규시즌 순위): 밀봉된 깃발\nA 명단 4번 자리(끝자리 3, 2022년 키움 히어로즈 정규시즌 순위): 금색 사진첩\nA 명단 5번 자리(끝자리 6, 2024년 SSG 랜더스 정규시즌 순위): 녹슨 브래체트\nA 명단 6번 자리(끝자리 8, 2023년 삼성 라이온즈 정규시즌 순위): 녹슨 나무상자"
         },
         {
-          "id": "p3-choseong",
+          "id": "p3-listB",
+          "kind": "list",
+          "zone": 1,
+          "title": "B 명단",
+          "content": "B 명단 1번 자리(끝자리 4, 2025년 삼성 라이온즈 정규시즌 순위): 금색 모자\nB 명단 2번 자리(끝자리 5, 2023년 두산 베어스 정규시즌 순위): 번호표 달린 헬멧\nB 명단 3번 자리(끝자리 1, 2026년 kt 위즈 정규시즌 순위): 밀봉된 깃발\nB 명단 4번 자리(끝자리 3, 2022년 키움 히어로즈 정규시즌 순위): 금색 사진첩\nB 명단 5번 자리(끝자리 6, 2024년 SSG 랜더스 정규시즌 순위): 녹슨 브래체트\nB 명단 6번 자리(끝자리 8, 2023년 삼성 라이온즈 정규시즌 순위): 밀봉된 깃발"
+        },
+        {
+          "id": "p3-mismatch",
           "kind": "note",
           "zone": 3,
-          "title": "초성 카드",
-          "content": "초성 카드: ㅇㄹㄷㅇ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+          "title": "쪽지",
+          "content": "두 명단을 같은 자리끼리 견주면 한 자리만 다르다. 그 자리의 B 명단 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 7,
-        "format": "choseong",
-        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 17,
+        "format": "mismatch",
+        "question": "두 명단에서 서로 다른 한 자리를 찾아, 쪽지가 가리키는 쪽 항목의 코드표 숫자를 입력하라.",
         "candidates": [
+          "금색 모자",
+          "녹슨 나무상자",
+          "금색 사진첩",
+          "녹슨 브래체트",
+          "번호표 달린 헬멧",
+          "밀봉된 깃발"
+        ],
+        "listA": [
+          "금색 모자",
+          "번호표 달린 헬멧",
           "밀봉된 깃발",
           "금색 사진첩",
-          "번호표 달린 헬멧",
-          "금색 모자",
-          "녹슨 브래체트"
+          "녹슨 브래체트",
+          "녹슨 나무상자"
         ],
-        "personCards": {
-          "밀봉된 깃발": "감보아",
-          "금색 사진첩": "안현민",
-          "번호표 달린 헬멧": "에레디아",
-          "금색 모자": "유영찬",
-          "녹슨 브래체트": "네일"
-        },
+        "listB": [
+          "금색 모자",
+          "번호표 달린 헬멧",
+          "밀봉된 깃발",
+          "금색 사진첩",
+          "녹슨 브래체트",
+          "밀봉된 깃발"
+        ],
+        "slots": [
+          {
+            "digit": 4,
+            "season": 2025,
+            "team": "samsung"
+          },
+          {
+            "digit": 5,
+            "season": 2023,
+            "team": "doosan"
+          },
+          {
+            "digit": 1,
+            "season": 2026,
+            "team": "kt"
+          },
+          {
+            "digit": 3,
+            "season": 2022,
+            "team": "kiwoom"
+          },
+          {
+            "digit": 6,
+            "season": 2024,
+            "team": "ssg"
+          },
+          {
+            "digit": 8,
+            "season": 2023,
+            "team": "samsung"
+          }
+        ],
         "constraints": [
           {
-            "prop": "p3-choseong",
-            "kind": "choseongMatch",
-            "text": "ㅇㄹㄷㅇ"
+            "prop": "p3-mismatch",
+            "kind": "mismatch",
+            "side": "B"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "choseong",
-          "keyItem": "번호표 달린 헬멧"
+          "via": "mismatch",
+          "keyItem": "밀봉된 깃발"
         }
       },
-      "answer": "233",
+      "answer": "155",
       "hints": [
         {
           "tier": 1,
-          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
+          "text": "두 명단을 따로 보지 말고, 같은 자리 번호끼리 견주어 보자."
         },
         {
           "tier": 2,
-          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
+          "text": "다른 자리는 정확히 하나다. 그 자리를 찾은 뒤 쪽지가 가리키는 쪽 명단을 읽자."
         },
         {
           "tier": 3,
-          "text": "초성이 일치하는 선수는 '에레디아'이고 그 카드를 가진 항목은 '번호표 달린 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "다른 자리는 6번 자리이고, B 명단에는 '밀봉된 깃발'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 953,
-          "verification": "single_source",
+          "id": 827,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 954,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 650,
-          "verification": "single_source",
+          "id": 690,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 538,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 645,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 909,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 659,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "id": 595,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 16,
+      "typeId": 13,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -347,24 +380,24 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 모자 → 131\n· 녹슨 나무상자 → 669\n· 금색 사진첩 → 853\n· 녹슨 브래체트 → 680\n· 번호표 달린 헬멧 → 233\n· 밀봉된 깃발 → 155"
         },
         {
-          "id": "p4-glass",
+          "id": "p4-cipherkey",
           "kind": "list",
           "zone": 1,
-          "title": "유리판",
-          "content": "유리판에 글자가 적혀 있다.\n끝자리 9(2026년 한화 이글스 정규시즌 순위) 자리의 유리판 글자: 발깃 된봉밀\n끝자리 0(2024년 키움 히어로즈 정규시즌 순위) 자리의 유리판 글자: 자상무나 슨녹\n끝자리 8(2026년 NC 다이노스 정규시즌 순위) 자리의 유리판 글자: 첩진사 색금\n끝자리 5(2022년 KIA 타이거즈 정규시즌 순위) 자리의 유리판 글자: 멧헬 린달 표호번\n끝자리 2(2024년 삼성 라이온즈 정규시즌 순위) 자리의 유리판 글자: 트체래브 슨녹\n끝자리 1(2023년 LG 트윈스 정규시즌 순위) 자리의 유리판 글자: 자모 색금"
+          "title": "아이콘 대응표",
+          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 📣 — 2024년 KIA 타이거즈 정규시즌 순위의 끝자리와 같은 수\n· 🥎 — 2026년 KIA 타이거즈 정규시즌 순위의 끝자리와 같은 수"
         },
         {
-          "id": "p4-mirror",
-          "kind": "rule",
+          "id": "p4-cipher",
+          "kind": "note",
           "zone": 4,
-          "title": "읽기 규칙 카드",
-          "content": "유리판 글자는 조작되어 있다: 글자를 거꾸로 뒤집어 놓았다(거울에 비추듯 읽어라) 끝자리가 1인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
+          "title": "암호문 쪽지",
+          "content": "암호문: 📣 🥎 📣\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 16,
-        "format": "mirror",
-        "question": "규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 13,
+        "format": "substitution",
+        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
         "candidates": [
           "금색 모자",
           "녹슨 나무상자",
@@ -373,65 +406,40 @@
           "번호표 달린 헬멧",
           "밀봉된 깃발"
         ],
-        "board": [
-          "밀봉된 깃발",
-          "녹슨 나무상자",
-          "금색 사진첩",
-          "번호표 달린 헬멧",
-          "녹슨 브래체트",
-          "금색 모자"
-        ],
-        "entries": [
-          "발깃 된봉밀",
-          "자상무나 슨녹",
-          "첩진사 색금",
-          "멧헬 린달 표호번",
-          "트체래브 슨녹",
-          "자모 색금"
-        ],
-        "slots": [
-          {
-            "digit": 9,
-            "season": 2026,
-            "team": "hanwha"
-          },
-          {
-            "digit": 0,
+        "mapping": {
+          "📣": {
+            "digit": 1,
             "season": 2024,
-            "team": "kiwoom"
-          },
-          {
-            "digit": 8,
-            "season": 2026,
-            "team": "nc"
-          },
-          {
-            "digit": 5,
-            "season": 2022,
             "team": "kia"
           },
-          {
-            "digit": 2,
-            "season": 2024,
-            "team": "samsung"
-          },
-          {
-            "digit": 1,
-            "season": 2023,
-            "team": "lg"
+          "🥎": {
+            "digit": 3,
+            "season": 2026,
+            "team": "kia"
           }
-        ],
+        },
+        "itemCodes": {
+          "금색 모자": "131",
+          "녹슨 나무상자": "669",
+          "금색 사진첩": "853",
+          "녹슨 브래체트": "680",
+          "번호표 달린 헬멧": "233",
+          "밀봉된 깃발": "155"
+        },
         "constraints": [
           {
-            "prop": "p4-mirror",
-            "kind": "mirror",
-            "transform": "mirror",
-            "digit": 1
+            "prop": "p4-cipher",
+            "kind": "cipherText",
+            "icons": [
+              "📣",
+              "🥎",
+              "📣"
+            ]
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "mirror",
+          "via": "substitution",
           "keyItem": "금색 모자"
         }
       },
@@ -439,47 +447,27 @@
       "hints": [
         {
           "tier": 1,
-          "text": "유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자."
+          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
         },
         {
           "tier": 2,
-          "text": "규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자."
+          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
         },
         {
           "tier": 3,
-          "text": "끝자리 1 자리의 글자를 원래대로 읽으면 '금색 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "암호문은 131로 풀리고 코드표에서 그 숫자를 가진 항목은 '금색 모자'이다. 그 숫자를 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 698,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 649,
+          "id": 640,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 697,
+          "id": 692,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 540,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 641,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 588,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     }

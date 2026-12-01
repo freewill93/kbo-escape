@@ -475,6 +475,35 @@ test('유형 8(이중 읽기) 단계는 구조와 유일성을 갖춘다', () =>
   }
 });
 
+test('유형 19(소리 조작) 단계는 구조와 유일성을 갖춘다', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 25 });
+  assert.deepEqual(failures, []);
+  const stages19 = rooms.flatMap((room) =>
+    room.stages.filter((s) => s.typeId === 19).map((s) => ({ room, stage: s }))
+  );
+  assert.ok(stages19.length >= 1, '25방 중 적어도 하나는 유형 19를 포함해야 한다');
+  for (const { room, stage } of stages19) {
+    assert.equal(stage.puzzle.format, 'soundops');
+    const { board, seq, soundMap } = stage.puzzle;
+    assert.equal(seq.length, board.length, '박자열 길이가 항목 수와 같아야 한다');
+    assert.ok(seq.every((s) => soundMap[s] !== undefined), '박자열의 소리는 대조표에 있어야 한다');
+    const vals = Object.values(soundMap).sort((a, b) => a - b);
+    assert.deepEqual(vals, [1, 2, 3, 4, 5, 6], '소리 대조표는 1~6의 순열이어야 한다');
+    const clueCs = stage.puzzle.constraints.filter((c) => c.kind === 'soundops');
+    assert.equal(clueCs.length, 1, '재생 규칙 카드 제약은 정확히 하나');
+    const clueProp = stage.props.find((p) => p.id === clueCs[0].prop);
+    assert.ok(clueProp, '재생 규칙 카드 소품이 있어야 한다');
+    assert.equal(clueProp.zone, stage.n);
+    // 규칙대로 직접 재생하면 resolve.keyItem에 도착해야 한다
+    let eff = seq.slice();
+    if (clueCs[0].mode === 'reverse') eff = eff.reverse();
+    else if (clueCs[0].mode === 'slow') eff = seq.flatMap((s) => [s, s]);
+    const value = soundMap[eff[clueCs[0].k - 1]];
+    assert.equal(board[value - 1], stage.puzzle.resolve.keyItem);
+    assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
+  }
+});
+
 test('verification 등급 옵션이 사실 풀을 제한한다', () => {
   const pool = createFactPool({ team: 'doosan', allowedVerifications: ['corroborated'] });
   assert.ok(pool.facts.length > 0);

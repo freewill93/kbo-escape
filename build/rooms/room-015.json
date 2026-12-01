@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 14,
+      "typeId": 17,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,24 +27,31 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 트로피 → 831\n· 각진 배지 → 302\n· 닳은 사진첩 → 713\n· 번호표 달린 케이스 → 943\n· 닳은 케이스 → 212\n· 금색 티켓 → 462"
         },
         {
-          "id": "p1-grid",
+          "id": "p1-listA",
           "kind": "list",
           "zone": 1,
-          "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2024년 행: 가열 각진 배지 · 나열 빛바랜 트로피 · 다열 번호표 달린 케이스\n2022년 행: 가열 금색 티켓 · 나열 닳은 케이스 · 다열 닳은 사진첩"
+          "title": "A 명단",
+          "content": "A 명단 1번 자리(끝자리 2, 2023년 kt 위즈 정규시즌 순위): 각진 배지\nA 명단 2번 자리(끝자리 4, 2022년 kt 위즈 정규시즌 순위): 번호표 달린 케이스\nA 명단 3번 자리(끝자리 9, 2026년 한화 이글스 정규시즌 순위): 닳은 사진첩\nA 명단 4번 자리(끝자리 1, 2023년 LG 트윈스 정규시즌 순위): 빛바랜 트로피\nA 명단 5번 자리(끝자리 7, 2023년 롯데 자이언츠 정규시즌 순위): 닳은 케이스\nA 명단 6번 자리(끝자리 6, 2023년 KIA 타이거즈 정규시즌 순위): 금색 티켓"
         },
         {
-          "id": "p1-coordinate",
+          "id": "p1-listB",
+          "kind": "list",
+          "zone": 1,
+          "title": "B 명단",
+          "content": "B 명단 1번 자리(끝자리 2, 2023년 kt 위즈 정규시즌 순위): 각진 배지\nB 명단 2번 자리(끝자리 4, 2022년 kt 위즈 정규시즌 순위): 번호표 달린 케이스\nB 명단 3번 자리(끝자리 9, 2026년 한화 이글스 정규시즌 순위): 번호표 달린 케이스\nB 명단 4번 자리(끝자리 1, 2023년 LG 트윈스 정규시즌 순위): 빛바랜 트로피\nB 명단 5번 자리(끝자리 7, 2023년 롯데 자이언츠 정규시즌 순위): 닳은 케이스\nB 명단 6번 자리(끝자리 6, 2023년 KIA 타이거즈 정규시즌 순위): 금색 티켓"
+        },
+        {
+          "id": "p1-mismatch",
           "kind": "note",
           "zone": 1,
-          "title": "좌표 카드",
-          "content": "2022년 행, 나열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+          "title": "쪽지",
+          "content": "두 명단을 같은 자리끼리 견주면 한 자리만 다르다. 그 자리의 A 명단 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 14,
-        "format": "coordinate",
-        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 17,
+        "format": "mismatch",
+        "question": "두 명단에서 서로 다른 한 자리를 찾아, 쪽지가 가리키는 쪽 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "빛바랜 트로피",
           "각진 배지",
@@ -53,68 +60,118 @@
           "닳은 케이스",
           "금색 티켓"
         ],
-        "cols": [
-          "가",
-          "나",
-          "다"
+        "listA": [
+          "각진 배지",
+          "번호표 달린 케이스",
+          "닳은 사진첩",
+          "빛바랜 트로피",
+          "닳은 케이스",
+          "금색 티켓"
         ],
-        "grid": {
-          "2022": [
-            "금색 티켓",
-            "닳은 케이스",
-            "닳은 사진첩"
-          ],
-          "2024": [
-            "각진 배지",
-            "빛바랜 트로피",
-            "번호표 달린 케이스"
-          ]
-        },
+        "listB": [
+          "각진 배지",
+          "번호표 달린 케이스",
+          "번호표 달린 케이스",
+          "빛바랜 트로피",
+          "닳은 케이스",
+          "금색 티켓"
+        ],
+        "slots": [
+          {
+            "digit": 2,
+            "season": 2023,
+            "team": "kt"
+          },
+          {
+            "digit": 4,
+            "season": 2022,
+            "team": "kt"
+          },
+          {
+            "digit": 9,
+            "season": 2026,
+            "team": "hanwha"
+          },
+          {
+            "digit": 1,
+            "season": 2023,
+            "team": "lg"
+          },
+          {
+            "digit": 7,
+            "season": 2023,
+            "team": "lotte"
+          },
+          {
+            "digit": 6,
+            "season": 2023,
+            "team": "kia"
+          }
+        ],
         "constraints": [
           {
-            "prop": "p1-coordinate",
-            "kind": "coordinate",
-            "season": 2022,
-            "col": "나"
+            "prop": "p1-mismatch",
+            "kind": "mismatch",
+            "side": "A"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "coordinate",
-          "keyItem": "닳은 케이스"
+          "via": "mismatch",
+          "keyItem": "닳은 사진첩"
         }
       },
-      "answer": "212",
+      "answer": "713",
       "hints": [
         {
           "tier": 1,
-          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
+          "text": "두 명단을 따로 보지 말고, 같은 자리 번호끼리 견주어 보자."
         },
         {
           "tier": 2,
-          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
+          "text": "다른 자리는 정확히 하나다. 그 자리를 찾은 뒤 쪽지가 가리키는 쪽 명단을 읽자."
         },
         {
           "tier": 3,
-          "text": "그 칸에는 '닳은 케이스'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "다른 자리는 3번 자리이고, A 명단에는 '닳은 사진첩'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 634,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "id": 589,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 568,
-          "verification": "single_source",
+          "id": 539,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 698,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 588,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 594,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 593,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 3,
+      "typeId": 20,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -126,257 +183,143 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 트로피 → 831\n· 각진 배지 → 302\n· 닳은 사진첩 → 713\n· 번호표 달린 케이스 → 943\n· 닳은 케이스 → 212\n· 금색 티켓 → 462"
         },
         {
-          "id": "p2-roster",
+          "id": "p2-chainboard",
           "kind": "list",
           "zone": 1,
-          "title": "진열 항목 보관 카드",
-          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 닳은 사진첩 — LG 트윈스 슬로건 \"무적 LG! 끝까지 TWINS!\"\n· 각진 배지 — 롯데 자이언츠 정규시즌 7위\n· 번호표 달린 케이스 — 참가팀수 · 10\n· 빛바랜 트로피 — kt 위즈 슬로건 \"THE GREAT KT WIZ 100년을 위한 10년의 여정\"\n· 닳은 케이스 — KIA 타이거즈 슬로건 \"압도하라! ALWAYS KIA TIGERS\""
+          "title": "사슬판",
+          "content": "사슬판에 여섯 자리가 있고 자리마다 기록이 새겨져 있다.\n자리 1: 2023년 SSG 랜더스 정규시즌 순위 3위\n자리 2: 2025년 NC 다이노스 정규시즌 순위 5위\n자리 3: 2025년 한화 이글스 정규시즌 순위 2위\n자리 4: 2023년 두산 베어스 정규시즌 순위 5위\n자리 5: 2024년 삼성 라이온즈 정규시즌 순위 2위\n자리 6: 2026년 kt 위즈 정규시즌 순위 1위"
         },
         {
-          "id": "p2-memo1",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 1",
-          "content": "진열대의 1번째에 오는 것은 닳은 케이스가 아니다."
-        },
-        {
-          "id": "p2-memo2",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 2",
-          "content": "진열대의 2번째에 오는 것은 닳은 케이스가 아니다."
-        },
-        {
-          "id": "p2-memo3",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 3",
-          "content": "닳은 사진첩은 번호표 달린 케이스보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p2-memo4",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 4",
-          "content": "진열대의 4번째에 오는 것은 닳은 사진첩이 아니다."
-        },
-        {
-          "id": "p2-memo5",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 5",
-          "content": "진열대의 2번째에 오는 것은 각진 배지가 아니다."
-        },
-        {
-          "id": "p2-memo6",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 6",
-          "content": "진열대의 3번째에 오는 것은 닳은 사진첩이 아니다."
-        },
-        {
-          "id": "p2-memo7",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 7",
-          "content": "빛바랜 트로피는 닳은 케이스보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p2-memo8",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 8",
-          "content": "닳은 사진첩은 각진 배지보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p2-memo9",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 9",
-          "content": "닳은 사진첩은 빛바랜 트로피보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p2-memo10",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 10",
-          "content": "빛바랜 트로피가 진열대의 2번째에 놓여 있다."
-        },
-        {
-          "id": "p2-memo11",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 11",
-          "content": "진열대의 3번째에 오는 것은 각진 배지가 아니다."
-        },
-        {
-          "id": "p2-memo12",
-          "kind": "note",
+          "id": "p2-chainrule",
+          "kind": "rule",
           "zone": 2,
-          "title": "진열 메모 12",
-          "content": "번호표 달린 케이스의 바로 앞에는 닳은 케이스가 있다."
+          "title": "사슬 규칙 카드",
+          "content": "사슬 규칙: 각 자리 기록의 끝자리가 다음에 갈 자리 번호다. 자리 6에서 시작해 사슬을 3번 따라가라. 도착한 자리의 항목이 열쇠다. 그 항목의 코드표 숫자가 답이다."
         }
       ],
       "puzzle": {
-        "typeId": 3,
-        "format": "ordering",
-        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 5번째 항목의 코드표 숫자를 입력하라.",
+        "typeId": 20,
+        "format": "chain",
+        "question": "규칙 카드대로 사슬판의 사슬을 따라가, 도착한 자리 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "닳은 사진첩",
-          "각진 배지",
-          "번호표 달린 케이스",
           "빛바랜 트로피",
+          "각진 배지",
+          "닳은 사진첩",
+          "번호표 달린 케이스",
+          "닳은 케이스",
+          "금색 티켓"
+        ],
+        "board": [
+          "각진 배지",
+          "빛바랜 트로피",
+          "번호표 달린 케이스",
+          "닳은 사진첩",
+          "금색 티켓",
           "닳은 케이스"
         ],
-        "itemCards": {
-          "닳은 사진첩": {
-            "factId": 569,
-            "season": 2022
+        "slots": [
+          {
+            "digit": 3,
+            "season": 2023,
+            "team": "ssg",
+            "rank": 3
           },
-          "각진 배지": {
-            "factId": 696,
-            "season": 2026
+          {
+            "digit": 5,
+            "season": 2025,
+            "team": "nc",
+            "rank": 5
           },
-          "번호표 달린 케이스": {
-            "factId": 814,
-            "season": 2025
+          {
+            "digit": 2,
+            "season": 2025,
+            "team": "hanwha",
+            "rank": 2
           },
-          "빛바랜 트로피": {
-            "factId": 621,
-            "season": 2023
+          {
+            "digit": 5,
+            "season": 2023,
+            "team": "doosan",
+            "rank": 5
           },
-          "닳은 케이스": {
-            "factId": 675,
-            "season": 2024
+          {
+            "digit": 2,
+            "season": 2024,
+            "team": "samsung",
+            "rank": 2
+          },
+          {
+            "digit": 1,
+            "season": 2026,
+            "team": "kt",
+            "rank": 1
           }
-        },
+        ],
         "constraints": [
           {
-            "prop": "p2-memo1",
-            "kind": "positionNot",
-            "item": "닳은 케이스",
-            "pos": 1
-          },
-          {
-            "prop": "p2-memo2",
-            "kind": "positionNot",
-            "item": "닳은 케이스",
-            "pos": 2
-          },
-          {
-            "prop": "p2-memo3",
-            "kind": "before",
-            "a": "닳은 사진첩",
-            "b": "번호표 달린 케이스"
-          },
-          {
-            "prop": "p2-memo4",
-            "kind": "positionNot",
-            "item": "닳은 사진첩",
-            "pos": 4
-          },
-          {
-            "prop": "p2-memo5",
-            "kind": "positionNot",
-            "item": "각진 배지",
-            "pos": 2
-          },
-          {
-            "prop": "p2-memo6",
-            "kind": "positionNot",
-            "item": "닳은 사진첩",
-            "pos": 3
-          },
-          {
-            "prop": "p2-memo7",
-            "kind": "before",
-            "a": "빛바랜 트로피",
-            "b": "닳은 케이스"
-          },
-          {
-            "prop": "p2-memo8",
-            "kind": "before",
-            "a": "닳은 사진첩",
-            "b": "각진 배지"
-          },
-          {
-            "prop": "p2-memo9",
-            "kind": "before",
-            "a": "닳은 사진첩",
-            "b": "빛바랜 트로피"
-          },
-          {
-            "prop": "p2-memo10",
-            "kind": "positionIs",
-            "item": "빛바랜 트로피",
-            "pos": 2
-          },
-          {
-            "prop": "p2-memo11",
-            "kind": "positionNot",
-            "item": "각진 배지",
-            "pos": 3
-          },
-          {
-            "prop": "p2-memo12",
-            "kind": "immediatelyBefore",
-            "a": "닳은 케이스",
-            "b": "번호표 달린 케이스"
+            "prop": "p2-chainrule",
+            "kind": "chain",
+            "start": 6,
+            "steps": 3
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "position",
-          "position": 5,
-          "keyItem": "각진 배지"
+          "via": "chain",
+          "keyItem": "빛바랜 트로피"
         }
       },
-      "answer": "302",
+      "answer": "831",
       "hints": [
         {
           "tier": 1,
-          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
+          "text": "사슬판의 자리들은 서로 이어져 있다. 규칙 카드에서 시작 자리와 따라갈 횟수를 확인하자."
         },
         {
           "tier": 2,
-          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
+          "text": "각 자리 기록의 끝자리가 다음 자리 번호다. 시작 자리에서 한 자리씩 따라가 보자."
         },
         {
           "tier": 3,
-          "text": "완성되는 순서에서 5번째는 '각진 배지'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "자리 6에서 3번 따라가면 자리 2의 '빛바랜 트로피'에 도착한다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 569,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 696,
+          "id": 590,
           "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 814,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 621,
-          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 675,
-          "verification": "single_source",
+          "id": 828,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 825,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 641,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 690,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 1,
+      "typeId": 15,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -388,100 +331,105 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 트로피 → 831\n· 각진 배지 → 302\n· 닳은 사진첩 → 713\n· 번호표 달린 케이스 → 943\n· 닳은 케이스 → 212\n· 금색 티켓 → 462"
         },
         {
-          "id": "p3-cards",
+          "id": "p3-slots",
           "kind": "list",
           "zone": 1,
-          "title": "항목 카드 문장 목록",
-          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 빛바랜 트로피 — \"기준 카드의 시즌은 2024년 이후(그 해도 포함)이다.\"\n· 닳은 케이스 — \"기준 카드의 시즌은 2024년이 아니다.\"\n· 금색 티켓 — \"기준 카드의 정규시즌 순위 숫자는 1보다 크거나 같다.\"\n· 각진 배지 — \"기준 카드의 시즌은 2018년 이후(그 해도 포함)이다.\"\n· 닳은 사진첩 — \"기준 카드의 정규시즌 순위는 10위가 아니다.\""
+          "title": "자리표",
+          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 번호표 달린 케이스 — 끝자리 1(2024년 KIA 타이거즈 정규시즌 순위)\n2번 자리: 빛바랜 트로피 — 끝자리 2(2026년 삼성 라이온즈 정규시즌 순위)\n3번 자리: 금색 티켓 — 끝자리 3(2026년 KIA 타이거즈 정규시즌 순위)\n4번 자리: 각진 배지 — 끝자리 4(2023년 NC 다이노스 정규시즌 순위)\n5번 자리: 닳은 사진첩 — 끝자리 5(2024년 kt 위즈 정규시즌 순위)\n6번 자리: 닳은 케이스 — 끝자리 9(2022년 두산 베어스 정규시즌 순위)"
         },
         {
-          "id": "p3-reference",
-          "kind": "note",
+          "id": "p3-rearrange",
+          "kind": "rule",
           "zone": 3,
-          "title": "기준 카드 실물",
-          "content": "기준 카드: 2023년 정규시즌 5위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+          "title": "재배열 규칙 카드",
+          "content": "재배열 규칙: 앞쪽 절반과 뒤쪽 절반의 자리를 통째로 바꾼다. 규칙을 한 번 적용한 뒤 6번째 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 1,
-        "format": "liar",
-        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "typeId": 15,
+        "format": "rearrange",
+        "question": "자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "빛바랜 트로피",
+          "각진 배지",
+          "닳은 사진첩",
+          "번호표 달린 케이스",
           "닳은 케이스",
+          "금색 티켓"
+        ],
+        "initialOrder": [
+          "번호표 달린 케이스",
+          "빛바랜 트로피",
           "금색 티켓",
           "각진 배지",
-          "닳은 사진첩"
+          "닳은 사진첩",
+          "닳은 케이스"
         ],
-        "statements": {
-          "빛바랜 트로피": {
-            "attr": "season",
-            "op": "gte",
-            "value": 2024
-          },
-          "닳은 케이스": {
-            "attr": "season",
-            "op": "neq",
-            "value": 2024
-          },
-          "금색 티켓": {
-            "attr": "rank",
-            "op": "gte",
-            "value": 1
-          },
-          "각진 배지": {
-            "attr": "season",
-            "op": "gte",
-            "value": 2018
-          },
-          "닳은 사진첩": {
-            "attr": "rank",
-            "op": "neq",
-            "value": 10
-          }
-        },
         "constraints": [
           {
-            "prop": "p3-reference",
-            "kind": "referenceFact",
-            "fact": {
-              "season": 2023,
-              "rank": 5
-            }
+            "prop": "p3-rearrange",
+            "kind": "rearrange",
+            "rule": "swap-halves",
+            "target": 6
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "liar",
-          "keyItem": "빛바랜 트로피"
+          "via": "rearrange",
+          "keyItem": "금색 티켓"
         }
       },
-      "answer": "831",
+      "answer": "462",
       "hints": [
         {
           "tier": 1,
-          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+          "text": "자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다."
         },
         {
           "tier": 2,
-          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+          "text": "규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다."
         },
         {
           "tier": 3,
-          "text": "기준 카드와 다른 문장은 '빛바랜 트로피'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "재배열하면 6번째는 '금색 티켓'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 592,
+          "id": 640,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 691,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 692,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 591,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 644,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 16,
+      "typeId": 1,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -493,139 +441,94 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 트로피 → 831\n· 각진 배지 → 302\n· 닳은 사진첩 → 713\n· 번호표 달린 케이스 → 943\n· 닳은 케이스 → 212\n· 금색 티켓 → 462"
         },
         {
-          "id": "p4-glass",
+          "id": "p4-cards",
           "kind": "list",
           "zone": 1,
-          "title": "유리판",
-          "content": "유리판에 글자가 적혀 있다.\n끝자리 2(2025년 한화 이글스 정규시즌 순위) 자리의 유리판 글자: 스호표 달린 케이번\n끝자리 4(2023년 NC 다이노스 정규시즌 순위) 자리의 유리판 글자: 첩은 사진닳\n끝자리 1(2023년 LG 트윈스 정규시즌 순위) 자리의 유리판 글자: 켓색 티금\n끝자리 6(2022년 NC 다이노스 정규시즌 순위) 자리의 유리판 글자: 스은 케이닳\n끝자리 9(2022년 두산 베어스 정규시즌 순위) 자리의 유리판 글자: 지진 배각\n끝자리 7(2025년 롯데 자이언츠 정규시즌 순위) 자리의 유리판 글자: 피바랜 트로빛"
+          "title": "항목 카드 문장 목록",
+          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 닳은 사진첩 — \"기준 카드의 정규시즌 순위는 6위가 아니다.\"\n· 번호표 달린 케이스 — \"기준 카드의 정규시즌 순위는 4위이다.\"\n· 빛바랜 트로피 — \"기준 카드의 시즌은 2019년 이후(그 해도 포함)이다.\"\n· 닳은 케이스 — \"기준 카드의 정규시즌 순위는 10위 이내이다.\"\n· 각진 배지 — \"기준 카드의 시즌은 2025년 이후(그 해도 포함)이다.\""
         },
         {
-          "id": "p4-mirror",
-          "kind": "rule",
+          "id": "p4-reference",
+          "kind": "note",
           "zone": 4,
-          "title": "읽기 규칙 카드",
-          "content": "유리판 글자는 조작되어 있다: 첫 글자와 끝 글자를 맞바꿔 놓았다(다시 맞바꿔 읽어라) 끝자리가 2인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
+          "title": "기준 카드 실물",
+          "content": "기준 카드: 2024년 정규시즌 4위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 16,
-        "format": "mirror",
-        "question": "규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 1,
+        "format": "liar",
+        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
         "candidates": [
+          "닳은 사진첩",
+          "번호표 달린 케이스",
           "빛바랜 트로피",
-          "각진 배지",
-          "닳은 사진첩",
-          "번호표 달린 케이스",
           "닳은 케이스",
-          "금색 티켓"
+          "각진 배지"
         ],
-        "board": [
-          "번호표 달린 케이스",
-          "닳은 사진첩",
-          "금색 티켓",
-          "닳은 케이스",
-          "각진 배지",
-          "빛바랜 트로피"
-        ],
-        "entries": [
-          "스호표 달린 케이번",
-          "첩은 사진닳",
-          "켓색 티금",
-          "스은 케이닳",
-          "지진 배각",
-          "피바랜 트로빛"
-        ],
-        "slots": [
-          {
-            "digit": 2,
-            "season": 2025,
-            "team": "hanwha"
+        "statements": {
+          "닳은 사진첩": {
+            "attr": "rank",
+            "op": "neq",
+            "value": 6
           },
-          {
-            "digit": 4,
-            "season": 2023,
-            "team": "nc"
+          "번호표 달린 케이스": {
+            "attr": "rank",
+            "op": "eq",
+            "value": 4
           },
-          {
-            "digit": 1,
-            "season": 2023,
-            "team": "lg"
+          "빛바랜 트로피": {
+            "attr": "season",
+            "op": "gte",
+            "value": 2019
           },
-          {
-            "digit": 6,
-            "season": 2022,
-            "team": "nc"
+          "닳은 케이스": {
+            "attr": "rank",
+            "op": "lte",
+            "value": 10
           },
-          {
-            "digit": 9,
-            "season": 2022,
-            "team": "doosan"
-          },
-          {
-            "digit": 7,
-            "season": 2025,
-            "team": "lotte"
+          "각진 배지": {
+            "attr": "season",
+            "op": "gte",
+            "value": 2025
           }
-        ],
+        },
         "constraints": [
           {
-            "prop": "p4-mirror",
-            "kind": "mirror",
-            "transform": "swap-ends",
-            "digit": 2
+            "prop": "p4-reference",
+            "kind": "referenceFact",
+            "fact": {
+              "season": 2024,
+              "rank": 4
+            }
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "mirror",
-          "keyItem": "번호표 달린 케이스"
+          "via": "liar",
+          "keyItem": "각진 배지"
         }
       },
-      "answer": "943",
+      "answer": "302",
       "hints": [
         {
           "tier": 1,
-          "text": "유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자."
+          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
         },
         {
           "tier": 2,
-          "text": "규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자."
+          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
         },
         {
           "tier": 3,
-          "text": "끝자리 2 자리의 글자를 원래대로 읽으면 '번호표 달린 케이스'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "기준 카드와 다른 문장은 '각진 배지'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 825,
+          "id": 643,
           "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 591,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 588,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 541,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 830,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
       ]
     }

@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 18,
+      "typeId": 17,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,24 +27,31 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 모자 → 877\n· 손글씨 유리병 → 884\n· 각진 브래체트 → 794\n· 금색 다이어리 → 885\n· 작은 글러브 → 163\n· 손글씨 다이어리 → 288"
         },
         {
-          "id": "p1-board",
+          "id": "p1-listA",
           "kind": "list",
           "zone": 1,
-          "title": "진열대",
-          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 7, 2024년 롯데 자이언츠 정규시즌 순위): 각진 브래체트 — 빨간 꼬리표\n2번 자리(끝자리 6, 2025년 kt 위즈 정규시즌 순위): 손글씨 다이어리 — 파란 꼬리표\n3번 자리(끝자리 8, 2025년 KIA 타이거즈 정규시즌 순위): 금색 다이어리 — 파란 꼬리표\n4번 자리(끝자리 5, 2022년 KIA 타이거즈 정규시즌 순위): 손글씨 모자 — 빨간 꼬리표\n5번 자리(끝자리 3, 2024년 LG 트윈스 정규시즌 순위): 작은 글러브 — 파란 꼬리표\n6번 자리(끝자리 9, 2023년 한화 이글스 정규시즌 순위): 손글씨 유리병 — 빨간 꼬리표"
+          "title": "A 명단",
+          "content": "A 명단 1번 자리(끝자리 8, 2024년 한화 이글스 정규시즌 순위): 각진 브래체트\nA 명단 2번 자리(끝자리 9, 2025년 두산 베어스 정규시즌 순위): 금색 다이어리\nA 명단 3번 자리(끝자리 0, 2025년 키움 히어로즈 정규시즌 순위): 손글씨 유리병\nA 명단 4번 자리(끝자리 4, 2024년 두산 베어스 정규시즌 순위): 손글씨 다이어리\nA 명단 5번 자리(끝자리 5, 2024년 kt 위즈 정규시즌 순위): 손글씨 모자\nA 명단 6번 자리(끝자리 2, 2024년 삼성 라이온즈 정규시즌 순위): 작은 글러브"
         },
         {
-          "id": "p1-counttags",
+          "id": "p1-listB",
+          "kind": "list",
+          "zone": 1,
+          "title": "B 명단",
+          "content": "B 명단 1번 자리(끝자리 8, 2024년 한화 이글스 정규시즌 순위): 각진 브래체트\nB 명단 2번 자리(끝자리 9, 2025년 두산 베어스 정규시즌 순위): 손글씨 모자\nB 명단 3번 자리(끝자리 0, 2025년 키움 히어로즈 정규시즌 순위): 손글씨 유리병\nB 명단 4번 자리(끝자리 4, 2024년 두산 베어스 정규시즌 순위): 손글씨 다이어리\nB 명단 5번 자리(끝자리 5, 2024년 kt 위즈 정규시즌 순위): 손글씨 모자\nB 명단 6번 자리(끝자리 2, 2024년 삼성 라이온즈 정규시즌 순위): 작은 글러브"
+        },
+        {
+          "id": "p1-mismatch",
           "kind": "note",
           "zone": 1,
           "title": "쪽지",
-          "content": "빨간 꼬리표가 붙은 항목의 개수를 세어라. 그 개수가 가리키는 번째 자리(위에서부터) 항목의 코드표 숫자가 열쇠다."
+          "content": "두 명단을 같은 자리끼리 견주면 한 자리만 다르다. 그 자리의 B 명단 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 18,
-        "format": "counttags",
-        "question": "쪽지가 가리키는 색의 꼬리표 개수를 세어, 그 번째 자리 항목의 코드표 숫자를 입력하라.",
+        "typeId": 17,
+        "format": "mismatch",
+        "question": "두 명단에서 서로 다른 한 자리를 찾아, 쪽지가 가리키는 쪽 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "손글씨 모자",
           "손글씨 유리병",
@@ -53,118 +60,118 @@
           "작은 글러브",
           "손글씨 다이어리"
         ],
-        "board": [
+        "listA": [
           "각진 브래체트",
-          "손글씨 다이어리",
           "금색 다이어리",
+          "손글씨 유리병",
+          "손글씨 다이어리",
           "손글씨 모자",
-          "작은 글러브",
-          "손글씨 유리병"
+          "작은 글러브"
         ],
-        "tags": {
-          "각진 브래체트": "빨간",
-          "손글씨 다이어리": "파란",
-          "금색 다이어리": "파란",
-          "손글씨 모자": "빨간",
-          "작은 글러브": "파란",
-          "손글씨 유리병": "빨간"
-        },
+        "listB": [
+          "각진 브래체트",
+          "손글씨 모자",
+          "손글씨 유리병",
+          "손글씨 다이어리",
+          "손글씨 모자",
+          "작은 글러브"
+        ],
         "slots": [
           {
-            "digit": 7,
-            "season": 2024,
-            "team": "lotte"
-          },
-          {
-            "digit": 6,
-            "season": 2025,
-            "team": "kt"
-          },
-          {
             "digit": 8,
-            "season": 2025,
-            "team": "kia"
-          },
-          {
-            "digit": 5,
-            "season": 2022,
-            "team": "kia"
-          },
-          {
-            "digit": 3,
             "season": 2024,
-            "team": "lg"
+            "team": "hanwha"
           },
           {
             "digit": 9,
-            "season": 2023,
-            "team": "hanwha"
+            "season": 2025,
+            "team": "doosan"
+          },
+          {
+            "digit": 0,
+            "season": 2025,
+            "team": "kiwoom"
+          },
+          {
+            "digit": 4,
+            "season": 2024,
+            "team": "doosan"
+          },
+          {
+            "digit": 5,
+            "season": 2024,
+            "team": "kt"
+          },
+          {
+            "digit": 2,
+            "season": 2024,
+            "team": "samsung"
           }
         ],
         "constraints": [
           {
-            "prop": "p1-counttags",
-            "kind": "counttags",
-            "color": "빨간"
+            "prop": "p1-mismatch",
+            "kind": "mismatch",
+            "side": "B"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "counttags",
-          "keyItem": "금색 다이어리"
+          "via": "mismatch",
+          "keyItem": "손글씨 모자"
         }
       },
-      "answer": "885",
+      "answer": "877",
       "hints": [
         {
           "tier": 1,
-          "text": "모든 항목이 대상은 아니다. 쪽지가 가리키는 색의 꼬리표만 세어야 한다."
+          "text": "두 명단을 따로 보지 말고, 같은 자리 번호끼리 견주어 보자."
         },
         {
           "tier": 2,
-          "text": "세어 나온 개수는 그 자체가 답이 아니라, 진열대에서 읽을 자리 번호다."
+          "text": "다른 자리는 정확히 하나다. 그 자리를 찾은 뒤 쪽지가 가리키는 쪽 명단을 읽자."
         },
         {
           "tier": 3,
-          "text": "빨간 꼬리표는 3개이고 3번 자리에는 '금색 다이어리'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "다른 자리는 2번 자리이고, B 명단에는 '손글씨 모자'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 646,
+          "id": 647,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 829,
+          "id": 832,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 831,
+          "id": 833,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 540,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 642,
+          "id": 643,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 596,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "id": 644,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 641,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 14,
+      "typeId": 10,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -176,323 +183,78 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 모자 → 877\n· 손글씨 유리병 → 884\n· 각진 브래체트 → 794\n· 금색 다이어리 → 885\n· 작은 글러브 → 163\n· 손글씨 다이어리 → 288"
         },
         {
-          "id": "p2-grid",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2025년 행: 가열 손글씨 다이어리 · 나열 각진 브래체트 · 다열 작은 글러브\n2022년 행: 가열 금색 다이어리 · 나열 손글씨 유리병 · 다열 손글씨 모자"
-        },
-        {
-          "id": "p2-coordinate",
-          "kind": "note",
-          "zone": 2,
-          "title": "좌표 카드",
-          "content": "2025년 행, 가열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 14,
-        "format": "coordinate",
-        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "손글씨 모자",
-          "손글씨 유리병",
-          "각진 브래체트",
-          "금색 다이어리",
-          "작은 글러브",
-          "손글씨 다이어리"
-        ],
-        "cols": [
-          "가",
-          "나",
-          "다"
-        ],
-        "grid": {
-          "2022": [
-            "금색 다이어리",
-            "손글씨 유리병",
-            "손글씨 모자"
-          ],
-          "2025": [
-            "손글씨 다이어리",
-            "각진 브래체트",
-            "작은 글러브"
-          ]
-        },
-        "constraints": [
-          {
-            "prop": "p2-coordinate",
-            "kind": "coordinate",
-            "season": 2025,
-            "col": "가"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "coordinate",
-          "keyItem": "손글씨 다이어리"
-        }
-      },
-      "answer": "288",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
-        },
-        {
-          "tier": 2,
-          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
-        },
-        {
-          "tier": 3,
-          "text": "그 칸에는 '손글씨 다이어리'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 849,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 539,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 6,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 모자 → 877\n· 손글씨 유리병 → 884\n· 각진 브래체트 → 794\n· 금색 다이어리 → 885\n· 작은 글러브 → 163\n· 손글씨 다이어리 → 288"
-        },
-        {
-          "id": "p3-envelopes",
-          "kind": "list",
-          "zone": 1,
-          "title": "봉투 목록",
-          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 손글씨 다이어리의 봉투\n· 손글씨 모자의 봉투\n· 금색 다이어리의 봉투\n· 작은 글러브의 봉투\n· 손글씨 유리병의 봉투"
-        },
-        {
-          "id": "p3-cards",
+          "id": "p2-cards",
           "kind": "list",
           "zone": 1,
           "title": "기록 카드 목록",
-          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2026 kt 위즈 정규시즌 1위\n· 2022 삼성 라이온즈 정규시즌 7위\n· 2024 월간 MVP(4월) 김도영 · 내야수\n· 2023 두산 베어스 정규시즌 5위\n· 2025 터프세이브 7 · 유영찬"
+          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 각진 브래체트 — 2025년 정규시즌 第九位\n· 2. 작은 글러브 — 2024년 정규시즌 第四位\n· 3. 손글씨 다이어리 — 2023년 정규시즌 第五位\n· 4. 손글씨 모자 — 2022년 정규시즌 第九位\n· 5. 손글씨 유리병 — 2026년 정규시즌 第五位"
         },
         {
-          "id": "p3-clue1",
-          "kind": "note",
+          "id": "p2-rule",
+          "kind": "rule",
           "zone": 2,
-          "title": "배정 메모 1",
-          "content": "손글씨 유리병의 봉투에는 2022년 기록 카드가 들어 있지 않다."
-        },
-        {
-          "id": "p3-clue2",
-          "kind": "note",
-          "zone": 3,
-          "title": "배정 메모 2",
-          "content": "손글씨 모자의 봉투에는 2022년 기록 카드가 들어 있다."
+          "title": "읽기 규칙 카드",
+          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 6,
-        "format": "gridmatch",
-        "question": "배정 메모를 모두 적용하면 2022년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
+        "typeId": 10,
+        "format": "hanja",
+        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
+        "list": [
+          "각진 브래체트",
+          "작은 글러브",
           "손글씨 다이어리",
           "손글씨 모자",
-          "금색 다이어리",
-          "작은 글러브",
           "손글씨 유리병"
         ],
-        "seasons": [
-          2022,
-          2023,
-          2024,
-          2025,
-          2026
-        ],
-        "constraints": [
-          {
-            "prop": "p3-clue1",
-            "kind": "pairNot",
-            "item": "손글씨 유리병",
-            "season": 2022
-          },
-          {
-            "prop": "p3-clue2",
-            "kind": "pair",
-            "item": "손글씨 모자",
-            "season": 2022
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "gridmatch",
-          "season": 2022,
-          "keyItem": "손글씨 모자"
-        }
-      },
-      "answer": "877",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
-        },
-        {
-          "tier": 2,
-          "text": "배정 메모를 표에 옮겨 적으며 2022년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
-        },
-        {
-          "tier": 3,
-          "text": "2022년 카드가 든 봉투는 '손글씨 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 690,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 542,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 664,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 592,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 909,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 4,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 모자 → 877\n· 손글씨 유리병 → 884\n· 각진 브래체트 → 794\n· 금색 다이어리 → 885\n· 작은 글러브 → 163\n· 손글씨 다이어리 → 288"
-        },
-        {
-          "id": "p4-ledgerA",
-          "kind": "list",
-          "zone": 1,
-          "title": "장부 A",
-          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 작은 글러브 — 2025년 정규시즌 9위\n· 금색 다이어리 — 2024년 정규시즌 4위\n· 손글씨 유리병 — 2023년 정규시즌 5위\n· 손글씨 다이어리 — 2026년 정규시즌 5위\n· 손글씨 모자 — 2022년 정규시즌 9위"
-        },
-        {
-          "id": "p4-ledgerB",
-          "kind": "list",
-          "zone": 4,
-          "title": "장부 B",
-          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 작은 글러브 — 2025년 정규시즌 9위\n· 금색 다이어리 — 2024년 정규시즌 4위\n· 손글씨 유리병 — 2023년 정규시즌 4위\n· 손글씨 다이어리 — 2026년 정규시즌 5위\n· 손글씨 모자 — 2022년 정규시즌 9위"
-        }
-      ],
-      "puzzle": {
-        "typeId": 4,
-        "format": "contradiction",
-        "question": "두 장부에서 기록이 다른 항목은 정확히 하나다. 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "작은 글러브",
-          "금색 다이어리",
-          "손글씨 유리병",
-          "손글씨 다이어리",
-          "손글씨 모자"
-        ],
-        "recordA": {
-          "작은 글러브": {
+        "cards": {
+          "각진 브래체트": {
             "season": 2025,
             "rank": 9
           },
-          "금색 다이어리": {
+          "작은 글러브": {
             "season": 2024,
             "rank": 4
           },
-          "손글씨 유리병": {
-            "season": 2023,
-            "rank": 5
-          },
           "손글씨 다이어리": {
-            "season": 2026,
+            "season": 2023,
             "rank": 5
           },
           "손글씨 모자": {
             "season": 2022,
             "rank": 9
+          },
+          "손글씨 유리병": {
+            "season": 2026,
+            "rank": 5
           }
         },
         "constraints": [
           {
-            "prop": "p4-ledgerB",
-            "kind": "recordB",
-            "entries": {
-              "작은 글러브": {
-                "season": 2025,
-                "rank": 9
-              },
-              "금색 다이어리": {
-                "season": 2024,
-                "rank": 4
-              },
-              "손글씨 유리병": {
-                "season": 2023,
-                "rank": 4
-              },
-              "손글씨 다이어리": {
-                "season": 2026,
-                "rank": 5
-              },
-              "손글씨 모자": {
-                "season": 2022,
-                "rank": 9
-              }
-            }
+            "prop": "p2-rule",
+            "kind": "hanjaRule"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "contradiction",
-          "keyItem": "손글씨 유리병"
+          "via": "hanja",
+          "keyItem": "작은 글러브"
         }
       },
-      "answer": "884",
+      "answer": "163",
       "hints": [
         {
           "tier": 1,
-          "text": "코드표를 보기 전에, 장부 두 개를 항목별로 나란히 비교해 다른 기록 하나를 찾아야 한다."
+          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
         },
         {
           "tier": 2,
-          "text": "장부 A와 장부 B에서 같은 항목의 시즌과 순위가 모두 같은지 하나씩 대조해 보자."
+          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
         },
         {
           "tier": 3,
-          "text": "기록이 다른 항목은 '손글씨 유리병'뿐이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '작은 글러브'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
@@ -512,14 +274,284 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
           "id": 544,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 1,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 모자 → 877\n· 손글씨 유리병 → 884\n· 각진 브래체트 → 794\n· 금색 다이어리 → 885\n· 작은 글러브 → 163\n· 손글씨 다이어리 → 288"
+        },
+        {
+          "id": "p3-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "항목 카드 문장 목록",
+          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 각진 브래체트 — \"기준 카드의 정규시즌 순위는 7위가 아니다.\"\n· 작은 글러브 — \"기준 카드의 정규시즌 순위는 10위 이내이다.\"\n· 손글씨 유리병 — \"기준 카드의 정규시즌 순위는 5위이다.\"\n· 손글씨 모자 — \"기준 카드의 시즌은 2022년이 아니다.\"\n· 손글씨 다이어리 — \"기준 카드의 시즌은 2027년 이후(그 해도 포함)이다.\""
+        },
+        {
+          "id": "p3-reference",
+          "kind": "note",
+          "zone": 3,
+          "title": "기준 카드 실물",
+          "content": "기준 카드: 2026년 정규시즌 5위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 1,
+        "format": "liar",
+        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "각진 브래체트",
+          "작은 글러브",
+          "손글씨 유리병",
+          "손글씨 모자",
+          "손글씨 다이어리"
+        ],
+        "statements": {
+          "각진 브래체트": {
+            "attr": "rank",
+            "op": "neq",
+            "value": 7
+          },
+          "작은 글러브": {
+            "attr": "rank",
+            "op": "lte",
+            "value": 10
+          },
+          "손글씨 유리병": {
+            "attr": "rank",
+            "op": "eq",
+            "value": 5
+          },
+          "손글씨 모자": {
+            "attr": "season",
+            "op": "neq",
+            "value": 2022
+          },
+          "손글씨 다이어리": {
+            "attr": "season",
+            "op": "gte",
+            "value": 2027
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p3-reference",
+            "kind": "referenceFact",
+            "fact": {
+              "season": 2026,
+              "rank": 5
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "liar",
+          "keyItem": "손글씨 다이어리"
+        }
+      },
+      "answer": "288",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "기준 카드와 다른 문장은 '손글씨 다이어리'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 19,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 모자 → 877\n· 손글씨 유리병 → 884\n· 각진 브래체트 → 794\n· 금색 다이어리 → 885\n· 작은 글러브 → 163\n· 손글씨 다이어리 → 288"
+        },
+        {
+          "id": "p4-sshelf",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열대",
+          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 0, 2022년 한화 이글스 정규시즌 순위): 손글씨 유리병\n2번 자리(끝자리 8, 2022년 롯데 자이언츠 정규시즌 순위): 손글씨 다이어리\n3번 자리(끝자리 7, 2022년 삼성 라이온즈 정규시즌 순위): 작은 글러브\n4번 자리(끝자리 9, 2024년 NC 다이노스 정규시즌 순위): 금색 다이어리\n5번 자리(끝자리 3, 2025년 SSG 랜더스 정규시즌 순위): 각진 브래체트\n6번 자리(끝자리 5, 2023년 두산 베어스 정규시즌 순위): 손글씨 모자"
+        },
+        {
+          "id": "p4-recorder",
+          "kind": "list",
+          "zone": 1,
+          "title": "녹음기",
+          "content": "녹음기에 박자가 녹음되어 있고 옆에 소리 대조표가 붙어 있다.\n박수 → 1\n호각 → 2\n휘파람 → 3\n북소리 → 4\n함성 → 5\n타구음 → 6\n녹음된 박자: 1번째 박수 · 2번째 타구음 · 3번째 휘파람 · 4번째 호각 · 5번째 호각 · 6번째 북소리"
+        },
+        {
+          "id": "p4-playrule",
+          "kind": "rule",
+          "zone": 4,
+          "title": "재생 규칙 카드",
+          "content": "재생 규칙: 두 배로 느리게 재생할 때 2번째 박자(느리게 하면 같은 박자가 두 번씩 들린다)의 소리를 소리 대조표에서 찾아라. 그 수의 번째 자리(진열대 위에서부터) 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 19,
+        "format": "soundops",
+        "question": "재생 규칙 카드대로 녹음을 재생해 나오는 소리를 대조표에서 찾아, 그 수의 번째 진열대 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "손글씨 모자",
+          "손글씨 유리병",
+          "각진 브래체트",
+          "금색 다이어리",
+          "작은 글러브",
+          "손글씨 다이어리"
+        ],
+        "board": [
+          "손글씨 유리병",
+          "손글씨 다이어리",
+          "작은 글러브",
+          "금색 다이어리",
+          "각진 브래체트",
+          "손글씨 모자"
+        ],
+        "slots": [
+          {
+            "digit": 0,
+            "season": 2022,
+            "team": "hanwha"
+          },
+          {
+            "digit": 8,
+            "season": 2022,
+            "team": "lotte"
+          },
+          {
+            "digit": 7,
+            "season": 2022,
+            "team": "samsung"
+          },
+          {
+            "digit": 9,
+            "season": 2024,
+            "team": "nc"
+          },
+          {
+            "digit": 3,
+            "season": 2025,
+            "team": "ssg"
+          },
+          {
+            "digit": 5,
+            "season": 2023,
+            "team": "doosan"
+          }
+        ],
+        "seq": [
+          "박수",
+          "타구음",
+          "휘파람",
+          "호각",
+          "호각",
+          "북소리"
+        ],
+        "soundMap": {
+          "박수": 1,
+          "호각": 2,
+          "휘파람": 3,
+          "북소리": 4,
+          "함성": 5,
+          "타구음": 6
+        },
+        "constraints": [
+          {
+            "prop": "p4-playrule",
+            "kind": "soundops",
+            "mode": "slow",
+            "k": 2
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "soundops",
+          "keyItem": "손글씨 유리병"
+        }
+      },
+      "answer": "884",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "녹음기의 박자를 그대로 세면 안 된다. 재생 규칙 카드가 재생 방식을 바꾼다."
+        },
+        {
+          "tier": 2,
+          "text": "규칙대로 재생했을 때의 박자 순서를 적어 보고, 그 번째 박자의 소리를 소리 대조표에서 찾자."
+        },
+        {
+          "tier": 3,
+          "text": "두 배로 느리게 재생 2번째 박자는 '박수'이고 대조표에서 1이다. 1번 자리의 '손글씨 유리병'을 코드표에서 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 545,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 543,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 542,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 648,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 826,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     }

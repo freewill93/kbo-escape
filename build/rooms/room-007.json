@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 7,
+      "typeId": 8,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,48 +27,182 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 스카프 → 662\n· 각진 모자 → 474\n· 손글씨 글러브 → 408\n· 밀봉된 깃발 → 554\n· 금색 스카프 → 617\n· 각진 다이어리 → 353"
         },
         {
-          "id": "p1-persons",
+          "id": "p1-shelf",
           "kind": "list",
           "zone": 1,
-          "title": "선수 카드 목록",
-          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 손글씨 글러브 — 에레디아 선수 카드\n· 각진 스카프 — 디아즈 선수 카드\n· 밀봉된 깃발 — 안현민 선수 카드\n· 각진 다이어리 — 양의지 선수 카드\n· 금색 스카프 — 후라도 선수 카드"
+          "title": "진열대",
+          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 0, 2025년 키움 히어로즈 정규시즌 순위): 각진 모자\n2번 자리(끝자리 7, 2026년 롯데 자이언츠 정규시즌 순위): 손글씨 글러브\n3번 자리(끝자리 1, 2026년 kt 위즈 정규시즌 순위): 각진 스카프\n4번 자리(끝자리 8, 2025년 KIA 타이거즈 정규시즌 순위): 각진 다이어리\n5번 자리(끝자리 9, 2022년 두산 베어스 정규시즌 순위): 밀봉된 깃발\n6번 자리(끝자리 4, 2023년 NC 다이노스 정규시즌 순위): 금색 스카프"
         },
         {
-          "id": "p1-choseong",
-          "kind": "note",
+          "id": "p1-terms",
+          "kind": "list",
           "zone": 1,
-          "title": "초성 카드",
-          "content": "초성 카드: ㄷㅇㅈ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+          "title": "용어판",
+          "content": "두 가지로 읽히는 낙서들이 붙어 있다.\n1번 낙서: \"코치\" — ㄱ) 야구 코치로 읽으면 1루·3루 코치 2명 → 2 / ㄴ) 지도자로 읽으면 팀을 이끄는 사령탑 1명 → 1\n2번 낙서: \"베이스\" — ㄱ) 야구 베이스로 읽으면 홈을 뺀 루 3개 → 3 / ㄴ) 베이스 기타로 읽으면 줄 4개 → 4\n3번 낙서: \"퀄리티 스타트\" — ㄱ) 이닝 기준으로 읽으면 6이닝 이상 → 6 / ㄴ) 자책점 기준으로 읽으면 3점 이하 → 3\n4번 낙서: \"사구\" — ㄱ) 사구(四球, 볼넷)로 읽으면 공 4개 → 4 / ㄴ) 사구(死球, 몸에 맞는 공)로 읽으면 1루로 향하는 타자 1명 → 1\n5번 낙서: \"사이클링 히트\" — ㄱ) 야구 기록으로 읽으면 단타·2루타·3루타·홈런 4종류 → 4 / ㄴ) 사이클(자전거)로 읽으면 바퀴 2개 → 2\n6번 낙서: \"배터리\" — ㄱ) 야구 배터리로 읽으면 투수·포수 2명 → 2 / ㄴ) 건전지로 읽으면 스마트폰 속 배터리 1개 → 1"
+        },
+        {
+          "id": "p1-picture",
+          "kind": "rule",
+          "zone": 1,
+          "title": "그림 카드",
+          "content": "그림 카드: 1루·2루·3루 베이스가 하얗게 놓인 그림. 그림이 가리키는 뜻으로 낙서를 읽어 나오는 수의 번째 자리(진열대 위에서부터) 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 7,
-        "format": "choseong",
-        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 8,
+        "format": "doubleread",
+        "question": "그림 카드가 가리키는 뜻으로 낙서를 읽어, 나오는 수의 번째 진열대 항목의 코드표 숫자를 입력하라.",
         "candidates": [
+          "각진 스카프",
+          "각진 모자",
+          "손글씨 글러브",
+          "밀봉된 깃발",
+          "금색 스카프",
+          "각진 다이어리"
+        ],
+        "board": [
+          "각진 모자",
           "손글씨 글러브",
           "각진 스카프",
-          "밀봉된 깃발",
           "각진 다이어리",
+          "밀봉된 깃발",
           "금색 스카프"
         ],
-        "personCards": {
-          "손글씨 글러브": "에레디아",
-          "각진 스카프": "디아즈",
-          "밀봉된 깃발": "안현민",
-          "각진 다이어리": "양의지",
-          "금색 스카프": "후라도"
-        },
+        "slots": [
+          {
+            "digit": 0,
+            "season": 2025,
+            "team": "kiwoom"
+          },
+          {
+            "digit": 7,
+            "season": 2026,
+            "team": "lotte"
+          },
+          {
+            "digit": 1,
+            "season": 2026,
+            "team": "kt"
+          },
+          {
+            "digit": 8,
+            "season": 2025,
+            "team": "kia"
+          },
+          {
+            "digit": 9,
+            "season": 2022,
+            "team": "doosan"
+          },
+          {
+            "digit": 4,
+            "season": 2023,
+            "team": "nc"
+          }
+        ],
+        "terms": [
+          {
+            "term": "코치",
+            "readings": [
+              {
+                "desc": "야구 코치로 읽으면 1루·3루 코치 2명",
+                "value": 2,
+                "scene": "1루와 3루 코치 박스에 코치가 서 있는 그림"
+              },
+              {
+                "desc": "지도자로 읽으면 팀을 이끄는 사령탑 1명",
+                "value": 1,
+                "scene": "덕아웃에서 지도자가 홀로 팔짱을 끼고 있는 그림"
+              }
+            ]
+          },
+          {
+            "term": "베이스",
+            "readings": [
+              {
+                "desc": "야구 베이스로 읽으면 홈을 뺀 루 3개",
+                "value": 3,
+                "scene": "1루·2루·3루 베이스가 하얗게 놓인 그림"
+              },
+              {
+                "desc": "베이스 기타로 읽으면 줄 4개",
+                "value": 4,
+                "scene": "무대 위 베이스 기타의 줄이 진동하는 그림"
+              }
+            ]
+          },
+          {
+            "term": "퀄리티 스타트",
+            "readings": [
+              {
+                "desc": "이닝 기준으로 읽으면 6이닝 이상",
+                "value": 6,
+                "scene": "선발 투수가 6회에도 마운드를 지키는 그림"
+              },
+              {
+                "desc": "자책점 기준으로 읽으면 3점 이하",
+                "value": 3,
+                "scene": "기록지의 자책점 칸에 3이 적힌 그림"
+              }
+            ]
+          },
+          {
+            "term": "사구",
+            "readings": [
+              {
+                "desc": "사구(四球, 볼넷)로 읽으면 공 4개",
+                "value": 4,
+                "scene": "심판이 볼넷을 선언하고 타자가 1루로 걸어가는 그림"
+              },
+              {
+                "desc": "사구(死球, 몸에 맞는 공)로 읽으면 1루로 향하는 타자 1명",
+                "value": 1,
+                "scene": "타자가 팔꿈치에 공을 맞고 주춤하는 그림"
+              }
+            ]
+          },
+          {
+            "term": "사이클링 히트",
+            "readings": [
+              {
+                "desc": "야구 기록으로 읽으면 단타·2루타·3루타·홈런 4종류",
+                "value": 4,
+                "scene": "한 타자가 네 가지 안타를 순서대로 치는 그림"
+              },
+              {
+                "desc": "사이클(자전거)로 읽으면 바퀴 2개",
+                "value": 2,
+                "scene": "자전거 두 바퀴가 나란히 굴러가는 그림"
+              }
+            ]
+          },
+          {
+            "term": "배터리",
+            "readings": [
+              {
+                "desc": "야구 배터리로 읽으면 투수·포수 2명",
+                "value": 2,
+                "scene": "투수와 포수가 사인을 주고받는 그림"
+              },
+              {
+                "desc": "건전지로 읽으면 스마트폰 속 배터리 1개",
+                "value": 1,
+                "scene": "스마트폰 배터리 잔량이 깜빡이는 그림"
+              }
+            ]
+          }
+        ],
         "constraints": [
           {
-            "prop": "p1-choseong",
-            "kind": "choseongMatch",
-            "text": "ㄷㅇㅈ"
+            "prop": "p1-picture",
+            "kind": "doubleread",
+            "term": "베이스",
+            "reading": 0
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "choseong",
+          "via": "doubleread",
           "keyItem": "각진 스카프"
         }
       },
@@ -76,48 +210,53 @@
       "hints": [
         {
           "tier": 1,
-          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
+          "text": "낙서는 한 가지로만 읽는 것이 아니다. 그림 카드가 어느 뜻으로 읽을지 알려 준다."
         },
         {
           "tier": 2,
-          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
+          "text": "그림 속 장면과 어울리는 낙서의 뜻을 찾아, 그 뜻 옆에 적힌 수를 확인하자."
         },
         {
           "tier": 3,
-          "text": "초성이 일치하는 선수는 '디아즈'이고 그 카드를 가진 항목은 '각진 스카프'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "그림은 \"베이스\"의 '야구 베이스로 읽으면 홈을 뺀 루 3개' 뜻을 가리킨다. 3번 자리의 '각진 스카프'을 코드표에서 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 877,
-          "verification": "single_source",
+          "id": 833,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 840,
-          "verification": "single_source",
+          "id": 696,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 690,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 831,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 867,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 564,
-          "verification": "single_source",
+          "id": 544,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 899,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 591,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 14,
+      "typeId": 17,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -129,24 +268,31 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 스카프 → 662\n· 각진 모자 → 474\n· 손글씨 글러브 → 408\n· 밀봉된 깃발 → 554\n· 금색 스카프 → 617\n· 각진 다이어리 → 353"
         },
         {
-          "id": "p2-grid",
+          "id": "p2-listA",
           "kind": "list",
           "zone": 1,
-          "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2026년 행: 가열 각진 스카프 · 나열 손글씨 글러브 · 다열 금색 스카프\n2024년 행: 가열 각진 모자 · 나열 각진 다이어리 · 다열 밀봉된 깃발"
+          "title": "A 명단",
+          "content": "A 명단 1번 자리(끝자리 5, 2025년 NC 다이노스 정규시즌 순위): 각진 다이어리\nA 명단 2번 자리(끝자리 3, 2024년 LG 트윈스 정규시즌 순위): 손글씨 글러브\nA 명단 3번 자리(끝자리 9, 2026년 한화 이글스 정규시즌 순위): 밀봉된 깃발\nA 명단 4번 자리(끝자리 4, 2025년 삼성 라이온즈 정규시즌 순위): 금색 스카프\nA 명단 5번 자리(끝자리 1, 2022년 SSG 랜더스 정규시즌 순위): 각진 모자\nA 명단 6번 자리(끝자리 0, 2023년 키움 히어로즈 정규시즌 순위): 각진 스카프"
         },
         {
-          "id": "p2-coordinate",
+          "id": "p2-listB",
+          "kind": "list",
+          "zone": 1,
+          "title": "B 명단",
+          "content": "B 명단 1번 자리(끝자리 5, 2025년 NC 다이노스 정규시즌 순위): 밀봉된 깃발\nB 명단 2번 자리(끝자리 3, 2024년 LG 트윈스 정규시즌 순위): 손글씨 글러브\nB 명단 3번 자리(끝자리 9, 2026년 한화 이글스 정규시즌 순위): 밀봉된 깃발\nB 명단 4번 자리(끝자리 4, 2025년 삼성 라이온즈 정규시즌 순위): 금색 스카프\nB 명단 5번 자리(끝자리 1, 2022년 SSG 랜더스 정규시즌 순위): 각진 모자\nB 명단 6번 자리(끝자리 0, 2023년 키움 히어로즈 정규시즌 순위): 각진 스카프"
+        },
+        {
+          "id": "p2-mismatch",
           "kind": "note",
           "zone": 2,
-          "title": "좌표 카드",
-          "content": "2026년 행, 다열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+          "title": "쪽지",
+          "content": "두 명단을 같은 자리끼리 견주면 한 자리만 다르다. 그 자리의 B 명단 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 14,
-        "format": "coordinate",
-        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 17,
+        "format": "mismatch",
+        "question": "두 명단에서 서로 다른 한 자리를 찾아, 쪽지가 가리키는 쪽 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "각진 스카프",
           "각진 모자",
@@ -155,62 +301,112 @@
           "금색 스카프",
           "각진 다이어리"
         ],
-        "cols": [
-          "가",
-          "나",
-          "다"
+        "listA": [
+          "각진 다이어리",
+          "손글씨 글러브",
+          "밀봉된 깃발",
+          "금색 스카프",
+          "각진 모자",
+          "각진 스카프"
         ],
-        "grid": {
-          "2024": [
-            "각진 모자",
-            "각진 다이어리",
-            "밀봉된 깃발"
-          ],
-          "2026": [
-            "각진 스카프",
-            "손글씨 글러브",
-            "금색 스카프"
-          ]
-        },
+        "listB": [
+          "밀봉된 깃발",
+          "손글씨 글러브",
+          "밀봉된 깃발",
+          "금색 스카프",
+          "각진 모자",
+          "각진 스카프"
+        ],
+        "slots": [
+          {
+            "digit": 5,
+            "season": 2025,
+            "team": "nc"
+          },
+          {
+            "digit": 3,
+            "season": 2024,
+            "team": "lg"
+          },
+          {
+            "digit": 9,
+            "season": 2026,
+            "team": "hanwha"
+          },
+          {
+            "digit": 4,
+            "season": 2025,
+            "team": "samsung"
+          },
+          {
+            "digit": 1,
+            "season": 2022,
+            "team": "ssg"
+          },
+          {
+            "digit": 0,
+            "season": 2023,
+            "team": "kiwoom"
+          }
+        ],
         "constraints": [
           {
-            "prop": "p2-coordinate",
-            "kind": "coordinate",
-            "season": 2026,
-            "col": "다"
+            "prop": "p2-mismatch",
+            "kind": "mismatch",
+            "side": "B"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "coordinate",
-          "keyItem": "금색 스카프"
+          "via": "mismatch",
+          "keyItem": "밀봉된 깃발"
         }
       },
-      "answer": "617",
+      "answer": "554",
       "hints": [
         {
           "tier": 1,
-          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
+          "text": "두 명단을 따로 보지 말고, 같은 자리 번호끼리 견주어 보자."
         },
         {
           "tier": 2,
-          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
+          "text": "다른 자리는 정확히 하나다. 그 자리를 찾은 뒤 쪽지가 가리키는 쪽 명단을 읽자."
         },
         {
           "tier": 3,
-          "text": "그 칸에는 '금색 스카프'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "다른 자리는 1번 자리이고, B 명단에는 '밀봉된 깃발'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 695,
+          "id": 828,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 642,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 698,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 633,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "id": 827,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 536,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 597,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     },
@@ -232,35 +428,35 @@
           "kind": "list",
           "zone": 1,
           "title": "전시 항목 카드 목록",
-          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 손글씨 글러브 — 2025 슬라이더 구종가치 32.2 · 올러\n· 각진 모자 — 2023 LG 트윈스 슬로건 \"승리를 향해, 하나의 트윈스! 무적 LG! 끝까지 TWINS!\"\n· 각진 스카프 — 2024 SSG 랜더스 슬로건 \"NO LIMITS AMAZING LANDERS\"\n· 각진 다이어리 — 2022 평균자책점 2.11 · 안우진 (키움 히어로즈)\n· 밀봉된 깃발 — 2026 한국시리즈우승팀 · 삼성"
+          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 각진 다이어리 — 2024 평균자책점 2.53 · 네일\n· 손글씨 글러브 — 2022 월간 MVP(7월) 이창진 · 외야수\n· 각진 모자 — 2026 LG 트윈스 슬로건 \"무적 LG! 끝까지트윈스! 승리를 향해, 하나의 트윈스!\"\n· 밀봉된 깃발 — 2023 한국시리즈우승팀 · LG 트윈스\n· 금색 스카프 — 2025 피장타율 0.274 · 폰세"
         },
         {
           "id": "p3-memo1",
           "kind": "note",
           "zone": 2,
           "title": "안내 메모 1",
-          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
+          "content": "열쇠 항목의 카드가 2026년 것은 아니다."
         },
         {
           "id": "p3-memo2",
           "kind": "note",
           "zone": 2,
           "title": "안내 메모 2",
-          "content": "열쇠 항목의 카드가 2026년 것은 아니다."
+          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
         },
         {
           "id": "p3-memo3",
           "kind": "note",
           "zone": 2,
           "title": "안내 메모 3",
-          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
+          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
         },
         {
           "id": "p3-memo4",
           "kind": "note",
           "zone": 3,
           "title": "안내 메모 4",
-          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
+          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
         }
       ],
       "puzzle": {
@@ -268,27 +464,27 @@
         "format": "elimination",
         "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
+          "각진 다이어리",
           "손글씨 글러브",
           "각진 모자",
-          "각진 스카프",
-          "각진 다이어리",
-          "밀봉된 깃발"
+          "밀봉된 깃발",
+          "금색 스카프"
         ],
         "attributes": {
-          "손글씨 글러브": {
-            "season": 2025
-          },
-          "각진 모자": {
-            "season": 2023
-          },
-          "각진 스카프": {
+          "각진 다이어리": {
             "season": 2024
           },
-          "각진 다이어리": {
+          "손글씨 글러브": {
             "season": 2022
           },
-          "밀봉된 깃발": {
+          "각진 모자": {
             "season": 2026
+          },
+          "밀봉된 깃발": {
+            "season": 2023
+          },
+          "금색 스카프": {
+            "season": 2025
           }
         },
         "constraints": [
@@ -296,34 +492,34 @@
             "prop": "p3-memo1",
             "kind": "attrNot",
             "attr": "season",
-            "value": 2022
+            "value": 2026
           },
           {
             "prop": "p3-memo2",
             "kind": "attrNot",
             "attr": "season",
-            "value": 2026
+            "value": 2024
           },
           {
             "prop": "p3-memo3",
             "kind": "attrNot",
             "attr": "season",
-            "value": 2025
+            "value": 2023
           },
           {
             "prop": "p3-memo4",
             "kind": "attrNot",
             "attr": "season",
-            "value": 2024
+            "value": 2025
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "elimination",
-          "keyItem": "각진 모자"
+          "keyItem": "손글씨 글러브"
         }
       },
-      "answer": "474",
+      "answer": "408",
       "hints": [
         {
           "tier": 1,
@@ -335,40 +531,40 @@
         },
         {
           "tier": 3,
-          "text": "조건을 모두 적용하면 '각진 모자'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "조건을 모두 적용하면 '손글씨 글러브'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 947,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 620,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 672,
+          "id": 659,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 555,
+          "id": 563,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 688,
-          "verification": "corroborated",
+          "id": 756,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 586,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 926,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 16,
+      "typeId": 18,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -380,24 +576,24 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 스카프 → 662\n· 각진 모자 → 474\n· 손글씨 글러브 → 408\n· 밀봉된 깃발 → 554\n· 금색 스카프 → 617\n· 각진 다이어리 → 353"
         },
         {
-          "id": "p4-glass",
+          "id": "p4-board",
           "kind": "list",
           "zone": 1,
-          "title": "유리판",
-          "content": "유리판에 글자가 적혀 있다.\n끝자리 3(2026년 KIA 타이거즈 정규시즌 순위) 자리의 유리판 글자: 브러글 씨글손\n끝자리 1(2026년 kt 위즈 정규시즌 순위) 자리의 유리판 글자: 프카스 진각\n끝자리 7(2026년 롯데 자이언츠 정규시즌 순위) 자리의 유리판 글자: 프카스 색금\n끝자리 0(2025년 키움 히어로즈 정규시즌 순위) 자리의 유리판 글자: 발깃 된봉밀\n끝자리 2(2024년 삼성 라이온즈 정규시즌 순위) 자리의 유리판 글자: 리어이다 진각\n끝자리 5(2023년 두산 베어스 정규시즌 순위) 자리의 유리판 글자: 자모 진각"
+          "title": "진열대",
+          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 2, 2023년 kt 위즈 정규시즌 순위): 각진 스카프 — 빨간 꼬리표\n2번 자리(끝자리 8, 2022년 롯데 자이언츠 정규시즌 순위): 손글씨 글러브 — 빨간 꼬리표\n3번 자리(끝자리 7, 2024년 롯데 자이언츠 정규시즌 순위): 각진 다이어리 — 빨간 꼬리표\n4번 자리(끝자리 6, 2025년 kt 위즈 정규시즌 순위): 금색 스카프 — 빨간 꼬리표\n5번 자리(끝자리 5, 2023년 두산 베어스 정규시즌 순위): 밀봉된 깃발 — 빨간 꼬리표\n6번 자리(끝자리 9, 2025년 두산 베어스 정규시즌 순위): 각진 모자 — 빨간 꼬리표"
         },
         {
-          "id": "p4-mirror",
-          "kind": "rule",
+          "id": "p4-counttags",
+          "kind": "note",
           "zone": 4,
-          "title": "읽기 규칙 카드",
-          "content": "유리판 글자는 조작되어 있다: 글자를 거꾸로 뒤집어 놓았다(거울에 비추듯 읽어라) 끝자리가 2인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
+          "title": "쪽지",
+          "content": "빨간 꼬리표가 붙은 항목의 개수를 세어라. 그 개수가 가리키는 번째 자리(위에서부터) 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 16,
-        "format": "mirror",
-        "question": "규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 18,
+        "format": "counttags",
+        "question": "쪽지가 가리키는 색의 꼬리표 개수를 세어, 그 번째 자리 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "각진 스카프",
           "각진 모자",
@@ -407,112 +603,111 @@
           "각진 다이어리"
         ],
         "board": [
-          "손글씨 글러브",
           "각진 스카프",
+          "손글씨 글러브",
+          "각진 다이어리",
           "금색 스카프",
           "밀봉된 깃발",
-          "각진 다이어리",
           "각진 모자"
         ],
-        "entries": [
-          "브러글 씨글손",
-          "프카스 진각",
-          "프카스 색금",
-          "발깃 된봉밀",
-          "리어이다 진각",
-          "자모 진각"
-        ],
+        "tags": {
+          "각진 스카프": "빨간",
+          "손글씨 글러브": "빨간",
+          "각진 다이어리": "빨간",
+          "금색 스카프": "빨간",
+          "밀봉된 깃발": "빨간",
+          "각진 모자": "빨간"
+        },
         "slots": [
           {
-            "digit": 3,
-            "season": 2026,
-            "team": "kia"
-          },
-          {
-            "digit": 1,
-            "season": 2026,
+            "digit": 2,
+            "season": 2023,
             "team": "kt"
           },
           {
-            "digit": 7,
-            "season": 2026,
+            "digit": 8,
+            "season": 2022,
             "team": "lotte"
           },
           {
-            "digit": 0,
-            "season": 2025,
-            "team": "kiwoom"
+            "digit": 7,
+            "season": 2024,
+            "team": "lotte"
           },
           {
-            "digit": 2,
-            "season": 2024,
-            "team": "samsung"
+            "digit": 6,
+            "season": 2025,
+            "team": "kt"
           },
           {
             "digit": 5,
             "season": 2023,
             "team": "doosan"
+          },
+          {
+            "digit": 9,
+            "season": 2025,
+            "team": "doosan"
           }
         ],
         "constraints": [
           {
-            "prop": "p4-mirror",
-            "kind": "mirror",
-            "transform": "mirror",
-            "digit": 2
+            "prop": "p4-counttags",
+            "kind": "counttags",
+            "color": "빨간"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "mirror",
-          "keyItem": "각진 다이어리"
+          "via": "counttags",
+          "keyItem": "각진 모자"
         }
       },
-      "answer": "353",
+      "answer": "474",
       "hints": [
         {
           "tier": 1,
-          "text": "유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자."
+          "text": "모든 항목이 대상은 아니다. 쪽지가 가리키는 색의 꼬리표만 세어야 한다."
         },
         {
           "tier": 2,
-          "text": "규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자."
+          "text": "세어 나온 개수는 그 자체가 답이 아니라, 진열대에서 읽을 자리 번호다."
         },
         {
           "tier": 3,
-          "text": "끝자리 2 자리의 글자를 원래대로 읽으면 '각진 다이어리'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "빨간 꼬리표는 6개이고 6번 자리에는 '각진 모자'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 692,
+          "id": 589,
           "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 690,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 696,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 833,
+          "id": 543,
           "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 641,
+          "id": 646,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 829,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
           "id": 592,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     }
