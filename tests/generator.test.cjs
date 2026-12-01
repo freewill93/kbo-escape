@@ -188,6 +188,26 @@ test('유형 4(모순 찾기) 단계는 구조와 유일성을 갖춘다', () =>
   }
 });
 
+test('유형 6(조건 표 맞추기) 단계는 구조와 유일성을 갖춘다', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  assert.deepEqual(failures, []);
+  const stages6 = rooms.flatMap((room) =>
+    room.stages.filter((s) => s.typeId === 6).map((s) => ({ room, stage: s }))
+  );
+  assert.ok(stages6.length >= 1, '10방 중 적어도 하나는 유형 6을 포함해야 한다');
+  for (const { room, stage } of stages6) {
+    assert.equal(stage.puzzle.format, 'gridmatch');
+    const cands = stage.puzzle.candidates;
+    assert.equal(stage.puzzle.seasons.length, cands.length);
+    assert.ok(stage.puzzle.constraints.length >= 1, '배정 단서가 있어야 한다');
+    // 전체 단서를 적용하면 대상 시즌 봉투가 하나로 확정된다
+    const { solveStage } = require('../prototype/generator.cjs');
+    const full = solveStage(stage, stage.n);
+    assert.deepEqual(full.items, [stage.puzzle.resolve.keyItem]);
+    assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
+  }
+});
+
 test('verification 등급 옵션이 사실 풀을 제한한다', () => {
   const pool = createFactPool({ team: 'doosan', allowedVerifications: ['corroborated'] });
   assert.ok(pool.facts.length > 0);
