@@ -138,7 +138,7 @@ test('factsUsed에 verification과 source.url이 기록된다', () => {
 });
 
 test('유형 1(거짓말쟁이) 단계는 구조와 유일성을 갖춘다', () => {
-  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 25 });
   assert.deepEqual(failures, []);
   const liarStages = rooms.flatMap((room) =>
     room.stages.filter((s) => s.typeId === 1).map((s) => ({ room, stage: s }))
@@ -162,7 +162,7 @@ test('유형 1(거짓말쟁이) 단계는 구조와 유일성을 갖춘다', () 
 });
 
 test('유형 4(모순 찾기) 단계는 구조와 유일성을 갖춘다', () => {
-  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 25 });
   assert.deepEqual(failures, []);
   const stages4 = rooms.flatMap((room) =>
     room.stages.filter((s) => s.typeId === 4).map((s) => ({ room, stage: s }))
@@ -189,7 +189,7 @@ test('유형 4(모순 찾기) 단계는 구조와 유일성을 갖춘다', () =>
 });
 
 test('유형 6(조건 표 맞추기) 단계는 구조와 유일성을 갖춘다', () => {
-  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 25 });
   assert.deepEqual(failures, []);
   const stages6 = rooms.flatMap((room) =>
     room.stages.filter((s) => s.typeId === 6).map((s) => ({ room, stage: s }))
@@ -209,7 +209,7 @@ test('유형 6(조건 표 맞추기) 단계는 구조와 유일성을 갖춘다'
 });
 
 test('유형 7(초성 복원) 단계는 구조와 유일성을 갖춘다', () => {
-  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 25 });
   assert.deepEqual(failures, []);
   const stages7 = rooms.flatMap((room) =>
     room.stages.filter((s) => s.typeId === 7).map((s) => ({ room, stage: s }))
@@ -231,7 +231,7 @@ test('유형 7(초성 복원) 단계는 구조와 유일성을 갖춘다', () =>
 });
 
 test('유형 9(첫소리 모으기) 단계는 구조와 유일성을 갖춘다', () => {
-  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 25 });
   assert.deepEqual(failures, []);
   const stages9 = rooms.flatMap((room) =>
     room.stages.filter((s) => s.typeId === 9).map((s) => ({ room, stage: s }))
@@ -247,6 +247,31 @@ test('유형 9(첫소리 모으기) 단계는 구조와 유일성을 갖춘다',
     assert.equal(ruleProp.zone, stage.n);
     const { solveStage } = require('../prototype/generator.cjs');
     assert.deepEqual(solveStage(stage, stage.n).items, [stage.puzzle.resolve.keyItem]);
+    assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
+  }
+});
+
+test('유형 10(한자 숫자 읽기) 단계는 구조와 유일성을 갖춘다', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 25 });
+  assert.deepEqual(failures, []);
+  const stages10 = rooms.flatMap((room) =>
+    room.stages.filter((s) => s.typeId === 10).map((s) => ({ room, stage: s }))
+  );
+  assert.ok(stages10.length >= 1, '10방 중 적어도 하나는 유형 10을 포함해야 한다');
+  for (const { room, stage } of stages10) {
+    assert.equal(stage.puzzle.format, 'hanja');
+    const list = stage.puzzle.list;
+    assert.ok(list.length >= 2, '기록 카드가 2장 이상이어야 한다');
+    assert.equal(Object.keys(stage.puzzle.cards).length, list.length);
+    const ruleCs = stage.puzzle.constraints.filter((c) => c.kind === 'hanjaRule');
+    assert.equal(ruleCs.length, 1, '읽기 규칙 제약은 정확히 하나');
+    const ruleProp = stage.props.find((p) => p.id === ruleCs[0].prop);
+    assert.ok(ruleProp, '읽기 규칙 소품이 있어야 한다');
+    assert.equal(ruleProp.zone, stage.n);
+    // 합계 계산이 규칙대로 열쇠 항목을 가리킨다
+    const sum = list.reduce((acc, it) => acc + stage.puzzle.cards[it].rank, 0);
+    const k = ((sum - 1) % list.length) + 1;
+    assert.equal(list[k - 1], stage.puzzle.resolve.keyItem);
     assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
   }
 });

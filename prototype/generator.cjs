@@ -6,8 +6,8 @@
  * - 한 방 = 4단계 자물쇠(unlock: safe → drawer → cabinet → exit).
  *   단계 N의 정답 재료는 구역 1~N에만 있고, 정답 결정 정보는 자물쇠 N-1을 연 뒤
  *   드러나는 구역 N 소품에만 둔다. 구역 1만 처음부터 보인다.
- * - 이 단계에서 구현한 유형은 9종: 1(거짓말쟁이 한 명), 2(소거 추리), 3(순서 논리), 4(모순 찾기),
- *   5(기록 셈), 6(조건 표 맞추기), 7(초성 복원), 9(첫소리 모으기), 12(코드표 조회).
+ * - 이 단계에서 구현한 유형은 10종: 1(거짓말쟁이 한 명), 2(소거 추리), 3(순서 논리), 4(모순 찾기),
+ *   5(기록 셈), 6(조건 표 맞추기), 7(초성 복원), 9(첫소리 모으기), 10(한자 숫자 읽기), 12(코드표 조회).
  *   한 방의 4단계는 이 유형들 중 4종을 각각 정확히 한 번씩 배정한다(시드 기반 순열).
  * - 방마다 "이 방만의 코드표"(항목 이름 → 3자리 숫자)를 매 판 새로 만든다.
  *   코드표 값은 사실 DB의 자연 수치(연도·순위·기록 값·연도 끝자리 등)와 겹치지 않는다.
@@ -21,7 +21,7 @@
  *   통과한 방만 seed로 저장한다.
  *
  * TODO(다음 단계 유형 구현):
- *   8 이중 읽기, 10 한자 숫자 읽기,
+ *   8 이중 읽기,
  *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 13 치환 암호, 14 좌표 읽기,
  *   15 재배열 규칙, 16 뒤집기·거울·겹치기, 17 불일치 찾기, 18 세기,
  *   19 소리 조작, 20 연결 사슬 — 각 유형의 builder/solver를 IMPLEMENTED_TYPES에 추가한다.
@@ -43,11 +43,11 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 12];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
 const FORMAT_BY_TYPE = {
   1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch',
-  7: 'choseong', 9: 'firstsounds', 12: 'lookup',
+  7: 'choseong', 9: 'firstsounds', 10: 'hanja', 12: 'lookup',
 };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
@@ -1069,9 +1069,85 @@ function buildFirstSounds(ctx) {
   };
 }
 
+// ── 유형 빌더: 10 한자 숫자 읽기 ───────────────────────────────────────────
+// 사실 주입: 항목마다 서로 다른 시즌의 실제 순위 기록 카드(구역 1) — 순위는 한자 숫자로 적혀 있다.
+// 결정 정보: 읽기 규칙 카드(구역 N) — 한자 숫자를 아라비아 숫자로 바꿔 더하고 순번을 정한다.
+
+const HANJA_DIGITS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十']; // 1..10
+
+function hanjaDigit(n) {
+  if (!Number.isInteger(n) || n < 1 || n > 10) throw new BuildError(`한자 숫자로 쓸 수 없는 값: ${n}`);
+  return HANJA_DIGITS[n - 1];
+}
+
+/** 기록 카드 한 줄 / 읽기 규칙 본문. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderHanjaCardLine(index, item, entry) {
+  return `· ${index + 1}. ${item} — ${entry.season}년 정규시즌 第${hanjaDigit(entry.rank)}位`;
+}
+function renderHanjaRule() {
+  return '각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. ' +
+    '합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다.';
+}
+
+function buildHanja(ctx) {
+  const { rng, pool, items, codeOf, stageN } = ctx;
+  const standings = pool.standingsBySeason({ team: pool.team });
+  if (standings.length < 4) throw new BuildError('한자 숫자 읽기: 팀 정규시즌 순위 사실이 4개 미만이다');
+  const size = Math.min(5, standings.length, items.length);
+  const picked = sample(rng, standings, size);
+  const sum = picked.reduce((acc, s) => acc + s.rank, 0);
+  const k = ((sum - 1) % size) + 1; // 규칙이 가리키는 순번
+
+  // 목록 순서: k번째에는 한 방에서 아직 열쇠로 쓰지 않은 항목을 놓는다(정답 코드 겹침 방지).
+  const chosen = sample(rng, items, size);
+  const freshItems = chosen.filter((it) => !ctx.usedKeyItems.has(it));
+  const keyItem = freshItems.length
+    ? freshItems[rngInt(rng, 0, freshItems.length - 1)]
+    : chosen[rngInt(rng, 0, chosen.length - 1)];
+  const list = chosen.filter((it) => it !== keyItem);
+  list.splice(k - 1, 0, keyItem); // keyItem이 k번째가 되도록 배열
+  const rows = list.map((item, i) => ({ item, season: picked[i].season, rank: picked[i].rank, fact: picked[i].fact }));
+  const cards = Object.fromEntries(rows.map((r) => [r.item, { season: r.season, rank: r.rank }]));
+
+  const props = [{
+    id: `p${stageN}-cards`, kind: 'list', zone: 1,
+    title: '기록 카드 목록',
+    content: '기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n' +
+      rows.map((r, i) => renderHanjaCardLine(i, r.item, cards[r.item])).join('\n'),
+  }];
+  const ruleId = `p${stageN}-rule`;
+  props.push({
+    id: ruleId, kind: 'rule', zone: stageN,
+    title: '읽기 규칙 카드',
+    content: renderHanjaRule(),
+  });
+
+  const puzzle = {
+    typeId: 10,
+    format: 'hanja',
+    question: '읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.',
+    list,
+    cards,
+    constraints: [{ prop: ruleId, kind: 'hanjaRule' }],
+    resolve: { kind: 'codetable', via: 'hanja', keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다.' },
+      { tier: 2, text: '각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자.' },
+      { tier: 3, text: `순위 합계는 ${sum}이고 규칙이 가리키는 순번은 ${k}번, 즉 '${keyItem}'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
 const BUILDERS = {
   1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction,
-  5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 9: buildFirstSounds, 12: buildLookup,
+  5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 9: buildFirstSounds,
+  10: buildHanja, 12: buildLookup,
 };
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
@@ -1203,6 +1279,23 @@ function solveStage(stage, zoneLimit) {
         return choseongOf(noun) === sounds;
       });
       return { items: matches };
+    }
+    case 'hanja': {
+      const list = puzzle.list || [];
+      const cards = puzzle.cards || {};
+      const ruleC = cs.find((c) => c.kind === 'hanjaRule');
+      if (!ruleC) return { items: list.slice() }; // 읽기 규칙 미공개 → 항목 미확정
+      let sum = 0;
+      for (const it of list) {
+        const e = cards[it];
+        if (!e || !Number.isInteger(e.rank)) {
+          throw new BuildError(`한자 숫자 읽기: 항목 "${it}"의 기록 카드가 없다`);
+        }
+        sum += e.rank;
+      }
+      if (!list.length) return { items: [] };
+      const k = ((sum - 1) % list.length) + 1;
+      return { items: [list[k - 1]], count: k };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -1421,6 +1514,33 @@ function validateRoom(room, opts = {}) {
         // 규칙 제약의 names는 퍼즐의 목록과 같아야 한다
         if (!Array.isArray(c.names) || JSON.stringify(c.names) !== JSON.stringify(names)) {
           err('SCHEMA', `stage ${n}: 규칙 제약의 names가 선수 카드 목록과 다르다`, n);
+        }
+      }
+    }
+
+    // 기록 카드·읽기 규칙 텍스트와 구조화된 데이터의 일치(유형 10): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'hanja') {
+      const list = Array.isArray(puzzle.list) ? puzzle.list : [];
+      const cards = puzzle.cards && typeof puzzle.cards === 'object' && !Array.isArray(puzzle.cards)
+        ? puzzle.cards : {};
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      list.forEach((item, i) => {
+        const entry = cards[item];
+        if (!entry) { err('SCHEMA', `stage ${n}: 항목 "${item}"의 기록 카드가 없다`, n); return; }
+        let line;
+        try { line = renderHanjaCardLine(i, item, entry); } catch (e) {
+          err('SCHEMA', `stage ${n}: 기록 카드 형식 오류 — ${e.message}`, n);
+          return;
+        }
+        if (!bodyText.includes(line)) {
+          err('PROP_TEXT', `stage ${n}: 기록 카드 ${i + 1}번이 소품 본문과 다르다(기대: "${line}")`, n);
+        }
+      });
+      for (const c of constraints.filter((x) => x && x.kind === 'hanjaRule')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || typeof prop.content !== 'string') continue;
+        if (!prop.content.includes(renderHanjaRule())) {
+          err('PROP_TEXT', `stage ${n}: 읽기 규칙 소품 본문이 규칙 텍스트와 다르다`, n);
         }
       }
     }
