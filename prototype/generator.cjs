@@ -6,8 +6,8 @@
  * - 한 방 = 4단계 자물쇠(unlock: safe → drawer → cabinet → exit).
  *   단계 N의 정답 재료는 구역 1~N에만 있고, 정답 결정 정보는 자물쇠 N-1을 연 뒤
  *   드러나는 구역 N 소품에만 둔다. 구역 1만 처음부터 보인다.
- * - 이 단계에서 구현한 유형은 4종: 2(소거 추리), 3(순서 논리), 5(기록 셈), 12(코드표 조회).
- *   한 방의 4단계는 이 4유형을 각각 정확히 한 번씩 배정한다(시드 기반 순열).
+ * - 이 단계에서 구현한 유형은 5종: 1(거짓말쟁이 한 명), 2(소거 추리), 3(순서 논리), 5(기록 셈), 12(코드표 조회).
+ *   한 방의 4단계는 이 유형들 중 4종을 각각 정확히 한 번씩 배정한다(시드 기반 순열).
  * - 방마다 "이 방만의 코드표"(항목 이름 → 3자리 숫자)를 매 판 새로 만든다.
  *   코드표 값은 사실 DB의 자연 수치(연도·순위·기록 값·연도 끝자리 등)와 겹치지 않는다.
  *   모든 단계의 정답은 코드표 조회 결과(항목 코드)이므로 실제 등번호·연도가 곧 정답이 되지 않는다.
@@ -19,7 +19,7 @@
  *   (3) 힌트 정확히 3단, (4) 유형 11 미사용, (5) 코드표 경유를 검사하고,
  *   통과한 방만 seed로 저장한다.
  *
- * TODO(다음 단계 유형 구현): 1 거짓말쟁이 한 명, 4 모순 찾기, 6 조건 표 맞추기,
+ * TODO(다음 단계 유형 구현): 4 모순 찾기, 6 조건 표 맞추기,
  *   7 초성 복원, 8 이중 읽기, 9 첫소리 모으기, 10 한자 숫자 읽기,
  *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 13 치환 암호, 14 좌표 읽기,
  *   15 재배열 규칙, 16 뒤집기·거울·겹치기, 17 불일치 찾기, 18 세기,
@@ -42,9 +42,9 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [2, 3, 5, 12];
+const IMPLEMENTED_TYPES = [1, 2, 3, 5, 12];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
-const FORMAT_BY_TYPE = { 2: 'elimination', 3: 'ordering', 5: 'counting', 12: 'lookup' };
+const FORMAT_BY_TYPE = { 1: 'liar', 2: 'elimination', 3: 'ordering', 5: 'counting', 12: 'lookup' };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
 const MAX_BUILD_ATTEMPTS = 25; // 사실 부족 등 일시적 빌드 실패 재시도 상한
@@ -554,7 +554,156 @@ function buildLookup(ctx) {
   };
 }
 
-const BUILDERS = { 2: buildElimination, 3: buildOrdering, 5: buildCounting, 12: buildLookup };
+// ── 유형 빌더: 1 거짓말쟁이 한 명 ──────────────────────────────────────────
+// 사실 주입: 팀의 실제 정규시즌 순위 하나를 "기준 카드"로 쓴다.
+// 항목마다 기준 카드에 대한 문장을 하나씩 적어 두고(구역 1 목록), 정확히 하나만 거짓이다.
+// 결정 정보: 기준 카드 실물(구역 N) — 그 전에는 어느 문장이 거짓인지 알 수 없다.
+
+/** 문장 주장을 사람이 읽는 문장으로. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function liarClaimText(claim) {
+  if (claim.attr === 'season') {
+    switch (claim.op) {
+      case 'eq': return `기준 카드의 시즌은 ${claim.value}년이다.`;
+      case 'neq': return `기준 카드의 시즌은 ${claim.value}년이 아니다.`;
+      case 'gte': return `기준 카드의 시즌은 ${claim.value}년 이후(그 해도 포함)이다.`;
+      case 'lte': return `기준 카드의 시즌은 ${claim.value}년 이전(그 해도 포함)이다.`;
+      default: break;
+    }
+  } else if (claim.attr === 'rank') {
+    switch (claim.op) {
+      case 'eq': return `기준 카드의 정규시즌 순위는 ${claim.value}위이다.`;
+      case 'neq': return `기준 카드의 정규시즌 순위는 ${claim.value}위가 아니다.`;
+      case 'lte': return `기준 카드의 정규시즌 순위는 ${claim.value}위 이내이다.`;
+      case 'gte': return `기준 카드의 정규시즌 순위 숫자는 ${claim.value}보다 크거나 같다.`;
+      default: break;
+    }
+  }
+  throw new BuildError(`알 수 없는 문장 주장: ${JSON.stringify(claim)}`);
+}
+
+/** 항목 카드 목록 소품에 들어가는 한 줄. 검증기(PROP_TEXT)가 같은 렌더러로 다시 그려 대조한다. */
+function renderLiarStatementLine(item, claim) {
+  return `· ${item} — "${liarClaimText(claim)}"`;
+}
+
+/** 기준 카드 소품 본문의 첫 줄. 검증기(PROP_TEXT)가 같은 렌더러로 다시 그려 대조한다. */
+function renderLiarReference(fact) {
+  return `기준 카드: ${fact.season}년 정규시즌 ${fact.rank}위`;
+}
+
+/** 문장 주장이 기준 사실에 대해 참인지. 솔버와 빌더가 같이 쓴다. */
+function liarClaimHolds(claim, fact) {
+  const actual = claim.attr === 'season' ? fact.season : claim.attr === 'rank' ? fact.rank : undefined;
+  if (!Number.isInteger(actual)) {
+    throw new BuildError(`문장 주장의 속성을 기준 사실에서 찾을 수 없다: ${claim.attr}`);
+  }
+  switch (claim.op) {
+    case 'eq': return actual === claim.value;
+    case 'neq': return actual !== claim.value;
+    case 'lte': return actual <= claim.value;
+    case 'gte': return actual >= claim.value;
+    default: throw new BuildError(`알 수 없는 비교 연산: ${claim.op}`);
+  }
+}
+
+function buildLiar(ctx) {
+  const { rng, pool, items, codeOf, stageN } = ctx;
+  const standings = pool.standingsBySeason({ team: pool.team });
+  if (standings.length < 2) throw new BuildError('거짓말쟁이: 팀 정규시즌 순위 사실이 2개 미만이다');
+  const size = Math.min(5, items.length);
+  const candidates = sample(rng, items, size);
+  const picked = standings[rngInt(rng, 0, standings.length - 1)];
+  const refFact = { season: picked.season, rank: picked.rank };
+
+  // 참 문장 후보 풀: refFact에 대해 실제로 참이고 문장 텍스트가 서로 겹치지 않는 것만 고른다.
+  const otherSeasons = standings.map((s) => s.season).filter((s) => s !== refFact.season);
+  const otherRanks = [];
+  for (let r = 1; r <= 10; r++) if (r !== refFact.rank) otherRanks.push(r);
+  const truePool = [
+    { attr: 'season', op: 'eq', value: refFact.season },
+    { attr: 'rank', op: 'eq', value: refFact.rank },
+    { attr: 'rank', op: 'lte', value: 10 }, // KBO 10개 구단 — 항상 참
+    { attr: 'rank', op: 'gte', value: 1 },
+    { attr: 'rank', op: 'neq', value: otherRanks[rngInt(rng, 0, otherRanks.length - 1)] },
+  ];
+  if (otherSeasons.length) {
+    truePool.push({ attr: 'season', op: 'neq', value: otherSeasons[rngInt(rng, 0, otherSeasons.length - 1)] });
+  }
+  if (refFact.season - 5 >= 1982) truePool.push({ attr: 'season', op: 'gte', value: refFact.season - 5 });
+
+  const seenText = new Set();
+  const trueClaims = [];
+  for (const c of shuffle(rng, truePool)) {
+    if (!liarClaimHolds(c, refFact)) continue; // 안전장치: 참이 아니면 버린다
+    const text = liarClaimText(c);
+    if (seenText.has(text)) continue;
+    seenText.add(text);
+    trueClaims.push(c);
+  }
+  if (trueClaims.length < size - 1) throw new BuildError('거짓말쟁이: 겹치지 않는 참 문장이 부족하다');
+
+  // 거짓 문장 후보 풀: refFact에 대해 실제로 거짓이고 참 문장들과 텍스트가 겹치지 않는 것.
+  const falsePool = [
+    { attr: 'season', op: 'gte', value: refFact.season + 1 },
+    { attr: 'rank', op: 'eq', value: otherRanks[rngInt(rng, 0, otherRanks.length - 1)] },
+  ];
+  if (otherSeasons.length) {
+    falsePool.push({ attr: 'season', op: 'eq', value: otherSeasons[rngInt(rng, 0, otherSeasons.length - 1)] });
+  }
+  if (refFact.rank >= 2) falsePool.push({ attr: 'rank', op: 'lte', value: refFact.rank - 1 });
+  const falseClaim = shuffle(rng, falsePool).find(
+    (c) => !liarClaimHolds(c, refFact) && !seenText.has(liarClaimText(c))
+  );
+  if (!falseClaim) throw new BuildError('거짓말쟁이: 유효한 거짓 문장이 없다');
+
+  // 거짓 문장을 단 항목(열쇠): 한 방에서 아직 열쇠로 쓰지 않은 항목을 우선한다(정답 코드 겹침 방지).
+  const freshItems = candidates.filter((it) => !ctx.usedKeyItems.has(it));
+  const keyItem = freshItems.length
+    ? freshItems[rngInt(rng, 0, freshItems.length - 1)]
+    : candidates[rngInt(rng, 0, candidates.length - 1)];
+
+  const statements = {};
+  let ti = 0;
+  for (const item of candidates) {
+    statements[item] = item === keyItem ? falseClaim : trueClaims[ti++];
+  }
+
+  const props = [{
+    id: `p${stageN}-cards`, kind: 'list', zone: 1,
+    title: '항목 카드 문장 목록',
+    content: '기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n' +
+      candidates.map((item) => renderLiarStatementLine(item, statements[item])).join('\n'),
+  }];
+  const refId = `p${stageN}-reference`;
+  props.push({
+    id: refId, kind: 'note', zone: stageN,
+    title: '기준 카드 실물',
+    content: renderLiarReference(refFact) + '\n이 카드와 다른 문장을 적은 항목이 열쇠다.',
+  });
+
+  const puzzle = {
+    typeId: 1,
+    format: 'liar',
+    question: '기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.',
+    candidates,
+    statements,
+    constraints: [{ prop: refId, kind: 'referenceFact', fact: refFact }],
+    resolve: { kind: 'codetable', via: 'liar', keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다.' },
+      { tier: 2, text: '기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자.' },
+      { tier: 3, text: `기준 카드와 다른 문장은 '${keyItem}'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: [pool.ref(picked.fact)],
+  };
+}
+
+const BUILDERS = { 1: buildLiar, 2: buildElimination, 3: buildOrdering, 5: buildCounting, 12: buildLookup };
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
 // stage.puzzle의 구조화된 제약만 사용한다(소품 본문 텍스트를 파싱하지 않는다).
@@ -623,6 +772,16 @@ function solveStage(stage, zoneLimit) {
       const idC = cs.find((c) => c.kind === 'identify');
       if (idC) return { items: [idC.item] };
       return { items: (puzzle.candidates || []).slice() }; // 안내문 미공개 → 항목 미확정
+    }
+    case 'liar': {
+      const stmts = puzzle.statements || {};
+      const refC = cs.find((c) => c.kind === 'referenceFact' && c.fact);
+      if (!refC) return { items: (puzzle.candidates || []).slice() }; // 기준 카드 미공개 → 항목 미확정
+      const liars = (puzzle.candidates || []).filter((it) => {
+        const claim = stmts[it];
+        return !claim || !liarClaimHolds(claim, refC.fact);
+      });
+      return { items: liars };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -723,6 +882,38 @@ function validateRoom(room, opts = {}) {
       }
     }
 
+    // 문장 소품 텍스트와 구조화된 문장의 일치(유형 1): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'liar') {
+      const candidatesList = Array.isArray(puzzle.candidates) ? puzzle.candidates : [];
+      const stmts = puzzle.statements && typeof puzzle.statements === 'object' && !Array.isArray(puzzle.statements)
+        ? puzzle.statements : {};
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      for (const item of candidatesList) {
+        const claim = stmts[item];
+        if (!claim) { err('SCHEMA', `stage ${n}: 항목 "${item}"의 문장이 없다`, n); continue; }
+        let line;
+        try { line = renderLiarStatementLine(item, claim); } catch (e) {
+          err('SCHEMA', `stage ${n}: 문장 주장 형식 오류 — ${e.message}`, n);
+          continue;
+        }
+        if (!bodyText.includes(line)) {
+          err('PROP_TEXT', `stage ${n}: 항목 "${item}"의 문장이 소품 본문과 다르다(기대: "${line}")`, n);
+        }
+      }
+      for (const c of constraints.filter((x) => x && x.kind === 'referenceFact')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || !c.fact || typeof prop.content !== 'string') continue;
+        let refLine;
+        try { refLine = renderLiarReference(c.fact); } catch (e) {
+          err('SCHEMA', `stage ${n}: 기준 사실 형식 오류 — ${e.message}`, n);
+          continue;
+        }
+        if (!prop.content.includes(refLine)) {
+          err('PROP_TEXT', `stage ${n}: 기준 카드 소품 본문이 구조화된 기준 사실과 다르다`, n);
+        }
+      }
+    }
+
     // (3) 힌트 정확히 3단
     const hints = Array.isArray(stage.hints) ? stage.hints : [];
     const tiersOk = hints.length === 3 && hints.every((h, j) => h && h.tier === j + 1 && typeof h.text === 'string' && h.text.trim());
@@ -818,7 +1009,7 @@ function buildRoom(seed, { pool, team, attempt }) {
   // 이미 그 단계의 열쇠로 쓴 항목 — 한 방 안에서 자물쇠 정답 코드가 겹치지 않게 한다.
   const usedKeyItems = new Set();
 
-  // 4단계 = 구현한 4유형의 시드 기반 순열 (같은 시드면 같은 배정)
+  // 4단계 = 구현 유형 중 4종의 시드 기반 순열 (같은 시드면 같은 배정)
   const types = shuffle(rng, [...IMPLEMENTED_TYPES]);
   const stages = [];
   for (let n = 1; n <= STAGE_COUNT; n++) {
@@ -1027,5 +1218,6 @@ module.exports = {
   generateRooms,
   validateRoom,
   solveStage,
+  liarClaimHolds,
   main,
 };

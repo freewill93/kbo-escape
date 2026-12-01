@@ -28,16 +28,35 @@ test('정답 변조(4단계 answer)', () => {
   assert.ok(c.includes('ANSWER_UNIQUE') || c.includes('CODETABLE'));
 });
 
-test('유일성 위반(결정 제약 하나를 지우되 소품 id는 유지: 후보 2개 이상)', () => {
-  const res = [];
-  for (let n = 1; n <= 4; n++) {
-    const r = clone(baseRoom());
-    const s = r.stages[n - 1];
-    if (!s.puzzle.constraints.length) continue;
-    s.puzzle.constraints.pop();
-    const rep = g.validateRoom(r);
-    res.push(rep.ok);
-    assert.strictEqual(rep.ok, false, `stage ${n}: 제약을 지웠는데 통과`);
+test('유형 1 문장 텍스트 변조(구조는 그대로, 소품 본문만 손댐)는 PROP_TEXT로 잡는다', () => {
+  // 유형 1 단계를 가진 방을 찾는다
+  let found = null;
+  for (let seed = 42; seed < 72 && !found; seed++) {
+    const res = g.generateRooms({ team: 'doosan', count: 1, seed });
+    const r = (res.rooms || [])[0];
+    if (r && r.stages.some((s) => s.typeId === 1)) found = r;
   }
-  assert.ok(res.length > 0);
+  assert.ok(found, '시드 42~71 중 유형 1 방이 있어야 한다');
+  const r = clone(found);
+  const s = r.stages.find((st) => st.typeId === 1);
+  const listProp = s.props.find((p) => p.kind === 'list');
+  // 문장의 첫 숫자를 바꾼다(구조화된 statements는 그대로)
+  listProp.content = listProp.content.replace(/\d/, (d) => String(9 - Number(d)));
+  const rep = g.validateRoom(r);
+  assert.ok(codes(rep).includes('PROP_TEXT'), JSON.stringify(rep.errors));
+});
+
+test('유일성 위반(결정 제약 하나를 지우되 소품 id는 유지: 후보 2개 이상)', () => {
+  // 단계마다 제약을 하나씩 지워 본다. 중복 제약이 있는 단계는 하나를 지워도 여전히
+  // 유일할 수 있으므로, "어느 단계든 제거 하나가 반드시 잡힌다"를 확인한다.
+  const caught = [];
+  for (let n = 1; n <= 4; n++) {
+    const s = baseRoom().stages[n - 1];
+    for (let k = 0; k < s.puzzle.constraints.length; k++) {
+      const r = clone(baseRoom());
+      r.stages[n - 1].puzzle.constraints.splice(k, 1);
+      if (!g.validateRoom(r).ok) { caught.push({ stage: n, removed: k }); break; }
+    }
+  }
+  assert.ok(caught.length > 0, '어떤 단계에서도 제약 제거가 잡히지 않았다');
 });

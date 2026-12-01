@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const { generateRooms, validateRoom, IMPLEMENTED_TYPES } = require('../prototype/generator.cjs');
+const { generateRooms, validateRoom, IMPLEMENTED_TYPES, liarClaimHolds } = require('../prototype/generator.cjs');
 const { createFactPool, VERIFICATION_GRADES } = require('../prototype/factpool.cjs');
 
 const REPO_ROOT = path.join(__dirname, '..');
@@ -43,10 +43,10 @@ test('모든 방이 4단계·힌트 3단·코드표 경유를 충족한다', () 
     assert.equal(room.attemptLimit, 5);
     assert.equal(room.stages.length, 4);
     assert.deepEqual(room.stages.map((s) => s.unlock), ['safe', 'drawer', 'cabinet', 'exit']);
-    // 유형 11 미사용 + 한 방에서 구현 유형 4종이 각각 한 번씩 배정된다
+    // 유형 11 미사용 + 한 방의 4단계 유형은 구현 유형 중 서로 다른 4종이다
     const typeIds = room.stages.map((s) => s.typeId);
     for (const id of typeIds) assert.ok(id !== 11 && IMPLEMENTED_TYPES.includes(id));
-    assert.deepEqual(typeIds.slice().sort((a, b) => a - b), [2, 3, 5, 12]);
+    assert.equal(new Set(typeIds).size, 4, '한 방의 4단계 유형은 서로 달라야 한다');
     // 코드표: 값 중복 없음, 정답은 반드시 코드표 조회 결과
     const codes = Object.values(room.codeTable);
     assert.equal(new Set(codes).size, codes.length);
@@ -134,6 +134,30 @@ test('factsUsed에 verification과 source.url이 기록된다', () => {
         assert.match(f.source, /^https?:\/\//);
       }
     }
+  }
+});
+
+test('유형 1(거짓말쟁이) 단계는 구조와 유일성을 갖춘다', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  assert.deepEqual(failures, []);
+  const liarStages = rooms.flatMap((room) =>
+    room.stages.filter((s) => s.typeId === 1).map((s) => ({ room, stage: s }))
+  );
+  assert.ok(liarStages.length >= 1, '10방 중 적어도 하나는 유형 1을 포함해야 한다');
+  for (const { room, stage } of liarStages) {
+    assert.equal(stage.puzzle.format, 'liar');
+    const cands = stage.puzzle.candidates;
+    assert.equal(Object.keys(stage.puzzle.statements).length, cands.length);
+    const refCs = stage.puzzle.constraints.filter((c) => c.kind === 'referenceFact');
+    assert.equal(refCs.length, 1, '기준 카드 제약은 정확히 하나');
+    // 기준 카드 소품은 반드시 그 단계 구역에 있다(순차 의존의 결정 정보)
+    const refProp = stage.props.find((p) => p.id === refCs[0].prop);
+    assert.ok(refProp, '기준 카드 소품이 있어야 한다');
+    assert.equal(refProp.zone, stage.n);
+    // 기준 사실 아래 거짓 문장은 정확히 하나이고 그것이 열쇠 항목이다
+    const liars = cands.filter((it) => !liarClaimHolds(stage.puzzle.statements[it], refCs[0].fact));
+    assert.deepEqual(liars, [stage.puzzle.resolve.keyItem]);
+    assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
   }
 });
 
