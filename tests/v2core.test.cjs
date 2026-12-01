@@ -142,3 +142,11 @@ test('출처 상태: 각 단계의 사실에 검증 등급 라벨과 출처 url�
     }
   }
 });
+
+test('CSS: hidden 속성이 표시 규칙에 지지 않도록 [hidden] 보호 규칙이 있다 (회귀: 승리 화면이 항상 위에 뜨던 문제)', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'style.css'), 'utf8');
+  assert.ok(/\[hidden\]\s*\{[^}]*display\s*:\s*none\s*!important/.test(css),
+    'style.css에 [hidden]{display:none!important} 규칙이 있어야 한다');
+});
