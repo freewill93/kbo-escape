@@ -22,7 +22,7 @@
  *
  * TODO(다음 단계 유형 구현):
  *   8 이중 읽기,
- *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 13 치환 암호, 14 좌표 읽기,
+ *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 14 좌표 읽기,
  *   15 재배열 규칙, 16 뒤집기·거울·겹치기, 17 불일치 찾기, 18 세기,
  *   19 소리 조작, 20 연결 사슬 — 각 유형의 builder/solver를 IMPLEMENTED_TYPES에 추가한다.
  */
@@ -43,11 +43,11 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
 const FORMAT_BY_TYPE = {
   1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch',
-  7: 'choseong', 9: 'firstsounds', 10: 'hanja', 12: 'lookup',
+  7: 'choseong', 9: 'firstsounds', 10: 'hanja', 12: 'lookup', 13: 'substitution',
 };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
@@ -1144,10 +1144,107 @@ function buildHanja(ctx) {
   };
 }
 
+// ── 유형 빌더: 13 치환 암호 ───────────────────────────────────────────────
+// 사실 주입: 아이콘 ↔ 숫자 일대일 대응표(구역 1) — 각 숫자는 실제 순위 기록의 끝자리로 제시된다.
+// 결정 정보: 암호문 쪽지(구역 N) — 아이콘 세 개를 숫자로 풀면 코드표의 한 값과 같아진다.
+
+const CIPHER_ICONS = ['⚾', '🏆', '🧢', '🎯', '🎫', '📣', '🧤', '🥎', '📯', '🏟'];
+
+/** 대응표 한 줄 / 암호문 본문. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderCipherMapLine(icon, entry) {
+  const team = entry.team ? `${TEAM_NAMES[entry.team] ?? entry.team} ` : '';
+  return `· ${icon} — ${entry.season}년 ${team}정규시즌 순위의 끝자리와 같은 수`;
+}
+function renderCipherText(icons) {
+  return `암호문: ${icons.join(' ')}`;
+}
+
+function buildSubstitution(ctx) {
+  const { rng, pool, items, codeOf, stageN } = ctx;
+  // 리그 전체의 순위 기록(팀·시즌별)에서 끝자리 숫자를 가져온다 — 한 팀 기록만으로는 자리수가 모자랄 수 있다.
+  const allStandings = pool.facts.filter((f) => f.kind === 'standing' && Number.isInteger(f.season));
+  if (allStandings.length < 4) throw new BuildError('치환 암호: 정규시즌 순위 사실이 4개 미만이다');
+  const candidates = items.slice();
+
+  // 숫자(순위의 끝자리) → 그 숫자를 보여 줄 수 있는 사실들
+  const factsByDigit = new Map();
+  for (const f of allStandings) {
+    const rank = parseInt(String(f.value).trim(), 10);
+    if (!Number.isInteger(rank)) continue;
+    const d = rank % 10;
+    if (!factsByDigit.has(d)) factsByDigit.set(d, []);
+    factsByDigit.get(d).push(f);
+  }
+
+  // 열쇠 항목: 아직 열쇠로 쓰지 않은 항목 중 코드의 모든 숫자를 사실로 보여 줄 수 있는 것.
+  const codeDigitsOf = (it) => codeOf(it).split('').map((ch) => parseInt(ch, 10));
+  const feasible = candidates.filter((it) => codeDigitsOf(it).every((d) => factsByDigit.has(d)));
+  if (!feasible.length) throw new BuildError('치환 암호: 코드 숫자를 모두 사실로 보여 줄 수 있는 항목이 없다');
+  const freshItems = feasible.filter((it) => !ctx.usedKeyItems.has(it));
+  const keyPool = freshItems.length ? freshItems : feasible;
+  const keyItem = keyPool[rngInt(rng, 0, keyPool.length - 1)];
+  const codeDigits = codeDigitsOf(keyItem);
+
+  // 암호문에 필요한 숫자마다 아이콘 하나씩(일대일 대응, 암호문에 없는 숫자는 만들지 않는다)
+  const distinctDigits = [...new Set(codeDigits)];
+  const icons = sample(rng, CIPHER_ICONS, distinctDigits.length);
+  const iconOfDigit = {};
+  distinctDigits.forEach((d, i) => { iconOfDigit[d] = icons[i]; });
+  const cipherIcons = codeDigits.map((d) => iconOfDigit[d]);
+
+  // 대응표: 아이콘별로 그 끝자리를 가진 실제 순위 기록 하나(사실 id 기준 중복 금지)
+  const mapping = {};
+  const usedFactIds = new Set();
+  const mapFacts = [];
+  for (const d of distinctDigits) {
+    const options = factsByDigit.get(d).filter((f) => !usedFactIds.has(f.id));
+    const pick = options.length ? options[rngInt(rng, 0, options.length - 1)] : null;
+    if (!pick) throw new BuildError(`치환 암호: 끝자리 ${d}를 보여 줄 겹치지 않는 기록이 없다`);
+    usedFactIds.add(pick.id);
+    mapping[iconOfDigit[d]] = { digit: d, season: pick.season, team: pick.team ?? null };
+    mapFacts.push(pick);
+  }
+
+  const props = [{
+    id: `p${stageN}-cipherkey`, kind: 'list', zone: 1,
+    title: '아이콘 대응표',
+    content: '아이콘과 숫자는 일대일로 대응한다.\n' +
+      Object.keys(mapping).map((icon) => renderCipherMapLine(icon, mapping[icon])).join('\n'),
+  }];
+  const noteId = `p${stageN}-cipher`;
+  props.push({
+    id: noteId, kind: 'note', zone: stageN,
+    title: '암호문 쪽지',
+    content: renderCipherText(cipherIcons) + '\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다.',
+  });
+
+  const puzzle = {
+    typeId: 13,
+    format: 'substitution',
+    question: '암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.',
+    candidates,
+    mapping,
+    itemCodes: Object.fromEntries(candidates.map((it) => [it, codeOf(it)])),
+    constraints: [{ prop: noteId, kind: 'cipherText', icons: cipherIcons }],
+    resolve: { kind: 'codetable', via: 'substitution', keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다.' },
+      { tier: 2, text: '대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자.' },
+      { tier: 3, text: `암호문은 ${codeDigits.join('')}로 풀리고 코드표에서 그 숫자를 가진 항목은 '${keyItem}'이다. 그 숫자를 입력하자.` },
+    ],
+    factsUsed: mapFacts.map((f) => pool.ref(f)),
+  };
+}
+
 const BUILDERS = {
   1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction,
   5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 9: buildFirstSounds,
-  10: buildHanja, 12: buildLookup,
+  10: buildHanja, 12: buildLookup, 13: buildSubstitution,
 };
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
@@ -1296,6 +1393,22 @@ function solveStage(stage, zoneLimit) {
       if (!list.length) return { items: [] };
       const k = ((sum - 1) % list.length) + 1;
       return { items: [list[k - 1]], count: k };
+    }
+    case 'substitution': {
+      const mapping = puzzle.mapping || {};
+      const itemCodes = puzzle.itemCodes || {};
+      const c0 = cs.find((c) => c.kind === 'cipherText' && Array.isArray(c.icons));
+      if (!c0) return { items: (puzzle.candidates || []).slice() }; // 암호문 미공개 → 항목 미확정
+      let code = '';
+      for (const icon of c0.icons) {
+        const m = mapping[icon];
+        if (!m || !Number.isInteger(m.digit)) {
+          throw new BuildError(`치환 암호: 아이콘 ${icon}의 대응 숫자가 없다`);
+        }
+        code += String(m.digit);
+      }
+      const matches = (puzzle.candidates || []).filter((it) => itemCodes[it] === code);
+      return { items: matches };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -1541,6 +1654,33 @@ function validateRoom(room, opts = {}) {
         if (!prop || typeof prop.content !== 'string') continue;
         if (!prop.content.includes(renderHanjaRule())) {
           err('PROP_TEXT', `stage ${n}: 읽기 규칙 소품 본문이 규칙 텍스트와 다르다`, n);
+        }
+      }
+    }
+
+    // 대응표·암호문 텍스트와 구조화된 데이터의 일치(유형 13): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'substitution') {
+      const mapping = puzzle.mapping && typeof puzzle.mapping === 'object' && !Array.isArray(puzzle.mapping)
+        ? puzzle.mapping : {};
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      for (const [icon, entry] of Object.entries(mapping)) {
+        if (!entry || !Number.isInteger(entry.digit) || !Number.isInteger(entry.season)) {
+          err('SCHEMA', `stage ${n}: 아이콘 ${icon}의 대응 항목이 올바르지 않다`, n);
+          continue;
+        }
+        const line = renderCipherMapLine(icon, entry);
+        if (!bodyText.includes(line)) {
+          err('PROP_TEXT', `stage ${n}: 아이콘 ${icon}의 대응표 줄이 소품 본문과 다르다(기대: "${line}")`, n);
+        }
+      }
+      for (const c of constraints.filter((x) => x && x.kind === 'cipherText')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || !Array.isArray(c.icons) || typeof prop.content !== 'string') continue;
+        for (const icon of c.icons) {
+          if (!mapping[icon]) err('SCHEMA', `stage ${n}: 암호문 아이콘 ${icon}이 대응표에 없다`, n);
+        }
+        if (!prop.content.includes(renderCipherText(c.icons))) {
+          err('PROP_TEXT', `stage ${n}: 암호문 소품 본문이 구조화된 암호문과 다르다`, n);
         }
       }
     }

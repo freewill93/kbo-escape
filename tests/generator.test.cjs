@@ -276,6 +276,30 @@ test('유형 10(한자 숫자 읽기) 단계는 구조와 유일성을 갖춘다
   }
 });
 
+test('유형 13(치환 암호) 단계는 구조와 유일성을 갖춘다', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 25 });
+  assert.deepEqual(failures, []);
+  const stages13 = rooms.flatMap((room) =>
+    room.stages.filter((s) => s.typeId === 13).map((s) => ({ room, stage: s }))
+  );
+  assert.ok(stages13.length >= 1, '25방 중 적어도 하나는 유형 13을 포함해야 한다');
+  for (const { room, stage } of stages13) {
+    assert.equal(stage.puzzle.format, 'substitution');
+    const noteCs = stage.puzzle.constraints.filter((c) => c.kind === 'cipherText');
+    assert.equal(noteCs.length, 1, '암호문 제약은 정확히 하나');
+    const noteProp = stage.props.find((p) => p.id === noteCs[0].prop);
+    assert.ok(noteProp, '암호문 소품이 있어야 한다');
+    assert.equal(noteProp.zone, stage.n);
+    // 아이콘 ↔ 숫자 일대일 대응
+    const digits = Object.values(stage.puzzle.mapping).map((m) => m.digit);
+    assert.equal(new Set(digits).size, digits.length, '서로 다른 아이콘이 같은 숫자를 가리키면 안 된다');
+    // 암호문 해독 결과가 열쇠 항목의 코드와 같다
+    const code = noteCs[0].icons.map((icon) => String(stage.puzzle.mapping[icon].digit)).join('');
+    assert.equal(code, room.codeTable[stage.puzzle.resolve.keyItem]);
+    assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
+  }
+});
+
 test('verification 등급 옵션이 사실 풀을 제한한다', () => {
   const pool = createFactPool({ team: 'doosan', allowedVerifications: ['corroborated'] });
   assert.ok(pool.facts.length > 0);
