@@ -1,5 +1,6 @@
-/* v2app.js — 생성된 방(JSON)을 play.html에서 플레이하게 하는 DOM 레이어.
-   게임 규칙은 js/v2core.cjs(window.V2CORE)가 담당하고, 여기서는 화면 렌더링만 한다. */
+/* v2app.js — 서버 API(/api/rooms)에서 방을 받아 play.html에서 플레이하게 하는 DOM 레이어.
+   게임 규칙은 js/v2core.cjs(window.V2CORE)가 담당하고, 여기서는 화면 렌더링만 한다.
+   정적 파일 직접 열람은 지원하지 않는다. node server/server.cjs 로 서버를 띄워야 한다. */
 (function () {
   'use strict';
 
@@ -192,15 +193,15 @@
     }, 1000);
 
     var seed = new URLSearchParams(location.search).get('seed');
-    fetch('build/rooms/index.json').then(function (res) {
-      if (!res.ok) throw new Error('index.json ' + res.status);
+    fetch('/api/rooms').then(function (res) {
+      if (!res.ok) throw new Error('/api/rooms ' + res.status);
       return res.json();
     }).then(function (manifest) {
       if (!seed) { showPicker(manifest); return; }
       var entry = (manifest.rooms || []).find(function (r) { return String(r.seed) === String(seed); });
       if (!entry) { showPicker(manifest, '시드 ' + seed + ' 방이 없습니다. 아래에서 고르세요.'); return; }
-      fetch('build/rooms/' + entry.file).then(function (res) {
-        if (!res.ok) throw new Error(entry.file + ' ' + res.status);
+      fetch('/api/rooms/' + encodeURIComponent(seed)).then(function (res) {
+        if (!res.ok) throw new Error('/api/rooms/' + seed + ' ' + res.status);
         return res.json();
       }).then(start).catch(function (e) { showPicker(manifest, e.message); });
     }).catch(function (e) { showPicker({ rooms: [] }, e.message); });
