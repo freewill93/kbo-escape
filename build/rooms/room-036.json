@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 10,
+      "typeId": 3,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,362 +27,66 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 깃발 → 491\n· 닳은 브래체트 → 690\n· 번호표 달린 스카프 → 287\n· 녹슨 카세트 → 125\n· 닳은 포스터 → 283\n· 찢어진 사진첩 → 389"
         },
         {
-          "id": "p1-cards",
-          "kind": "list",
-          "zone": 1,
-          "title": "기록 카드 목록",
-          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 찢어진 사진첩 — 2026년 정규시즌 第五位\n· 2. 번호표 달린 스카프 — 2024년 정규시즌 第四位\n· 3. 닳은 브래체트 — 2023년 정규시즌 第五位\n· 4. 닳은 포스터 — 2025년 정규시즌 第九位\n· 5. 각진 깃발 — 2022년 정규시즌 第九位"
-        },
-        {
-          "id": "p1-rule",
-          "kind": "rule",
-          "zone": 1,
-          "title": "읽기 규칙 카드",
-          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 10,
-        "format": "hanja",
-        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
-        "list": [
-          "찢어진 사진첩",
-          "번호표 달린 스카프",
-          "닳은 브래체트",
-          "닳은 포스터",
-          "각진 깃발"
-        ],
-        "cards": {
-          "찢어진 사진첩": {
-            "season": 2026,
-            "rank": 5
-          },
-          "번호표 달린 스카프": {
-            "season": 2024,
-            "rank": 4
-          },
-          "닳은 브래체트": {
-            "season": 2023,
-            "rank": 5
-          },
-          "닳은 포스터": {
-            "season": 2025,
-            "rank": 9
-          },
-          "각진 깃발": {
-            "season": 2022,
-            "rank": 9
-          }
-        },
-        "constraints": [
-          {
-            "prop": "p1-rule",
-            "kind": "hanjaRule"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "hanja",
-          "keyItem": "번호표 달린 스카프"
-        }
-      },
-      "answer": "287",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
-        },
-        {
-          "tier": 3,
-          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '번호표 달린 스카프'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 592,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 832,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "typeId": 14,
-      "unlock": "drawer",
-      "title": "잠긴 서랍",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 깃발 → 491\n· 닳은 브래체트 → 690\n· 번호표 달린 스카프 → 287\n· 녹슨 카세트 → 125\n· 닳은 포스터 → 283\n· 찢어진 사진첩 → 389"
-        },
-        {
-          "id": "p2-grid",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2025년 행: 가열 번호표 달린 스카프 · 나열 닳은 브래체트 · 다열 닳은 포스터\n2022년 행: 가열 각진 깃발 · 나열 녹슨 카세트 · 다열 찢어진 사진첩"
-        },
-        {
-          "id": "p2-coordinate",
-          "kind": "note",
-          "zone": 2,
-          "title": "좌표 카드",
-          "content": "2022년 행, 다열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 14,
-        "format": "coordinate",
-        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "각진 깃발",
-          "닳은 브래체트",
-          "번호표 달린 스카프",
-          "녹슨 카세트",
-          "닳은 포스터",
-          "찢어진 사진첩"
-        ],
-        "cols": [
-          "가",
-          "나",
-          "다"
-        ],
-        "grid": {
-          "2022": [
-            "각진 깃발",
-            "녹슨 카세트",
-            "찢어진 사진첩"
-          ],
-          "2025": [
-            "번호표 달린 스카프",
-            "닳은 브래체트",
-            "닳은 포스터"
-          ]
-        },
-        "constraints": [
-          {
-            "prop": "p2-coordinate",
-            "kind": "coordinate",
-            "season": 2022,
-            "col": "다"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "coordinate",
-          "keyItem": "찢어진 사진첩"
-        }
-      },
-      "answer": "389",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
-        },
-        {
-          "tier": 2,
-          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
-        },
-        {
-          "tier": 3,
-          "text": "그 칸에는 '찢어진 사진첩'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 847,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 534,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 9,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 깃발 → 491\n· 닳은 브래체트 → 690\n· 번호표 달린 스카프 → 287\n· 녹슨 카세트 → 125\n· 닳은 포스터 → 283\n· 찢어진 사진첩 → 389"
-        },
-        {
-          "id": "p3-names",
-          "kind": "list",
-          "zone": 1,
-          "title": "선수 카드 목록",
-          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 강민호\n· 2. 박해민"
-        },
-        {
-          "id": "p3-rule",
-          "kind": "rule",
-          "zone": 3,
-          "title": "규칙 카드",
-          "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 9,
-        "format": "firstsounds",
-        "question": "선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "각진 깃발",
-          "닳은 브래체트",
-          "번호표 달린 스카프",
-          "녹슨 카세트",
-          "닳은 포스터",
-          "찢어진 사진첩"
-        ],
-        "nameList": [
-          "강민호",
-          "박해민"
-        ],
-        "constraints": [
-          {
-            "prop": "p3-rule",
-            "kind": "firstSounds",
-            "names": [
-              "강민호",
-              "박해민"
-            ]
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "firstsounds",
-          "keyItem": "각진 깃발"
-        }
-      },
-      "answer": "491",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다."
-        },
-        {
-          "tier": 2,
-          "text": "목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다."
-        },
-        {
-          "tier": 3,
-          "text": "모은 소리는 'ㄱㅂ'이고 이 초성의 물건은 '각진 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 888,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 852,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 3,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 깃발 → 491\n· 닳은 브래체트 → 690\n· 번호표 달린 스카프 → 287\n· 녹슨 카세트 → 125\n· 닳은 포스터 → 283\n· 찢어진 사진첩 → 389"
-        },
-        {
-          "id": "p4-roster",
+          "id": "p1-roster",
           "kind": "list",
           "zone": 1,
           "title": "진열 항목 보관 카드",
-          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 각진 깃발 — 월간 MVP(6월) 최정 · 내야수\n· 번호표 달린 스카프 — KIA 타이거즈 슬로건 \"압도하라! ALWAYS KIA TIGERS\"\n· 닳은 포스터 — LG 트윈스 정규시즌 1위\n· 찢어진 사진첩 — 월간 MVP(5월) 소크라테스 브리토 · 외야수\n· 닳은 브래체트 — LG 트윈스 정규시즌 4위"
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 닳은 포스터 — 타율 0.349 · 이정후 (키움 히어로즈)\n· 닳은 브래체트 — 완봉 2 · 후라도\n· 번호표 달린 스카프 — 시즌 MVP · 김도영\n· 찢어진 사진첩 — 타율 0.339 · 손아섭 (NC 다이노스)\n· 녹슨 카세트 — KIA 타이거즈 정규시즌 3위"
         },
         {
-          "id": "p4-memo1",
+          "id": "p1-memo1",
           "kind": "note",
-          "zone": 3,
+          "zone": 1,
           "title": "진열 메모 1",
-          "content": "진열대의 4번째에 오는 것은 번호표 달린 스카프가 아니다."
+          "content": "찢어진 사진첩은 닳은 브래체트보다 먼저 진열되어 있다."
         },
         {
-          "id": "p4-memo2",
+          "id": "p1-memo2",
           "kind": "note",
-          "zone": 3,
+          "zone": 1,
           "title": "진열 메모 2",
-          "content": "각진 깃발은 닳은 포스터보다 먼저 진열되어 있다."
+          "content": "찢어진 사진첩이 진열대의 2번째에 놓여 있다."
         },
         {
-          "id": "p4-memo3",
+          "id": "p1-memo3",
           "kind": "note",
-          "zone": 3,
+          "zone": 1,
           "title": "진열 메모 3",
-          "content": "각진 깃발의 바로 앞에는 찢어진 사진첩이 있다."
+          "content": "번호표 달린 스카프는 닳은 브래체트보다 먼저 진열되어 있다."
         },
         {
-          "id": "p4-memo4",
+          "id": "p1-memo4",
           "kind": "note",
-          "zone": 3,
+          "zone": 1,
           "title": "진열 메모 4",
-          "content": "각진 깃발은 닳은 브래체트보다 먼저 진열되어 있다."
+          "content": "번호표 달린 스카프는 녹슨 카세트보다 먼저 진열되어 있다."
         },
         {
-          "id": "p4-memo5",
+          "id": "p1-memo5",
           "kind": "note",
-          "zone": 3,
+          "zone": 1,
           "title": "진열 메모 5",
-          "content": "번호표 달린 스카프는 닳은 포스터보다 먼저 진열되어 있다."
+          "content": "닳은 포스터는 닳은 브래체트보다 먼저 진열되어 있다."
         },
         {
-          "id": "p4-memo6",
+          "id": "p1-memo6",
           "kind": "note",
-          "zone": 4,
+          "zone": 1,
           "title": "진열 메모 6",
-          "content": "닳은 브래체트가 진열대의 5번째에 놓여 있다."
+          "content": "진열대의 4번째에 오는 것은 녹슨 카세트가 아니다."
         },
         {
-          "id": "p4-memo7",
+          "id": "p1-memo7",
           "kind": "note",
-          "zone": 4,
+          "zone": 1,
           "title": "진열 메모 7",
+          "content": "진열대의 4번째에 오는 것은 닳은 포스터가 아니다."
+        },
+        {
+          "id": "p1-memo8",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 8",
           "content": "번호표 달린 스카프가 진열대의 3번째에 놓여 있다."
         }
       ],
@@ -391,73 +95,79 @@
         "format": "ordering",
         "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 4번째 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "각진 깃발",
-          "번호표 달린 스카프",
           "닳은 포스터",
+          "닳은 브래체트",
+          "번호표 달린 스카프",
           "찢어진 사진첩",
-          "닳은 브래체트"
+          "녹슨 카세트"
         ],
         "itemCards": {
-          "각진 깃발": {
-            "factId": 614,
-            "season": 2023
-          },
-          "번호표 달린 스카프": {
-            "factId": 675,
-            "season": 2024
-          },
           "닳은 포스터": {
-            "factId": 824,
-            "season": 2025
-          },
-          "찢어진 사진첩": {
-            "factId": 561,
+            "factId": 546,
             "season": 2022
           },
           "닳은 브래체트": {
-            "factId": 693,
+            "factId": 899,
+            "season": 2025
+          },
+          "번호표 달린 스카프": {
+            "factId": 632,
+            "season": 2024
+          },
+          "찢어진 사진첩": {
+            "factId": 598,
+            "season": 2023
+          },
+          "녹슨 카세트": {
+            "factId": 692,
             "season": 2026
           }
         },
         "constraints": [
           {
-            "prop": "p4-memo1",
-            "kind": "positionNot",
-            "item": "번호표 달린 스카프",
-            "pos": 4
-          },
-          {
-            "prop": "p4-memo2",
+            "prop": "p1-memo1",
             "kind": "before",
-            "a": "각진 깃발",
-            "b": "닳은 포스터"
-          },
-          {
-            "prop": "p4-memo3",
-            "kind": "immediatelyBefore",
             "a": "찢어진 사진첩",
-            "b": "각진 깃발"
-          },
-          {
-            "prop": "p4-memo4",
-            "kind": "before",
-            "a": "각진 깃발",
             "b": "닳은 브래체트"
           },
           {
-            "prop": "p4-memo5",
+            "prop": "p1-memo2",
+            "kind": "positionIs",
+            "item": "찢어진 사진첩",
+            "pos": 2
+          },
+          {
+            "prop": "p1-memo3",
             "kind": "before",
             "a": "번호표 달린 스카프",
-            "b": "닳은 포스터"
+            "b": "닳은 브래체트"
           },
           {
-            "prop": "p4-memo6",
-            "kind": "positionIs",
-            "item": "닳은 브래체트",
-            "pos": 5
+            "prop": "p1-memo4",
+            "kind": "before",
+            "a": "번호표 달린 스카프",
+            "b": "녹슨 카세트"
           },
           {
-            "prop": "p4-memo7",
+            "prop": "p1-memo5",
+            "kind": "before",
+            "a": "닳은 포스터",
+            "b": "닳은 브래체트"
+          },
+          {
+            "prop": "p1-memo6",
+            "kind": "positionNot",
+            "item": "녹슨 카세트",
+            "pos": 4
+          },
+          {
+            "prop": "p1-memo7",
+            "kind": "positionNot",
+            "item": "닳은 포스터",
+            "pos": 4
+          },
+          {
+            "prop": "p1-memo8",
             "kind": "positionIs",
             "item": "번호표 달린 스카프",
             "pos": 3
@@ -467,10 +177,10 @@
           "kind": "codetable",
           "via": "position",
           "position": 4,
-          "keyItem": "닳은 포스터"
+          "keyItem": "닳은 브래체트"
         }
       },
-      "answer": "283",
+      "answer": "690",
       "hints": [
         {
           "tier": 1,
@@ -482,34 +192,410 @@
         },
         {
           "tier": 3,
-          "text": "완성되는 순서에서 4번째는 '닳은 포스터'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "완성되는 순서에서 4번째는 '닳은 브래체트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 614,
+          "id": 546,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 675,
+          "id": 899,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 632,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 824,
+          "id": 598,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 692,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 15,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 깃발 → 491\n· 닳은 브래체트 → 690\n· 번호표 달린 스카프 → 287\n· 녹슨 카세트 → 125\n· 닳은 포스터 → 283\n· 찢어진 사진첩 → 389"
+        },
+        {
+          "id": "p2-slots",
+          "kind": "list",
+          "zone": 1,
+          "title": "자리표",
+          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 번호표 달린 스카프 — 끝자리 0(2023년 키움 히어로즈 정규시즌 순위)\n2번 자리: 닳은 브래체트 — 끝자리 1(2026년 kt 위즈 정규시즌 순위)\n3번 자리: 녹슨 카세트 — 끝자리 5(2025년 NC 다이노스 정규시즌 순위)\n4번 자리: 닳은 포스터 — 끝자리 6(2023년 KIA 타이거즈 정규시즌 순위)\n5번 자리: 각진 깃발 — 끝자리 7(2023년 롯데 자이언츠 정규시즌 순위)\n6번 자리: 찢어진 사진첩 — 끝자리 8(2024년 한화 이글스 정규시즌 순위)"
+        },
+        {
+          "id": "p2-rearrange",
+          "kind": "rule",
+          "zone": 2,
+          "title": "재배열 규칙 카드",
+          "content": "재배열 규칙: 홀수 번째 항목들을 앞으로, 짝수 번째 항목들을 뒤로 옮긴다(상대 순서 유지). 규칙을 한 번 적용한 뒤 6번째 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 15,
+        "format": "rearrange",
+        "question": "자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "각진 깃발",
+          "닳은 브래체트",
+          "번호표 달린 스카프",
+          "녹슨 카세트",
+          "닳은 포스터",
+          "찢어진 사진첩"
+        ],
+        "initialOrder": [
+          "번호표 달린 스카프",
+          "닳은 브래체트",
+          "녹슨 카세트",
+          "닳은 포스터",
+          "각진 깃발",
+          "찢어진 사진첩"
+        ],
+        "constraints": [
+          {
+            "prop": "p2-rearrange",
+            "kind": "rearrange",
+            "rule": "odds-first",
+            "target": 6
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "rearrange",
+          "keyItem": "찢어진 사진첩"
+        }
+      },
+      "answer": "389",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다."
+        },
+        {
+          "tier": 3,
+          "text": "재배열하면 6번째는 '찢어진 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 597,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 690,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 828,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 561,
+          "id": 593,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 594,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 647,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 6,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 깃발 → 491\n· 닳은 브래체트 → 690\n· 번호표 달린 스카프 → 287\n· 녹슨 카세트 → 125\n· 닳은 포스터 → 283\n· 찢어진 사진첩 → 389"
+        },
+        {
+          "id": "p3-envelopes",
+          "kind": "list",
+          "zone": 1,
+          "title": "봉투 목록",
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 녹슨 카세트의 봉투\n· 찢어진 사진첩의 봉투\n· 각진 깃발의 봉투\n· 닳은 브래체트의 봉투\n· 닳은 포스터의 봉투"
+        },
+        {
+          "id": "p3-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2022 승리 16 · 케이시 켈리 (LG 트윈스)\n· 2025 타자 WAR 8.58 · 송성문\n· 2026 LG 트윈스 정규시즌 4위\n· 2024 NC 다이노스 정규시즌 9위\n· 2023 KIA 타이거즈 슬로건 \"압도하라!_Always KIA TIGERS\""
+        },
+        {
+          "id": "p3-clue1",
+          "kind": "note",
+          "zone": 2,
+          "title": "배정 메모 1",
+          "content": "닳은 브래체트의 봉투에는 2022년 기록 카드가 들어 있지 않다."
+        },
+        {
+          "id": "p3-clue2",
+          "kind": "note",
+          "zone": 2,
+          "title": "배정 메모 2",
+          "content": "닳은 포스터의 봉투에는 2022년 기록 카드가 들어 있지 않다."
+        },
+        {
+          "id": "p3-clue3",
+          "kind": "note",
+          "zone": 2,
+          "title": "배정 메모 3",
+          "content": "찢어진 사진첩의 봉투에는 2025년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p3-clue4",
+          "kind": "note",
+          "zone": 3,
+          "title": "배정 메모 4",
+          "content": "녹슨 카세트의 봉투에는 2022년 기록 카드가 들어 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 6,
+        "format": "gridmatch",
+        "question": "배정 메모를 모두 적용하면 2022년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "녹슨 카세트",
+          "찢어진 사진첩",
+          "각진 깃발",
+          "닳은 브래체트",
+          "닳은 포스터"
+        ],
+        "seasons": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "constraints": [
+          {
+            "prop": "p3-clue1",
+            "kind": "pairNot",
+            "item": "닳은 브래체트",
+            "season": 2022
+          },
+          {
+            "prop": "p3-clue2",
+            "kind": "pairNot",
+            "item": "닳은 포스터",
+            "season": 2022
+          },
+          {
+            "prop": "p3-clue3",
+            "kind": "pair",
+            "item": "찢어진 사진첩",
+            "season": 2025
+          },
+          {
+            "prop": "p3-clue4",
+            "kind": "pair",
+            "item": "녹슨 카세트",
+            "season": 2022
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "gridmatch",
+          "season": 2022,
+          "keyItem": "녹슨 카세트"
+        }
+      },
+      "answer": "125",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "배정 메모를 표에 옮겨 적으며 2022년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
+        },
+        {
+          "tier": 3,
+          "text": "2022년 카드가 든 봉투는 '녹슨 카세트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 554,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 835,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
           "id": 693,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 648,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 622,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 10,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 깃발 → 491\n· 닳은 브래체트 → 690\n· 번호표 달린 스카프 → 287\n· 녹슨 카세트 → 125\n· 닳은 포스터 → 283\n· 찢어진 사진첩 → 389"
+        },
+        {
+          "id": "p4-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 번호표 달린 스카프 — 2023년 정규시즌 第五位\n· 2. 각진 깃발 — 2024년 정규시즌 第四位\n· 3. 녹슨 카세트 — 2026년 정규시즌 第五位\n· 4. 찢어진 사진첩 — 2025년 정규시즌 第九位\n· 5. 닳은 브래체트 — 2022년 정규시즌 第九位"
+        },
+        {
+          "id": "p4-rule",
+          "kind": "rule",
+          "zone": 4,
+          "title": "읽기 규칙 카드",
+          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 10,
+        "format": "hanja",
+        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
+        "list": [
+          "번호표 달린 스카프",
+          "각진 깃발",
+          "녹슨 카세트",
+          "찢어진 사진첩",
+          "닳은 브래체트"
+        ],
+        "cards": {
+          "번호표 달린 스카프": {
+            "season": 2023,
+            "rank": 5
+          },
+          "각진 깃발": {
+            "season": 2024,
+            "rank": 4
+          },
+          "녹슨 카세트": {
+            "season": 2026,
+            "rank": 5
+          },
+          "찢어진 사진첩": {
+            "season": 2025,
+            "rank": 9
+          },
+          "닳은 브래체트": {
+            "season": 2022,
+            "rank": 9
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p4-rule",
+            "kind": "hanjaRule"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "hanja",
+          "keyItem": "각진 깃발"
+        }
+      },
+      "answer": "491",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '각진 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     }

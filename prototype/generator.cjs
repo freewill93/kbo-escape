@@ -22,7 +22,7 @@
  *
  * TODO(다음 단계 유형 구현):
  *   8 이중 읽기,
- *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 16 뒤집기·거울·겹치기, 17 불일치 찾기, 18 세기,
+ *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 16 뒤집기·거울·겹치기, 18 세기,
  *   19 소리 조작, 20 연결 사슬 — 각 유형의 builder/solver를 IMPLEMENTED_TYPES에 추가한다.
  */
 
@@ -42,12 +42,12 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 17];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
 const FORMAT_BY_TYPE = {
   1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch',
   7: 'choseong', 9: 'firstsounds', 10: 'hanja', 12: 'lookup', 13: 'substitution', 14: 'coordinate',
-  15: 'rearrange',
+  15: 'rearrange', 17: 'mismatch',
 };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
@@ -1417,11 +1417,96 @@ function buildRearrange(ctx) {
   };
 }
 
+// ── 유형 빌더: 17 불일치 찾기 ─────────────────────────────────────────────
+// 사실 주입: 두 명단(구역 1) — 같은 자리 번호·같은 기록 끝자리, 한 자리만 항목이 다르다.
+// 결정 정보: 쪽지(구역 N) — 다른 자리에서 어느 쪽 명단을 읽을지 가리킨다.
+
+/** 명단 한 줄 / 쪽지 본문. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderMismatchRow(side, pos, digit, fact, item) {
+  const team = fact.team ? `${TEAM_NAMES[fact.team] ?? fact.team} ` : '';
+  return `${side} 명단 ${pos}번 자리(끝자리 ${digit}, ${fact.season}년 ${team}정규시즌 순위): ${item}`;
+}
+function renderMismatchClue({ side }) {
+  return `두 명단을 같은 자리끼리 견주면 한 자리만 다르다. 그 자리의 ${side} 명단 항목의 코드표 숫자가 열쇠다.`;
+}
+
+function buildMismatch(ctx) {
+  const { rng, pool, items, codeOf, stageN, takeFact } = ctx;
+  const size = items.length; // 6개 항목
+  // 자리별로 끝자리가 겹치지 않는 실제 순위 기록
+  const usedDigits = new Set();
+  const rows = [];
+  for (let i = 0; i < size; i++) {
+    const fact = takeFact((f) => {
+      if (f.kind !== 'standing' || !Number.isInteger(f.season)) return false;
+      const rank = parseInt(String(f.value).trim(), 10);
+      return Number.isInteger(rank) && !usedDigits.has(rank % 10);
+    });
+    if (!fact) throw new BuildError('불일치 찾기: 끝자리가 겹치지 않는 순위 기록이 부족하다');
+    const rank = parseInt(String(fact.value).trim(), 10);
+    usedDigits.add(rank % 10);
+    rows.push({ fact, digit: rank % 10 });
+  }
+
+  const listA = shuffle(rng, items.slice());
+  // 열쇠 항목: 아직 열쇠로 쓰지 않은 항목을 우선한다(정답 코드 겹침 방지).
+  const freshItems = listA.filter((it) => !ctx.usedKeyItems.has(it));
+  const keyPool = freshItems.length ? freshItems : listA;
+  const keyItem = keyPool[rngInt(rng, 0, keyPool.length - 1)];
+  // 다른 자리는 하나뿐: B는 그 자리에서만 열쇠 항목으로 바뀐다(열쇠 항목이 두 번 보임)
+  const listB = listA.slice();
+  let diffPos;
+  do {
+    diffPos = rngInt(rng, 0, size - 1);
+  } while (listA[diffPos] === keyItem);
+  listB[diffPos] = keyItem;
+  const side = rng() < 0.5 ? 'A' : 'B';
+  const answerItem = side === 'B' ? keyItem : listA[diffPos];
+
+  const props = [];
+  for (const [sideName, list] of [['A', listA], ['B', listB]]) {
+    props.push({
+      id: `p${stageN}-list${sideName}`, kind: 'list', zone: 1,
+      title: `${sideName} 명단`,
+      content: rows.map((r, i) => renderMismatchRow(sideName, i + 1, r.digit, r.fact, list[i])).join('\n'),
+    });
+  }
+  const clueId = `p${stageN}-mismatch`;
+  props.push({
+    id: clueId, kind: 'note', zone: stageN,
+    title: '쪽지',
+    content: renderMismatchClue({ side }),
+  });
+
+  const puzzle = {
+    typeId: 17,
+    format: 'mismatch',
+    question: '두 명단에서 서로 다른 한 자리를 찾아, 쪽지가 가리키는 쪽 항목의 코드표 숫자를 입력하라.',
+    candidates: items.slice(),
+    listA,
+    listB,
+    slots: rows.map((r) => ({ digit: r.digit, season: r.fact.season, team: r.fact.team || null })),
+    constraints: [{ prop: clueId, kind: 'mismatch', side }],
+    resolve: { kind: 'codetable', via: 'mismatch', keyItem: answerItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(answerItem),
+    hints: [
+      { tier: 1, text: '두 명단을 따로 보지 말고, 같은 자리 번호끼리 견주어 보자.' },
+      { tier: 2, text: '다른 자리는 정확히 하나다. 그 자리를 찾은 뒤 쪽지가 가리키는 쪽 명단을 읽자.' },
+      { tier: 3, text: `다른 자리는 ${diffPos + 1}번 자리이고, ${side} 명단에는 '${answerItem}'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
 const BUILDERS = {
   1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction,
   5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 9: buildFirstSounds,
   10: buildHanja, 12: buildLookup, 13: buildSubstitution, 14: buildCoordinate,
-  15: buildRearrange,
+  15: buildRearrange, 17: buildMismatch,
 };
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
@@ -1608,6 +1693,18 @@ function solveStage(stage, zoneLimit) {
       const idx = (c0.target || 0) - 1;
       if (idx < 0 || idx >= permuted.length) throw new BuildError('재배열 규칙: 규칙 카드의 번째가 자리표 범위를 벗어났다');
       return { items: [permuted[idx]] };
+    }
+    case 'mismatch': {
+      const listA = Array.isArray(puzzle.listA) ? puzzle.listA : [];
+      const listB = Array.isArray(puzzle.listB) ? puzzle.listB : [];
+      if (listA.length !== listB.length) throw new BuildError('불일치 찾기: 두 명단의 길이가 다르다');
+      const diffs = [];
+      for (let i = 0; i < listA.length; i++) if (listA[i] !== listB[i]) diffs.push(i);
+      if (diffs.length !== 1) throw new BuildError(`불일치 찾기: 다른 자리가 ${diffs.length}개다(하나여야 한다)`);
+      const c0 = cs.find((c) => c.kind === 'mismatch');
+      if (!c0) return { items: [listA[diffs[0]], listB[diffs[0]]] }; // 쪽지 미공개 → 어느 쪽인지 미확정
+      if (c0.side !== 'A' && c0.side !== 'B') throw new BuildError(`불일치 찾기: 알 수 없는 쪽 ${c0.side}`);
+      return { items: [c0.side === 'A' ? listA[diffs[0]] : listB[diffs[0]]] };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -1926,6 +2023,41 @@ function validateRoom(room, opts = {}) {
         }
         if (!prop.content.includes(renderRearrangeRule(c))) {
           err('PROP_TEXT', `stage ${n}: 재배열 규칙 카드 소품 본문이 구조화된 규칙과 다르다`, n);
+        }
+      }
+    }
+
+    // 두 명단 텍스트와 구조화된 데이터의 일치(유형 17): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'mismatch') {
+      const listA = Array.isArray(puzzle.listA) ? puzzle.listA : [];
+      const listB = Array.isArray(puzzle.listB) ? puzzle.listB : [];
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      if (listA.length !== listB.length) {
+        err('SCHEMA', `stage ${n}: 두 명단의 길이가 다르다`, n);
+      } else {
+        const diffs = listA.map((it, i) => (it !== listB[i] ? i : -1)).filter((i) => i >= 0);
+        if (diffs.length !== 1) err('SCHEMA', `stage ${n}: 다른 자리가 ${diffs.length}개다(하나여야 한다)`, n);
+      }
+      const slots = Array.isArray(puzzle.slots) ? puzzle.slots : [];
+      if (slots.length === listA.length) {
+        for (let i = 0; i < listA.length; i++) {
+          for (const [sideName, list] of [['A', listA], ['B', listB]]) {
+            const line = renderMismatchRow(sideName, i + 1, slots[i].digit, slots[i], list[i]);
+            if (!bodyText.includes(line)) {
+              err('PROP_TEXT', `stage ${n}: ${sideName} 명단 ${i + 1}번 자리가 소품 본문과 다르다(기대: "${line}")`, n);
+            }
+          }
+        }
+      }
+      for (const c of constraints.filter((x) => x && x.kind === 'mismatch')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || typeof prop.content !== 'string') continue;
+        if (c.side !== 'A' && c.side !== 'B') {
+          err('SCHEMA', `stage ${n}: 알 수 없는 명단 쪽 ${c.side}`, n);
+          continue;
+        }
+        if (!prop.content.includes(renderMismatchClue(c))) {
+          err('PROP_TEXT', `stage ${n}: 쪽지 소품 본문이 구조화된 쪽 정보와 다르다`, n);
         }
       }
     }

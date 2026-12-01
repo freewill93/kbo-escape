@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 14,
+      "typeId": 15,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,24 +27,24 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 은색 깃발 → 545\n· 작은 헬멧 → 460\n· 작은 트로피 → 466\n· 번호표 달린 유리병 → 618\n· 금색 사진첩 → 754\n· 손글씨 다이어리 → 719"
         },
         {
-          "id": "p1-grid",
+          "id": "p1-slots",
           "kind": "list",
           "zone": 1,
-          "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2022년 행: 가열 번호표 달린 유리병 · 나열 작은 헬멧 · 다열 은색 깃발\n2023년 행: 가열 작은 트로피 · 나열 손글씨 다이어리 · 다열 금색 사진첩"
+          "title": "자리표",
+          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 금색 사진첩 — 끝자리 0(2024년 키움 히어로즈 정규시즌 순위)\n2번 자리: 은색 깃발 — 끝자리 3(2022년 키움 히어로즈 정규시즌 순위)\n3번 자리: 작은 트로피 — 끝자리 4(2024년 두산 베어스 정규시즌 순위)\n4번 자리: 번호표 달린 유리병 — 끝자리 5(2023년 두산 베어스 정규시즌 순위)\n5번 자리: 손글씨 다이어리 — 끝자리 6(2026년 SSG 랜더스 정규시즌 순위)\n6번 자리: 작은 헬멧 — 끝자리 7(2026년 롯데 자이언츠 정규시즌 순위)"
         },
         {
-          "id": "p1-coordinate",
-          "kind": "note",
+          "id": "p1-rearrange",
+          "kind": "rule",
           "zone": 1,
-          "title": "좌표 카드",
-          "content": "2022년 행, 다열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+          "title": "재배열 규칙 카드",
+          "content": "재배열 규칙: 홀수 번째 항목들을 앞으로, 짝수 번째 항목들을 뒤로 옮긴다(상대 순서 유지). 규칙을 한 번 적용한 뒤 5번째 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 14,
-        "format": "coordinate",
-        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 15,
+        "format": "rearrange",
+        "question": "자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "은색 깃발",
           "작은 헬멧",
@@ -53,68 +53,79 @@
           "금색 사진첩",
           "손글씨 다이어리"
         ],
-        "cols": [
-          "가",
-          "나",
-          "다"
+        "initialOrder": [
+          "금색 사진첩",
+          "은색 깃발",
+          "작은 트로피",
+          "번호표 달린 유리병",
+          "손글씨 다이어리",
+          "작은 헬멧"
         ],
-        "grid": {
-          "2022": [
-            "번호표 달린 유리병",
-            "작은 헬멧",
-            "은색 깃발"
-          ],
-          "2023": [
-            "작은 트로피",
-            "손글씨 다이어리",
-            "금색 사진첩"
-          ]
-        },
         "constraints": [
           {
-            "prop": "p1-coordinate",
-            "kind": "coordinate",
-            "season": 2022,
-            "col": "다"
+            "prop": "p1-rearrange",
+            "kind": "rearrange",
+            "rule": "odds-first",
+            "target": 5
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "coordinate",
-          "keyItem": "은색 깃발"
+          "via": "rearrange",
+          "keyItem": "번호표 달린 유리병"
         }
       },
-      "answer": "545",
+      "answer": "618",
       "hints": [
         {
           "tier": 1,
-          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
+          "text": "자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다."
         },
         {
           "tier": 2,
-          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
+          "text": "규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다."
         },
         {
           "tier": 3,
-          "text": "그 칸에는 '은색 깃발'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "재배열하면 5번째는 '번호표 달린 유리병'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 530,
-          "verification": "single_source",
+          "id": 649,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 538,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
           "id": 592,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 695,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 696,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 10,
+      "typeId": 7,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -126,111 +137,97 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 은색 깃발 → 545\n· 작은 헬멧 → 460\n· 작은 트로피 → 466\n· 번호표 달린 유리병 → 618\n· 금색 사진첩 → 754\n· 손글씨 다이어리 → 719"
         },
         {
-          "id": "p2-cards",
+          "id": "p2-persons",
           "kind": "list",
           "zone": 1,
-          "title": "기록 카드 목록",
-          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 번호표 달린 유리병 — 2026년 정규시즌 第五位\n· 2. 작은 트로피 — 2024년 정규시즌 第四位\n· 3. 작은 헬멧 — 2025년 정규시즌 第九位\n· 4. 금색 사진첩 — 2022년 정규시즌 第九位\n· 5. 은색 깃발 — 2023년 정규시즌 第五位"
+          "title": "선수 카드 목록",
+          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 작은 헬멧 — 앤더슨 선수 카드\n· 은색 깃발 — 오선우 선수 카드\n· 손글씨 다이어리 — 김규성 선수 카드\n· 금색 사진첩 — 박해민 선수 카드\n· 번호표 달린 유리병 — 레이예스 선수 카드"
         },
         {
-          "id": "p2-rule",
-          "kind": "rule",
+          "id": "p2-choseong",
+          "kind": "note",
           "zone": 2,
-          "title": "읽기 규칙 카드",
-          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
+          "title": "초성 카드",
+          "content": "초성 카드: ㅇㄷㅅ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 10,
-        "format": "hanja",
-        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
-        "list": [
-          "번호표 달린 유리병",
-          "작은 트로피",
+        "typeId": 7,
+        "format": "choseong",
+        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
           "작은 헬멧",
+          "은색 깃발",
+          "손글씨 다이어리",
           "금색 사진첩",
-          "은색 깃발"
+          "번호표 달린 유리병"
         ],
-        "cards": {
-          "번호표 달린 유리병": {
-            "season": 2026,
-            "rank": 5
-          },
-          "작은 트로피": {
-            "season": 2024,
-            "rank": 4
-          },
-          "작은 헬멧": {
-            "season": 2025,
-            "rank": 9
-          },
-          "금색 사진첩": {
-            "season": 2022,
-            "rank": 9
-          },
-          "은색 깃발": {
-            "season": 2023,
-            "rank": 5
-          }
+        "personCards": {
+          "작은 헬멧": "앤더슨",
+          "은색 깃발": "오선우",
+          "손글씨 다이어리": "김규성",
+          "금색 사진첩": "박해민",
+          "번호표 달린 유리병": "레이예스"
         },
         "constraints": [
           {
-            "prop": "p2-rule",
-            "kind": "hanjaRule"
+            "prop": "p2-choseong",
+            "kind": "choseongMatch",
+            "text": "ㅇㄷㅅ"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "hanja",
-          "keyItem": "작은 트로피"
+          "via": "choseong",
+          "keyItem": "작은 헬멧"
         }
       },
-      "answer": "466",
+      "answer": "460",
       "hints": [
         {
           "tier": 1,
-          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
+          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
         },
         {
           "tier": 2,
-          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
+          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
         },
         {
           "tier": 3,
-          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '작은 트로피'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "초성이 일치하는 선수는 '앤더슨'이고 그 카드를 가진 항목은 '작은 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 832,
-          "verification": "partial",
+          "id": 918,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+          "id": 874,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 592,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "id": 851,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 842,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 841,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 5,
+      "typeId": 3,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -242,116 +239,205 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 은색 깃발 → 545\n· 작은 헬멧 → 460\n· 작은 트로피 → 466\n· 번호표 달린 유리병 → 618\n· 금색 사진첩 → 754\n· 손글씨 다이어리 → 719"
         },
         {
-          "id": "p3-list",
+          "id": "p3-roster",
           "kind": "list",
           "zone": 1,
-          "title": "진열 순서 목록",
-          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 금색 사진첩 — 2024 두산 베어스 정규시즌 4위\n· 2. 번호표 달린 유리병 — 2023 두산 베어스 정규시즌 5위\n· 3. 작은 헬멧 — 2025 두산 베어스 정규시즌 9위\n· 4. 은색 깃발 — 2026 두산 베어스 정규시즌 5위\n· 5. 작은 트로피 — 2022 두산 베어스 정규시즌 9위"
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 금색 사진첩 — 포크 구종가치 26.0 · 나균안\n· 손글씨 다이어리 — 플레이오프우승팀 · NC 2 - 3 kt\n· 번호표 달린 유리병 — 평균자책점 2.11 · 안우진 (키움 히어로즈)\n· 작은 트로피 — 준플레이오프 · kt 2 - 3 LG\n· 작은 헬멧 — 두산 베어스 정규시즌 5위"
         },
         {
-          "id": "p3-rule",
-          "kind": "rule",
+          "id": "p3-memo1",
+          "kind": "note",
+          "zone": 2,
+          "title": "진열 메모 1",
+          "content": "진열대의 2번째에 오는 것은 작은 트로피가 아니다."
+        },
+        {
+          "id": "p3-memo2",
+          "kind": "note",
+          "zone": 2,
+          "title": "진열 메모 2",
+          "content": "손글씨 다이어리의 바로 앞에는 번호표 달린 유리병이 있다."
+        },
+        {
+          "id": "p3-memo3",
+          "kind": "note",
+          "zone": 2,
+          "title": "진열 메모 3",
+          "content": "진열대의 1번째에 오는 것은 작은 헬멧이 아니다."
+        },
+        {
+          "id": "p3-memo4",
+          "kind": "note",
+          "zone": 2,
+          "title": "진열 메모 4",
+          "content": "진열대의 5번째에 오는 것은 손글씨 다이어리가 아니다."
+        },
+        {
+          "id": "p3-memo5",
+          "kind": "note",
+          "zone": 2,
+          "title": "진열 메모 5",
+          "content": "손글씨 다이어리는 금색 사진첩보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p3-memo6",
+          "kind": "note",
+          "zone": 2,
+          "title": "진열 메모 6",
+          "content": "손글씨 다이어리가 진열대의 2번째에 놓여 있다."
+        },
+        {
+          "id": "p3-memo7",
+          "kind": "note",
+          "zone": 2,
+          "title": "진열 메모 7",
+          "content": "작은 트로피는 작은 헬멧보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p3-memo8",
+          "kind": "note",
           "zone": 3,
-          "title": "규칙 카드",
-          "content": "목록에서 정규시즌 순위가 5위 이내인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
+          "title": "진열 메모 8",
+          "content": "금색 사진첩의 바로 앞에는 작은 트로피가 있다."
         }
       ],
       "puzzle": {
-        "typeId": 5,
-        "format": "counting",
-        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
-        "list": [
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 4번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
           "금색 사진첩",
+          "손글씨 다이어리",
           "번호표 달린 유리병",
-          "작은 헬멧",
-          "은색 깃발",
-          "작은 트로피"
+          "작은 트로피",
+          "작은 헬멧"
         ],
-        "attributes": {
+        "itemCards": {
           "금색 사진첩": {
-            "season": 2024,
-            "rank": 4
+            "factId": 949,
+            "season": 2025
+          },
+          "손글씨 다이어리": {
+            "factId": 584,
+            "season": 2023
           },
           "번호표 달린 유리병": {
-            "season": 2023,
-            "rank": 5
-          },
-          "작은 헬멧": {
-            "season": 2025,
-            "rank": 9
-          },
-          "은색 깃발": {
-            "season": 2026,
-            "rank": 5
+            "factId": 555,
+            "season": 2022
           },
           "작은 트로피": {
-            "season": 2022,
-            "rank": 9
+            "factId": 635,
+            "season": 2024
+          },
+          "작은 헬멧": {
+            "factId": 694,
+            "season": 2026
           }
         },
         "constraints": [
           {
-            "prop": "p3-rule",
-            "kind": "rule",
-            "rule": {
-              "attr": "rank",
-              "op": "lte",
-              "value": 5
-            }
+            "prop": "p3-memo1",
+            "kind": "positionNot",
+            "item": "작은 트로피",
+            "pos": 2
+          },
+          {
+            "prop": "p3-memo2",
+            "kind": "immediatelyBefore",
+            "a": "번호표 달린 유리병",
+            "b": "손글씨 다이어리"
+          },
+          {
+            "prop": "p3-memo3",
+            "kind": "positionNot",
+            "item": "작은 헬멧",
+            "pos": 1
+          },
+          {
+            "prop": "p3-memo4",
+            "kind": "positionNot",
+            "item": "손글씨 다이어리",
+            "pos": 5
+          },
+          {
+            "prop": "p3-memo5",
+            "kind": "before",
+            "a": "손글씨 다이어리",
+            "b": "금색 사진첩"
+          },
+          {
+            "prop": "p3-memo6",
+            "kind": "positionIs",
+            "item": "손글씨 다이어리",
+            "pos": 2
+          },
+          {
+            "prop": "p3-memo7",
+            "kind": "before",
+            "a": "작은 트로피",
+            "b": "작은 헬멧"
+          },
+          {
+            "prop": "p3-memo8",
+            "kind": "immediatelyBefore",
+            "a": "작은 트로피",
+            "b": "금색 사진첩"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "count",
-          "keyItem": "작은 헬멧"
+          "via": "position",
+          "position": 4,
+          "keyItem": "금색 사진첩"
         }
       },
-      "answer": "460",
+      "answer": "754",
       "hints": [
         {
           "tier": 1,
-          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
         },
         {
           "tier": 2,
-          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
         },
         {
           "tier": 3,
-          "text": "조건에 맞는 항목은 3개이고, 목록의 3번째는 '작은 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "완성되는 순서에서 4번째는 '금색 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "id": 949,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 592,
-          "verification": "corroborated",
+          "id": 584,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 832,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 555,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 635,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
           "id": 694,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 1,
+      "typeId": 12,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -363,93 +449,90 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 은색 깃발 → 545\n· 작은 헬멧 → 460\n· 작은 트로피 → 466\n· 번호표 달린 유리병 → 618\n· 금색 사진첩 → 754\n· 손글씨 다이어리 → 719"
         },
         {
-          "id": "p4-cards",
+          "id": "p4-roster",
           "kind": "list",
           "zone": 1,
-          "title": "항목 카드 문장 목록",
-          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 은색 깃발 — \"기준 카드의 시즌은 2023년이 아니다.\"\n· 작은 트로피 — \"기준 카드의 정규시즌 순위는 9위이다.\"\n· 금색 사진첩 — \"기준 카드의 시즌은 2025년이다.\"\n· 번호표 달린 유리병 — \"기준 카드의 정규시즌 순위는 10위 이내이다.\"\n· 손글씨 다이어리 — \"기준 카드의 정규시즌 순위 숫자는 1보다 크거나 같다.\""
+          "title": "보관 카드 목록",
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 작은 트로피 — 2025 안타 187 · 레이예스\n· 손글씨 다이어리 — 2025 도루 저지(포수) 28 · 김건희\n· 작은 헬멧 — 2022 승률 0.846 · 엄상백 (kt 위즈)\n· 번호표 달린 유리병 — 2023 준플레이오프 · NC 3 - 0 SSG\n· 금색 사진첩 — 2022 득점 102 · 호세 피렐라 (삼성 라이온즈)"
         },
         {
-          "id": "p4-reference",
+          "id": "p4-note",
           "kind": "note",
           "zone": 4,
-          "title": "기준 카드 실물",
-          "content": "기준 카드: 2022년 정규시즌 9위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+          "title": "안내문",
+          "content": "열쇠 항목은 '2025 안타 187 · 레이예스' 카드를 보관하고 있다."
         }
       ],
       "puzzle": {
-        "typeId": 1,
-        "format": "liar",
-        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "typeId": 12,
+        "format": "lookup",
+        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "은색 깃발",
           "작은 트로피",
-          "금색 사진첩",
+          "손글씨 다이어리",
+          "작은 헬멧",
           "번호표 달린 유리병",
-          "손글씨 다이어리"
+          "금색 사진첩"
         ],
-        "statements": {
-          "은색 깃발": {
-            "attr": "season",
-            "op": "neq",
-            "value": 2023
-          },
-          "작은 트로피": {
-            "attr": "rank",
-            "op": "eq",
-            "value": 9
-          },
-          "금색 사진첩": {
-            "attr": "season",
-            "op": "eq",
-            "value": 2025
-          },
-          "번호표 달린 유리병": {
-            "attr": "rank",
-            "op": "lte",
-            "value": 10
-          },
-          "손글씨 다이어리": {
-            "attr": "rank",
-            "op": "gte",
-            "value": 1
-          }
+        "itemCards": {
+          "작은 트로피": "2025 안타 187 · 레이예스",
+          "손글씨 다이어리": "2025 도루 저지(포수) 28 · 김건희",
+          "작은 헬멧": "2022 승률 0.846 · 엄상백 (kt 위즈)",
+          "번호표 달린 유리병": "2023 준플레이오프 · NC 3 - 0 SSG",
+          "금색 사진첩": "2022 득점 102 · 호세 피렐라 (삼성 라이온즈)"
         },
         "constraints": [
           {
-            "prop": "p4-reference",
-            "kind": "referenceFact",
-            "fact": {
-              "season": 2022,
-              "rank": 9
-            }
+            "prop": "p4-note",
+            "kind": "identify",
+            "item": "작은 트로피"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "liar",
-          "keyItem": "금색 사진첩"
+          "via": "identify",
+          "keyItem": "작은 트로피"
         }
       },
-      "answer": "754",
+      "answer": "466",
       "hints": [
         {
           "tier": 1,
-          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
         },
         {
           "tier": 2,
-          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
         },
         {
           "tier": 3,
-          "text": "기준 카드와 다른 문장은 '금색 사진첩'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "그 카드를 보관한 항목은 '작은 트로피'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 544,
-          "verification": "partial",
+          "id": 846,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 889,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 559,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 583,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 549,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]

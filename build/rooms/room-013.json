@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 7,
+      "typeId": 13,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,97 +27,110 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 헬멧 → 807\n· 금색 카세트 → 780\n· 찢어진 케이스 → 845\n· 은색 유리병 → 251\n· 닳은 깃발 → 271\n· 오래된 카세트 → 389"
         },
         {
-          "id": "p1-persons",
+          "id": "p1-cipherkey",
           "kind": "list",
           "zone": 1,
-          "title": "선수 카드 목록",
-          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 밀봉된 헬멧 — 후라도 선수 카드\n· 찢어진 케이스 — 김강현 선수 카드\n· 은색 유리병 — 폰세 선수 카드\n· 금색 카세트 — 박영현 선수 카드\n· 오래된 카세트 — 이주형 선수 카드"
+          "title": "아이콘 대응표",
+          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 🏟 — 2023년 SSG 랜더스 정규시즌 순위의 끝자리와 같은 수\n· 📯 — 2023년 삼성 라이온즈 정규시즌 순위의 끝자리와 같은 수\n· 📣 — 2025년 두산 베어스 정규시즌 순위의 끝자리와 같은 수"
         },
         {
-          "id": "p1-choseong",
+          "id": "p1-cipher",
           "kind": "note",
           "zone": 1,
-          "title": "초성 카드",
-          "content": "초성 카드: ㅎㄹㄷ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+          "title": "암호문 쪽지",
+          "content": "암호문: 🏟 📯 📣\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 7,
-        "format": "choseong",
-        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 13,
+        "format": "substitution",
+        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
         "candidates": [
           "밀봉된 헬멧",
+          "금색 카세트",
           "찢어진 케이스",
           "은색 유리병",
-          "금색 카세트",
+          "닳은 깃발",
           "오래된 카세트"
         ],
-        "personCards": {
-          "밀봉된 헬멧": "후라도",
-          "찢어진 케이스": "김강현",
-          "은색 유리병": "폰세",
-          "금색 카세트": "박영현",
-          "오래된 카세트": "이주형"
+        "mapping": {
+          "🏟": {
+            "digit": 3,
+            "season": 2023,
+            "team": "ssg"
+          },
+          "📯": {
+            "digit": 8,
+            "season": 2023,
+            "team": "samsung"
+          },
+          "📣": {
+            "digit": 9,
+            "season": 2025,
+            "team": "doosan"
+          }
+        },
+        "itemCodes": {
+          "밀봉된 헬멧": "807",
+          "금색 카세트": "780",
+          "찢어진 케이스": "845",
+          "은색 유리병": "251",
+          "닳은 깃발": "271",
+          "오래된 카세트": "389"
         },
         "constraints": [
           {
-            "prop": "p1-choseong",
-            "kind": "choseongMatch",
-            "text": "ㅎㄹㄷ"
+            "prop": "p1-cipher",
+            "kind": "cipherText",
+            "icons": [
+              "🏟",
+              "📯",
+              "📣"
+            ]
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "choseong",
-          "keyItem": "밀봉된 헬멧"
+          "via": "substitution",
+          "keyItem": "오래된 카세트"
         }
       },
-      "answer": "807",
+      "answer": "389",
       "hints": [
         {
           "tier": 1,
-          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
+          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
         },
         {
           "tier": 2,
-          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
+          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
         },
         {
           "tier": 3,
-          "text": "초성이 일치하는 선수는 '후라도'이고 그 카드를 가진 항목은 '밀봉된 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "암호문은 389로 풀리고 코드표에서 그 숫자를 가진 항목은 '오래된 카세트'이다. 그 숫자를 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 913,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 590,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 941,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 595,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 931,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 908,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 862,
-          "verification": "single_source",
+          "id": 832,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 12,
+      "typeId": 9,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -129,217 +142,16 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 헬멧 → 807\n· 금색 카세트 → 780\n· 찢어진 케이스 → 845\n· 은색 유리병 → 251\n· 닳은 깃발 → 271\n· 오래된 카세트 → 389"
         },
         {
-          "id": "p2-roster",
-          "kind": "list",
-          "zone": 1,
-          "title": "보관 카드 목록",
-          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 은색 유리병 — 2025 키움 히어로즈 정규시즌 10위\n· 오래된 카세트 — 2025 더블 스틸 7 · 김주원\n· 닳은 깃발 — 2025 그라운드 홈런 1 · 한석현\n· 밀봉된 헬멧 — 2024 한국시리즈 · 삼성 1 - 4 KIA\n· 금색 카세트 — 2025 FA 이적 KT → 한화 · 심우준"
-        },
-        {
-          "id": "p2-note",
-          "kind": "note",
-          "zone": 2,
-          "title": "안내문",
-          "content": "열쇠 항목은 '2025 FA 이적 KT → 한화 · 심우준' 카드를 보관하고 있다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 12,
-        "format": "lookup",
-        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "은색 유리병",
-          "오래된 카세트",
-          "닳은 깃발",
-          "밀봉된 헬멧",
-          "금색 카세트"
-        ],
-        "itemCards": {
-          "은색 유리병": "2025 키움 히어로즈 정규시즌 10위",
-          "오래된 카세트": "2025 더블 스틸 7 · 김주원",
-          "닳은 깃발": "2025 그라운드 홈런 1 · 한석현",
-          "밀봉된 헬멧": "2024 한국시리즈 · 삼성 1 - 4 KIA",
-          "금색 카세트": "2025 FA 이적 KT → 한화 · 심우준"
-        },
-        "constraints": [
-          {
-            "prop": "p2-note",
-            "kind": "identify",
-            "item": "금색 카세트"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "identify",
-          "keyItem": "금색 카세트"
-        }
-      },
-      "answer": "780",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
-        },
-        {
-          "tier": 3,
-          "text": "그 카드를 보관한 항목은 '금색 카세트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 833,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 859,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 853,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 637,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 968,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 14,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 헬멧 → 807\n· 금색 카세트 → 780\n· 찢어진 케이스 → 845\n· 은색 유리병 → 251\n· 닳은 깃발 → 271\n· 오래된 카세트 → 389"
-        },
-        {
-          "id": "p3-grid",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2024년 행: 가열 은색 유리병 · 나열 금색 카세트 · 다열 밀봉된 헬멧\n2026년 행: 가열 오래된 카세트 · 나열 찢어진 케이스 · 다열 닳은 깃발"
-        },
-        {
-          "id": "p3-coordinate",
-          "kind": "note",
-          "zone": 3,
-          "title": "좌표 카드",
-          "content": "2024년 행, 가열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 14,
-        "format": "coordinate",
-        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "밀봉된 헬멧",
-          "금색 카세트",
-          "찢어진 케이스",
-          "은색 유리병",
-          "닳은 깃발",
-          "오래된 카세트"
-        ],
-        "cols": [
-          "가",
-          "나",
-          "다"
-        ],
-        "grid": {
-          "2024": [
-            "은색 유리병",
-            "금색 카세트",
-            "밀봉된 헬멧"
-          ],
-          "2026": [
-            "오래된 카세트",
-            "찢어진 케이스",
-            "닳은 깃발"
-          ]
-        },
-        "constraints": [
-          {
-            "prop": "p3-coordinate",
-            "kind": "coordinate",
-            "season": 2024,
-            "col": "가"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "coordinate",
-          "keyItem": "은색 유리병"
-        }
-      },
-      "answer": "251",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
-        },
-        {
-          "tier": 2,
-          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
-        },
-        {
-          "tier": 3,
-          "text": "그 칸에는 '은색 유리병'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 671,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 760,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 9,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 헬멧 → 807\n· 금색 카세트 → 780\n· 찢어진 케이스 → 845\n· 은색 유리병 → 251\n· 닳은 깃발 → 271\n· 오래된 카세트 → 389"
-        },
-        {
-          "id": "p4-names",
+          "id": "p2-names",
           "kind": "list",
           "zone": 1,
           "title": "선수 카드 목록",
-          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 김도영\n· 2. 박해민"
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 후라도\n· 2. 문보경"
         },
         {
-          "id": "p4-rule",
+          "id": "p2-rule",
           "kind": "rule",
-          "zone": 4,
+          "zone": 2,
           "title": "규칙 카드",
           "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
         }
@@ -357,26 +169,26 @@
           "오래된 카세트"
         ],
         "nameList": [
-          "김도영",
-          "박해민"
+          "후라도",
+          "문보경"
         ],
         "constraints": [
           {
-            "prop": "p4-rule",
+            "prop": "p2-rule",
             "kind": "firstSounds",
             "names": [
-              "김도영",
-              "박해민"
+              "후라도",
+              "문보경"
             ]
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "firstsounds",
-          "keyItem": "닳은 깃발"
+          "keyItem": "밀봉된 헬멧"
         }
       },
-      "answer": "271",
+      "answer": "807",
       "hints": [
         {
           "tier": 1,
@@ -388,19 +200,231 @@
         },
         {
           "tier": 3,
-          "text": "모은 소리는 'ㄱㅂ'이고 이 초성의 물건은 '닳은 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "모은 소리는 'ㅎㅁ'이고 이 초성의 물건은 '밀봉된 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 664,
+          "id": 937,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 860,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 7,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 헬멧 → 807\n· 금색 카세트 → 780\n· 찢어진 케이스 → 845\n· 은색 유리병 → 251\n· 닳은 깃발 → 271\n· 오래된 카세트 → 389"
+        },
+        {
+          "id": "p3-persons",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 금색 카세트 — 유영찬 선수 카드\n· 닳은 깃발 — 김도영 선수 카드\n· 오래된 카세트 — 정현수 선수 카드\n· 밀봉된 헬멧 — 치리노스 선수 카드\n· 찢어진 케이스 — 로건 선수 카드"
+        },
+        {
+          "id": "p3-choseong",
+          "kind": "note",
+          "zone": 3,
+          "title": "초성 카드",
+          "content": "초성 카드: ㄱㄷㅇ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 7,
+        "format": "choseong",
+        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "금색 카세트",
+          "닳은 깃발",
+          "오래된 카세트",
+          "밀봉된 헬멧",
+          "찢어진 케이스"
+        ],
+        "personCards": {
+          "금색 카세트": "유영찬",
+          "닳은 깃발": "김도영",
+          "오래된 카세트": "정현수",
+          "밀봉된 헬멧": "치리노스",
+          "찢어진 케이스": "로건"
+        },
+        "constraints": [
+          {
+            "prop": "p3-choseong",
+            "kind": "choseongMatch",
+            "text": "ㄱㄷㅇ"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "choseong",
+          "keyItem": "닳은 깃발"
+        }
+      },
+      "answer": "271",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
+        },
+        {
+          "tier": 2,
+          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
+        },
+        {
+          "tier": 3,
+          "text": "초성이 일치하는 선수는 '김도영'이고 그 카드를 가진 항목은 '닳은 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 909,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 656,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 858,
+          "id": 896,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 943,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 895,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 15,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 헬멧 → 807\n· 금색 카세트 → 780\n· 찢어진 케이스 → 845\n· 은색 유리병 → 251\n· 닳은 깃발 → 271\n· 오래된 카세트 → 389"
+        },
+        {
+          "id": "p4-slots",
+          "kind": "list",
+          "zone": 1,
+          "title": "자리표",
+          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 찢어진 케이스 — 끝자리 0(2022년 한화 이글스 정규시즌 순위)\n2번 자리: 금색 카세트 — 끝자리 1(2026년 kt 위즈 정규시즌 순위)\n3번 자리: 닳은 깃발 — 끝자리 3(2023년 SSG 랜더스 정규시즌 순위)\n4번 자리: 은색 유리병 — 끝자리 5(2024년 kt 위즈 정규시즌 순위)\n5번 자리: 밀봉된 헬멧 — 끝자리 7(2022년 삼성 라이온즈 정규시즌 순위)\n6번 자리: 오래된 카세트 — 끝자리 9(2026년 한화 이글스 정규시즌 순위)"
+        },
+        {
+          "id": "p4-rearrange",
+          "kind": "rule",
+          "zone": 4,
+          "title": "재배열 규칙 카드",
+          "content": "재배열 규칙: 홀수 번째 항목들을 앞으로, 짝수 번째 항목들을 뒤로 옮긴다(상대 순서 유지). 규칙을 한 번 적용한 뒤 4번째 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 15,
+        "format": "rearrange",
+        "question": "자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "밀봉된 헬멧",
+          "금색 카세트",
+          "찢어진 케이스",
+          "은색 유리병",
+          "닳은 깃발",
+          "오래된 카세트"
+        ],
+        "initialOrder": [
+          "찢어진 케이스",
+          "금색 카세트",
+          "닳은 깃발",
+          "은색 유리병",
+          "밀봉된 헬멧",
+          "오래된 카세트"
+        ],
+        "constraints": [
+          {
+            "prop": "p4-rearrange",
+            "kind": "rearrange",
+            "rule": "odds-first",
+            "target": 4
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "rearrange",
+          "keyItem": "금색 카세트"
+        }
+      },
+      "answer": "780",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다."
+        },
+        {
+          "tier": 3,
+          "text": "재배열하면 4번째는 '금색 카세트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 545,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 690,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 590,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 644,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 542,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 698,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     }
