@@ -22,7 +22,7 @@
  *
  * TODO(다음 단계 유형 구현):
  *   8 이중 읽기,
- *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 15 재배열 규칙, 16 뒤집기·거울·겹치기, 17 불일치 찾기, 18 세기,
+ *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 16 뒤집기·거울·겹치기, 17 불일치 찾기, 18 세기,
  *   19 소리 조작, 20 연결 사슬 — 각 유형의 builder/solver를 IMPLEMENTED_TYPES에 추가한다.
  */
 
@@ -42,11 +42,12 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
 const FORMAT_BY_TYPE = {
   1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch',
   7: 'choseong', 9: 'firstsounds', 10: 'hanja', 12: 'lookup', 13: 'substitution', 14: 'coordinate',
+  15: 'rearrange',
 };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
@@ -1316,10 +1317,111 @@ function buildCoordinate(ctx) {
   };
 }
 
+// ── 유형 빌더: 15 재배열 규칙 ─────────────────────────────────────────────
+// 사실 주입: 자리표(구역 1) — 항목들이 순위 끝자리 오름차순으로 놓여 있고, 각 자리의 숫자는 실제 기록.
+// 결정 정보: 재배열 규칙 카드(구역 N) — 규칙을 한 번 적용한 뒤 지정된 번째의 항목이 열쇠.
+
+const REARRANGE_RULES = {
+  reverse: {
+    desc: '순서를 통째로 뒤집는다',
+    apply: (arr) => arr.slice().reverse(),
+  },
+  'swap-halves': {
+    desc: '앞쪽 절반과 뒤쪽 절반의 자리를 통째로 바꾼다',
+    apply: (arr) => {
+      const half = Math.floor(arr.length / 2);
+      return arr.slice(arr.length - half).concat(arr.slice(0, arr.length - half));
+    },
+  },
+  'odds-first': {
+    desc: '홀수 번째 항목들을 앞으로, 짝수 번째 항목들을 뒤로 옮긴다(상대 순서 유지)',
+    apply: (arr) => arr.filter((_, i) => i % 2 === 0).concat(arr.filter((_, i) => i % 2 === 1)),
+  },
+  'evens-first': {
+    desc: '짝수 번째 항목들을 앞으로, 홀수 번째 항목들을 뒤로 옮긴다(상대 순서 유지)',
+    apply: (arr) => arr.filter((_, i) => i % 2 === 1).concat(arr.filter((_, i) => i % 2 === 0)),
+  },
+};
+
+/** 자리표 한 줄 / 규칙 카드 본문. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderRearrangeRow(pos, digit, fact, item) {
+  const team = fact.team ? `${TEAM_NAMES[fact.team] ?? fact.team} ` : '';
+  return `${pos}번 자리: ${item} — 끝자리 ${digit}(${fact.season}년 ${team}정규시즌 순위)`;
+}
+function renderRearrangeRule({ rule, target }) {
+  return `재배열 규칙: ${REARRANGE_RULES[rule].desc}. 규칙을 한 번 적용한 뒤 ${target}번째 항목의 코드표 숫자가 열쇠다.`;
+}
+
+function buildRearrange(ctx) {
+  const { rng, pool, items, codeOf, stageN, takeFact } = ctx;
+  const size = items.length; // 방의 6개 항목 전부를 자리표에 놓는다
+  // 끝자리가 서로 다른 실제 순위 기록 6개로 초기 자리를 정한다
+  const usedDigits = new Set();
+  const rows = [];
+  for (let i = 0; i < size; i++) {
+    const fact = takeFact((f) => {
+      if (f.kind !== 'standing' || !Number.isInteger(f.season)) return false;
+      const rank = parseInt(String(f.value).trim(), 10);
+      return Number.isInteger(rank) && !usedDigits.has(rank % 10);
+    });
+    if (!fact) throw new BuildError('재배열 규칙: 끝자리가 겹치지 않는 순위 기록이 부족하다');
+    const rank = parseInt(String(fact.value).trim(), 10);
+    usedDigits.add(rank % 10);
+    rows.push({ fact, digit: rank % 10 });
+  }
+  rows.sort((a, b) => a.digit - b.digit);
+  const initialOrder = shuffle(rng, items.slice()); // 항목을 오름차순 자리에 무작위 배치
+
+  const ruleIds = Object.keys(REARRANGE_RULES);
+  const rule = ruleIds[rngInt(rng, 0, ruleIds.length - 1)];
+  const permuted = REARRANGE_RULES[rule].apply(initialOrder);
+
+  // 열쇠 항목: 아직 열쇠로 쓰지 않은 항목을 우선한다(정답 코드 겹침 방지).
+  const freshItems = permuted.filter((it) => !ctx.usedKeyItems.has(it));
+  const keyPool = freshItems.length ? freshItems : permuted;
+  const keyItem = keyPool[rngInt(rng, 0, keyPool.length - 1)];
+  const target = permuted.indexOf(keyItem) + 1;
+
+  const props = [{
+    id: `p${stageN}-slots`, kind: 'list', zone: 1,
+    title: '자리표',
+    content: '항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n' +
+      rows.map((r, i) => renderRearrangeRow(i + 1, r.digit, r.fact, initialOrder[i])).join('\n'),
+  }];
+  const ruleId = `p${stageN}-rearrange`;
+  props.push({
+    id: ruleId, kind: 'rule', zone: stageN,
+    title: '재배열 규칙 카드',
+    content: renderRearrangeRule({ rule, target }),
+  });
+
+  const puzzle = {
+    typeId: 15,
+    format: 'rearrange',
+    question: '자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.',
+    candidates: items.slice(),
+    initialOrder,
+    constraints: [{ prop: ruleId, kind: 'rearrange', rule, target }],
+    resolve: { kind: 'codetable', via: 'rearrange', keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다.' },
+      { tier: 2, text: '규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다.' },
+      { tier: 3, text: `재배열하면 ${target}번째는 '${keyItem}'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
 const BUILDERS = {
   1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction,
   5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 9: buildFirstSounds,
   10: buildHanja, 12: buildLookup, 13: buildSubstitution, 14: buildCoordinate,
+  15: buildRearrange,
 };
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
@@ -1495,6 +1597,17 @@ function solveStage(stage, zoneLimit) {
       const idx = cols.indexOf(c0.col);
       if (idx < 0 || idx >= row.length) throw new BuildError(`좌표 읽기: ${c0.col}열이 표에 없다`);
       return { items: [row[idx]] };
+    }
+    case 'rearrange': {
+      const initial = Array.isArray(puzzle.initialOrder) ? puzzle.initialOrder : [];
+      const c0 = cs.find((c) => c.kind === 'rearrange');
+      if (!c0) return { items: initial.slice() }; // 규칙 카드 미공개 → 항목 미확정
+      const rule = REARRANGE_RULES[c0.rule];
+      if (!rule) throw new BuildError(`재배열 규칙: 알 수 없는 규칙 ${c0.rule}`);
+      const permuted = rule.apply(initial);
+      const idx = (c0.target || 0) - 1;
+      if (idx < 0 || idx >= permuted.length) throw new BuildError('재배열 규칙: 규칙 카드의 번째가 자리표 범위를 벗어났다');
+      return { items: [permuted[idx]] };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -1792,6 +1905,27 @@ function validateRoom(room, opts = {}) {
         if (!prop || typeof prop.content !== 'string') continue;
         if (!prop.content.includes(renderCoordinateClue(c))) {
           err('PROP_TEXT', `stage ${n}: 좌표 카드 소품 본문이 구조화된 좌표와 다르다`, n);
+        }
+      }
+    }
+
+    // 자리표·재배열 규칙 카드 텍스트와 구조화된 데이터의 일치(유형 15): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'rearrange') {
+      const initial = Array.isArray(puzzle.initialOrder) ? puzzle.initialOrder : [];
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      for (const c of constraints.filter((x) => x && x.kind === 'rearrange')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || typeof prop.content !== 'string') continue;
+        if (!REARRANGE_RULES[c.rule]) {
+          err('SCHEMA', `stage ${n}: 알 수 없는 재배열 규칙 ${c.rule}`, n);
+          continue;
+        }
+        if (!Number.isInteger(c.target) || c.target < 1 || c.target > initial.length) {
+          err('SCHEMA', `stage ${n}: 재배열 규칙의 번째(${c.target})가 자리표 범위를 벗어났다`, n);
+          continue;
+        }
+        if (!prop.content.includes(renderRearrangeRule(c))) {
+          err('PROP_TEXT', `stage ${n}: 재배열 규칙 카드 소품 본문이 구조화된 규칙과 다르다`, n);
         }
       }
     }
@@ -2101,5 +2235,6 @@ module.exports = {
   validateRoom,
   solveStage,
   liarClaimHolds,
+  REARRANGE_RULES,
   main,
 };

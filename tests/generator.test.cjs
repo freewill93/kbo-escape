@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const { generateRooms, validateRoom, IMPLEMENTED_TYPES, liarClaimHolds } = require('../prototype/generator.cjs');
+const { generateRooms, validateRoom, IMPLEMENTED_TYPES, liarClaimHolds, REARRANGE_RULES } = require('../prototype/generator.cjs');
 const { createFactPool, VERIFICATION_GRADES } = require('../prototype/factpool.cjs');
 
 const REPO_ROOT = path.join(__dirname, '..');
@@ -317,6 +317,27 @@ test('유형 14(좌표 읽기) 단계는 구조와 유일성을 갖춘다', () =
     const { season, col } = clueCs[0];
     const idx = stage.puzzle.cols.indexOf(col);
     assert.equal(stage.puzzle.grid[season][idx], stage.puzzle.resolve.keyItem);
+    assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
+  }
+});
+
+test('유형 15(재배열 규칙) 단계는 구조와 유일성을 갖춘다', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 25 });
+  assert.deepEqual(failures, []);
+  const stages15 = rooms.flatMap((room) =>
+    room.stages.filter((s) => s.typeId === 15).map((s) => ({ room, stage: s }))
+  );
+  assert.ok(stages15.length >= 1, '25방 중 적어도 하나는 유형 15를 포함해야 한다');
+  for (const { room, stage } of stages15) {
+    assert.equal(stage.puzzle.format, 'rearrange');
+    const clueCs = stage.puzzle.constraints.filter((c) => c.kind === 'rearrange');
+    assert.equal(clueCs.length, 1, '재배열 규칙 제약은 정확히 하나');
+    const ruleProp = stage.props.find((p) => p.id === clueCs[0].prop);
+    assert.ok(ruleProp, '재배열 규칙 카드 소품이 있어야 한다');
+    assert.equal(ruleProp.zone, stage.n);
+    const { rule, target } = clueCs[0];
+    const permuted = REARRANGE_RULES[rule].apply(stage.puzzle.initialOrder);
+    assert.equal(permuted[target - 1], stage.puzzle.resolve.keyItem);
     assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
   }
 });

@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 13,
+      "typeId": 4,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,524 +27,107 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 글러브 → 570\n· 작은 포스터 → 522\n· 각진 유리병 → 745\n· 빛바랜 트로피 → 207\n· 빛바랜 브래체트 → 441\n· 닳은 배지 → 145"
         },
         {
-          "id": "p1-cipherkey",
+          "id": "p1-ledgerA",
           "kind": "list",
           "zone": 1,
-          "title": "아이콘 대응표",
-          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 🧢 — 2022년 kt 위즈 정규시즌 순위의 끝자리와 같은 수\n· 🎯 — 2022년 SSG 랜더스 정규시즌 순위의 끝자리와 같은 수"
+          "title": "장부 A",
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 각진 유리병 — 2026년 정규시즌 5위\n· 빛바랜 트로피 — 2022년 정규시즌 9위\n· 닳은 배지 — 2023년 정규시즌 5위\n· 번호표 달린 글러브 — 2024년 정규시즌 4위\n· 작은 포스터 — 2025년 정규시즌 9위"
         },
         {
-          "id": "p1-cipher",
-          "kind": "note",
+          "id": "p1-ledgerB",
+          "kind": "list",
           "zone": 1,
-          "title": "암호문 쪽지",
-          "content": "암호문: 🧢 🧢 🎯\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
+          "title": "장부 B",
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 각진 유리병 — 2026년 정규시즌 5위\n· 빛바랜 트로피 — 2022년 정규시즌 2위\n· 닳은 배지 — 2023년 정규시즌 5위\n· 번호표 달린 글러브 — 2024년 정규시즌 4위\n· 작은 포스터 — 2025년 정규시즌 9위"
         }
       ],
       "puzzle": {
-        "typeId": 13,
-        "format": "substitution",
-        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
+        "typeId": 4,
+        "format": "contradiction",
+        "question": "두 장부에서 기록이 다른 항목은 정확히 하나다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "번호표 달린 글러브",
-          "작은 포스터",
           "각진 유리병",
           "빛바랜 트로피",
-          "빛바랜 브래체트",
-          "닳은 배지"
-        ],
-        "mapping": {
-          "🧢": {
-            "digit": 4,
-            "season": 2022,
-            "team": "kt"
-          },
-          "🎯": {
-            "digit": 1,
-            "season": 2022,
-            "team": "ssg"
-          }
-        },
-        "itemCodes": {
-          "번호표 달린 글러브": "570",
-          "작은 포스터": "522",
-          "각진 유리병": "745",
-          "빛바랜 트로피": "207",
-          "빛바랜 브래체트": "441",
-          "닳은 배지": "145"
-        },
-        "constraints": [
-          {
-            "prop": "p1-cipher",
-            "kind": "cipherText",
-            "icons": [
-              "🧢",
-              "🧢",
-              "🎯"
-            ]
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "substitution",
-          "keyItem": "빛바랜 브래체트"
-        }
-      },
-      "answer": "441",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
-        },
-        {
-          "tier": 3,
-          "text": "암호문은 441로 풀리고 코드표에서 그 숫자를 가진 항목은 '빛바랜 브래체트'이다. 그 숫자를 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 539,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 536,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "typeId": 6,
-      "unlock": "drawer",
-      "title": "잠긴 서랍",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 글러브 → 570\n· 작은 포스터 → 522\n· 각진 유리병 → 745\n· 빛바랜 트로피 → 207\n· 빛바랜 브래체트 → 441\n· 닳은 배지 → 145"
-        },
-        {
-          "id": "p2-envelopes",
-          "kind": "list",
-          "zone": 1,
-          "title": "봉투 목록",
-          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 번호표 달린 글러브의 봉투\n· 닳은 배지의 봉투\n· 작은 포스터의 봉투\n· 빛바랜 트로피의 봉투\n· 빛바랜 브래체트의 봉투"
-        },
-        {
-          "id": "p2-cards",
-          "kind": "list",
-          "zone": 1,
-          "title": "기록 카드 목록",
-          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2024 kt 위즈 정규시즌 5위\n· 2025 OPS 1.025 · 디아즈\n· 2026 LG 트윈스 슬로건 \"무적 LG! 끝까지트윈스! 승리를 향해, 하나의 트윈스!\"\n· 2022 타점 113 · 이정후 (키움 히어로즈)\n· 2023 NC 다이노스 슬로건 \"WE'RE GAME Changers\""
-        },
-        {
-          "id": "p2-clue1",
-          "kind": "note",
-          "zone": 1,
-          "title": "배정 메모 1",
-          "content": "번호표 달린 글러브의 봉투에는 2024년 기록 카드가 들어 있다."
-        },
-        {
-          "id": "p2-clue2",
-          "kind": "note",
-          "zone": 1,
-          "title": "배정 메모 2",
-          "content": "작은 포스터의 봉투에는 2026년 기록 카드가 들어 있다."
-        },
-        {
-          "id": "p2-clue3",
-          "kind": "note",
-          "zone": 1,
-          "title": "배정 메모 3",
-          "content": "빛바랜 브래체트의 봉투에는 2025년 기록 카드가 들어 있지 않다."
-        },
-        {
-          "id": "p2-clue4",
-          "kind": "note",
-          "zone": 2,
-          "title": "배정 메모 4",
-          "content": "빛바랜 트로피의 봉투에는 2025년 기록 카드가 들어 있지 않다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 6,
-        "format": "gridmatch",
-        "question": "배정 메모를 모두 적용하면 2025년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
+          "닳은 배지",
           "번호표 달린 글러브",
-          "닳은 배지",
-          "작은 포스터",
-          "빛바랜 트로피",
-          "빛바랜 브래체트"
-        ],
-        "seasons": [
-          2022,
-          2023,
-          2024,
-          2025,
-          2026
-        ],
-        "constraints": [
-          {
-            "prop": "p2-clue1",
-            "kind": "pair",
-            "item": "번호표 달린 글러브",
-            "season": 2024
-          },
-          {
-            "prop": "p2-clue2",
-            "kind": "pair",
-            "item": "작은 포스터",
-            "season": 2026
-          },
-          {
-            "prop": "p2-clue3",
-            "kind": "pairNot",
-            "item": "빛바랜 브래체트",
-            "season": 2025
-          },
-          {
-            "prop": "p2-clue4",
-            "kind": "pairNot",
-            "item": "빛바랜 트로피",
-            "season": 2025
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "gridmatch",
-          "season": 2025,
-          "keyItem": "닳은 배지"
-        }
-      },
-      "answer": "145",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
-        },
-        {
-          "tier": 2,
-          "text": "배정 메모를 표에 옮겨 적으며 2025년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
-        },
-        {
-          "tier": 3,
-          "text": "2025년 카드가 든 봉투는 '닳은 배지'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 644,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 869,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 756,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 548,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 623,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 3,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 글러브 → 570\n· 작은 포스터 → 522\n· 각진 유리병 → 745\n· 빛바랜 트로피 → 207\n· 빛바랜 브래체트 → 441\n· 닳은 배지 → 145"
-        },
-        {
-          "id": "p3-roster",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열 항목 보관 카드",
-          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 닳은 배지 — SSG 랜더스 정규시즌 6위\n· 빛바랜 트로피 — 참가팀수 · 10\n· 각진 유리병 — 득점 143 · 김도영\n· 빛바랜 브래체트 — 슬라이더 구종가치 32.2 · 올러\n· 번호표 달린 글러브 — LG 트윈스 슬로건 \"승리를 향해, 하나의 트윈스! 무적 LG! 끝까지 TWINS!\""
-        },
-        {
-          "id": "p3-memo1",
-          "kind": "note",
-          "zone": 3,
-          "title": "진열 메모 1",
-          "content": "번호표 달린 글러브가 진열대의 2번째에 놓여 있다."
-        },
-        {
-          "id": "p3-memo2",
-          "kind": "note",
-          "zone": 3,
-          "title": "진열 메모 2",
-          "content": "진열대의 4번째에 오는 것은 닳은 배지가 아니다."
-        },
-        {
-          "id": "p3-memo3",
-          "kind": "note",
-          "zone": 3,
-          "title": "진열 메모 3",
-          "content": "번호표 달린 글러브는 빛바랜 브래체트보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p3-memo4",
-          "kind": "note",
-          "zone": 3,
-          "title": "진열 메모 4",
-          "content": "진열대의 4번째에 오는 것은 각진 유리병이 아니다."
-        },
-        {
-          "id": "p3-memo5",
-          "kind": "note",
-          "zone": 3,
-          "title": "진열 메모 5",
-          "content": "각진 유리병이 진열대의 3번째에 놓여 있다."
-        },
-        {
-          "id": "p3-memo6",
-          "kind": "note",
-          "zone": 3,
-          "title": "진열 메모 6",
-          "content": "진열대의 1번째에 오는 것은 닳은 배지가 아니다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 3,
-        "format": "ordering",
-        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 2번째 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "닳은 배지",
-          "빛바랜 트로피",
-          "각진 유리병",
-          "빛바랜 브래체트",
-          "번호표 달린 글러브"
-        ],
-        "itemCards": {
-          "닳은 배지": {
-            "factId": 695,
-            "season": 2026
-          },
-          "빛바랜 트로피": {
-            "factId": 526,
-            "season": 2022
-          },
-          "각진 유리병": {
-            "factId": 653,
-            "season": 2024
-          },
-          "빛바랜 브래체트": {
-            "factId": 947,
-            "season": 2025
-          },
-          "번호표 달린 글러브": {
-            "factId": 620,
-            "season": 2023
-          }
-        },
-        "constraints": [
-          {
-            "prop": "p3-memo1",
-            "kind": "positionIs",
-            "item": "번호표 달린 글러브",
-            "pos": 2
-          },
-          {
-            "prop": "p3-memo2",
-            "kind": "positionNot",
-            "item": "닳은 배지",
-            "pos": 4
-          },
-          {
-            "prop": "p3-memo3",
-            "kind": "before",
-            "a": "번호표 달린 글러브",
-            "b": "빛바랜 브래체트"
-          },
-          {
-            "prop": "p3-memo4",
-            "kind": "positionNot",
-            "item": "각진 유리병",
-            "pos": 4
-          },
-          {
-            "prop": "p3-memo5",
-            "kind": "positionIs",
-            "item": "각진 유리병",
-            "pos": 3
-          },
-          {
-            "prop": "p3-memo6",
-            "kind": "positionNot",
-            "item": "닳은 배지",
-            "pos": 1
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "position",
-          "position": 2,
-          "keyItem": "번호표 달린 글러브"
-        }
-      },
-      "answer": "570",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
-        },
-        {
-          "tier": 2,
-          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
-        },
-        {
-          "tier": 3,
-          "text": "완성되는 순서에서 2번째는 '번호표 달린 글러브'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 695,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 526,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 653,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 947,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 620,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 10,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 글러브 → 570\n· 작은 포스터 → 522\n· 각진 유리병 → 745\n· 빛바랜 트로피 → 207\n· 빛바랜 브래체트 → 441\n· 닳은 배지 → 145"
-        },
-        {
-          "id": "p4-cards",
-          "kind": "list",
-          "zone": 1,
-          "title": "기록 카드 목록",
-          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 닳은 배지 — 2025년 정규시즌 第九位\n· 2. 각진 유리병 — 2022년 정규시즌 第九位\n· 3. 번호표 달린 글러브 — 2023년 정규시즌 第五位\n· 4. 빛바랜 브래체트 — 2026년 정규시즌 第五位\n· 5. 작은 포스터 — 2024년 정규시즌 第四位"
-        },
-        {
-          "id": "p4-rule",
-          "kind": "rule",
-          "zone": 4,
-          "title": "읽기 규칙 카드",
-          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 10,
-        "format": "hanja",
-        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
-        "list": [
-          "닳은 배지",
-          "각진 유리병",
-          "번호표 달린 글러브",
-          "빛바랜 브래체트",
           "작은 포스터"
         ],
-        "cards": {
-          "닳은 배지": {
-            "season": 2025,
-            "rank": 9
-          },
+        "recordA": {
           "각진 유리병": {
-            "season": 2022,
-            "rank": 9
-          },
-          "번호표 달린 글러브": {
-            "season": 2023,
-            "rank": 5
-          },
-          "빛바랜 브래체트": {
             "season": 2026,
             "rank": 5
           },
-          "작은 포스터": {
+          "빛바랜 트로피": {
+            "season": 2022,
+            "rank": 9
+          },
+          "닳은 배지": {
+            "season": 2023,
+            "rank": 5
+          },
+          "번호표 달린 글러브": {
             "season": 2024,
             "rank": 4
+          },
+          "작은 포스터": {
+            "season": 2025,
+            "rank": 9
           }
         },
         "constraints": [
           {
-            "prop": "p4-rule",
-            "kind": "hanjaRule"
+            "prop": "p1-ledgerB",
+            "kind": "recordB",
+            "entries": {
+              "각진 유리병": {
+                "season": 2026,
+                "rank": 5
+              },
+              "빛바랜 트로피": {
+                "season": 2022,
+                "rank": 2
+              },
+              "닳은 배지": {
+                "season": 2023,
+                "rank": 5
+              },
+              "번호표 달린 글러브": {
+                "season": 2024,
+                "rank": 4
+              },
+              "작은 포스터": {
+                "season": 2025,
+                "rank": 9
+              }
+            }
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "hanja",
-          "keyItem": "각진 유리병"
+          "via": "contradiction",
+          "keyItem": "빛바랜 트로피"
         }
       },
-      "answer": "745",
+      "answer": "207",
       "hints": [
         {
           "tier": 1,
-          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
+          "text": "코드표를 보기 전에, 장부 두 개를 항목별로 나란히 비교해 다른 기록 하나를 찾아야 한다."
         },
         {
           "tier": 2,
-          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
+          "text": "장부 A와 장부 B에서 같은 항목의 시즌과 순위가 모두 같은지 하나씩 대조해 보자."
         },
         {
           "tier": 3,
-          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '각진 유리병'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "기록이 다른 항목은 '빛바랜 트로피'뿐이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 832,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
           "id": 544,
@@ -557,13 +140,324 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 694,
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 15,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 글러브 → 570\n· 작은 포스터 → 522\n· 각진 유리병 → 745\n· 빛바랜 트로피 → 207\n· 빛바랜 브래체트 → 441\n· 닳은 배지 → 145"
+        },
+        {
+          "id": "p2-slots",
+          "kind": "list",
+          "zone": 1,
+          "title": "자리표",
+          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 빛바랜 트로피 — 끝자리 0(2023년 키움 히어로즈 정규시즌 순위)\n2번 자리: 닳은 배지 — 끝자리 1(2025년 LG 트윈스 정규시즌 순위)\n3번 자리: 각진 유리병 — 끝자리 2(2024년 삼성 라이온즈 정규시즌 순위)\n4번 자리: 작은 포스터 — 끝자리 3(2024년 LG 트윈스 정규시즌 순위)\n5번 자리: 번호표 달린 글러브 — 끝자리 6(2024년 SSG 랜더스 정규시즌 순위)\n6번 자리: 빛바랜 브래체트 — 끝자리 9(2024년 NC 다이노스 정규시즌 순위)"
+        },
+        {
+          "id": "p2-rearrange",
+          "kind": "rule",
+          "zone": 2,
+          "title": "재배열 규칙 카드",
+          "content": "재배열 규칙: 순서를 통째로 뒤집는다. 규칙을 한 번 적용한 뒤 2번째 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 15,
+        "format": "rearrange",
+        "question": "자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "번호표 달린 글러브",
+          "작은 포스터",
+          "각진 유리병",
+          "빛바랜 트로피",
+          "빛바랜 브래체트",
+          "닳은 배지"
+        ],
+        "initialOrder": [
+          "빛바랜 트로피",
+          "닳은 배지",
+          "각진 유리병",
+          "작은 포스터",
+          "번호표 달린 글러브",
+          "빛바랜 브래체트"
+        ],
+        "constraints": [
+          {
+            "prop": "p2-rearrange",
+            "kind": "rearrange",
+            "rule": "reverse",
+            "target": 2
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "rearrange",
+          "keyItem": "번호표 달린 글러브"
+        }
+      },
+      "answer": "570",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다."
+        },
+        {
+          "tier": 3,
+          "text": "재배열하면 2번째는 '번호표 달린 글러브'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 597,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 824,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 641,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 642,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 645,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 648,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 7,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 글러브 → 570\n· 작은 포스터 → 522\n· 각진 유리병 → 745\n· 빛바랜 트로피 → 207\n· 빛바랜 브래체트 → 441\n· 닳은 배지 → 145"
+        },
+        {
+          "id": "p3-persons",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 닳은 배지 — 홍창기 선수 카드\n· 번호표 달린 글러브 — 권희동 선수 카드\n· 각진 유리병 — 후라도 선수 카드\n· 빛바랜 브래체트 — 곽빈 선수 카드\n· 빛바랜 트로피 — 네일 선수 카드"
+        },
+        {
+          "id": "p3-choseong",
+          "kind": "note",
+          "zone": 3,
+          "title": "초성 카드",
+          "content": "초성 카드: ㅎㅊㄱ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 7,
+        "format": "choseong",
+        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "닳은 배지",
+          "번호표 달린 글러브",
+          "각진 유리병",
+          "빛바랜 브래체트",
+          "빛바랜 트로피"
+        ],
+        "personCards": {
+          "닳은 배지": "홍창기",
+          "번호표 달린 글러브": "권희동",
+          "각진 유리병": "후라도",
+          "빛바랜 브래체트": "곽빈",
+          "빛바랜 트로피": "네일"
+        },
+        "constraints": [
+          {
+            "prop": "p3-choseong",
+            "kind": "choseongMatch",
+            "text": "ㅎㅊㄱ"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "choseong",
+          "keyItem": "닳은 배지"
+        }
+      },
+      "answer": "145",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
+        },
+        {
+          "tier": 2,
+          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
+        },
+        {
+          "tier": 3,
+          "text": "초성이 일치하는 선수는 '홍창기'이고 그 카드를 가진 항목은 '닳은 배지'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 655,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 875,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 899,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 665,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 659,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 14,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 글러브 → 570\n· 작은 포스터 → 522\n· 각진 유리병 → 745\n· 빛바랜 트로피 → 207\n· 빛바랜 브래체트 → 441\n· 닳은 배지 → 145"
+        },
+        {
+          "id": "p4-grid",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 표",
+          "content": "항목들이 다음 표에 놓여 있다.\n2026년 행: 가열 작은 포스터 · 나열 닳은 배지 · 다열 빛바랜 브래체트\n2024년 행: 가열 번호표 달린 글러브 · 나열 빛바랜 트로피 · 다열 각진 유리병"
+        },
+        {
+          "id": "p4-coordinate",
+          "kind": "note",
+          "zone": 4,
+          "title": "좌표 카드",
+          "content": "2026년 행, 다열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 14,
+        "format": "coordinate",
+        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "번호표 달린 글러브",
+          "작은 포스터",
+          "각진 유리병",
+          "빛바랜 트로피",
+          "빛바랜 브래체트",
+          "닳은 배지"
+        ],
+        "cols": [
+          "가",
+          "나",
+          "다"
+        ],
+        "grid": {
+          "2024": [
+            "번호표 달린 글러브",
+            "빛바랜 트로피",
+            "각진 유리병"
+          ],
+          "2026": [
+            "작은 포스터",
+            "닳은 배지",
+            "빛바랜 브래체트"
+          ]
+        },
+        "constraints": [
+          {
+            "prop": "p4-coordinate",
+            "kind": "coordinate",
+            "season": 2026,
+            "col": "다"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "coordinate",
+          "keyItem": "빛바랜 브래체트"
+        }
+      },
+      "answer": "441",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
+        },
+        {
+          "tier": 2,
+          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
+        },
+        {
+          "tier": 3,
+          "text": "그 칸에는 '빛바랜 브래체트'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 690,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 643,
-          "verification": "partial",
+          "id": 629,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
       ]

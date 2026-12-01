@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 12,
+      "typeId": 3,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -30,94 +30,189 @@
           "id": "p1-roster",
           "kind": "list",
           "zone": 1,
-          "title": "보관 카드 목록",
-          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 금색 모자 — 2025 대타 타석 15 · 장성우\n· 녹슨 브래체트 — 2025 NC 다이노스 정규시즌 5위\n· 녹슨 나무상자 — 2024 두산 베어스 정규시즌 4위\n· 밀봉된 깃발 — 2025 선발(야수) 143 · 노시환\n· 번호표 달린 헬멧 — 2025 커터 구종가치 12.9 · 후라도"
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 녹슨 나무상자 — 삼성 라이온즈 슬로건 \"ONE TEAM ONE BODY 渾然1體(혼연일체)\"\n· 금색 모자 — 한화 이글스 정규시즌 2위\n· 금색 사진첩 — 참가팀수 · 10\n· 번호표 달린 헬멧 — 안타 202 · 레예스\n· 밀봉된 깃발 — LG 트윈스 슬로건 \"무적 LG! 끝까지트윈스! 승리를 향해, 하나의 트윈스!\""
         },
         {
-          "id": "p1-note",
+          "id": "p1-memo1",
           "kind": "note",
           "zone": 1,
-          "title": "안내문",
-          "content": "열쇠 항목은 '2025 선발(야수) 143 · 노시환' 카드를 보관하고 있다."
+          "title": "진열 메모 1",
+          "content": "진열대의 5번째에 오는 것은 녹슨 나무상자가 아니다."
+        },
+        {
+          "id": "p1-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 2",
+          "content": "밀봉된 깃발이 진열대의 5번째에 놓여 있다."
+        },
+        {
+          "id": "p1-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 3",
+          "content": "진열대의 1번째에 오는 것은 금색 사진첩이 아니다."
+        },
+        {
+          "id": "p1-memo4",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 4",
+          "content": "녹슨 나무상자는 금색 모자보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p1-memo5",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 5",
+          "content": "진열대의 3번째에 오는 것은 녹슨 나무상자가 아니다."
+        },
+        {
+          "id": "p1-memo6",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 6",
+          "content": "금색 모자의 바로 앞에는 번호표 달린 헬멧이 있다."
+        },
+        {
+          "id": "p1-memo7",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 7",
+          "content": "진열대의 3번째에 오는 것은 금색 모자가 아니다."
         }
       ],
       "puzzle": {
-        "typeId": 12,
-        "format": "lookup",
-        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 1번째 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "금색 모자",
-          "녹슨 브래체트",
           "녹슨 나무상자",
-          "밀봉된 깃발",
-          "번호표 달린 헬멧"
+          "금색 모자",
+          "금색 사진첩",
+          "번호표 달린 헬멧",
+          "밀봉된 깃발"
         ],
         "itemCards": {
-          "금색 모자": "2025 대타 타석 15 · 장성우",
-          "녹슨 브래체트": "2025 NC 다이노스 정규시즌 5위",
-          "녹슨 나무상자": "2024 두산 베어스 정규시즌 4위",
-          "밀봉된 깃발": "2025 선발(야수) 143 · 노시환",
-          "번호표 달린 헬멧": "2025 커터 구종가치 12.9 · 후라도"
+          "녹슨 나무상자": {
+            "factId": 568,
+            "season": 2022
+          },
+          "금색 모자": {
+            "factId": 825,
+            "season": 2025
+          },
+          "금색 사진첩": {
+            "factId": 578,
+            "season": 2023
+          },
+          "번호표 달린 헬멧": {
+            "factId": 654,
+            "season": 2024
+          },
+          "밀봉된 깃발": {
+            "factId": 756,
+            "season": 2026
+          }
         },
         "constraints": [
           {
-            "prop": "p1-note",
-            "kind": "identify",
-            "item": "밀봉된 깃발"
+            "prop": "p1-memo1",
+            "kind": "positionNot",
+            "item": "녹슨 나무상자",
+            "pos": 5
+          },
+          {
+            "prop": "p1-memo2",
+            "kind": "positionIs",
+            "item": "밀봉된 깃발",
+            "pos": 5
+          },
+          {
+            "prop": "p1-memo3",
+            "kind": "positionNot",
+            "item": "금색 사진첩",
+            "pos": 1
+          },
+          {
+            "prop": "p1-memo4",
+            "kind": "before",
+            "a": "녹슨 나무상자",
+            "b": "금색 모자"
+          },
+          {
+            "prop": "p1-memo5",
+            "kind": "positionNot",
+            "item": "녹슨 나무상자",
+            "pos": 3
+          },
+          {
+            "prop": "p1-memo6",
+            "kind": "immediatelyBefore",
+            "a": "번호표 달린 헬멧",
+            "b": "금색 모자"
+          },
+          {
+            "prop": "p1-memo7",
+            "kind": "positionNot",
+            "item": "금색 모자",
+            "pos": 3
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "identify",
-          "keyItem": "밀봉된 깃발"
+          "via": "position",
+          "position": 1,
+          "keyItem": "녹슨 나무상자"
         }
       },
-      "answer": "155",
+      "answer": "669",
       "hints": [
         {
           "tier": 1,
-          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
         },
         {
           "tier": 2,
-          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
         },
         {
           "tier": 3,
-          "text": "그 카드를 보관한 항목은 '밀봉된 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "완성되는 순서에서 1번째는 '녹슨 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 880,
+          "id": 568,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 828,
+          "id": 825,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 643,
-          "verification": "partial",
+          "id": 578,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 654,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 884,
+          "id": 756,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 945,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 10,
+      "typeId": 12,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -129,111 +224,97 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 모자 → 131\n· 녹슨 나무상자 → 669\n· 금색 사진첩 → 853\n· 녹슨 브래체트 → 680\n· 번호표 달린 헬멧 → 233\n· 밀봉된 깃발 → 155"
         },
         {
-          "id": "p2-cards",
+          "id": "p2-roster",
           "kind": "list",
           "zone": 1,
-          "title": "기록 카드 목록",
-          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 밀봉된 깃발 — 2025년 정규시즌 第九位\n· 2. 번호표 달린 헬멧 — 2022년 정규시즌 第九位\n· 3. 녹슨 브래체트 — 2026년 정규시즌 第五位\n· 4. 녹슨 나무상자 — 2023년 정규시즌 第五位\n· 5. 금색 사진첩 — 2024년 정규시즌 第四位"
+          "title": "보관 카드 목록",
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 금색 모자 — 2026 SSG 랜더스 정규시즌 6위\n· 금색 사진첩 — 2025 도루 49 · 박해민\n· 녹슨 브래체트 — 2022 장타율 0.575 · 이정후 (키움 히어로즈)\n· 녹슨 나무상자 — 2022 홈런 35 · 박병호 (kt 위즈)\n· 번호표 달린 헬멧 — 2022 월간 MVP(4월) 한동희 · 내야수"
         },
         {
-          "id": "p2-rule",
-          "kind": "rule",
+          "id": "p2-note",
+          "kind": "note",
           "zone": 2,
-          "title": "읽기 규칙 카드",
-          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
+          "title": "안내문",
+          "content": "열쇠 항목은 '2022 장타율 0.575 · 이정후 (키움 히어로즈)' 카드를 보관하고 있다."
         }
       ],
       "puzzle": {
-        "typeId": 10,
-        "format": "hanja",
-        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
-        "list": [
-          "밀봉된 깃발",
-          "번호표 달린 헬멧",
+        "typeId": 12,
+        "format": "lookup",
+        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "금색 모자",
+          "금색 사진첩",
           "녹슨 브래체트",
           "녹슨 나무상자",
-          "금색 사진첩"
+          "번호표 달린 헬멧"
         ],
-        "cards": {
-          "밀봉된 깃발": {
-            "season": 2025,
-            "rank": 9
-          },
-          "번호표 달린 헬멧": {
-            "season": 2022,
-            "rank": 9
-          },
-          "녹슨 브래체트": {
-            "season": 2026,
-            "rank": 5
-          },
-          "녹슨 나무상자": {
-            "season": 2023,
-            "rank": 5
-          },
-          "금색 사진첩": {
-            "season": 2024,
-            "rank": 4
-          }
+        "itemCards": {
+          "금색 모자": "2026 SSG 랜더스 정규시즌 6위",
+          "금색 사진첩": "2025 도루 49 · 박해민",
+          "녹슨 브래체트": "2022 장타율 0.575 · 이정후 (키움 히어로즈)",
+          "녹슨 나무상자": "2022 홈런 35 · 박병호 (kt 위즈)",
+          "번호표 달린 헬멧": "2022 월간 MVP(4월) 한동희 · 내야수"
         },
         "constraints": [
           {
-            "prop": "p2-rule",
-            "kind": "hanjaRule"
+            "prop": "p2-note",
+            "kind": "identify",
+            "item": "녹슨 브래체트"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "hanja",
-          "keyItem": "번호표 달린 헬멧"
+          "via": "identify",
+          "keyItem": "녹슨 브래체트"
         }
       },
-      "answer": "233",
+      "answer": "680",
       "hints": [
         {
           "tier": 1,
-          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
         },
         {
           "tier": 2,
-          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
+          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
         },
         {
           "tier": 3,
-          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '번호표 달린 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "그 카드를 보관한 항목은 '녹슨 브래체트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 832,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 694,
+          "id": 695,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 592,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "id": 858,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "id": 552,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 547,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 560,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 4,
+      "typeId": 7,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -245,133 +326,97 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 모자 → 131\n· 녹슨 나무상자 → 669\n· 금색 사진첩 → 853\n· 녹슨 브래체트 → 680\n· 번호표 달린 헬멧 → 233\n· 밀봉된 깃발 → 155"
         },
         {
-          "id": "p3-ledgerA",
+          "id": "p3-persons",
           "kind": "list",
           "zone": 1,
-          "title": "장부 A",
-          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 번호표 달린 헬멧 — 2025년 정규시즌 9위\n· 녹슨 브래체트 — 2026년 정규시즌 5위\n· 금색 사진첩 — 2023년 정규시즌 5위\n· 금색 모자 — 2024년 정규시즌 4위\n· 밀봉된 깃발 — 2022년 정규시즌 9위"
+          "title": "선수 카드 목록",
+          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 번호표 달린 헬멧 — 로건 선수 카드\n· 녹슨 브래체트 — 데이비슨 선수 카드\n· 밀봉된 깃발 — 구자욱 선수 카드\n· 금색 사진첩 — 박해민 선수 카드\n· 금색 모자 — 폰세 선수 카드"
         },
         {
-          "id": "p3-ledgerB",
-          "kind": "list",
+          "id": "p3-choseong",
+          "kind": "note",
           "zone": 3,
-          "title": "장부 B",
-          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 번호표 달린 헬멧 — 2025년 정규시즌 9위\n· 녹슨 브래체트 — 2026년 정규시즌 2위\n· 금색 사진첩 — 2023년 정규시즌 5위\n· 금색 모자 — 2024년 정규시즌 4위\n· 밀봉된 깃발 — 2022년 정규시즌 9위"
+          "title": "초성 카드",
+          "content": "초성 카드: ㅂㅎㅁ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 4,
-        "format": "contradiction",
-        "question": "두 장부에서 기록이 다른 항목은 정확히 하나다. 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 7,
+        "format": "choseong",
+        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "번호표 달린 헬멧",
           "녹슨 브래체트",
+          "밀봉된 깃발",
           "금색 사진첩",
-          "금색 모자",
-          "밀봉된 깃발"
+          "금색 모자"
         ],
-        "recordA": {
-          "번호표 달린 헬멧": {
-            "season": 2025,
-            "rank": 9
-          },
-          "녹슨 브래체트": {
-            "season": 2026,
-            "rank": 5
-          },
-          "금색 사진첩": {
-            "season": 2023,
-            "rank": 5
-          },
-          "금색 모자": {
-            "season": 2024,
-            "rank": 4
-          },
-          "밀봉된 깃발": {
-            "season": 2022,
-            "rank": 9
-          }
+        "personCards": {
+          "번호표 달린 헬멧": "로건",
+          "녹슨 브래체트": "데이비슨",
+          "밀봉된 깃발": "구자욱",
+          "금색 사진첩": "박해민",
+          "금색 모자": "폰세"
         },
         "constraints": [
           {
-            "prop": "p3-ledgerB",
-            "kind": "recordB",
-            "entries": {
-              "번호표 달린 헬멧": {
-                "season": 2025,
-                "rank": 9
-              },
-              "녹슨 브래체트": {
-                "season": 2026,
-                "rank": 2
-              },
-              "금색 사진첩": {
-                "season": 2023,
-                "rank": 5
-              },
-              "금색 모자": {
-                "season": 2024,
-                "rank": 4
-              },
-              "밀봉된 깃발": {
-                "season": 2022,
-                "rank": 9
-              }
-            }
+            "prop": "p3-choseong",
+            "kind": "choseongMatch",
+            "text": "ㅂㅎㅁ"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "contradiction",
-          "keyItem": "녹슨 브래체트"
+          "via": "choseong",
+          "keyItem": "금색 사진첩"
         }
       },
-      "answer": "680",
+      "answer": "853",
       "hints": [
         {
           "tier": 1,
-          "text": "코드표를 보기 전에, 장부 두 개를 항목별로 나란히 비교해 다른 기록 하나를 찾아야 한다."
+          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
         },
         {
           "tier": 2,
-          "text": "장부 A와 장부 B에서 같은 항목의 시즌과 순위가 모두 같은지 하나씩 대조해 보자."
+          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
         },
         {
           "tier": 3,
-          "text": "기록이 다른 항목은 '녹슨 브래체트'뿐이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "초성이 일치하는 선수는 '박해민'이고 그 카드를 가진 항목은 '금색 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 832,
-          "verification": "partial",
+          "id": 928,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 592,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 643,
-          "verification": "partial",
+          "id": 651,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+          "id": 669,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 852,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 923,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 9,
+      "typeId": 13,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -383,24 +428,24 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 모자 → 131\n· 녹슨 나무상자 → 669\n· 금색 사진첩 → 853\n· 녹슨 브래체트 → 680\n· 번호표 달린 헬멧 → 233\n· 밀봉된 깃발 → 155"
         },
         {
-          "id": "p4-names",
+          "id": "p4-cipherkey",
           "kind": "list",
           "zone": 1,
-          "title": "선수 카드 목록",
-          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 문보경\n· 2. 정현수"
+          "title": "아이콘 대응표",
+          "content": "아이콘과 숫자는 일대일로 대응한다.\n· ⚾ — 2026년 kt 위즈 정규시즌 순위의 끝자리와 같은 수\n· 🏟 — 2024년 LG 트윈스 정규시즌 순위의 끝자리와 같은 수"
         },
         {
-          "id": "p4-rule",
-          "kind": "rule",
+          "id": "p4-cipher",
+          "kind": "note",
           "zone": 4,
-          "title": "규칙 카드",
-          "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
+          "title": "암호문 쪽지",
+          "content": "암호문: ⚾ 🏟 ⚾\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 9,
-        "format": "firstsounds",
-        "question": "선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.",
+        "typeId": 13,
+        "format": "substitution",
+        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
         "candidates": [
           "금색 모자",
           "녹슨 나무상자",
@@ -409,23 +454,40 @@
           "번호표 달린 헬멧",
           "밀봉된 깃발"
         ],
-        "nameList": [
-          "문보경",
-          "정현수"
-        ],
+        "mapping": {
+          "⚾": {
+            "digit": 1,
+            "season": 2026,
+            "team": "kt"
+          },
+          "🏟": {
+            "digit": 3,
+            "season": 2024,
+            "team": "lg"
+          }
+        },
+        "itemCodes": {
+          "금색 모자": "131",
+          "녹슨 나무상자": "669",
+          "금색 사진첩": "853",
+          "녹슨 브래체트": "680",
+          "번호표 달린 헬멧": "233",
+          "밀봉된 깃발": "155"
+        },
         "constraints": [
           {
-            "prop": "p4-rule",
-            "kind": "firstSounds",
-            "names": [
-              "문보경",
-              "정현수"
+            "prop": "p4-cipher",
+            "kind": "cipherText",
+            "icons": [
+              "⚾",
+              "🏟",
+              "⚾"
             ]
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "firstsounds",
+          "via": "substitution",
           "keyItem": "금색 모자"
         }
       },
@@ -433,27 +495,27 @@
       "hints": [
         {
           "tier": 1,
-          "text": "선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다."
+          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
         },
         {
           "tier": 2,
-          "text": "목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다."
+          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
         },
         {
           "tier": 3,
-          "text": "모은 소리는 'ㅁㅈ'이고 이 초성의 물건은 '금색 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "암호문은 131로 풀리고 코드표에서 그 숫자를 가진 항목은 '금색 모자'이다. 그 숫자를 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 860,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 690,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 939,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 642,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
       ]
     }

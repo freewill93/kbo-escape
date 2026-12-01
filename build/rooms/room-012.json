@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 3,
+      "typeId": 12,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -30,199 +30,15 @@
           "id": "p1-roster",
           "kind": "list",
           "zone": 1,
-          "title": "진열 항목 보관 카드",
-          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 찢어진 브래체트 — 승률 1.000 · 윌리엄 쿠에바스 (kt 위즈)\n· 금색 포스터 — 한화 이글스 정규시즌 8위\n· 작은 스카프 — 완투 3 · 후라도\n· 빛바랜 깃발 — NC 다이노스 정규시즌 8위\n· 은색 헬멧 — 정규 시즌 우승팀 · SSG 랜더스"
-        },
-        {
-          "id": "p1-memo1",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 1",
-          "content": "진열대의 1번째에 오는 것은 빛바랜 깃발이 아니다."
-        },
-        {
-          "id": "p1-memo2",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 2",
-          "content": "진열대의 5번째에 오는 것은 작은 스카프가 아니다."
-        },
-        {
-          "id": "p1-memo3",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 3",
-          "content": "찢어진 브래체트의 바로 앞에는 은색 헬멧이 있다."
-        },
-        {
-          "id": "p1-memo4",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 4",
-          "content": "진열대의 5번째에 오는 것은 금색 포스터가 아니다."
-        },
-        {
-          "id": "p1-memo5",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 5",
-          "content": "금색 포스터가 진열대의 3번째에 놓여 있다."
-        },
-        {
-          "id": "p1-memo6",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 6",
-          "content": "찢어진 브래체트는 금색 포스터보다 먼저 진열되어 있다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 3,
-        "format": "ordering",
-        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 5번째 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "찢어진 브래체트",
-          "금색 포스터",
-          "작은 스카프",
-          "빛바랜 깃발",
-          "은색 헬멧"
-        ],
-        "itemCards": {
-          "찢어진 브래체트": {
-            "factId": 611,
-            "season": 2023
-          },
-          "금색 포스터": {
-            "factId": 647,
-            "season": 2024
-          },
-          "작은 스카프": {
-            "factId": 898,
-            "season": 2025
-          },
-          "빛바랜 깃발": {
-            "factId": 697,
-            "season": 2026
-          },
-          "은색 헬멧": {
-            "factId": 527,
-            "season": 2022
-          }
-        },
-        "constraints": [
-          {
-            "prop": "p1-memo1",
-            "kind": "positionNot",
-            "item": "빛바랜 깃발",
-            "pos": 1
-          },
-          {
-            "prop": "p1-memo2",
-            "kind": "positionNot",
-            "item": "작은 스카프",
-            "pos": 5
-          },
-          {
-            "prop": "p1-memo3",
-            "kind": "immediatelyBefore",
-            "a": "은색 헬멧",
-            "b": "찢어진 브래체트"
-          },
-          {
-            "prop": "p1-memo4",
-            "kind": "positionNot",
-            "item": "금색 포스터",
-            "pos": 5
-          },
-          {
-            "prop": "p1-memo5",
-            "kind": "positionIs",
-            "item": "금색 포스터",
-            "pos": 3
-          },
-          {
-            "prop": "p1-memo6",
-            "kind": "before",
-            "a": "찢어진 브래체트",
-            "b": "금색 포스터"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "position",
-          "position": 5,
-          "keyItem": "빛바랜 깃발"
-        }
-      },
-      "answer": "357",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
-        },
-        {
-          "tier": 2,
-          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
-        },
-        {
-          "tier": 3,
-          "text": "완성되는 순서에서 5번째는 '빛바랜 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 611,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 647,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 898,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 697,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 527,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "typeId": 12,
-      "unlock": "drawer",
-      "title": "잠긴 서랍",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 포스터 → 395\n· 작은 스카프 → 657\n· 빛바랜 깃발 → 357\n· 은색 헬멧 → 288\n· 녹슨 카세트 → 387\n· 찢어진 브래체트 → 205"
-        },
-        {
-          "id": "p2-roster",
-          "kind": "list",
-          "zone": 1,
           "title": "보관 카드 목록",
-          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 은색 헬멧 — 2023 두산 베어스 정규시즌 5위\n· 녹슨 카세트 — 2025 선발승 17 · 폰세\n· 빛바랜 깃발 — 2024 kt 위즈 슬로건 \"WE ARE GREAT MAGIC WINNING KT\"\n· 작은 스카프 — 2025 와일드카드 결정전 · NC 1 - 2 삼성\n· 금색 포스터 — 2025 퀄리티 스타트+ 15 · 후라도"
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 은색 헬멧 — 2026 한화 이글스 슬로건 \"IT IS OUR TURN\"\n· 찢어진 브래체트 — 2024 삼성 라이온즈 정규시즌 2위\n· 빛바랜 깃발 — 2026 한국시리즈 · 삼성 4 - 1 kt\n· 녹슨 카세트 — 2023 플레이오프우승팀 · NC 2 - 3 kt\n· 금색 포스터 — 2026 kt 위즈 슬로건 \"THE BIGINNING 마법의 시작, 위대한 도약 GREAT KT\""
         },
         {
-          "id": "p2-note",
+          "id": "p1-note",
           "kind": "note",
-          "zone": 2,
+          "zone": 1,
           "title": "안내문",
-          "content": "열쇠 항목은 '2023 두산 베어스 정규시즌 5위' 카드를 보관하고 있다."
+          "content": "열쇠 항목은 '2026 한화 이글스 슬로건 \"IT IS OUR TURN\"' 카드를 보관하고 있다."
         }
       ],
       "puzzle": {
@@ -231,21 +47,21 @@
         "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "은색 헬멧",
-          "녹슨 카세트",
+          "찢어진 브래체트",
           "빛바랜 깃발",
-          "작은 스카프",
+          "녹슨 카세트",
           "금색 포스터"
         ],
         "itemCards": {
-          "은색 헬멧": "2023 두산 베어스 정규시즌 5위",
-          "녹슨 카세트": "2025 선발승 17 · 폰세",
-          "빛바랜 깃발": "2024 kt 위즈 슬로건 \"WE ARE GREAT MAGIC WINNING KT\"",
-          "작은 스카프": "2025 와일드카드 결정전 · NC 1 - 2 삼성",
-          "금색 포스터": "2025 퀄리티 스타트+ 15 · 후라도"
+          "은색 헬멧": "2026 한화 이글스 슬로건 \"IT IS OUR TURN\"",
+          "찢어진 브래체트": "2024 삼성 라이온즈 정규시즌 2위",
+          "빛바랜 깃발": "2026 한국시리즈 · 삼성 4 - 1 kt",
+          "녹슨 카세트": "2023 플레이오프우승팀 · NC 2 - 3 kt",
+          "금색 포스터": "2026 kt 위즈 슬로건 \"THE BIGINNING 마법의 시작, 위대한 도약 GREAT KT\""
         },
         "constraints": [
           {
-            "prop": "p2-note",
+            "prop": "p1-note",
             "kind": "identify",
             "item": "은색 헬멧"
           }
@@ -273,35 +89,150 @@
       ],
       "factsUsed": [
         {
-          "id": 592,
+          "id": 757,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 641,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 687,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 584,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 761,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 13,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 포스터 → 395\n· 작은 스카프 → 657\n· 빛바랜 깃발 → 357\n· 은색 헬멧 → 288\n· 녹슨 카세트 → 387\n· 찢어진 브래체트 → 205"
+        },
+        {
+          "id": "p2-cipherkey",
+          "kind": "list",
+          "zone": 1,
+          "title": "아이콘 대응표",
+          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 📯 — 2023년 kt 위즈 정규시즌 순위의 끝자리와 같은 수\n· 🏆 — 2026년 키움 히어로즈 정규시즌 순위의 끝자리와 같은 수\n· 🧢 — 2026년 두산 베어스 정규시즌 순위의 끝자리와 같은 수"
+        },
+        {
+          "id": "p2-cipher",
+          "kind": "note",
+          "zone": 2,
+          "title": "암호문 쪽지",
+          "content": "암호문: 📯 🏆 🧢\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 13,
+        "format": "substitution",
+        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
+        "candidates": [
+          "금색 포스터",
+          "작은 스카프",
+          "빛바랜 깃발",
+          "은색 헬멧",
+          "녹슨 카세트",
+          "찢어진 브래체트"
+        ],
+        "mapping": {
+          "📯": {
+            "digit": 2,
+            "season": 2023,
+            "team": "kt"
+          },
+          "🏆": {
+            "digit": 0,
+            "season": 2026,
+            "team": "kiwoom"
+          },
+          "🧢": {
+            "digit": 5,
+            "season": 2026,
+            "team": "doosan"
+          }
+        },
+        "itemCodes": {
+          "금색 포스터": "395",
+          "작은 스카프": "657",
+          "빛바랜 깃발": "357",
+          "은색 헬멧": "288",
+          "녹슨 카세트": "387",
+          "찢어진 브래체트": "205"
+        },
+        "constraints": [
+          {
+            "prop": "p2-cipher",
+            "kind": "cipherText",
+            "icons": [
+              "📯",
+              "🏆",
+              "🧢"
+            ]
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "substitution",
+          "keyItem": "찢어진 브래체트"
+        }
+      },
+      "answer": "205",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
+        },
+        {
+          "tier": 3,
+          "text": "암호문은 205로 풀리고 코드표에서 그 숫자를 가진 항목은 '찢어진 브래체트'이다. 그 숫자를 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 589,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 903,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 699,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 671,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 818,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 937,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 10,
+      "typeId": 6,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -313,16 +244,166 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 포스터 → 395\n· 작은 스카프 → 657\n· 빛바랜 깃발 → 357\n· 은색 헬멧 → 288\n· 녹슨 카세트 → 387\n· 찢어진 브래체트 → 205"
         },
         {
+          "id": "p3-envelopes",
+          "kind": "list",
+          "zone": 1,
+          "title": "봉투 목록",
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 금색 포스터의 봉투\n· 은색 헬멧의 봉투\n· 빛바랜 깃발의 봉투\n· 작은 스카프의 봉투\n· 녹슨 카세트의 봉투"
+        },
+        {
           "id": "p3-cards",
           "kind": "list",
           "zone": 1,
           "title": "기록 카드 목록",
-          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 금색 포스터 — 2023년 정규시즌 第五位\n· 2. 찢어진 브래체트 — 2022년 정규시즌 第九位\n· 3. 은색 헬멧 — 2026년 정규시즌 第五位\n· 4. 작은 스카프 — 2025년 정규시즌 第九位\n· 5. 빛바랜 깃발 — 2024년 정규시즌 第四位"
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2023 홈런 31 · 노시환 (한화 이글스)\n· 2024 롯데 자이언츠 정규시즌 7위\n· 2025 FA 이적 두산 → KT · 허경민\n· 2026 한국시리즈우승팀 · 삼성\n· 2022 월간 MVP(9월) 이정후 · 외야수"
         },
         {
-          "id": "p3-rule",
-          "kind": "rule",
+          "id": "p3-clue1",
+          "kind": "note",
+          "zone": 2,
+          "title": "배정 메모 1",
+          "content": "작은 스카프의 봉투에는 2026년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p3-clue2",
+          "kind": "note",
+          "zone": 2,
+          "title": "배정 메모 2",
+          "content": "은색 헬멧의 봉투에는 2024년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p3-clue3",
+          "kind": "note",
+          "zone": 2,
+          "title": "배정 메모 3",
+          "content": "녹슨 카세트의 봉투에는 2023년 기록 카드가 들어 있지 않다."
+        },
+        {
+          "id": "p3-clue4",
+          "kind": "note",
           "zone": 3,
+          "title": "배정 메모 4",
+          "content": "빛바랜 깃발의 봉투에는 2025년 기록 카드가 들어 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 6,
+        "format": "gridmatch",
+        "question": "배정 메모를 모두 적용하면 2023년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "금색 포스터",
+          "은색 헬멧",
+          "빛바랜 깃발",
+          "작은 스카프",
+          "녹슨 카세트"
+        ],
+        "seasons": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "constraints": [
+          {
+            "prop": "p3-clue1",
+            "kind": "pair",
+            "item": "작은 스카프",
+            "season": 2026
+          },
+          {
+            "prop": "p3-clue2",
+            "kind": "pair",
+            "item": "은색 헬멧",
+            "season": 2024
+          },
+          {
+            "prop": "p3-clue3",
+            "kind": "pairNot",
+            "item": "녹슨 카세트",
+            "season": 2023
+          },
+          {
+            "prop": "p3-clue4",
+            "kind": "pair",
+            "item": "빛바랜 깃발",
+            "season": 2025
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "gridmatch",
+          "season": 2023,
+          "keyItem": "금색 포스터"
+        }
+      },
+      "answer": "395",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "배정 메모를 표에 옮겨 적으며 2023년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
+        },
+        {
+          "tier": 3,
+          "text": "2023년 카드가 든 봉투는 '금색 포스터'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 599,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 646,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 970,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 688,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 565,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 10,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 포스터 → 395\n· 작은 스카프 → 657\n· 빛바랜 깃발 → 357\n· 은색 헬멧 → 288\n· 녹슨 카세트 → 387\n· 찢어진 브래체트 → 205"
+        },
+        {
+          "id": "p4-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 금색 포스터 — 2023년 정규시즌 第五位\n· 2. 빛바랜 깃발 — 2022년 정규시즌 第九位\n· 3. 은색 헬멧 — 2026년 정규시즌 第五位\n· 4. 작은 스카프 — 2025년 정규시즌 第九位\n· 5. 찢어진 브래체트 — 2024년 정규시즌 第四位"
+        },
+        {
+          "id": "p4-rule",
+          "kind": "rule",
+          "zone": 4,
           "title": "읽기 규칙 카드",
           "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
         }
@@ -333,17 +414,17 @@
         "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
         "list": [
           "금색 포스터",
-          "찢어진 브래체트",
+          "빛바랜 깃발",
           "은색 헬멧",
           "작은 스카프",
-          "빛바랜 깃발"
+          "찢어진 브래체트"
         ],
         "cards": {
           "금색 포스터": {
             "season": 2023,
             "rank": 5
           },
-          "찢어진 브래체트": {
+          "빛바랜 깃발": {
             "season": 2022,
             "rank": 9
           },
@@ -355,24 +436,24 @@
             "season": 2025,
             "rank": 9
           },
-          "빛바랜 깃발": {
+          "찢어진 브래체트": {
             "season": 2024,
             "rank": 4
           }
         },
         "constraints": [
           {
-            "prop": "p3-rule",
+            "prop": "p4-rule",
             "kind": "hanjaRule"
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "hanja",
-          "keyItem": "찢어진 브래체트"
+          "keyItem": "빛바랜 깃발"
         }
       },
-      "answer": "205",
+      "answer": "357",
       "hints": [
         {
           "tier": 1,
@@ -384,7 +465,7 @@
         },
         {
           "tier": 3,
-          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '찢어진 브래체트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '빛바랜 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
@@ -412,111 +493,6 @@
           "id": 643,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 1,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 포스터 → 395\n· 작은 스카프 → 657\n· 빛바랜 깃발 → 357\n· 은색 헬멧 → 288\n· 녹슨 카세트 → 387\n· 찢어진 브래체트 → 205"
-        },
-        {
-          "id": "p4-cards",
-          "kind": "list",
-          "zone": 1,
-          "title": "항목 카드 문장 목록",
-          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 빛바랜 깃발 — \"기준 카드의 정규시즌 순위는 9위이다.\"\n· 작은 스카프 — \"기준 카드의 정규시즌 순위는 8위 이내이다.\"\n· 은색 헬멧 — \"기준 카드의 정규시즌 순위 숫자는 1보다 크거나 같다.\"\n· 금색 포스터 — \"기준 카드의 시즌은 2025년이다.\"\n· 찢어진 브래체트 — \"기준 카드의 시즌은 2020년 이후(그 해도 포함)이다.\""
-        },
-        {
-          "id": "p4-reference",
-          "kind": "note",
-          "zone": 4,
-          "title": "기준 카드 실물",
-          "content": "기준 카드: 2025년 정규시즌 9위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 1,
-        "format": "liar",
-        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "빛바랜 깃발",
-          "작은 스카프",
-          "은색 헬멧",
-          "금색 포스터",
-          "찢어진 브래체트"
-        ],
-        "statements": {
-          "빛바랜 깃발": {
-            "attr": "rank",
-            "op": "eq",
-            "value": 9
-          },
-          "작은 스카프": {
-            "attr": "rank",
-            "op": "lte",
-            "value": 8
-          },
-          "은색 헬멧": {
-            "attr": "rank",
-            "op": "gte",
-            "value": 1
-          },
-          "금색 포스터": {
-            "attr": "season",
-            "op": "eq",
-            "value": 2025
-          },
-          "찢어진 브래체트": {
-            "attr": "season",
-            "op": "gte",
-            "value": 2020
-          }
-        },
-        "constraints": [
-          {
-            "prop": "p4-reference",
-            "kind": "referenceFact",
-            "fact": {
-              "season": 2025,
-              "rank": 9
-            }
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "liar",
-          "keyItem": "작은 스카프"
-        }
-      },
-      "answer": "657",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
-        },
-        {
-          "tier": 3,
-          "text": "기준 카드와 다른 문장은 '작은 스카프'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 832,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     }
