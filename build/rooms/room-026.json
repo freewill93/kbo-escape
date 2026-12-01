@@ -31,14 +31,14 @@
           "kind": "list",
           "zone": 1,
           "title": "선수 카드 목록",
-          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 찢어진 다이어리 — 허경민 선수 카드\n· 녹슨 브래체트 — 이정후 선수 카드\n· 빛바랜 깃발 — 박동원 선수 카드\n· 닳은 사진첩 — 박영현 선수 카드\n· 손글씨 모자 — 노시환 선수 카드"
+          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 빛바랜 깃발 — 박해민 선수 카드\n· 찢어진 다이어리 — 송성문 선수 카드\n· 각진 브래체트 — 조수행 선수 카드\n· 녹슨 브래체트 — 정현수 선수 카드\n· 닳은 사진첩 — 정철원 선수 카드"
         },
         {
           "id": "p1-choseong",
           "kind": "note",
           "zone": 1,
           "title": "초성 카드",
-          "content": "초성 카드: ㅎㄱㅁ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+          "content": "초성 카드: ㅅㅅㅁ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
         }
       ],
       "puzzle": {
@@ -46,24 +46,24 @@
         "format": "choseong",
         "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "찢어진 다이어리",
-          "녹슨 브래체트",
           "빛바랜 깃발",
-          "닳은 사진첩",
-          "손글씨 모자"
+          "찢어진 다이어리",
+          "각진 브래체트",
+          "녹슨 브래체트",
+          "닳은 사진첩"
         ],
         "personCards": {
-          "찢어진 다이어리": "허경민",
-          "녹슨 브래체트": "이정후",
-          "빛바랜 깃발": "박동원",
-          "닳은 사진첩": "박영현",
-          "손글씨 모자": "노시환"
+          "빛바랜 깃발": "박해민",
+          "찢어진 다이어리": "송성문",
+          "각진 브래체트": "조수행",
+          "녹슨 브래체트": "정현수",
+          "닳은 사진첩": "정철원"
         },
         "constraints": [
           {
             "prop": "p1-choseong",
             "kind": "choseongMatch",
-            "text": "ㅎㄱㅁ"
+            "text": "ㅅㅅㅁ"
           }
         ],
         "resolve": {
@@ -84,32 +84,32 @@
         },
         {
           "tier": 3,
-          "text": "초성이 일치하는 선수는 '허경민'이고 그 카드를 가진 항목은 '찢어진 다이어리'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "초성이 일치하는 선수는 '송성문'이고 그 카드를 가진 항목은 '찢어진 다이어리'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 970,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 565,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 613,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 908,
+          "id": 864,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 884,
+          "id": 845,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 657,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 896,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 904,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
@@ -117,7 +117,7 @@
     },
     {
       "n": 2,
-      "typeId": 10,
+      "typeId": 20,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -129,62 +129,89 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 다이어리 → 207\n· 닳은 사진첩 → 736\n· 녹슨 브래체트 → 930\n· 각진 브래체트 → 249\n· 손글씨 모자 → 266\n· 빛바랜 깃발 → 812"
         },
         {
-          "id": "p2-cards",
+          "id": "p2-chainboard",
           "kind": "list",
           "zone": 1,
-          "title": "기록 카드 목록",
-          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 닳은 사진첩 — 2025년 정규시즌 第九位\n· 2. 빛바랜 깃발 — 2026년 정규시즌 第五位\n· 3. 각진 브래체트 — 2024년 정규시즌 第四位\n· 4. 녹슨 브래체트 — 2022년 정규시즌 第九位\n· 5. 찢어진 다이어리 — 2023년 정규시즌 第五位"
+          "title": "사슬판",
+          "content": "사슬판에 여섯 자리가 있고 자리마다 기록이 새겨져 있다.\n자리 1: 2025년 LG 트윈스 정규시즌 순위 1위\n자리 2: 2022년 LG 트윈스 정규시즌 순위 2위\n자리 3: 2023년 KIA 타이거즈 정규시즌 순위 6위\n자리 4: 2024년 삼성 라이온즈 정규시즌 순위 2위\n자리 5: 2024년 kt 위즈 정규시즌 순위 5위\n자리 6: 2023년 NC 다이노스 정규시즌 순위 4위"
         },
         {
-          "id": "p2-rule",
+          "id": "p2-chainrule",
           "kind": "rule",
           "zone": 2,
-          "title": "읽기 규칙 카드",
-          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
+          "title": "사슬 규칙 카드",
+          "content": "사슬 규칙: 각 자리 기록의 끝자리가 다음에 갈 자리 번호다. 자리 3에서 시작해 사슬을 3번 따라가라. 도착한 자리의 항목이 열쇠다. 그 항목의 코드표 숫자가 답이다."
         }
       ],
       "puzzle": {
-        "typeId": 10,
-        "format": "hanja",
-        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
-        "list": [
+        "typeId": 20,
+        "format": "chain",
+        "question": "규칙 카드대로 사슬판의 사슬을 따라가, 도착한 자리 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "찢어진 다이어리",
+          "닳은 사진첩",
+          "녹슨 브래체트",
+          "각진 브래체트",
+          "손글씨 모자",
+          "빛바랜 깃발"
+        ],
+        "board": [
           "닳은 사진첩",
           "빛바랜 깃발",
-          "각진 브래체트",
+          "손글씨 모자",
           "녹슨 브래체트",
+          "각진 브래체트",
           "찢어진 다이어리"
         ],
-        "cards": {
-          "닳은 사진첩": {
+        "slots": [
+          {
+            "digit": 1,
             "season": 2025,
-            "rank": 9
+            "team": "lg",
+            "rank": 1
           },
-          "빛바랜 깃발": {
-            "season": 2026,
-            "rank": 5
-          },
-          "각진 브래체트": {
-            "season": 2024,
-            "rank": 4
-          },
-          "녹슨 브래체트": {
+          {
+            "digit": 2,
             "season": 2022,
-            "rank": 9
+            "team": "lg",
+            "rank": 2
           },
-          "찢어진 다이어리": {
+          {
+            "digit": 6,
             "season": 2023,
+            "team": "kia",
+            "rank": 6
+          },
+          {
+            "digit": 2,
+            "season": 2024,
+            "team": "samsung",
+            "rank": 2
+          },
+          {
+            "digit": 5,
+            "season": 2024,
+            "team": "kt",
             "rank": 5
+          },
+          {
+            "digit": 4,
+            "season": 2023,
+            "team": "nc",
+            "rank": 4
           }
-        },
+        ],
         "constraints": [
           {
-            "prop": "p2-rule",
-            "kind": "hanjaRule"
+            "prop": "p2-chainrule",
+            "kind": "chain",
+            "start": 3,
+            "steps": 3
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "hanja",
+          "via": "chain",
           "keyItem": "빛바랜 깃발"
         }
       },
@@ -192,40 +219,45 @@
       "hints": [
         {
           "tier": 1,
-          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
+          "text": "사슬판의 자리들은 서로 이어져 있다. 규칙 카드에서 시작 자리와 따라갈 횟수를 확인하자."
         },
         {
           "tier": 2,
-          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
+          "text": "각 자리 기록의 끝자리가 다음 자리 번호다. 시작 자리에서 한 자리씩 따라가 보자."
         },
         {
           "tier": 3,
-          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '빛바랜 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "자리 3에서 3번 따라가면 자리 2의 '빛바랜 깃발'에 도착한다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 832,
+          "id": 824,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 544,
+          "id": 537,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 592,
+          "id": 593,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 641,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 644,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 591,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
@@ -233,7 +265,7 @@
     },
     {
       "n": 3,
-      "typeId": 1,
+      "typeId": 9,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -245,71 +277,51 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 다이어리 → 207\n· 닳은 사진첩 → 736\n· 녹슨 브래체트 → 930\n· 각진 브래체트 → 249\n· 손글씨 모자 → 266\n· 빛바랜 깃발 → 812"
         },
         {
-          "id": "p3-cards",
+          "id": "p3-names",
           "kind": "list",
           "zone": 1,
-          "title": "항목 카드 문장 목록",
-          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 각진 브래체트 — \"기준 카드의 정규시즌 순위 숫자는 1보다 크거나 같다.\"\n· 닳은 사진첩 — \"기준 카드의 시즌은 2026년 이후(그 해도 포함)이다.\"\n· 찢어진 다이어리 — \"기준 카드의 시즌은 2025년이다.\"\n· 녹슨 브래체트 — \"기준 카드의 정규시즌 순위는 9위이다.\"\n· 손글씨 모자 — \"기준 카드의 정규시즌 순위는 7위가 아니다.\""
+          "title": "선수 카드 목록",
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 신민재\n· 2. 정해영\n· 3. 치리노스"
         },
         {
-          "id": "p3-reference",
-          "kind": "note",
+          "id": "p3-rule",
+          "kind": "rule",
           "zone": 3,
-          "title": "기준 카드 실물",
-          "content": "기준 카드: 2025년 정규시즌 9위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+          "title": "규칙 카드",
+          "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 1,
-        "format": "liar",
-        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "typeId": 9,
+        "format": "firstsounds",
+        "question": "선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.",
         "candidates": [
-          "각진 브래체트",
-          "닳은 사진첩",
           "찢어진 다이어리",
+          "닳은 사진첩",
           "녹슨 브래체트",
-          "손글씨 모자"
+          "각진 브래체트",
+          "손글씨 모자",
+          "빛바랜 깃발"
         ],
-        "statements": {
-          "각진 브래체트": {
-            "attr": "rank",
-            "op": "gte",
-            "value": 1
-          },
-          "닳은 사진첩": {
-            "attr": "season",
-            "op": "gte",
-            "value": 2026
-          },
-          "찢어진 다이어리": {
-            "attr": "season",
-            "op": "eq",
-            "value": 2025
-          },
-          "녹슨 브래체트": {
-            "attr": "rank",
-            "op": "eq",
-            "value": 9
-          },
-          "손글씨 모자": {
-            "attr": "rank",
-            "op": "neq",
-            "value": 7
-          }
-        },
+        "nameList": [
+          "신민재",
+          "정해영",
+          "치리노스"
+        ],
         "constraints": [
           {
-            "prop": "p3-reference",
-            "kind": "referenceFact",
-            "fact": {
-              "season": 2025,
-              "rank": 9
-            }
+            "prop": "p3-rule",
+            "kind": "firstSounds",
+            "names": [
+              "신민재",
+              "정해영",
+              "치리노스"
+            ]
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "liar",
+          "via": "firstsounds",
           "keyItem": "닳은 사진첩"
         }
       },
@@ -317,28 +329,38 @@
       "hints": [
         {
           "tier": 1,
-          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+          "text": "선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다."
         },
         {
           "tier": 2,
-          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+          "text": "목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다."
         },
         {
           "tier": 3,
-          "text": "기준 카드와 다른 문장은 '닳은 사진첩'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "모은 소리는 'ㅅㅈㅊ'이고 이 초성의 물건은 '닳은 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 832,
-          "verification": "partial",
+          "id": 882,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 661,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 921,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 6,
+      "typeId": 1,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -350,139 +372,94 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 다이어리 → 207\n· 닳은 사진첩 → 736\n· 녹슨 브래체트 → 930\n· 각진 브래체트 → 249\n· 손글씨 모자 → 266\n· 빛바랜 깃발 → 812"
         },
         {
-          "id": "p4-envelopes",
-          "kind": "list",
-          "zone": 1,
-          "title": "봉투 목록",
-          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 찢어진 다이어리의 봉투\n· 닳은 사진첩의 봉투\n· 손글씨 모자의 봉투\n· 녹슨 브래체트의 봉투\n· 빛바랜 깃발의 봉투"
-        },
-        {
           "id": "p4-cards",
           "kind": "list",
           "zone": 1,
-          "title": "기록 카드 목록",
-          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2023 타점 101 · 노시환 (한화 이글스)\n· 2026 한국시리즈우승팀 · 삼성\n· 2022 한화 이글스 슬로건 \"OUR TIME HAS COME\"\n· 2024 삼성 라이온즈 슬로건 \"WIN OR WOW\"\n· 2025 기타 구종가치 0.9 · 손주영"
+          "title": "항목 카드 문장 목록",
+          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 찢어진 다이어리 — \"기준 카드의 시즌은 2017년 이후(그 해도 포함)이다.\"\n· 녹슨 브래체트 — \"기준 카드의 시즌은 2024년이다.\"\n· 닳은 사진첩 — \"기준 카드의 시즌은 2022년이다.\"\n· 빛바랜 깃발 — \"기준 카드의 정규시즌 순위는 10위 이내이다.\"\n· 각진 브래체트 — \"기준 카드의 정규시즌 순위는 5위가 아니다.\""
         },
         {
-          "id": "p4-clue1",
-          "kind": "note",
-          "zone": 3,
-          "title": "배정 메모 1",
-          "content": "찢어진 다이어리의 봉투에는 2022년 기록 카드가 들어 있지 않다."
-        },
-        {
-          "id": "p4-clue2",
-          "kind": "note",
-          "zone": 3,
-          "title": "배정 메모 2",
-          "content": "닳은 사진첩의 봉투에는 2026년 기록 카드가 들어 있다."
-        },
-        {
-          "id": "p4-clue3",
-          "kind": "note",
-          "zone": 3,
-          "title": "배정 메모 3",
-          "content": "녹슨 브래체트의 봉투에는 2024년 기록 카드가 들어 있다."
-        },
-        {
-          "id": "p4-clue4",
+          "id": "p4-reference",
           "kind": "note",
           "zone": 4,
-          "title": "배정 메모 4",
-          "content": "빛바랜 깃발의 봉투에는 2022년 기록 카드가 들어 있지 않다."
+          "title": "기준 카드 실물",
+          "content": "기준 카드: 2022년 정규시즌 9위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 6,
-        "format": "gridmatch",
-        "question": "배정 메모를 모두 적용하면 2022년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 1,
+        "format": "liar",
+        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "찢어진 다이어리",
-          "닳은 사진첩",
-          "손글씨 모자",
           "녹슨 브래체트",
-          "빛바랜 깃발"
+          "닳은 사진첩",
+          "빛바랜 깃발",
+          "각진 브래체트"
         ],
-        "seasons": [
-          2022,
-          2023,
-          2024,
-          2025,
-          2026
-        ],
+        "statements": {
+          "찢어진 다이어리": {
+            "attr": "season",
+            "op": "gte",
+            "value": 2017
+          },
+          "녹슨 브래체트": {
+            "attr": "season",
+            "op": "eq",
+            "value": 2024
+          },
+          "닳은 사진첩": {
+            "attr": "season",
+            "op": "eq",
+            "value": 2022
+          },
+          "빛바랜 깃발": {
+            "attr": "rank",
+            "op": "lte",
+            "value": 10
+          },
+          "각진 브래체트": {
+            "attr": "rank",
+            "op": "neq",
+            "value": 5
+          }
+        },
         "constraints": [
           {
-            "prop": "p4-clue1",
-            "kind": "pairNot",
-            "item": "찢어진 다이어리",
-            "season": 2022
-          },
-          {
-            "prop": "p4-clue2",
-            "kind": "pair",
-            "item": "닳은 사진첩",
-            "season": 2026
-          },
-          {
-            "prop": "p4-clue3",
-            "kind": "pair",
-            "item": "녹슨 브래체트",
-            "season": 2024
-          },
-          {
-            "prop": "p4-clue4",
-            "kind": "pairNot",
-            "item": "빛바랜 깃발",
-            "season": 2022
+            "prop": "p4-reference",
+            "kind": "referenceFact",
+            "fact": {
+              "season": 2022,
+              "rank": 9
+            }
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "gridmatch",
-          "season": 2022,
-          "keyItem": "손글씨 모자"
+          "via": "liar",
+          "keyItem": "녹슨 브래체트"
         }
       },
-      "answer": "266",
+      "answer": "930",
       "hints": [
         {
           "tier": 1,
-          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
+          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
         },
         {
           "tier": 2,
-          "text": "배정 메모를 표에 옮겨 적으며 2022년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
+          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
         },
         {
           "tier": 3,
-          "text": "2022년 카드가 든 봉투는 '손글씨 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "기준 카드와 다른 문장은 '녹슨 브래체트'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 600,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 688,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 575,
-          "verification": "single_source",
+          "id": 544,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 677,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 950,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     }

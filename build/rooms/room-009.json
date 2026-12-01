@@ -31,35 +31,35 @@
           "kind": "list",
           "zone": 1,
           "title": "전시 항목 카드 목록",
-          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 금색 트로피 — 2025 이닝 197.1 · 후라도\n· 녹슨 케이스 — 2024 키움 히어로즈 슬로건 \"WIN THE CHAMPIONSHIP - 영웅질주 키움승리\"\n· 각진 나무상자 — 2026 한화 이글스 슬로건 \"IT IS OUR TURN\"\n· 손글씨 다이어리 — 2023 평균자책점 2.00 · 에릭 페디 (NC 다이노스)\n· 닳은 티켓 — 2022 삼성 라이온즈 정규시즌 7위"
+          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 금색 트로피 — 2026 두산 베어스 정규시즌 5위\n· 손글씨 다이어리 — 2025 완투 3 · 후라도\n· 각진 나무상자 — 2023 플레이오프우승팀 · NC 2 - 3 kt\n· 닳은 티켓 — 2022 장타율 0.575 · 이정후 (키움 히어로즈)\n· 찢어진 포스터 — 2024 안타 202 · 레예스"
         },
         {
           "id": "p1-memo1",
           "kind": "note",
           "zone": 1,
           "title": "안내 메모 1",
-          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
+          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
         },
         {
           "id": "p1-memo2",
           "kind": "note",
           "zone": 1,
           "title": "안내 메모 2",
-          "content": "열쇠 항목의 카드가 2026년 것은 아니다."
+          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
         },
         {
           "id": "p1-memo3",
           "kind": "note",
           "zone": 1,
           "title": "안내 메모 3",
-          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
+          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
         },
         {
           "id": "p1-memo4",
           "kind": "note",
           "zone": 1,
           "title": "안내 메모 4",
-          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
+          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
         }
       ],
       "puzzle": {
@@ -68,26 +68,26 @@
         "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "금색 트로피",
-          "녹슨 케이스",
-          "각진 나무상자",
           "손글씨 다이어리",
-          "닳은 티켓"
+          "각진 나무상자",
+          "닳은 티켓",
+          "찢어진 포스터"
         ],
         "attributes": {
           "금색 트로피": {
-            "season": 2025
-          },
-          "녹슨 케이스": {
-            "season": 2024
-          },
-          "각진 나무상자": {
             "season": 2026
           },
           "손글씨 다이어리": {
+            "season": 2025
+          },
+          "각진 나무상자": {
             "season": 2023
           },
           "닳은 티켓": {
             "season": 2022
+          },
+          "찢어진 포스터": {
+            "season": 2024
           }
         },
         "constraints": [
@@ -95,34 +95,34 @@
             "prop": "p1-memo1",
             "kind": "attrNot",
             "attr": "season",
-            "value": 2022
+            "value": 2025
           },
           {
             "prop": "p1-memo2",
             "kind": "attrNot",
             "attr": "season",
-            "value": 2026
+            "value": 2023
           },
           {
             "prop": "p1-memo3",
             "kind": "attrNot",
             "attr": "season",
-            "value": 2023
+            "value": 2022
           },
           {
             "prop": "p1-memo4",
             "kind": "attrNot",
             "attr": "season",
-            "value": 2025
+            "value": 2024
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "elimination",
-          "keyItem": "녹슨 케이스"
+          "keyItem": "금색 트로피"
         }
       },
-      "answer": "836",
+      "answer": "442",
       "hints": [
         {
           "tier": 1,
@@ -134,40 +134,40 @@
         },
         {
           "tier": 3,
-          "text": "조건을 모두 적용하면 '녹슨 케이스'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "조건을 모두 적용하면 '금색 트로피'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 910,
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 898,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 679,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 757,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 607,
+          "id": 584,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 542,
-          "verification": "partial",
+          "id": 552,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 654,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 14,
+      "typeId": 16,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -179,18 +179,278 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 트로피 → 442\n· 손글씨 다이어리 → 832\n· 찢어진 포스터 → 188\n· 녹슨 케이스 → 836\n· 각진 나무상자 → 775\n· 닳은 티켓 → 154"
         },
         {
-          "id": "p2-grid",
+          "id": "p2-glass",
+          "kind": "list",
+          "zone": 1,
+          "title": "유리판",
+          "content": "유리판에 글자가 적혀 있다.\n끝자리 6(2026년 SSG 랜더스 정규시즌 순위) 자리의 유리판 글자: 리어이다 씨글손\n끝자리 3(2022년 키움 히어로즈 정규시즌 순위) 자리의 유리판 글자: 터스포 진어찢\n끝자리 9(2022년 두산 베어스 정규시즌 순위) 자리의 유리판 글자: 켓티 은닳\n끝자리 0(2023년 키움 히어로즈 정규시즌 순위) 자리의 유리판 글자: 스이케 슨녹\n끝자리 5(2025년 NC 다이노스 정규시즌 순위) 자리의 유리판 글자: 피로트 색금\n끝자리 2(2025년 한화 이글스 정규시즌 순위) 자리의 유리판 글자: 자상무나 진각"
+        },
+        {
+          "id": "p2-mirror",
+          "kind": "rule",
+          "zone": 2,
+          "title": "읽기 규칙 카드",
+          "content": "유리판 글자는 조작되어 있다: 글자를 거꾸로 뒤집어 놓았다(거울에 비추듯 읽어라) 끝자리가 0인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 16,
+        "format": "mirror",
+        "question": "규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "금색 트로피",
+          "손글씨 다이어리",
+          "찢어진 포스터",
+          "녹슨 케이스",
+          "각진 나무상자",
+          "닳은 티켓"
+        ],
+        "board": [
+          "손글씨 다이어리",
+          "찢어진 포스터",
+          "닳은 티켓",
+          "녹슨 케이스",
+          "금색 트로피",
+          "각진 나무상자"
+        ],
+        "entries": [
+          "리어이다 씨글손",
+          "터스포 진어찢",
+          "켓티 은닳",
+          "스이케 슨녹",
+          "피로트 색금",
+          "자상무나 진각"
+        ],
+        "slots": [
+          {
+            "digit": 6,
+            "season": 2026,
+            "team": "ssg"
+          },
+          {
+            "digit": 3,
+            "season": 2022,
+            "team": "kiwoom"
+          },
+          {
+            "digit": 9,
+            "season": 2022,
+            "team": "doosan"
+          },
+          {
+            "digit": 0,
+            "season": 2023,
+            "team": "kiwoom"
+          },
+          {
+            "digit": 5,
+            "season": 2025,
+            "team": "nc"
+          },
+          {
+            "digit": 2,
+            "season": 2025,
+            "team": "hanwha"
+          }
+        ],
+        "constraints": [
+          {
+            "prop": "p2-mirror",
+            "kind": "mirror",
+            "transform": "mirror",
+            "digit": 0
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "mirror",
+          "keyItem": "녹슨 케이스"
+        }
+      },
+      "answer": "836",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자."
+        },
+        {
+          "tier": 2,
+          "text": "규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자."
+        },
+        {
+          "tier": 3,
+          "text": "끝자리 0 자리의 글자를 원래대로 읽으면 '녹슨 케이스'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 695,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 538,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 597,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 828,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 825,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 15,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 트로피 → 442\n· 손글씨 다이어리 → 832\n· 찢어진 포스터 → 188\n· 녹슨 케이스 → 836\n· 각진 나무상자 → 775\n· 닳은 티켓 → 154"
+        },
+        {
+          "id": "p3-slots",
+          "kind": "list",
+          "zone": 1,
+          "title": "자리표",
+          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 각진 나무상자 — 끝자리 0(2022년 한화 이글스 정규시즌 순위)\n2번 자리: 찢어진 포스터 — 끝자리 2(2026년 삼성 라이온즈 정규시즌 순위)\n3번 자리: 닳은 티켓 — 끝자리 3(2026년 KIA 타이거즈 정규시즌 순위)\n4번 자리: 금색 트로피 — 끝자리 4(2026년 LG 트윈스 정규시즌 순위)\n5번 자리: 녹슨 케이스 — 끝자리 8(2023년 삼성 라이온즈 정규시즌 순위)\n6번 자리: 손글씨 다이어리 — 끝자리 9(2026년 한화 이글스 정규시즌 순위)"
+        },
+        {
+          "id": "p3-rearrange",
+          "kind": "rule",
+          "zone": 3,
+          "title": "재배열 규칙 카드",
+          "content": "재배열 규칙: 짝수 번째 항목들을 앞으로, 홀수 번째 항목들을 뒤로 옮긴다(상대 순서 유지). 규칙을 한 번 적용한 뒤 4번째 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 15,
+        "format": "rearrange",
+        "question": "자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "금색 트로피",
+          "손글씨 다이어리",
+          "찢어진 포스터",
+          "녹슨 케이스",
+          "각진 나무상자",
+          "닳은 티켓"
+        ],
+        "initialOrder": [
+          "각진 나무상자",
+          "찢어진 포스터",
+          "닳은 티켓",
+          "금색 트로피",
+          "녹슨 케이스",
+          "손글씨 다이어리"
+        ],
+        "constraints": [
+          {
+            "prop": "p3-rearrange",
+            "kind": "rearrange",
+            "rule": "evens-first",
+            "target": 4
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "rearrange",
+          "keyItem": "각진 나무상자"
+        }
+      },
+      "answer": "775",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다."
+        },
+        {
+          "tier": 3,
+          "text": "재배열하면 4번째는 '각진 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 545,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 691,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 692,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 693,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 595,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 698,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 14,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 트로피 → 442\n· 손글씨 다이어리 → 832\n· 찢어진 포스터 → 188\n· 녹슨 케이스 → 836\n· 각진 나무상자 → 775\n· 닳은 티켓 → 154"
+        },
+        {
+          "id": "p4-grid",
           "kind": "list",
           "zone": 1,
           "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2022년 행: 가열 금색 트로피 · 나열 손글씨 다이어리 · 다열 닳은 티켓\n2026년 행: 가열 찢어진 포스터 · 나열 각진 나무상자 · 다열 녹슨 케이스"
+          "content": "항목들이 다음 표에 놓여 있다.\n2023년 행: 가열 각진 나무상자 · 나열 닳은 티켓 · 다열 찢어진 포스터\n2025년 행: 가열 녹슨 케이스 · 나열 금색 트로피 · 다열 손글씨 다이어리"
         },
         {
-          "id": "p2-coordinate",
+          "id": "p4-coordinate",
           "kind": "note",
-          "zone": 2,
+          "zone": 4,
           "title": "좌표 카드",
-          "content": "2022년 행, 나열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+          "content": "2023년 행, 다열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
@@ -211,32 +471,32 @@
           "다"
         ],
         "grid": {
-          "2022": [
-            "금색 트로피",
-            "손글씨 다이어리",
-            "닳은 티켓"
-          ],
-          "2026": [
-            "찢어진 포스터",
+          "2023": [
             "각진 나무상자",
-            "녹슨 케이스"
+            "닳은 티켓",
+            "찢어진 포스터"
+          ],
+          "2025": [
+            "녹슨 케이스",
+            "금색 트로피",
+            "손글씨 다이어리"
           ]
         },
         "constraints": [
           {
-            "prop": "p2-coordinate",
+            "prop": "p4-coordinate",
             "kind": "coordinate",
-            "season": 2022,
-            "col": "나"
+            "season": 2023,
+            "col": "다"
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "coordinate",
-          "keyItem": "손글씨 다이어리"
+          "keyItem": "찢어진 포스터"
         }
       },
-      "answer": "832",
+      "answer": "188",
       "hints": [
         {
           "tier": 1,
@@ -248,224 +508,17 @@
         },
         {
           "tier": 3,
-          "text": "그 칸에는 '손글씨 다이어리'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "그 칸에는 '찢어진 포스터'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 527,
+          "id": 579,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 691,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 13,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 트로피 → 442\n· 손글씨 다이어리 → 832\n· 찢어진 포스터 → 188\n· 녹슨 케이스 → 836\n· 각진 나무상자 → 775\n· 닳은 티켓 → 154"
-        },
-        {
-          "id": "p3-cipherkey",
-          "kind": "list",
-          "zone": 1,
-          "title": "아이콘 대응표",
-          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 🎫 — 2023년 롯데 자이언츠 정규시즌 순위의 끝자리와 같은 수\n· 📣 — 2025년 NC 다이노스 정규시즌 순위의 끝자리와 같은 수"
-        },
-        {
-          "id": "p3-cipher",
-          "kind": "note",
-          "zone": 3,
-          "title": "암호문 쪽지",
-          "content": "암호문: 🎫 🎫 📣\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 13,
-        "format": "substitution",
-        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
-        "candidates": [
-          "금색 트로피",
-          "손글씨 다이어리",
-          "찢어진 포스터",
-          "녹슨 케이스",
-          "각진 나무상자",
-          "닳은 티켓"
-        ],
-        "mapping": {
-          "🎫": {
-            "digit": 7,
-            "season": 2023,
-            "team": "lotte"
-          },
-          "📣": {
-            "digit": 5,
-            "season": 2025,
-            "team": "nc"
-          }
-        },
-        "itemCodes": {
-          "금색 트로피": "442",
-          "손글씨 다이어리": "832",
-          "찢어진 포스터": "188",
-          "녹슨 케이스": "836",
-          "각진 나무상자": "775",
-          "닳은 티켓": "154"
-        },
-        "constraints": [
-          {
-            "prop": "p3-cipher",
-            "kind": "cipherText",
-            "icons": [
-              "🎫",
-              "🎫",
-              "📣"
-            ]
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "substitution",
-          "keyItem": "각진 나무상자"
-        }
-      },
-      "answer": "775",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
-        },
-        {
-          "tier": 3,
-          "text": "암호문은 775로 풀리고 코드표에서 그 숫자를 가진 항목은 '각진 나무상자'이다. 그 숫자를 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 594,
-          "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 828,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 12,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 금색 트로피 → 442\n· 손글씨 다이어리 → 832\n· 찢어진 포스터 → 188\n· 녹슨 케이스 → 836\n· 각진 나무상자 → 775\n· 닳은 티켓 → 154"
-        },
-        {
-          "id": "p4-roster",
-          "kind": "list",
-          "zone": 1,
-          "title": "보관 카드 목록",
-          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 금색 트로피 — 2024 NC 다이노스 슬로건 \"THE ROAD TO GREATNESS\"\n· 닳은 티켓 — 2023 삼성 라이온즈 정규시즌 8위\n· 찢어진 포스터 — 2025 선발 이닝 197.1 · 후라도\n· 녹슨 케이스 — 2025 한국시리즈최우수선수 · 김현수\n· 각진 나무상자 — 2025 세이브 35 · 박영현"
-        },
-        {
-          "id": "p4-note",
-          "kind": "note",
-          "zone": 4,
-          "title": "안내문",
-          "content": "열쇠 항목은 '2023 삼성 라이온즈 정규시즌 8위' 카드를 보관하고 있다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 12,
-        "format": "lookup",
-        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "금색 트로피",
-          "닳은 티켓",
-          "찢어진 포스터",
-          "녹슨 케이스",
-          "각진 나무상자"
-        ],
-        "itemCards": {
-          "금색 트로피": "2024 NC 다이노스 슬로건 \"THE ROAD TO GREATNESS\"",
-          "닳은 티켓": "2023 삼성 라이온즈 정규시즌 8위",
-          "찢어진 포스터": "2025 선발 이닝 197.1 · 후라도",
-          "녹슨 케이스": "2025 한국시리즈최우수선수 · 김현수",
-          "각진 나무상자": "2025 세이브 35 · 박영현"
-        },
-        "constraints": [
-          {
-            "prop": "p4-note",
-            "kind": "identify",
-            "item": "닳은 티켓"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "identify",
-          "keyItem": "닳은 티켓"
-        }
-      },
-      "answer": "154",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
-        },
-        {
-          "tier": 3,
-          "text": "그 카드를 보관한 항목은 '닳은 티켓'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 673,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 595,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 911,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 823,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 908,
+          "id": 867,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }

@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 14,
+      "typeId": 2,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,138 +27,39 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 배지 → 603\n· 오래된 포스터 → 993\n· 찢어진 다이어리 → 887\n· 은색 헬멧 → 123\n· 손글씨 모자 → 169\n· 작은 글러브 → 992"
         },
         {
-          "id": "p1-grid",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2024년 행: 가열 손글씨 모자 · 나열 작은 글러브 · 다열 은색 헬멧\n2026년 행: 가열 오래된 포스터 · 나열 찢어진 다이어리 · 다열 번호표 달린 배지"
-        },
-        {
-          "id": "p1-coordinate",
-          "kind": "note",
-          "zone": 1,
-          "title": "좌표 카드",
-          "content": "2026년 행, 가열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 14,
-        "format": "coordinate",
-        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "번호표 달린 배지",
-          "오래된 포스터",
-          "찢어진 다이어리",
-          "은색 헬멧",
-          "손글씨 모자",
-          "작은 글러브"
-        ],
-        "cols": [
-          "가",
-          "나",
-          "다"
-        ],
-        "grid": {
-          "2024": [
-            "손글씨 모자",
-            "작은 글러브",
-            "은색 헬멧"
-          ],
-          "2026": [
-            "오래된 포스터",
-            "찢어진 다이어리",
-            "번호표 달린 배지"
-          ]
-        },
-        "constraints": [
-          {
-            "prop": "p1-coordinate",
-            "kind": "coordinate",
-            "season": 2026,
-            "col": "가"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "coordinate",
-          "keyItem": "오래된 포스터"
-        }
-      },
-      "answer": "993",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
-        },
-        {
-          "tier": 2,
-          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
-        },
-        {
-          "tier": 3,
-          "text": "그 칸에는 '오래된 포스터'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 664,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 693,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "typeId": 2,
-      "unlock": "drawer",
-      "title": "잠긴 서랍",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 배지 → 603\n· 오래된 포스터 → 993\n· 찢어진 다이어리 → 887\n· 은색 헬멧 → 123\n· 손글씨 모자 → 169\n· 작은 글러브 → 992"
-        },
-        {
-          "id": "p2-roster",
+          "id": "p1-roster",
           "kind": "list",
           "zone": 1,
           "title": "전시 항목 카드 목록",
-          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 은색 헬멧 — 2025 월간 MVP(7월) 안현민 · 외야수\n· 찢어진 다이어리 — 2022 준플레이오프 · kt 2 - 3 키움\n· 오래된 포스터 — 2024 월간 MVP(5월) 곽빈 · 투수\n· 손글씨 모자 — 2023 월간 MVP(5월) 박동원 · 포수\n· 작은 글러브 — 2026 KIA 타이거즈 슬로건 \"다시, 뜨겁게 ALWAYS KIA TIGERS\""
+          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 오래된 포스터 — 2026 한국시리즈 · 삼성 4 - 1 kt\n· 작은 글러브 — 2025 KIA 타이거즈 슬로건 \"압도하라! V13 ALWAYS KIA TIGERS\"\n· 번호표 달린 배지 — 2024 최우수 신인 · 김택연\n· 손글씨 모자 — 2022 월간 MVP(5월) 소크라테스 브리토 · 외야수\n· 찢어진 다이어리 — 2023 홈런 31 · 노시환 (한화 이글스)"
         },
         {
-          "id": "p2-memo1",
+          "id": "p1-memo1",
           "kind": "note",
           "zone": 1,
           "title": "안내 메모 1",
-          "content": "열쇠 항목의 카드가 2026년 것은 아니다."
+          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
         },
         {
-          "id": "p2-memo2",
+          "id": "p1-memo2",
           "kind": "note",
           "zone": 1,
           "title": "안내 메모 2",
           "content": "열쇠 항목의 카드가 2024년 것은 아니다."
         },
         {
-          "id": "p2-memo3",
+          "id": "p1-memo3",
           "kind": "note",
           "zone": 1,
           "title": "안내 메모 3",
-          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
+          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
         },
         {
-          "id": "p2-memo4",
+          "id": "p1-memo4",
           "kind": "note",
-          "zone": 2,
+          "zone": 1,
           "title": "안내 메모 4",
-          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
+          "content": "열쇠 항목의 카드가 2026년 것은 아니다."
         }
       ],
       "puzzle": {
@@ -166,53 +67,53 @@
         "format": "elimination",
         "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "은색 헬멧",
-          "찢어진 다이어리",
           "오래된 포스터",
+          "작은 글러브",
+          "번호표 달린 배지",
           "손글씨 모자",
-          "작은 글러브"
+          "찢어진 다이어리"
         ],
         "attributes": {
-          "은색 헬멧": {
+          "오래된 포스터": {
+            "season": 2026
+          },
+          "작은 글러브": {
             "season": 2025
           },
-          "찢어진 다이어리": {
-            "season": 2022
-          },
-          "오래된 포스터": {
+          "번호표 달린 배지": {
             "season": 2024
           },
           "손글씨 모자": {
-            "season": 2023
+            "season": 2022
           },
-          "작은 글러브": {
-            "season": 2026
+          "찢어진 다이어리": {
+            "season": 2023
           }
         },
         "constraints": [
           {
-            "prop": "p2-memo1",
+            "prop": "p1-memo1",
             "kind": "attrNot",
             "attr": "season",
-            "value": 2026
+            "value": 2022
           },
           {
-            "prop": "p2-memo2",
+            "prop": "p1-memo2",
             "kind": "attrNot",
             "attr": "season",
             "value": 2024
           },
           {
-            "prop": "p2-memo3",
-            "kind": "attrNot",
-            "attr": "season",
-            "value": 2023
-          },
-          {
-            "prop": "p2-memo4",
+            "prop": "p1-memo3",
             "kind": "attrNot",
             "attr": "season",
             "value": 2025
+          },
+          {
+            "prop": "p1-memo4",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2026
           }
         ],
         "resolve": {
@@ -238,35 +139,137 @@
       ],
       "factsUsed": [
         {
-          "id": 954,
+          "id": 687,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 957,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 531,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 665,
+          "id": 633,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 613,
+          "id": 561,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 763,
+          "id": 599,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 7,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 배지 → 603\n· 오래된 포스터 → 993\n· 찢어진 다이어리 → 887\n· 은색 헬멧 → 123\n· 손글씨 모자 → 169\n· 작은 글러브 → 992"
+        },
+        {
+          "id": "p2-persons",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 오래된 포스터 — 박영현 선수 카드\n· 은색 헬멧 — 송성문 선수 카드\n· 손글씨 모자 — 후라도 선수 카드\n· 찢어진 다이어리 — 폰세 선수 카드\n· 작은 글러브 — 강민호 선수 카드"
+        },
+        {
+          "id": "p2-choseong",
+          "kind": "note",
+          "zone": 2,
+          "title": "초성 카드",
+          "content": "초성 카드: ㅂㅇㅎ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 7,
+        "format": "choseong",
+        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "오래된 포스터",
+          "은색 헬멧",
+          "손글씨 모자",
+          "찢어진 다이어리",
+          "작은 글러브"
+        ],
+        "personCards": {
+          "오래된 포스터": "박영현",
+          "은색 헬멧": "송성문",
+          "손글씨 모자": "후라도",
+          "찢어진 다이어리": "폰세",
+          "작은 글러브": "강민호"
+        },
+        "constraints": [
+          {
+            "prop": "p2-choseong",
+            "kind": "choseongMatch",
+            "text": "ㅂㅇㅎ"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "choseong",
+          "keyItem": "오래된 포스터"
+        }
+      },
+      "answer": "993",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
+        },
+        {
+          "tier": 2,
+          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
+        },
+        {
+          "tier": 3,
+          "text": "초성이 일치하는 선수는 '박영현'이고 그 카드를 가진 항목은 '오래된 포스터'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 908,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 843,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 913,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 905,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 667,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 5,
+      "typeId": 20,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -278,116 +281,143 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 배지 → 603\n· 오래된 포스터 → 993\n· 찢어진 다이어리 → 887\n· 은색 헬멧 → 123\n· 손글씨 모자 → 169\n· 작은 글러브 → 992"
         },
         {
-          "id": "p3-list",
+          "id": "p3-chainboard",
           "kind": "list",
           "zone": 1,
-          "title": "진열 순서 목록",
-          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 손글씨 모자 — 2026 두산 베어스 정규시즌 5위\n· 2. 번호표 달린 배지 — 2025 두산 베어스 정규시즌 9위\n· 3. 작은 글러브 — 2022 두산 베어스 정규시즌 9위\n· 4. 은색 헬멧 — 2024 두산 베어스 정규시즌 4위\n· 5. 오래된 포스터 — 2023 두산 베어스 정규시즌 5위"
+          "title": "사슬판",
+          "content": "사슬판에 여섯 자리가 있고 자리마다 기록이 새겨져 있다.\n자리 1: 2023년 두산 베어스 정규시즌 순위 5위\n자리 2: 2023년 SSG 랜더스 정규시즌 순위 3위\n자리 3: 2023년 kt 위즈 정규시즌 순위 2위\n자리 4: 2025년 LG 트윈스 정규시즌 순위 1위\n자리 5: 2024년 KIA 타이거즈 정규시즌 순위 1위\n자리 6: 2025년 삼성 라이온즈 정규시즌 순위 4위"
         },
         {
-          "id": "p3-rule",
+          "id": "p3-chainrule",
           "kind": "rule",
           "zone": 3,
-          "title": "규칙 카드",
-          "content": "목록에서 2025년 이후(그 해 포함) 카드인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
+          "title": "사슬 규칙 카드",
+          "content": "사슬 규칙: 각 자리 기록의 끝자리가 다음에 갈 자리 번호다. 자리 6에서 시작해 사슬을 3번 따라가라. 도착한 자리의 항목이 열쇠다. 그 항목의 코드표 숫자가 답이다."
         }
       ],
       "puzzle": {
-        "typeId": 5,
-        "format": "counting",
-        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
-        "list": [
-          "손글씨 모자",
+        "typeId": 20,
+        "format": "chain",
+        "question": "규칙 카드대로 사슬판의 사슬을 따라가, 도착한 자리 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
           "번호표 달린 배지",
-          "작은 글러브",
+          "오래된 포스터",
+          "찢어진 다이어리",
           "은색 헬멧",
-          "오래된 포스터"
+          "손글씨 모자",
+          "작은 글러브"
         ],
-        "attributes": {
-          "손글씨 모자": {
-            "season": 2026,
-            "rank": 5
-          },
-          "번호표 달린 배지": {
-            "season": 2025,
-            "rank": 9
-          },
-          "작은 글러브": {
-            "season": 2022,
-            "rank": 9
-          },
-          "은색 헬멧": {
-            "season": 2024,
-            "rank": 4
-          },
-          "오래된 포스터": {
+        "board": [
+          "오래된 포스터",
+          "번호표 달린 배지",
+          "손글씨 모자",
+          "찢어진 다이어리",
+          "은색 헬멧",
+          "작은 글러브"
+        ],
+        "slots": [
+          {
+            "digit": 5,
             "season": 2023,
+            "team": "doosan",
             "rank": 5
+          },
+          {
+            "digit": 3,
+            "season": 2023,
+            "team": "ssg",
+            "rank": 3
+          },
+          {
+            "digit": 2,
+            "season": 2023,
+            "team": "kt",
+            "rank": 2
+          },
+          {
+            "digit": 1,
+            "season": 2025,
+            "team": "lg",
+            "rank": 1
+          },
+          {
+            "digit": 1,
+            "season": 2024,
+            "team": "kia",
+            "rank": 1
+          },
+          {
+            "digit": 4,
+            "season": 2025,
+            "team": "samsung",
+            "rank": 4
           }
-        },
+        ],
         "constraints": [
           {
-            "prop": "p3-rule",
-            "kind": "rule",
-            "rule": {
-              "attr": "season",
-              "op": "gte",
-              "value": 2025
-            }
+            "prop": "p3-chainrule",
+            "kind": "chain",
+            "start": 6,
+            "steps": 3
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "count",
-          "keyItem": "번호표 달린 배지"
+          "via": "chain",
+          "keyItem": "은색 헬멧"
         }
       },
-      "answer": "603",
+      "answer": "123",
       "hints": [
         {
           "tier": 1,
-          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
+          "text": "사슬판의 자리들은 서로 이어져 있다. 규칙 카드에서 시작 자리와 따라갈 횟수를 확인하자."
         },
         {
           "tier": 2,
-          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
+          "text": "각 자리 기록의 끝자리가 다음 자리 번호다. 시작 자리에서 한 자리씩 따라가 보자."
         },
         {
           "tier": 3,
-          "text": "조건에 맞는 항목은 2개이고, 목록의 2번째는 '번호표 달린 배지'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "자리 6에서 3번 따라가면 자리 5의 '은색 헬멧'에 도착한다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 694,
+          "id": 592,
           "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 832,
+          "id": 590,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 589,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 824,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 643,
+          "id": 640,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 592,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "id": 827,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 1,
+      "typeId": 13,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -399,94 +429,94 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 배지 → 603\n· 오래된 포스터 → 993\n· 찢어진 다이어리 → 887\n· 은색 헬멧 → 123\n· 손글씨 모자 → 169\n· 작은 글러브 → 992"
         },
         {
-          "id": "p4-cards",
+          "id": "p4-cipherkey",
           "kind": "list",
           "zone": 1,
-          "title": "항목 카드 문장 목록",
-          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 번호표 달린 배지 — \"기준 카드의 시즌은 2024년이 아니다.\"\n· 손글씨 모자 — \"기준 카드의 정규시즌 순위는 5위이다.\"\n· 은색 헬멧 — \"기준 카드의 시즌은 2027년 이후(그 해도 포함)이다.\"\n· 작은 글러브 — \"기준 카드의 정규시즌 순위 숫자는 1보다 크거나 같다.\"\n· 오래된 포스터 — \"기준 카드의 시즌은 2026년이다.\""
+          "title": "아이콘 대응표",
+          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 📯 — 2023년 한화 이글스 정규시즌 순위의 끝자리와 같은 수\n· 🎫 — 2025년 한화 이글스 정규시즌 순위의 끝자리와 같은 수"
         },
         {
-          "id": "p4-reference",
+          "id": "p4-cipher",
           "kind": "note",
           "zone": 4,
-          "title": "기준 카드 실물",
-          "content": "기준 카드: 2026년 정규시즌 5위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+          "title": "암호문 쪽지",
+          "content": "암호문: 📯 📯 🎫\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 1,
-        "format": "liar",
-        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "typeId": 13,
+        "format": "substitution",
+        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
         "candidates": [
           "번호표 달린 배지",
-          "손글씨 모자",
+          "오래된 포스터",
+          "찢어진 다이어리",
           "은색 헬멧",
-          "작은 글러브",
-          "오래된 포스터"
+          "손글씨 모자",
+          "작은 글러브"
         ],
-        "statements": {
-          "번호표 달린 배지": {
-            "attr": "season",
-            "op": "neq",
-            "value": 2024
+        "mapping": {
+          "📯": {
+            "digit": 9,
+            "season": 2023,
+            "team": "hanwha"
           },
-          "손글씨 모자": {
-            "attr": "rank",
-            "op": "eq",
-            "value": 5
-          },
-          "은색 헬멧": {
-            "attr": "season",
-            "op": "gte",
-            "value": 2027
-          },
-          "작은 글러브": {
-            "attr": "rank",
-            "op": "gte",
-            "value": 1
-          },
-          "오래된 포스터": {
-            "attr": "season",
-            "op": "eq",
-            "value": 2026
+          "🎫": {
+            "digit": 2,
+            "season": 2025,
+            "team": "hanwha"
           }
+        },
+        "itemCodes": {
+          "번호표 달린 배지": "603",
+          "오래된 포스터": "993",
+          "찢어진 다이어리": "887",
+          "은색 헬멧": "123",
+          "손글씨 모자": "169",
+          "작은 글러브": "992"
         },
         "constraints": [
           {
-            "prop": "p4-reference",
-            "kind": "referenceFact",
-            "fact": {
-              "season": 2026,
-              "rank": 5
-            }
+            "prop": "p4-cipher",
+            "kind": "cipherText",
+            "icons": [
+              "📯",
+              "📯",
+              "🎫"
+            ]
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "liar",
-          "keyItem": "은색 헬멧"
+          "via": "substitution",
+          "keyItem": "작은 글러브"
         }
       },
-      "answer": "123",
+      "answer": "992",
       "hints": [
         {
           "tier": 1,
-          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
         },
         {
           "tier": 2,
-          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
         },
         {
           "tier": 3,
-          "text": "기준 카드와 다른 문장은 '은색 헬멧'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "암호문은 992로 풀리고 코드표에서 그 숫자를 가진 항목은 '작은 글러브'이다. 그 숫자를 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 694,
+          "id": 596,
           "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 825,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     }

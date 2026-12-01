@@ -23,7 +23,7 @@
  * TODO(다음 단계 유형 구현):
  *   8 이중 읽기,
  *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용),
- *   19 소리 조작, 20 연결 사슬 — 각 유형의 builder/solver를 IMPLEMENTED_TYPES에 추가한다.
+ *   19 소리 조작 — builder/solver를 IMPLEMENTED_TYPES에 추가한다.
  */
 
 const fs = require('node:fs');
@@ -42,12 +42,12 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18, 20];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
 const FORMAT_BY_TYPE = {
   1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch',
   7: 'choseong', 9: 'firstsounds', 10: 'hanja', 12: 'lookup', 13: 'substitution', 14: 'coordinate',
-  15: 'rearrange', 16: 'mirror', 17: 'mismatch', 18: 'counttags',
+  15: 'rearrange', 16: 'mirror', 17: 'mismatch', 18: 'counttags', 20: 'chain',
 };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
@@ -1687,11 +1687,141 @@ function buildMirror(ctx) {
   };
 }
 
+// ── 유형 빌더: 20 연결 사슬 ────────────────────────────────────────────
+// 사실 주입: 사슬판(구역 1) — 자리마다 실제 순위 기록이 새겨져 있고,
+//   그 기록의 끝자리가 다음 자리를 가리킨다(기능 그래프).
+// 결정 정보: 사슬 규칙 카드(구역 N) — 시작 자리와 따라갈 횟수를 가리킨다.
+//   시작 자리·횟수를 모르면 6개 항목 모두가 후보로 남는다.
+
+/** 사슬판 한 줄 / 규칙 카드 본문. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderChainRow(slot, s) {
+  const team = s.team ? `${TEAM_NAMES[s.team] ?? s.team} ` : '';
+  return `자리 ${slot}: ${s.season}년 ${team}정규시즌 순위 ${s.rank}위`;
+}
+function renderChainClue({ start, steps }) {
+  return `사슬 규칙: 각 자리 기록의 끝자리가 다음에 갈 자리 번호다. 자리 ${start}에서 시작해 사슬을 ${steps}번 따라가라. 도착한 자리의 항목이 열쇠다. 그 항목의 코드표 숫자가 답이다.`;
+}
+
+/** 사슬 걷기: start 자리에서 steps번 끝자리를 따라간 도착 인덱스(0-base). 끊기면 BuildError. */
+function walkChain(boardSize, slots, start, steps) {
+  let idx = start - 1;
+  if (!Number.isInteger(idx) || idx < 0 || idx >= boardSize) {
+    throw new BuildError(`연결 사슬: 시작 자리 ${start}가 범위를 벗어났다`);
+  }
+  if (!Number.isInteger(steps) || steps < 1) {
+    throw new BuildError(`연결 사슬: 따라갈 횟수 ${steps}가 올바르지 않다`);
+  }
+  for (let k = 0; k < steps; k++) {
+    const s = slots[idx];
+    if (!s || !Number.isInteger(s.digit)) {
+      throw new BuildError(`연결 사슬: 자리 ${idx + 1}의 끝자리가 없다`);
+    }
+    if (s.digit < 1 || s.digit > boardSize) {
+      throw new BuildError(`연결 사슬: 자리 ${idx + 1}의 끝자리 ${s.digit}가 자리 범위(1~${boardSize})를 벗어났다`);
+    }
+    idx = s.digit - 1;
+  }
+  return idx;
+}
+
+function buildChain(ctx) {
+  const { rng, pool, items, codeOf, stageN, takeFact } = ctx;
+  const size = items.length; // 6개 항목
+  const board = shuffle(rng, items.slice());
+
+  // 자리마다 실제 정규시즌 순위 기록 하나씩. 끝자리가 자리 범위(1~size) 안인 기록을 우선해
+  // 사슬이 길게 이어지게 한다(부족하면 범위 밖 기록도 쓴다).
+  const isStanding = (f) => {
+    if (f.kind !== 'standing' || !Number.isInteger(f.season)) return false;
+    return Number.isInteger(parseInt(String(f.value).trim(), 10));
+  };
+  const rows = [];
+  for (let i = 0; i < size; i++) {
+    const inRange = (f) => {
+      if (!isStanding(f)) return false;
+      const d = parseInt(String(f.value).trim(), 10) % 10;
+      return d >= 1 && d <= size;
+    };
+    const fact = takeFact(inRange) || takeFact(isStanding);
+    if (!fact) throw new BuildError('연결 사슬: 순위 기록이 부족하다');
+    const rank = parseInt(String(fact.value).trim(), 10);
+    rows.push({ fact, rank, digit: rank % 10 });
+  }
+  const slots = rows.map((r) => ({ digit: r.digit, season: r.fact.season, team: r.fact.team || null, rank: r.rank }));
+
+  // 끊기지 않고 지나간 자리를 다시 밟지 않는 (시작, 횟수) 후보를 모두 찾는다
+  const options = [];
+  for (let start = 1; start <= size; start++) {
+    for (let steps = 1; steps <= 3; steps++) {
+      let idx = start - 1;
+      const visited = new Set([idx]);
+      let ok = true;
+      for (let k = 0; k < steps; k++) {
+        const d = slots[idx].digit;
+        if (d < 1 || d > size) { ok = false; break; }
+        idx = d - 1;
+        if (k < steps - 1) {
+          if (visited.has(idx)) { ok = false; break; }
+          visited.add(idx);
+        }
+      }
+      // 도착 자리가 시작·경유 자리와 겹치면 고리이므로 제외한다
+      if (ok && !visited.has(idx)) options.push({ start, steps, end: idx });
+    }
+  }
+  if (!options.length) throw new BuildError('연결 사슬: 끊기지 않는 사슬(시작·횟수)을 만들 수 없다');
+
+  // 열쇠 항목: 아직 열쇠로 쓰지 않은 항목에 도착하는 사슬을 우선한다(정답 코드 겹침 방지).
+  const fresh = options.filter((o) => !ctx.usedKeyItems.has(board[o.end]));
+  const eligible = fresh.length ? fresh : options;
+  // 사슬 맛을 살려 가장 긴 것들 중에서 시드로 고른다
+  const maxSteps = Math.max(...eligible.map((o) => o.steps));
+  const longest = eligible.filter((o) => o.steps === maxSteps);
+  const chosen = longest[rngInt(rng, 0, longest.length - 1)];
+  const keyItem = board[chosen.end];
+
+  const props = [{
+    id: `p${stageN}-chainboard`, kind: 'list', zone: 1,
+    title: '사슬판',
+    content: '사슬판에 여섯 자리가 있고 자리마다 기록이 새겨져 있다.\n' +
+      slots.map((s, i) => renderChainRow(i + 1, s)).join('\n'),
+  }];
+  const clueId = `p${stageN}-chainrule`;
+  props.push({
+    id: clueId, kind: 'rule', zone: stageN,
+    title: '사슬 규칙 카드',
+    content: renderChainClue(chosen),
+  });
+
+  const puzzle = {
+    typeId: 20,
+    format: 'chain',
+    question: '규칙 카드대로 사슬판의 사슬을 따라가, 도착한 자리 항목의 코드표 숫자를 입력하라.',
+    candidates: items.slice(),
+    board,
+    slots,
+    constraints: [{ prop: clueId, kind: 'chain', start: chosen.start, steps: chosen.steps }],
+    resolve: { kind: 'codetable', via: 'chain', keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '사슬판의 자리들은 서로 이어져 있다. 규칙 카드에서 시작 자리와 따라갈 횟수를 확인하자.' },
+      { tier: 2, text: '각 자리 기록의 끝자리가 다음 자리 번호다. 시작 자리에서 한 자리씩 따라가 보자.' },
+      { tier: 3, text: `자리 ${chosen.start}에서 ${chosen.steps}번 따라가면 자리 ${chosen.end + 1}의 '${keyItem}'에 도착한다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
 const BUILDERS = {
   1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction,
   5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 9: buildFirstSounds,
   10: buildHanja, 12: buildLookup, 13: buildSubstitution, 14: buildCoordinate,
   15: buildRearrange, 16: buildMirror, 17: buildMismatch, 18: buildCountTags,
+  20: buildChain,
 };
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
@@ -1912,6 +2042,14 @@ function solveStage(stage, zoneLimit) {
       if (idx < 0 || idx >= entries.length) throw new BuildError(`뒤집기·거울·겹치기: 끝자리 ${c0.digit} 자리가 유리판에 없다`);
       const item = t.apply(entries[idx]); // involution: 같은 조작을 다시 적용하면 원래 이름
       return { items: [item] };
+    }
+    case 'chain': {
+      const board = Array.isArray(puzzle.board) ? puzzle.board : [];
+      const slots = Array.isArray(puzzle.slots) ? puzzle.slots : [];
+      const c0 = cs.find((c) => c.kind === 'chain');
+      if (!c0) return { items: board.slice() }; // 규칙 카드 미공개 → 시작 자리·횟수를 모른다
+      const idx = walkChain(board.length, slots, c0.start, c0.steps);
+      return { items: [board[idx]] };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -2334,6 +2472,38 @@ function validateRoom(room, opts = {}) {
         }
         if (!prop.content.includes(renderMirrorClue(c))) {
           err('PROP_TEXT', `stage ${n}: 규칙 카드 소품 본문이 구조화된 조작·자리 정보와 다르다`, n);
+        }
+      }
+    }
+
+    // 사슬판·규칙 카드 텍스트와 구조화된 데이터의 일치(유형 20): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'chain') {
+      const board = Array.isArray(puzzle.board) ? puzzle.board : [];
+      const slots = Array.isArray(puzzle.slots) ? puzzle.slots : [];
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      if (slots.length === board.length) {
+        for (let i = 0; i < slots.length; i++) {
+          const line = renderChainRow(i + 1, slots[i]);
+          if (!bodyText.includes(line)) {
+            err('PROP_TEXT', `stage ${n}: 사슬판 ${i + 1}번 자리가 소품 본문과 다르다(기대: "${line}")`, n);
+          }
+        }
+      }
+      for (const c of constraints.filter((x) => x && x.kind === 'chain')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || typeof prop.content !== 'string') continue;
+        try {
+          const idx = walkChain(board.length, slots, c.start, c.steps);
+          if (!board.includes(board[idx])) {
+            err('SCHEMA', `stage ${n}: 사슬 도착 항목이 방 항목에 없다`, n);
+            continue;
+          }
+        } catch (e) {
+          err('SCHEMA', `stage ${n}: ${e.message}`, n);
+          continue;
+        }
+        if (!prop.content.includes(renderChainClue(c))) {
+          err('PROP_TEXT', `stage ${n}: 규칙 카드 소품 본문이 구조화된 시작 자리·횟수와 다르다`, n);
         }
       }
     }

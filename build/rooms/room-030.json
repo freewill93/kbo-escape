@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 13,
+      "typeId": 4,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,102 +27,125 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 헬멧 → 888\n· 손글씨 사진첩 → 764\n· 작은 깃발 → 130\n· 번호표 달린 글러브 → 928\n· 손글씨 나무상자 → 820\n· 빛바랜 헬멧 → 536"
         },
         {
-          "id": "p1-cipherkey",
+          "id": "p1-ledgerA",
           "kind": "list",
           "zone": 1,
-          "title": "아이콘 대응표",
-          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 🧤 — 2025년 LG 트윈스 정규시즌 순위의 끝자리와 같은 수\n· 📣 — 2022년 키움 히어로즈 정규시즌 순위의 끝자리와 같은 수\n· 🏟 — 2022년 한화 이글스 정규시즌 순위의 끝자리와 같은 수"
+          "title": "장부 A",
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 작은 깃발 — 2024년 정규시즌 4위\n· 빛바랜 헬멧 — 2026년 정규시즌 5위\n· 손글씨 사진첩 — 2025년 정규시즌 9위\n· 번호표 달린 글러브 — 2023년 정규시즌 5위\n· 손글씨 나무상자 — 2022년 정규시즌 9위"
         },
         {
-          "id": "p1-cipher",
-          "kind": "note",
+          "id": "p1-ledgerB",
+          "kind": "list",
           "zone": 1,
-          "title": "암호문 쪽지",
-          "content": "암호문: 🧤 📣 🏟\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
+          "title": "장부 B",
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 작은 깃발 — 2024년 정규시즌 4위\n· 빛바랜 헬멧 — 2026년 정규시즌 5위\n· 손글씨 사진첩 — 2025년 정규시즌 9위\n· 번호표 달린 글러브 — 2023년 정규시즌 1위\n· 손글씨 나무상자 — 2022년 정규시즌 9위"
         }
       ],
       "puzzle": {
-        "typeId": 13,
-        "format": "substitution",
-        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
+        "typeId": 4,
+        "format": "contradiction",
+        "question": "두 장부에서 기록이 다른 항목은 정확히 하나다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "닳은 헬멧",
-          "손글씨 사진첩",
           "작은 깃발",
+          "빛바랜 헬멧",
+          "손글씨 사진첩",
           "번호표 달린 글러브",
-          "손글씨 나무상자",
-          "빛바랜 헬멧"
+          "손글씨 나무상자"
         ],
-        "mapping": {
-          "🧤": {
-            "digit": 1,
+        "recordA": {
+          "작은 깃발": {
+            "season": 2024,
+            "rank": 4
+          },
+          "빛바랜 헬멧": {
+            "season": 2026,
+            "rank": 5
+          },
+          "손글씨 사진첩": {
             "season": 2025,
-            "team": "lg"
+            "rank": 9
           },
-          "📣": {
-            "digit": 3,
-            "season": 2022,
-            "team": "kiwoom"
+          "번호표 달린 글러브": {
+            "season": 2023,
+            "rank": 5
           },
-          "🏟": {
-            "digit": 0,
+          "손글씨 나무상자": {
             "season": 2022,
-            "team": "hanwha"
+            "rank": 9
           }
-        },
-        "itemCodes": {
-          "닳은 헬멧": "888",
-          "손글씨 사진첩": "764",
-          "작은 깃발": "130",
-          "번호표 달린 글러브": "928",
-          "손글씨 나무상자": "820",
-          "빛바랜 헬멧": "536"
         },
         "constraints": [
           {
-            "prop": "p1-cipher",
-            "kind": "cipherText",
-            "icons": [
-              "🧤",
-              "📣",
-              "🏟"
-            ]
+            "prop": "p1-ledgerB",
+            "kind": "recordB",
+            "entries": {
+              "작은 깃발": {
+                "season": 2024,
+                "rank": 4
+              },
+              "빛바랜 헬멧": {
+                "season": 2026,
+                "rank": 5
+              },
+              "손글씨 사진첩": {
+                "season": 2025,
+                "rank": 9
+              },
+              "번호표 달린 글러브": {
+                "season": 2023,
+                "rank": 1
+              },
+              "손글씨 나무상자": {
+                "season": 2022,
+                "rank": 9
+              }
+            }
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "substitution",
-          "keyItem": "작은 깃발"
+          "via": "contradiction",
+          "keyItem": "번호표 달린 글러브"
         }
       },
-      "answer": "130",
+      "answer": "928",
       "hints": [
         {
           "tier": 1,
-          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
+          "text": "코드표를 보기 전에, 장부 두 개를 항목별로 나란히 비교해 다른 기록 하나를 찾아야 한다."
         },
         {
           "tier": 2,
-          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
+          "text": "장부 A와 장부 B에서 같은 항목의 시즌과 순위가 모두 같은지 하나씩 대조해 보자."
         },
         {
           "tier": 3,
-          "text": "암호문은 130로 풀리고 코드표에서 그 숫자를 가진 항목은 '작은 깃발'이다. 그 숫자를 입력하자."
+          "text": "기록이 다른 항목은 '번호표 달린 글러브'뿐이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 824,
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 832,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 538,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 545,
+          "id": 544,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
@@ -130,7 +153,7 @@
     },
     {
       "n": 2,
-      "typeId": 5,
+      "typeId": 10,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -142,86 +165,86 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 헬멧 → 888\n· 손글씨 사진첩 → 764\n· 작은 깃발 → 130\n· 번호표 달린 글러브 → 928\n· 손글씨 나무상자 → 820\n· 빛바랜 헬멧 → 536"
         },
         {
-          "id": "p2-list",
+          "id": "p2-cards",
           "kind": "list",
           "zone": 1,
-          "title": "진열 순서 목록",
-          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 번호표 달린 글러브 — 2023 두산 베어스 정규시즌 5위\n· 2. 빛바랜 헬멧 — 2026 두산 베어스 정규시즌 5위\n· 3. 닳은 헬멧 — 2024 두산 베어스 정규시즌 4위\n· 4. 작은 깃발 — 2022 두산 베어스 정규시즌 9위\n· 5. 손글씨 사진첩 — 2025 두산 베어스 정규시즌 9위"
+          "title": "기록 카드 목록",
+          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 빛바랜 헬멧 — 2024년 정규시즌 第四位\n· 2. 손글씨 나무상자 — 2023년 정규시즌 第五位\n· 3. 닳은 헬멧 — 2026년 정규시즌 第五位\n· 4. 번호표 달린 글러브 — 2025년 정규시즌 第九位\n· 5. 손글씨 사진첩 — 2022년 정규시즌 第九位"
         },
         {
           "id": "p2-rule",
           "kind": "rule",
           "zone": 2,
-          "title": "규칙 카드",
-          "content": "목록에서 정규시즌 순위가 9위보다 낮은(숫자가 더 큰) 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
+          "title": "읽기 규칙 카드",
+          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 5,
-        "format": "counting",
-        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
+        "typeId": 10,
+        "format": "hanja",
+        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
         "list": [
-          "번호표 달린 글러브",
           "빛바랜 헬멧",
+          "손글씨 나무상자",
           "닳은 헬멧",
-          "작은 깃발",
+          "번호표 달린 글러브",
           "손글씨 사진첩"
         ],
-        "attributes": {
-          "번호표 달린 글러브": {
-            "season": 2023,
-            "rank": 5
-          },
+        "cards": {
           "빛바랜 헬멧": {
-            "season": 2026,
-            "rank": 5
-          },
-          "닳은 헬멧": {
             "season": 2024,
             "rank": 4
           },
-          "작은 깃발": {
-            "season": 2022,
+          "손글씨 나무상자": {
+            "season": 2023,
+            "rank": 5
+          },
+          "닳은 헬멧": {
+            "season": 2026,
+            "rank": 5
+          },
+          "번호표 달린 글러브": {
+            "season": 2025,
             "rank": 9
           },
           "손글씨 사진첩": {
-            "season": 2025,
+            "season": 2022,
             "rank": 9
           }
         },
         "constraints": [
           {
             "prop": "p2-rule",
-            "kind": "rule",
-            "rule": {
-              "attr": "rank",
-              "op": "gte",
-              "value": 9
-            }
+            "kind": "hanjaRule"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "count",
-          "keyItem": "빛바랜 헬멧"
+          "via": "hanja",
+          "keyItem": "손글씨 나무상자"
         }
       },
-      "answer": "536",
+      "answer": "820",
       "hints": [
         {
           "tier": 1,
-          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
+          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
         },
         {
           "tier": 2,
-          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
+          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
         },
         {
           "tier": 3,
-          "text": "조건에 맞는 항목은 2개이고, 목록의 2번째는 '빛바랜 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '손글씨 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
         {
           "id": 592,
           "verification": "corroborated",
@@ -233,25 +256,20 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 643,
+          "id": 832,
           "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
           "id": 544,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 832,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 17,
+      "typeId": 18,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -263,31 +281,24 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 헬멧 → 888\n· 손글씨 사진첩 → 764\n· 작은 깃발 → 130\n· 번호표 달린 글러브 → 928\n· 손글씨 나무상자 → 820\n· 빛바랜 헬멧 → 536"
         },
         {
-          "id": "p3-listA",
+          "id": "p3-board",
           "kind": "list",
           "zone": 1,
-          "title": "A 명단",
-          "content": "A 명단 1번 자리(끝자리 9, 2025년 두산 베어스 정규시즌 순위): 손글씨 나무상자\nA 명단 2번 자리(끝자리 1, 2023년 LG 트윈스 정규시즌 순위): 손글씨 사진첩\nA 명단 3번 자리(끝자리 2, 2024년 삼성 라이온즈 정규시즌 순위): 번호표 달린 글러브\nA 명단 4번 자리(끝자리 8, 2026년 NC 다이노스 정규시즌 순위): 닳은 헬멧\nA 명단 5번 자리(끝자리 3, 2025년 SSG 랜더스 정규시즌 순위): 작은 깃발\nA 명단 6번 자리(끝자리 7, 2024년 롯데 자이언츠 정규시즌 순위): 빛바랜 헬멧"
+          "title": "진열대",
+          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 9, 2025년 두산 베어스 정규시즌 순위): 번호표 달린 글러브 — 빨간 꼬리표\n2번 자리(끝자리 6, 2026년 SSG 랜더스 정규시즌 순위): 작은 깃발 — 빨간 꼬리표\n3번 자리(끝자리 1, 2022년 SSG 랜더스 정규시즌 순위): 닳은 헬멧 — 빨간 꼬리표\n4번 자리(끝자리 2, 2024년 삼성 라이온즈 정규시즌 순위): 손글씨 사진첩 — 파란 꼬리표\n5번 자리(끝자리 7, 2023년 롯데 자이언츠 정규시즌 순위): 빛바랜 헬멧 — 빨간 꼬리표\n6번 자리(끝자리 3, 2023년 SSG 랜더스 정규시즌 순위): 손글씨 나무상자 — 빨간 꼬리표"
         },
         {
-          "id": "p3-listB",
-          "kind": "list",
-          "zone": 1,
-          "title": "B 명단",
-          "content": "B 명단 1번 자리(끝자리 9, 2025년 두산 베어스 정규시즌 순위): 손글씨 나무상자\nB 명단 2번 자리(끝자리 1, 2023년 LG 트윈스 정규시즌 순위): 손글씨 사진첩\nB 명단 3번 자리(끝자리 2, 2024년 삼성 라이온즈 정규시즌 순위): 번호표 달린 글러브\nB 명단 4번 자리(끝자리 8, 2026년 NC 다이노스 정규시즌 순위): 닳은 헬멧\nB 명단 5번 자리(끝자리 3, 2025년 SSG 랜더스 정규시즌 순위): 번호표 달린 글러브\nB 명단 6번 자리(끝자리 7, 2024년 롯데 자이언츠 정규시즌 순위): 빛바랜 헬멧"
-        },
-        {
-          "id": "p3-mismatch",
+          "id": "p3-counttags",
           "kind": "note",
           "zone": 3,
           "title": "쪽지",
-          "content": "두 명단을 같은 자리끼리 견주면 한 자리만 다르다. 그 자리의 A 명단 항목의 코드표 숫자가 열쇠다."
+          "content": "빨간 꼬리표가 붙은 항목의 개수를 세어라. 그 개수가 가리키는 번째 자리(위에서부터) 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 17,
-        "format": "mismatch",
-        "question": "두 명단에서 서로 다른 한 자리를 찾아, 쪽지가 가리키는 쪽 항목의 코드표 숫자를 입력하라.",
+        "typeId": 18,
+        "format": "counttags",
+        "question": "쪽지가 가리키는 색의 꼬리표 개수를 세어, 그 번째 자리 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "닳은 헬멧",
           "손글씨 사진첩",
@@ -296,22 +307,22 @@
           "손글씨 나무상자",
           "빛바랜 헬멧"
         ],
-        "listA": [
-          "손글씨 나무상자",
-          "손글씨 사진첩",
+        "board": [
           "번호표 달린 글러브",
-          "닳은 헬멧",
           "작은 깃발",
-          "빛바랜 헬멧"
-        ],
-        "listB": [
-          "손글씨 나무상자",
-          "손글씨 사진첩",
-          "번호표 달린 글러브",
           "닳은 헬멧",
-          "번호표 달린 글러브",
-          "빛바랜 헬멧"
+          "손글씨 사진첩",
+          "빛바랜 헬멧",
+          "손글씨 나무상자"
         ],
+        "tags": {
+          "번호표 달린 글러브": "빨간",
+          "작은 깃발": "빨간",
+          "닳은 헬멧": "빨간",
+          "손글씨 사진첩": "파란",
+          "빛바랜 헬멧": "빨간",
+          "손글씨 나무상자": "빨간"
+        },
         "slots": [
           {
             "digit": 9,
@@ -319,9 +330,14 @@
             "team": "doosan"
           },
           {
+            "digit": 6,
+            "season": 2026,
+            "team": "ssg"
+          },
+          {
             "digit": 1,
-            "season": 2023,
-            "team": "lg"
+            "season": 2022,
+            "team": "ssg"
           },
           {
             "digit": 2,
@@ -329,47 +345,42 @@
             "team": "samsung"
           },
           {
-            "digit": 8,
-            "season": 2026,
-            "team": "nc"
+            "digit": 7,
+            "season": 2023,
+            "team": "lotte"
           },
           {
             "digit": 3,
-            "season": 2025,
+            "season": 2023,
             "team": "ssg"
-          },
-          {
-            "digit": 7,
-            "season": 2024,
-            "team": "lotte"
           }
         ],
         "constraints": [
           {
-            "prop": "p3-mismatch",
-            "kind": "mismatch",
-            "side": "A"
+            "prop": "p3-counttags",
+            "kind": "counttags",
+            "color": "빨간"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "mismatch",
-          "keyItem": "작은 깃발"
+          "via": "counttags",
+          "keyItem": "빛바랜 헬멧"
         }
       },
-      "answer": "130",
+      "answer": "536",
       "hints": [
         {
           "tier": 1,
-          "text": "두 명단을 따로 보지 말고, 같은 자리 번호끼리 견주어 보자."
+          "text": "모든 항목이 대상은 아니다. 쪽지가 가리키는 색의 꼬리표만 세어야 한다."
         },
         {
           "tier": 2,
-          "text": "다른 자리는 정확히 하나다. 그 자리를 찾은 뒤 쪽지가 가리키는 쪽 명단을 읽자."
+          "text": "세어 나온 개수는 그 자체가 답이 아니라, 진열대에서 읽을 자리 번호다."
         },
         {
           "tier": 3,
-          "text": "다른 자리는 5번 자리이고, A 명단에는 '작은 깃발'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "빨간 꼬리표는 5개이고 5번 자리에는 '빛바랜 헬멧'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
@@ -379,9 +390,14 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 588,
+          "id": 695,
           "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 536,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
           "id": 641,
@@ -389,25 +405,20 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 697,
+          "id": 594,
           "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 826,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 646,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+          "id": 590,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 1,
+      "typeId": 6,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -419,92 +430,137 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 헬멧 → 888\n· 손글씨 사진첩 → 764\n· 작은 깃발 → 130\n· 번호표 달린 글러브 → 928\n· 손글씨 나무상자 → 820\n· 빛바랜 헬멧 → 536"
         },
         {
+          "id": "p4-envelopes",
+          "kind": "list",
+          "zone": 1,
+          "title": "봉투 목록",
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 작은 깃발의 봉투\n· 손글씨 나무상자의 봉투\n· 손글씨 사진첩의 봉투\n· 닳은 헬멧의 봉투\n· 빛바랜 헬멧의 봉투"
+        },
+        {
           "id": "p4-cards",
           "kind": "list",
           "zone": 1,
-          "title": "항목 카드 문장 목록",
-          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 닳은 헬멧 — \"기준 카드의 시즌은 2025년이다.\"\n· 빛바랜 헬멧 — \"기준 카드의 정규시즌 순위는 10위 이내이다.\"\n· 작은 깃발 — \"기준 카드의 시즌은 2025년이 아니다.\"\n· 손글씨 사진첩 — \"기준 카드의 정규시즌 순위는 6위가 아니다.\"\n· 번호표 달린 글러브 — \"기준 카드의 시즌은 2019년 이후(그 해도 포함)이다.\""
+          "title": "기록 카드 목록",
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2023 득점 109 · 홍창기 (LG 트윈스)\n· 2022 삼성 라이온즈 정규시즌 7위\n· 2026 삼성 라이온즈 정규시즌 2위\n· 2025 선발 WAR 8.38 · 폰세\n· 2024 키움 히어로즈 정규시즌 10위"
         },
         {
-          "id": "p4-reference",
+          "id": "p4-clue1",
+          "kind": "note",
+          "zone": 3,
+          "title": "배정 메모 1",
+          "content": "빛바랜 헬멧의 봉투에는 2024년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p4-clue2",
+          "kind": "note",
+          "zone": 3,
+          "title": "배정 메모 2",
+          "content": "닳은 헬멧의 봉투에는 2025년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p4-clue3",
+          "kind": "note",
+          "zone": 3,
+          "title": "배정 메모 3",
+          "content": "손글씨 나무상자의 봉투에는 2022년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p4-clue4",
           "kind": "note",
           "zone": 4,
-          "title": "기준 카드 실물",
-          "content": "기준 카드: 2024년 정규시즌 4위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+          "title": "배정 메모 4",
+          "content": "작은 깃발의 봉투에는 2026년 기록 카드가 들어 있지 않다."
         }
       ],
       "puzzle": {
-        "typeId": 1,
-        "format": "liar",
-        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "typeId": 6,
+        "format": "gridmatch",
+        "question": "배정 메모를 모두 적용하면 2026년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "닳은 헬멧",
-          "빛바랜 헬멧",
           "작은 깃발",
+          "손글씨 나무상자",
           "손글씨 사진첩",
-          "번호표 달린 글러브"
+          "닳은 헬멧",
+          "빛바랜 헬멧"
         ],
-        "statements": {
-          "닳은 헬멧": {
-            "attr": "season",
-            "op": "eq",
-            "value": 2025
-          },
-          "빛바랜 헬멧": {
-            "attr": "rank",
-            "op": "lte",
-            "value": 10
-          },
-          "작은 깃발": {
-            "attr": "season",
-            "op": "neq",
-            "value": 2025
-          },
-          "손글씨 사진첩": {
-            "attr": "rank",
-            "op": "neq",
-            "value": 6
-          },
-          "번호표 달린 글러브": {
-            "attr": "season",
-            "op": "gte",
-            "value": 2019
-          }
-        },
+        "seasons": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
         "constraints": [
           {
-            "prop": "p4-reference",
-            "kind": "referenceFact",
-            "fact": {
-              "season": 2024,
-              "rank": 4
-            }
+            "prop": "p4-clue1",
+            "kind": "pair",
+            "item": "빛바랜 헬멧",
+            "season": 2024
+          },
+          {
+            "prop": "p4-clue2",
+            "kind": "pair",
+            "item": "닳은 헬멧",
+            "season": 2025
+          },
+          {
+            "prop": "p4-clue3",
+            "kind": "pair",
+            "item": "손글씨 나무상자",
+            "season": 2022
+          },
+          {
+            "prop": "p4-clue4",
+            "kind": "pairNot",
+            "item": "작은 깃발",
+            "season": 2026
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "liar",
-          "keyItem": "닳은 헬멧"
+          "via": "gridmatch",
+          "season": 2026,
+          "keyItem": "손글씨 사진첩"
         }
       },
-      "answer": "888",
+      "answer": "764",
       "hints": [
         {
           "tier": 1,
-          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
         },
         {
           "tier": 2,
-          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+          "text": "배정 메모를 표에 옮겨 적으며 2026년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
         },
         {
           "tier": 3,
-          "text": "기준 카드와 다른 문장은 '닳은 헬멧'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "2026년 카드가 든 봉투는 '손글씨 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 643,
+          "id": 601,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 542,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 691,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 892,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 649,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }

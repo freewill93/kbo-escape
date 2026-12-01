@@ -411,6 +411,40 @@ test('유형 16(뒤집기·거울·겹치기) 단계는 구조와 유일성을 �
   }
 });
 
+test('유형 20(연결 사슬) 단계는 구조와 유일성을 갖춘다', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 25 });
+  assert.deepEqual(failures, []);
+  const stages20 = rooms.flatMap((room) =>
+    room.stages.filter((s) => s.typeId === 20).map((s) => ({ room, stage: s }))
+  );
+  assert.ok(stages20.length >= 1, '25방 중 적어도 하나는 유형 20을 포함해야 한다');
+  for (const { room, stage } of stages20) {
+    assert.equal(stage.puzzle.format, 'chain');
+    const { board, slots } = stage.puzzle;
+    assert.equal(slots.length, board.length, '사슬판 자리 수가 항목 수와 같아야 한다');
+    const clueCs = stage.puzzle.constraints.filter((c) => c.kind === 'chain');
+    assert.equal(clueCs.length, 1, '사슬 규칙 카드 제약은 정확히 하나');
+    const clueProp = stage.props.find((p) => p.id === clueCs[0].prop);
+    assert.ok(clueProp, '사슬 규칙 카드 소품이 있어야 한다');
+    assert.equal(clueProp.zone, stage.n);
+    // 사슬을 직접 따라가면 resolve.keyItem에 도착해야 한다
+    let idx = clueCs[0].start - 1;
+    const visited = new Set([idx]);
+    for (let k = 0; k < clueCs[0].steps; k++) {
+      const d = slots[idx].digit;
+      assert.ok(d >= 1 && d <= board.length, '끝자리가 자리 범위 안이어야 한다');
+      idx = d - 1;
+      if (k < clueCs[0].steps - 1) {
+        assert.ok(!visited.has(idx), '사슬이 지나간 자리를 다시 밟으면 안 된다');
+        visited.add(idx);
+      }
+    }
+    assert.ok(!visited.has(idx), '사슬 도착 자리가 시작·경유 자리와 겹치면 안 된다');
+    assert.equal(board[idx], stage.puzzle.resolve.keyItem);
+    assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
+  }
+});
+
 test('verification 등급 옵션이 사실 풀을 제한한다', () => {
   const pool = createFactPool({ team: 'doosan', allowedVerifications: ['corroborated'] });
   assert.ok(pool.facts.length > 0);

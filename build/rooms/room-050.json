@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 3,
+      "typeId": 7,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,202 +27,18 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 깃발 → 524\n· 은색 깃발 → 975\n· 녹슨 나무상자 → 561\n· 각진 트로피 → 962\n· 닳은 티켓 → 793\n· 닳은 글러브 → 153"
         },
         {
-          "id": "p1-roster",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열 항목 보관 카드",
-          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 닳은 글러브 — SSG 랜더스 정규시즌 3위\n· 녹슨 나무상자 — 삼성 라이온즈 정규시즌 2위\n· 은색 깃발 — 구원승 8 · 정철원\n· 손글씨 깃발 — NC 다이노스 정규시즌 8위\n· 각진 트로피 — LG 트윈스 슬로건 \"무적 LG! 끝까지 TWINS!\""
-        },
-        {
-          "id": "p1-memo1",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 1",
-          "content": "진열대의 2번째에 오는 것은 각진 트로피가 아니다."
-        },
-        {
-          "id": "p1-memo2",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 2",
-          "content": "진열대의 4번째에 오는 것은 손글씨 깃발이 아니다."
-        },
-        {
-          "id": "p1-memo3",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 3",
-          "content": "녹슨 나무상자의 바로 앞에는 닳은 글러브가 있다."
-        },
-        {
-          "id": "p1-memo4",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 4",
-          "content": "손글씨 깃발이 진열대의 5번째에 놓여 있다."
-        },
-        {
-          "id": "p1-memo5",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 5",
-          "content": "은색 깃발이 진열대의 4번째에 놓여 있다."
-        },
-        {
-          "id": "p1-memo6",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 6",
-          "content": "닳은 글러브의 바로 앞에는 각진 트로피가 있다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 3,
-        "format": "ordering",
-        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 1번째 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "닳은 글러브",
-          "녹슨 나무상자",
-          "은색 깃발",
-          "손글씨 깃발",
-          "각진 트로피"
-        ],
-        "itemCards": {
-          "닳은 글러브": {
-            "factId": 590,
-            "season": 2023
-          },
-          "녹슨 나무상자": {
-            "factId": 641,
-            "season": 2024
-          },
-          "은색 깃발": {
-            "factId": 904,
-            "season": 2025
-          },
-          "손글씨 깃발": {
-            "factId": 697,
-            "season": 2026
-          },
-          "각진 트로피": {
-            "factId": 569,
-            "season": 2022
-          }
-        },
-        "constraints": [
-          {
-            "prop": "p1-memo1",
-            "kind": "positionNot",
-            "item": "각진 트로피",
-            "pos": 2
-          },
-          {
-            "prop": "p1-memo2",
-            "kind": "positionNot",
-            "item": "손글씨 깃발",
-            "pos": 4
-          },
-          {
-            "prop": "p1-memo3",
-            "kind": "immediatelyBefore",
-            "a": "닳은 글러브",
-            "b": "녹슨 나무상자"
-          },
-          {
-            "prop": "p1-memo4",
-            "kind": "positionIs",
-            "item": "손글씨 깃발",
-            "pos": 5
-          },
-          {
-            "prop": "p1-memo5",
-            "kind": "positionIs",
-            "item": "은색 깃발",
-            "pos": 4
-          },
-          {
-            "prop": "p1-memo6",
-            "kind": "immediatelyBefore",
-            "a": "각진 트로피",
-            "b": "닳은 글러브"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "position",
-          "position": 1,
-          "keyItem": "각진 트로피"
-        }
-      },
-      "answer": "962",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
-        },
-        {
-          "tier": 2,
-          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
-        },
-        {
-          "tier": 3,
-          "text": "완성되는 순서에서 1번째는 '각진 트로피'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 590,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 641,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 904,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 697,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 569,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "typeId": 7,
-      "unlock": "drawer",
-      "title": "잠긴 서랍",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 깃발 → 524\n· 은색 깃발 → 975\n· 녹슨 나무상자 → 561\n· 각진 트로피 → 962\n· 닳은 티켓 → 793\n· 닳은 글러브 → 153"
-        },
-        {
-          "id": "p2-persons",
+          "id": "p1-persons",
           "kind": "list",
           "zone": 1,
           "title": "선수 카드 목록",
-          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 손글씨 깃발 — 폰세 선수 카드\n· 닳은 티켓 — 노경은 선수 카드\n· 각진 트로피 — 송성문 선수 카드\n· 닳은 글러브 — 후라도 선수 카드\n· 은색 깃발 — 구자욱 선수 카드"
+          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 닳은 티켓 — 후라도 선수 카드\n· 각진 트로피 — 노시환 선수 카드\n· 녹슨 나무상자 — 올러 선수 카드\n· 은색 깃발 — 박해민 선수 카드\n· 닳은 글러브 — 폰세 선수 카드"
         },
         {
-          "id": "p2-choseong",
+          "id": "p1-choseong",
           "kind": "note",
-          "zone": 2,
+          "zone": 1,
           "title": "초성 카드",
-          "content": "초성 카드: ㄴㄱㅇ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+          "content": "초성 카드: ㅇㄹ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
         }
       ],
       "puzzle": {
@@ -230,33 +46,33 @@
         "format": "choseong",
         "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "손글씨 깃발",
           "닳은 티켓",
           "각진 트로피",
-          "닳은 글러브",
-          "은색 깃발"
+          "녹슨 나무상자",
+          "은색 깃발",
+          "닳은 글러브"
         ],
         "personCards": {
-          "손글씨 깃발": "폰세",
-          "닳은 티켓": "노경은",
-          "각진 트로피": "송성문",
-          "닳은 글러브": "후라도",
-          "은색 깃발": "구자욱"
+          "닳은 티켓": "후라도",
+          "각진 트로피": "노시환",
+          "녹슨 나무상자": "올러",
+          "은색 깃발": "박해민",
+          "닳은 글러브": "폰세"
         },
         "constraints": [
           {
-            "prop": "p2-choseong",
+            "prop": "p1-choseong",
             "kind": "choseongMatch",
-            "text": "ㄴㄱㅇ"
+            "text": "ㅇㄹ"
           }
         ],
         "resolve": {
           "kind": "codetable",
           "via": "choseong",
-          "keyItem": "닳은 티켓"
+          "keyItem": "녹슨 나무상자"
         }
       },
-      "answer": "793",
+      "answer": "561",
       "hints": [
         {
           "tier": 1,
@@ -268,40 +84,189 @@
         },
         {
           "tier": 3,
-          "text": "초성이 일치하는 선수는 '노경은'이고 그 카드를 가진 항목은 '닳은 티켓'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "초성이 일치하는 선수는 '올러'이고 그 카드를 가진 항목은 '녹슨 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 925,
+          "id": 913,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 906,
+          "id": 615,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 947,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 955,
+          "id": 883,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 911,
+          "id": 923,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 18,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 깃발 → 524\n· 은색 깃발 → 975\n· 녹슨 나무상자 → 561\n· 각진 트로피 → 962\n· 닳은 티켓 → 793\n· 닳은 글러브 → 153"
         },
         {
-          "id": 669,
-          "verification": "single_source",
+          "id": "p2-board",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열대",
+          "content": "진열대에 항목들이 놓여 있다.\n1번 자리(끝자리 2, 2022년 LG 트윈스 정규시즌 순위): 닳은 글러브 — 빨간 꼬리표\n2번 자리(끝자리 9, 2022년 두산 베어스 정규시즌 순위): 손글씨 깃발 — 빨간 꼬리표\n3번 자리(끝자리 0, 2022년 한화 이글스 정규시즌 순위): 각진 트로피 — 파란 꼬리표\n4번 자리(끝자리 1, 2024년 KIA 타이거즈 정규시즌 순위): 녹슨 나무상자 — 파란 꼬리표\n5번 자리(끝자리 3, 2022년 키움 히어로즈 정규시즌 순위): 은색 깃발 — 파란 꼬리표\n6번 자리(끝자리 4, 2022년 kt 위즈 정규시즌 순위): 닳은 티켓 — 파란 꼬리표"
+        },
+        {
+          "id": "p2-counttags",
+          "kind": "note",
+          "zone": 2,
+          "title": "쪽지",
+          "content": "빨간 꼬리표가 붙은 항목의 개수를 세어라. 그 개수가 가리키는 번째 자리(위에서부터) 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 18,
+        "format": "counttags",
+        "question": "쪽지가 가리키는 색의 꼬리표 개수를 세어, 그 번째 자리 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "손글씨 깃발",
+          "은색 깃발",
+          "녹슨 나무상자",
+          "각진 트로피",
+          "닳은 티켓",
+          "닳은 글러브"
+        ],
+        "board": [
+          "닳은 글러브",
+          "손글씨 깃발",
+          "각진 트로피",
+          "녹슨 나무상자",
+          "은색 깃발",
+          "닳은 티켓"
+        ],
+        "tags": {
+          "닳은 글러브": "빨간",
+          "손글씨 깃발": "빨간",
+          "각진 트로피": "파란",
+          "녹슨 나무상자": "파란",
+          "은색 깃발": "파란",
+          "닳은 티켓": "파란"
+        },
+        "slots": [
+          {
+            "digit": 2,
+            "season": 2022,
+            "team": "lg"
+          },
+          {
+            "digit": 9,
+            "season": 2022,
+            "team": "doosan"
+          },
+          {
+            "digit": 0,
+            "season": 2022,
+            "team": "hanwha"
+          },
+          {
+            "digit": 1,
+            "season": 2024,
+            "team": "kia"
+          },
+          {
+            "digit": 3,
+            "season": 2022,
+            "team": "kiwoom"
+          },
+          {
+            "digit": 4,
+            "season": 2022,
+            "team": "kt"
+          }
+        ],
+        "constraints": [
+          {
+            "prop": "p2-counttags",
+            "kind": "counttags",
+            "color": "빨간"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "counttags",
+          "keyItem": "손글씨 깃발"
+        }
+      },
+      "answer": "524",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "모든 항목이 대상은 아니다. 쪽지가 가리키는 색의 꼬리표만 세어야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "세어 나온 개수는 그 자체가 답이 아니라, 진열대에서 읽을 자리 번호다."
+        },
+        {
+          "tier": 3,
+          "text": "빨간 꼬리표는 2개이고 2번 자리에는 '손글씨 깃발'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 537,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 545,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 640,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 538,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 539,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 13,
+      "typeId": 9,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -313,131 +278,16 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 깃발 → 524\n· 은색 깃발 → 975\n· 녹슨 나무상자 → 561\n· 각진 트로피 → 962\n· 닳은 티켓 → 793\n· 닳은 글러브 → 153"
         },
         {
-          "id": "p3-cipherkey",
-          "kind": "list",
-          "zone": 1,
-          "title": "아이콘 대응표",
-          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 🎯 — 2022년 KIA 타이거즈 정규시즌 순위의 끝자리와 같은 수\n· 🏟 — 2022년 NC 다이노스 정규시즌 순위의 끝자리와 같은 수\n· 🧤 — 2025년 LG 트윈스 정규시즌 순위의 끝자리와 같은 수"
-        },
-        {
-          "id": "p3-cipher",
-          "kind": "note",
-          "zone": 3,
-          "title": "암호문 쪽지",
-          "content": "암호문: 🎯 🏟 🧤\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 13,
-        "format": "substitution",
-        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
-        "candidates": [
-          "손글씨 깃발",
-          "은색 깃발",
-          "녹슨 나무상자",
-          "각진 트로피",
-          "닳은 티켓",
-          "닳은 글러브"
-        ],
-        "mapping": {
-          "🎯": {
-            "digit": 5,
-            "season": 2022,
-            "team": "kia"
-          },
-          "🏟": {
-            "digit": 6,
-            "season": 2022,
-            "team": "nc"
-          },
-          "🧤": {
-            "digit": 1,
-            "season": 2025,
-            "team": "lg"
-          }
-        },
-        "itemCodes": {
-          "손글씨 깃발": "524",
-          "은색 깃발": "975",
-          "녹슨 나무상자": "561",
-          "각진 트로피": "962",
-          "닳은 티켓": "793",
-          "닳은 글러브": "153"
-        },
-        "constraints": [
-          {
-            "prop": "p3-cipher",
-            "kind": "cipherText",
-            "icons": [
-              "🎯",
-              "🏟",
-              "🧤"
-            ]
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "substitution",
-          "keyItem": "녹슨 나무상자"
-        }
-      },
-      "answer": "561",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
-        },
-        {
-          "tier": 3,
-          "text": "암호문은 561로 풀리고 코드표에서 그 숫자를 가진 항목은 '녹슨 나무상자'이다. 그 숫자를 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 540,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 541,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 824,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 9,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 깃발 → 524\n· 은색 깃발 → 975\n· 녹슨 나무상자 → 561\n· 각진 트로피 → 962\n· 닳은 티켓 → 793\n· 닳은 글러브 → 153"
-        },
-        {
-          "id": "p4-names",
+          "id": "p3-names",
           "kind": "list",
           "zone": 1,
           "title": "선수 카드 목록",
-          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 권희동\n· 2. 레이예스\n· 3. 박해민"
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 감보아\n· 2. 레예스\n· 3. 박해민"
         },
         {
-          "id": "p4-rule",
+          "id": "p3-rule",
           "kind": "rule",
-          "zone": 4,
+          "zone": 3,
           "title": "규칙 카드",
           "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
         }
@@ -455,17 +305,17 @@
           "닳은 글러브"
         ],
         "nameList": [
-          "권희동",
-          "레이예스",
+          "감보아",
+          "레예스",
           "박해민"
         ],
         "constraints": [
           {
-            "prop": "p4-rule",
+            "prop": "p3-rule",
             "kind": "firstSounds",
             "names": [
-              "권희동",
-              "레이예스",
+              "감보아",
+              "레예스",
               "박해민"
             ]
           }
@@ -493,19 +343,118 @@
       ],
       "factsUsed": [
         {
-          "id": 872,
+          "id": 953,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 846,
+          "id": 654,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 858,
+          "id": 852,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 14,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 깃발 → 524\n· 은색 깃발 → 975\n· 녹슨 나무상자 → 561\n· 각진 트로피 → 962\n· 닳은 티켓 → 793\n· 닳은 글러브 → 153"
+        },
+        {
+          "id": "p4-grid",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 표",
+          "content": "항목들이 다음 표에 놓여 있다.\n2023년 행: 가열 닳은 글러브 · 나열 손글씨 깃발 · 다열 각진 트로피\n2024년 행: 가열 은색 깃발 · 나열 닳은 티켓 · 다열 녹슨 나무상자"
+        },
+        {
+          "id": "p4-coordinate",
+          "kind": "note",
+          "zone": 4,
+          "title": "좌표 카드",
+          "content": "2024년 행, 가열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 14,
+        "format": "coordinate",
+        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "손글씨 깃발",
+          "은색 깃발",
+          "녹슨 나무상자",
+          "각진 트로피",
+          "닳은 티켓",
+          "닳은 글러브"
+        ],
+        "cols": [
+          "가",
+          "나",
+          "다"
+        ],
+        "grid": {
+          "2023": [
+            "닳은 글러브",
+            "손글씨 깃발",
+            "각진 트로피"
+          ],
+          "2024": [
+            "은색 깃발",
+            "닳은 티켓",
+            "녹슨 나무상자"
+          ]
+        },
+        "constraints": [
+          {
+            "prop": "p4-coordinate",
+            "kind": "coordinate",
+            "season": 2024,
+            "col": "가"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "coordinate",
+          "keyItem": "은색 깃발"
+        }
+      },
+      "answer": "975",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
+        },
+        {
+          "tier": 2,
+          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
+        },
+        {
+          "tier": 3,
+          "text": "그 칸에는 '은색 깃발'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 623,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 645,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
       ]
     }
