@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 2,
+      "typeId": 4,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,98 +27,84 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 케이스 → 671\n· 손글씨 브래체트 → 932\n· 밀봉된 헬멧 → 118\n· 빛바랜 모자 → 572\n· 녹슨 포스터 → 286\n· 찢어진 카세트 → 547"
         },
         {
-          "id": "p1-roster",
+          "id": "p1-ledgerA",
           "kind": "list",
           "zone": 1,
-          "title": "전시 항목 카드 목록",
-          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 녹슨 포스터 — 2025 선발(야수) 143 · 노시환\n· 손글씨 브래체트 — 2024 승률 0.833(10승 2패)(모두 구원)(박영현) 0.813(13승 3패)(모두 선발)(하트) · 박영현(전체), 하트 (선발)\n· 빛바랜 케이스 — 2023 롯데 자이언츠 슬로건 \"THE POWER OF ONE\"\n· 찢어진 카세트 — 2022 플레이오프우승팀 · 키움 3 - 1 LG\n· 밀봉된 헬멧 — 2026 롯데 자이언츠 슬로건 \"투혼투지: GO HIGH\""
+          "title": "장부 A",
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 손글씨 브래체트 — 2022년 정규시즌 9위\n· 녹슨 포스터 — 2026년 정규시즌 5위\n· 밀봉된 헬멧 — 2023년 정규시즌 5위\n· 빛바랜 모자 — 2024년 정규시즌 4위\n· 빛바랜 케이스 — 2025년 정규시즌 9위"
         },
         {
-          "id": "p1-memo1",
-          "kind": "note",
+          "id": "p1-ledgerB",
+          "kind": "list",
           "zone": 1,
-          "title": "안내 메모 1",
-          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
-        },
-        {
-          "id": "p1-memo2",
-          "kind": "note",
-          "zone": 1,
-          "title": "안내 메모 2",
-          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
-        },
-        {
-          "id": "p1-memo3",
-          "kind": "note",
-          "zone": 1,
-          "title": "안내 메모 3",
-          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
-        },
-        {
-          "id": "p1-memo4",
-          "kind": "note",
-          "zone": 1,
-          "title": "안내 메모 4",
-          "content": "열쇠 항목의 카드가 2026년 것은 아니다."
+          "title": "장부 B",
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 손글씨 브래체트 — 2022년 정규시즌 2위\n· 녹슨 포스터 — 2026년 정규시즌 5위\n· 밀봉된 헬멧 — 2023년 정규시즌 5위\n· 빛바랜 모자 — 2024년 정규시즌 4위\n· 빛바랜 케이스 — 2025년 정규시즌 9위"
         }
       ],
       "puzzle": {
-        "typeId": 2,
-        "format": "elimination",
-        "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 4,
+        "format": "contradiction",
+        "question": "두 장부에서 기록이 다른 항목은 정확히 하나다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "녹슨 포스터",
           "손글씨 브래체트",
-          "빛바랜 케이스",
-          "찢어진 카세트",
-          "밀봉된 헬멧"
+          "녹슨 포스터",
+          "밀봉된 헬멧",
+          "빛바랜 모자",
+          "빛바랜 케이스"
         ],
-        "attributes": {
-          "녹슨 포스터": {
-            "season": 2025
-          },
+        "recordA": {
           "손글씨 브래체트": {
-            "season": 2024
+            "season": 2022,
+            "rank": 9
           },
-          "빛바랜 케이스": {
-            "season": 2023
-          },
-          "찢어진 카세트": {
-            "season": 2022
+          "녹슨 포스터": {
+            "season": 2026,
+            "rank": 5
           },
           "밀봉된 헬멧": {
-            "season": 2026
+            "season": 2023,
+            "rank": 5
+          },
+          "빛바랜 모자": {
+            "season": 2024,
+            "rank": 4
+          },
+          "빛바랜 케이스": {
+            "season": 2025,
+            "rank": 9
           }
         },
         "constraints": [
           {
-            "prop": "p1-memo1",
-            "kind": "attrNot",
-            "attr": "season",
-            "value": 2025
-          },
-          {
-            "prop": "p1-memo2",
-            "kind": "attrNot",
-            "attr": "season",
-            "value": 2022
-          },
-          {
-            "prop": "p1-memo3",
-            "kind": "attrNot",
-            "attr": "season",
-            "value": 2023
-          },
-          {
-            "prop": "p1-memo4",
-            "kind": "attrNot",
-            "attr": "season",
-            "value": 2026
+            "prop": "p1-ledgerB",
+            "kind": "recordB",
+            "entries": {
+              "손글씨 브래체트": {
+                "season": 2022,
+                "rank": 2
+              },
+              "녹슨 포스터": {
+                "season": 2026,
+                "rank": 5
+              },
+              "밀봉된 헬멧": {
+                "season": 2023,
+                "rank": 5
+              },
+              "빛바랜 모자": {
+                "season": 2024,
+                "rank": 4
+              },
+              "빛바랜 케이스": {
+                "season": 2025,
+                "rank": 9
+              }
+            }
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "elimination",
+          "via": "contradiction",
           "keyItem": "손글씨 브래체트"
         }
       },
@@ -126,48 +112,48 @@
       "hints": [
         {
           "tier": 1,
-          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 어떤 항목 하나만 조건을 통과하는지 좁혀 보자."
+          "text": "코드표를 보기 전에, 장부 두 개를 항목별로 나란히 비교해 다른 기록 하나를 찾아야 한다."
         },
         {
           "tier": 2,
-          "text": "전시 항목 카드 목록에서 항목별 카드(연도)를 확인하고, 안내 메모들의 조건으로 후보를 하나씩 지워 나가자."
+          "text": "장부 A와 장부 B에서 같은 항목의 시즌과 순위가 모두 같은지 하나씩 대조해 보자."
         },
         {
           "tier": 3,
-          "text": "조건을 모두 적용하면 '손글씨 브래체트'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "기록이 다른 항목은 '손글씨 브래체트'뿐이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 884,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 663,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 625,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 532,
-          "verification": "single_source",
+          "id": 544,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 762,
-          "verification": "single_source",
+          "id": 694,
+          "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 14,
+      "typeId": 6,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -179,60 +165,96 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 케이스 → 671\n· 손글씨 브래체트 → 932\n· 밀봉된 헬멧 → 118\n· 빛바랜 모자 → 572\n· 녹슨 포스터 → 286\n· 찢어진 카세트 → 547"
         },
         {
-          "id": "p2-grid",
+          "id": "p2-envelopes",
           "kind": "list",
           "zone": 1,
-          "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2023년 행: 가열 찢어진 카세트 · 나열 밀봉된 헬멧 · 다열 빛바랜 케이스\n2024년 행: 가열 녹슨 포스터 · 나열 손글씨 브래체트 · 다열 빛바랜 모자"
+          "title": "봉투 목록",
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 빛바랜 모자의 봉투\n· 밀봉된 헬멧의 봉투\n· 녹슨 포스터의 봉투\n· 찢어진 카세트의 봉투\n· 손글씨 브래체트의 봉투"
         },
         {
-          "id": "p2-coordinate",
+          "id": "p2-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2025 퀄리티 스타트+ 15 · 후라도\n· 2026 SSG 랜더스 슬로건 \"NO LIMITS AMAZING LANDERS\"\n· 2022 월간 MVP(7월) 이창진 · 외야수\n· 2024 월간 MVP(6월) 김도영 · 내야수\n· 2023 한국시리즈 · kt 1 - 4 LG"
+        },
+        {
+          "id": "p2-clue1",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 1",
+          "content": "찢어진 카세트의 봉투에는 2026년 기록 카드가 들어 있지 않다."
+        },
+        {
+          "id": "p2-clue2",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 2",
+          "content": "녹슨 포스터의 봉투에는 2022년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p2-clue3",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 3",
+          "content": "손글씨 브래체트의 봉투에는 2023년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p2-clue4",
           "kind": "note",
           "zone": 2,
-          "title": "좌표 카드",
-          "content": "2023년 행, 나열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+          "title": "배정 메모 4",
+          "content": "밀봉된 헬멧의 봉투에는 2026년 기록 카드가 들어 있다."
         }
       ],
       "puzzle": {
-        "typeId": 14,
-        "format": "coordinate",
-        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 6,
+        "format": "gridmatch",
+        "question": "배정 메모를 모두 적용하면 2026년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "빛바랜 케이스",
-          "손글씨 브래체트",
-          "밀봉된 헬멧",
           "빛바랜 모자",
+          "밀봉된 헬멧",
           "녹슨 포스터",
-          "찢어진 카세트"
+          "찢어진 카세트",
+          "손글씨 브래체트"
         ],
-        "cols": [
-          "가",
-          "나",
-          "다"
+        "seasons": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
         ],
-        "grid": {
-          "2023": [
-            "찢어진 카세트",
-            "밀봉된 헬멧",
-            "빛바랜 케이스"
-          ],
-          "2024": [
-            "녹슨 포스터",
-            "손글씨 브래체트",
-            "빛바랜 모자"
-          ]
-        },
         "constraints": [
           {
-            "prop": "p2-coordinate",
-            "kind": "coordinate",
-            "season": 2023,
-            "col": "나"
+            "prop": "p2-clue1",
+            "kind": "pairNot",
+            "item": "찢어진 카세트",
+            "season": 2026
+          },
+          {
+            "prop": "p2-clue2",
+            "kind": "pair",
+            "item": "녹슨 포스터",
+            "season": 2022
+          },
+          {
+            "prop": "p2-clue3",
+            "kind": "pair",
+            "item": "손글씨 브래체트",
+            "season": 2023
+          },
+          {
+            "prop": "p2-clue4",
+            "kind": "pair",
+            "item": "밀봉된 헬멧",
+            "season": 2026
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "coordinate",
+          "via": "gridmatch",
+          "season": 2026,
           "keyItem": "밀봉된 헬멧"
         }
       },
@@ -240,33 +262,48 @@
       "hints": [
         {
           "tier": 1,
-          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
+          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
         },
         {
           "tier": 2,
-          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
+          "text": "배정 메모를 표에 옮겨 적으며 2026년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
         },
         {
           "tier": 3,
-          "text": "그 칸에는 '밀봉된 헬멧'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "2026년 카드가 든 봉투는 '밀봉된 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 583,
+          "id": 937,
           "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 672,
+          "id": 758,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 563,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 666,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 585,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 12,
+      "typeId": 17,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -278,48 +315,97 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 케이스 → 671\n· 손글씨 브래체트 → 932\n· 밀봉된 헬멧 → 118\n· 빛바랜 모자 → 572\n· 녹슨 포스터 → 286\n· 찢어진 카세트 → 547"
         },
         {
-          "id": "p3-roster",
+          "id": "p3-listA",
           "kind": "list",
           "zone": 1,
-          "title": "보관 카드 목록",
-          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 녹슨 포스터 — 2026 LG 트윈스 정규시즌 4위\n· 찢어진 카세트 — 2022 kt 위즈 슬로건 \"SHOW Magic TEAM KT\"\n· 손글씨 브래체트 — 2025 두산 베어스 슬로건 \"HUSTLE DOOGETHER TEAM DOOSAN 2025\"\n· 빛바랜 모자 — 2026 kt 위즈 정규시즌 1위\n· 밀봉된 헬멧 — 2025 준플레이오프 · 삼성 3 - 1 SSG"
+          "title": "A 명단",
+          "content": "A 명단 1번 자리(끝자리 1, 2022년 SSG 랜더스 정규시즌 순위): 밀봉된 헬멧\nA 명단 2번 자리(끝자리 3, 2024년 LG 트윈스 정규시즌 순위): 녹슨 포스터\nA 명단 3번 자리(끝자리 4, 2024년 두산 베어스 정규시즌 순위): 빛바랜 모자\nA 명단 4번 자리(끝자리 9, 2026년 한화 이글스 정규시즌 순위): 손글씨 브래체트\nA 명단 5번 자리(끝자리 5, 2022년 KIA 타이거즈 정규시즌 순위): 찢어진 카세트\nA 명단 6번 자리(끝자리 6, 2024년 SSG 랜더스 정규시즌 순위): 빛바랜 케이스"
         },
         {
-          "id": "p3-note",
+          "id": "p3-listB",
+          "kind": "list",
+          "zone": 1,
+          "title": "B 명단",
+          "content": "B 명단 1번 자리(끝자리 1, 2022년 SSG 랜더스 정규시즌 순위): 밀봉된 헬멧\nB 명단 2번 자리(끝자리 3, 2024년 LG 트윈스 정규시즌 순위): 녹슨 포스터\nB 명단 3번 자리(끝자리 4, 2024년 두산 베어스 정규시즌 순위): 빛바랜 모자\nB 명단 4번 자리(끝자리 9, 2026년 한화 이글스 정규시즌 순위): 손글씨 브래체트\nB 명단 5번 자리(끝자리 5, 2022년 KIA 타이거즈 정규시즌 순위): 찢어진 카세트\nB 명단 6번 자리(끝자리 6, 2024년 SSG 랜더스 정규시즌 순위): 녹슨 포스터"
+        },
+        {
+          "id": "p3-mismatch",
           "kind": "note",
           "zone": 3,
-          "title": "안내문",
-          "content": "열쇠 항목은 '2026 LG 트윈스 정규시즌 4위' 카드를 보관하고 있다."
+          "title": "쪽지",
+          "content": "두 명단을 같은 자리끼리 견주면 한 자리만 다르다. 그 자리의 B 명단 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 12,
-        "format": "lookup",
-        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 17,
+        "format": "mismatch",
+        "question": "두 명단에서 서로 다른 한 자리를 찾아, 쪽지가 가리키는 쪽 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "녹슨 포스터",
-          "찢어진 카세트",
+          "빛바랜 케이스",
           "손글씨 브래체트",
+          "밀봉된 헬멧",
           "빛바랜 모자",
-          "밀봉된 헬멧"
+          "녹슨 포스터",
+          "찢어진 카세트"
         ],
-        "itemCards": {
-          "녹슨 포스터": "2026 LG 트윈스 정규시즌 4위",
-          "찢어진 카세트": "2022 kt 위즈 슬로건 \"SHOW Magic TEAM KT\"",
-          "손글씨 브래체트": "2025 두산 베어스 슬로건 \"HUSTLE DOOGETHER TEAM DOOSAN 2025\"",
-          "빛바랜 모자": "2026 kt 위즈 정규시즌 1위",
-          "밀봉된 헬멧": "2025 준플레이오프 · 삼성 3 - 1 SSG"
-        },
+        "listA": [
+          "밀봉된 헬멧",
+          "녹슨 포스터",
+          "빛바랜 모자",
+          "손글씨 브래체트",
+          "찢어진 카세트",
+          "빛바랜 케이스"
+        ],
+        "listB": [
+          "밀봉된 헬멧",
+          "녹슨 포스터",
+          "빛바랜 모자",
+          "손글씨 브래체트",
+          "찢어진 카세트",
+          "녹슨 포스터"
+        ],
+        "slots": [
+          {
+            "digit": 1,
+            "season": 2022,
+            "team": "ssg"
+          },
+          {
+            "digit": 3,
+            "season": 2024,
+            "team": "lg"
+          },
+          {
+            "digit": 4,
+            "season": 2024,
+            "team": "doosan"
+          },
+          {
+            "digit": 9,
+            "season": 2026,
+            "team": "hanwha"
+          },
+          {
+            "digit": 5,
+            "season": 2022,
+            "team": "kia"
+          },
+          {
+            "digit": 6,
+            "season": 2024,
+            "team": "ssg"
+          }
+        ],
         "constraints": [
           {
-            "prop": "p3-note",
-            "kind": "identify",
-            "item": "녹슨 포스터"
+            "prop": "p3-mismatch",
+            "kind": "mismatch",
+            "side": "B"
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "identify",
+          "via": "mismatch",
           "keyItem": "녹슨 포스터"
         }
       },
@@ -327,48 +413,53 @@
       "hints": [
         {
           "tier": 1,
-          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
+          "text": "두 명단을 따로 보지 말고, 같은 자리 번호끼리 견주어 보자."
         },
         {
           "tier": 2,
-          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
+          "text": "다른 자리는 정확히 하나다. 그 자리를 찾은 뒤 쪽지가 가리키는 쪽 명단을 읽자."
         },
         {
           "tier": 3,
-          "text": "그 카드를 보관한 항목은 '녹슨 포스터'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "다른 자리는 6번 자리이고, B 명단에는 '녹슨 포스터'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 693,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 566,
-          "verification": "single_source",
+          "id": 536,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 960,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 642,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 690,
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 698,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 819,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 540,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 645,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 15,
+      "typeId": 2,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -380,99 +471,141 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 케이스 → 671\n· 손글씨 브래체트 → 932\n· 밀봉된 헬멧 → 118\n· 빛바랜 모자 → 572\n· 녹슨 포스터 → 286\n· 찢어진 카세트 → 547"
         },
         {
-          "id": "p4-slots",
+          "id": "p4-roster",
           "kind": "list",
           "zone": 1,
-          "title": "자리표",
-          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 손글씨 브래체트 — 끝자리 2(2026년 삼성 라이온즈 정규시즌 순위)\n2번 자리: 빛바랜 케이스 — 끝자리 4(2025년 삼성 라이온즈 정규시즌 순위)\n3번 자리: 빛바랜 모자 — 끝자리 5(2024년 kt 위즈 정규시즌 순위)\n4번 자리: 찢어진 카세트 — 끝자리 7(2023년 롯데 자이언츠 정규시즌 순위)\n5번 자리: 밀봉된 헬멧 — 끝자리 8(2023년 삼성 라이온즈 정규시즌 순위)\n6번 자리: 녹슨 포스터 — 끝자리 9(2022년 두산 베어스 정규시즌 순위)"
+          "title": "전시 항목 카드 목록",
+          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 찢어진 카세트 — 2023 장타율 0.548 · 최정 (SSG 랜더스)\n· 빛바랜 케이스 — 2026 NC 다이노스 슬로건 \"거침없이 가자 위풍당당\"\n· 빛바랜 모자 — 2022 득점 102 · 호세 피렐라 (삼성 라이온즈)\n· 녹슨 포스터 — 2024 SSG 랜더스 슬로건 \"NO LIMITS AMAZING LANDERS\"\n· 손글씨 브래체트 — 2025 롯데 자이언츠 정규시즌 7위"
         },
         {
-          "id": "p4-rearrange",
-          "kind": "rule",
+          "id": "p4-memo1",
+          "kind": "note",
+          "zone": 3,
+          "title": "안내 메모 1",
+          "content": "열쇠 항목의 카드가 2026년 것은 아니다."
+        },
+        {
+          "id": "p4-memo2",
+          "kind": "note",
+          "zone": 3,
+          "title": "안내 메모 2",
+          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
+        },
+        {
+          "id": "p4-memo3",
+          "kind": "note",
+          "zone": 3,
+          "title": "안내 메모 3",
+          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
+        },
+        {
+          "id": "p4-memo4",
+          "kind": "note",
           "zone": 4,
-          "title": "재배열 규칙 카드",
-          "content": "재배열 규칙: 짝수 번째 항목들을 앞으로, 홀수 번째 항목들을 뒤로 옮긴다(상대 순서 유지). 규칙을 한 번 적용한 뒤 1번째 항목의 코드표 숫자가 열쇠다."
+          "title": "안내 메모 4",
+          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
         }
       ],
       "puzzle": {
-        "typeId": 15,
-        "format": "rearrange",
-        "question": "자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.",
+        "typeId": 2,
+        "format": "elimination",
+        "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
+          "찢어진 카세트",
           "빛바랜 케이스",
-          "손글씨 브래체트",
-          "밀봉된 헬멧",
           "빛바랜 모자",
           "녹슨 포스터",
-          "찢어진 카세트"
+          "손글씨 브래체트"
         ],
-        "initialOrder": [
-          "손글씨 브래체트",
-          "빛바랜 케이스",
-          "빛바랜 모자",
-          "찢어진 카세트",
-          "밀봉된 헬멧",
-          "녹슨 포스터"
-        ],
+        "attributes": {
+          "찢어진 카세트": {
+            "season": 2023
+          },
+          "빛바랜 케이스": {
+            "season": 2026
+          },
+          "빛바랜 모자": {
+            "season": 2022
+          },
+          "녹슨 포스터": {
+            "season": 2024
+          },
+          "손글씨 브래체트": {
+            "season": 2025
+          }
+        },
         "constraints": [
           {
-            "prop": "p4-rearrange",
-            "kind": "rearrange",
-            "rule": "evens-first",
-            "target": 1
+            "prop": "p4-memo1",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2026
+          },
+          {
+            "prop": "p4-memo2",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2025
+          },
+          {
+            "prop": "p4-memo3",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2024
+          },
+          {
+            "prop": "p4-memo4",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2023
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "rearrange",
-          "keyItem": "빛바랜 케이스"
+          "via": "elimination",
+          "keyItem": "빛바랜 모자"
         }
       },
-      "answer": "671",
+      "answer": "572",
       "hints": [
         {
           "tier": 1,
-          "text": "자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다."
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 어떤 항목 하나만 조건을 통과하는지 좁혀 보자."
         },
         {
           "tier": 2,
-          "text": "규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다."
+          "text": "전시 항목 카드 목록에서 항목별 카드(연도)를 확인하고, 안내 메모들의 조건으로 후보를 하나씩 지워 나가자."
         },
         {
           "tier": 3,
-          "text": "재배열하면 1번째는 '빛바랜 케이스'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "조건을 모두 적용하면 '빛바랜 모자'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 691,
-          "verification": "corroborated",
+          "id": 604,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 760,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 827,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 549,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 644,
-          "verification": "partial",
+          "id": 672,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
-          "id": 594,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 595,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 544,
+          "id": 830,
           "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     }

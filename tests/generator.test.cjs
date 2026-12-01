@@ -388,6 +388,29 @@ test('유형 18(세기) 단계는 구조와 유일성을 갖춘다', () => {
   }
 });
 
+test('유형 16(뒤집기·거울·겹치기) 단계는 구조와 유일성을 갖춘다', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 25 });
+  assert.deepEqual(failures, []);
+  const stages16 = rooms.flatMap((room) =>
+    room.stages.filter((s) => s.typeId === 16).map((s) => ({ room, stage: s }))
+  );
+  assert.ok(stages16.length >= 1, '25방 중 적어도 하나는 유형 16을 포함해야 한다');
+  for (const { room, stage } of stages16) {
+    assert.equal(stage.puzzle.format, 'mirror');
+    const { board, entries, slots } = stage.puzzle;
+    assert.equal(entries.length, board.length, '유리판 글자 수가 항목 수와 같아야 한다');
+    const clueCs = stage.puzzle.constraints.filter((c) => c.kind === 'mirror');
+    assert.equal(clueCs.length, 1, '규칙 카드 제약은 정확히 하나');
+    const clueProp = stage.props.find((p) => p.id === clueCs[0].prop);
+    assert.ok(clueProp, '규칙 카드 소품이 있어야 한다');
+    assert.equal(clueProp.zone, stage.n);
+    const idx = slots.findIndex((s) => s.digit === clueCs[0].digit);
+    assert.ok(idx >= 0, '규칙 카드의 끝자리 자리가 있어야 한다');
+    assert.equal(board[idx], stage.puzzle.resolve.keyItem);
+    assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
+  }
+});
+
 test('verification 등급 옵션이 사실 풀을 제한한다', () => {
   const pool = createFactPool({ team: 'doosan', allowedVerifications: ['corroborated'] });
   assert.ok(pool.facts.length > 0);

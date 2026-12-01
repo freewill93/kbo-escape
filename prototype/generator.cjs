@@ -22,7 +22,7 @@
  *
  * TODO(다음 단계 유형 구현):
  *   8 이중 읽기,
- *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 16 뒤집기·거울·겹치기,
+ *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용),
  *   19 소리 조작, 20 연결 사슬 — 각 유형의 builder/solver를 IMPLEMENTED_TYPES에 추가한다.
  */
 
@@ -42,12 +42,12 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 17, 18];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
 const FORMAT_BY_TYPE = {
   1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch',
   7: 'choseong', 9: 'firstsounds', 10: 'hanja', 12: 'lookup', 13: 'substitution', 14: 'coordinate',
-  15: 'rearrange', 17: 'mismatch', 18: 'counttags',
+  15: 'rearrange', 16: 'mirror', 17: 'mismatch', 18: 'counttags',
 };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
@@ -1581,11 +1581,117 @@ function buildCountTags(ctx) {
   };
 }
 
+// ── 유형 빌더: 16 뒤집기·거울·겹치기 ─────────────────────────────────────
+// 사실 주입: 유리판(구역 1) — 자리마다 실제 기록 끝자리를 달고, 항목 이름이 조작된 글자로 적혀 있다.
+// 결정 정보: 규칙 카드(구역 N) — 조작 방식과 읽을 자리(끝자리)를 가리킨다.
+
+// 두 조작 모두 스스로가 역연산(involution)이다.
+const MIRROR_TRANSFORMS = {
+  mirror: {
+    desc: '글자를 거꾸로 뒤집어 놓았다(거울에 비추듯 읽어라)',
+    apply: (s) => [...s].reverse().join(''),
+  },
+  'swap-ends': {
+    desc: '첫 글자와 끝 글자를 맞바꿔 놓았다(다시 맞바꿔 읽어라)',
+    apply: (s) => {
+      const chars = [...s];
+      if (chars.length < 2) return s;
+      return chars[chars.length - 1] + chars.slice(1, -1).join('') + chars[0];
+    },
+  },
+};
+
+/** 유리판 한 줄 / 규칙 카드 본문. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderMirrorRow(digit, fact, transformed) {
+  const team = fact.team ? `${TEAM_NAMES[fact.team] ?? fact.team} ` : '';
+  return `끝자리 ${digit}(${fact.season}년 ${team}정규시즌 순위) 자리의 유리판 글자: ${transformed}`;
+}
+function renderMirrorClue({ transform, digit }) {
+  return `유리판 글자는 조작되어 있다: ${MIRROR_TRANSFORMS[transform].desc} 끝자리가 ${digit}인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다.`;
+}
+
+function buildMirror(ctx) {
+  const { rng, pool, items, codeOf, stageN, takeFact } = ctx;
+  const size = items.length; // 6개 항목
+  // 자리별로 끝자리가 겹치지 않는 실제 순위 기록
+  const usedDigits = new Set();
+  const rows = [];
+  for (let i = 0; i < size; i++) {
+    const fact = takeFact((f) => {
+      if (f.kind !== 'standing' || !Number.isInteger(f.season)) return false;
+      const rank = parseInt(String(f.value).trim(), 10);
+      return Number.isInteger(rank) && !usedDigits.has(rank % 10);
+    });
+    if (!fact) throw new BuildError('뒤집기·거울·겹치기: 끝자리가 겹치지 않는 순위 기록이 부족하다');
+    const rank = parseInt(String(fact.value).trim(), 10);
+    usedDigits.add(rank % 10);
+    rows.push({ fact, digit: rank % 10 });
+  }
+
+  const board = shuffle(rng, items.slice());
+  // 열쇠 항목: 아직 열쇠로 쓰지 않은 항목을 우선한다(정답 코드 겹침 방지).
+  const freshItems = board.filter((it) => !ctx.usedKeyItems.has(it));
+  const keyPool = freshItems.length ? freshItems : board;
+  const keyItem = keyPool[rngInt(rng, 0, keyPool.length - 1)];
+
+  // 조작 방식: 변환 뒤에도 다른 항목의 실제 이름과 충돌하지 않는 것을 고른다
+  const transformIds = shuffle(rng, Object.keys(MIRROR_TRANSFORMS));
+  let transform = null;
+  let entries = null;
+  for (const id of transformIds) {
+    const t = MIRROR_TRANSFORMS[id];
+    const mapped = board.map((it) => t.apply(it));
+    const collide = mapped.some((m, i) => items.some((it, j) => j !== i && it === m));
+    const dup = new Set(mapped).size !== mapped.length;
+    if (!collide && !dup) { transform = id; entries = mapped; break; }
+  }
+  if (!transform) throw new BuildError('뒤집기·거울·겹치기: 충돌 없는 조작 방식이 없다');
+
+  const keyIdx = board.indexOf(keyItem);
+  const keyDigit = rows[keyIdx].digit;
+
+  const props = [{
+    id: `p${stageN}-glass`, kind: 'list', zone: 1,
+    title: '유리판',
+    content: '유리판에 글자가 적혀 있다.\n' +
+      rows.map((r, i) => renderMirrorRow(r.digit, r.fact, entries[i])).join('\n'),
+  }];
+  const clueId = `p${stageN}-mirror`;
+  props.push({
+    id: clueId, kind: 'rule', zone: stageN,
+    title: '읽기 규칙 카드',
+    content: renderMirrorClue({ transform, digit: keyDigit }),
+  });
+
+  const puzzle = {
+    typeId: 16,
+    format: 'mirror',
+    question: '규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.',
+    candidates: items.slice(),
+    board,
+    entries,
+    slots: rows.map((r) => ({ digit: r.digit, season: r.fact.season, team: r.fact.team || null })),
+    constraints: [{ prop: clueId, kind: 'mirror', transform, digit: keyDigit }],
+    resolve: { kind: 'codetable', via: 'mirror', keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자.' },
+      { tier: 2, text: '규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자.' },
+      { tier: 3, text: `끝자리 ${keyDigit} 자리의 글자를 원래대로 읽으면 '${keyItem}'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
 const BUILDERS = {
   1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction,
   5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 9: buildFirstSounds,
   10: buildHanja, 12: buildLookup, 13: buildSubstitution, 14: buildCoordinate,
-  15: buildRearrange, 17: buildMismatch, 18: buildCountTags,
+  15: buildRearrange, 16: buildMirror, 17: buildMismatch, 18: buildCountTags,
 };
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
@@ -1793,6 +1899,19 @@ function solveStage(stage, zoneLimit) {
       const count = board.filter((it) => tags[it] === c0.color).length;
       if (count < 1 || count > board.length) throw new BuildError(`세기: 개수 ${count}가 진열대 범위를 벗어났다`);
       return { items: [board[count - 1]] };
+    }
+    case 'mirror': {
+      const board = Array.isArray(puzzle.board) ? puzzle.board : [];
+      const entries = Array.isArray(puzzle.entries) ? puzzle.entries : [];
+      const slots = Array.isArray(puzzle.slots) ? puzzle.slots : [];
+      const c0 = cs.find((c) => c.kind === 'mirror');
+      if (!c0) return { items: board.slice() }; // 규칙 카드 미공개 → 읽을 자리를 모른다
+      const t = MIRROR_TRANSFORMS[c0.transform];
+      if (!t) throw new BuildError(`뒤집기·거울·겹치기: 알 수 없는 조작 ${c0.transform}`);
+      const idx = slots.findIndex((s) => s && s.digit === c0.digit);
+      if (idx < 0 || idx >= entries.length) throw new BuildError(`뒤집기·거울·겹치기: 끝자리 ${c0.digit} 자리가 유리판에 없다`);
+      const item = t.apply(entries[idx]); // involution: 같은 조작을 다시 적용하면 원래 이름
+      return { items: [item] };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -2178,6 +2297,43 @@ function validateRoom(room, opts = {}) {
         }
         if (!prop.content.includes(renderCountTagsClue(c))) {
           err('PROP_TEXT', `stage ${n}: 쪽지 소품 본문이 구조화된 색 정보와 다르다`, n);
+        }
+      }
+    }
+
+    // 유리판·규칙 카드 텍스트와 구조화된 데이터의 일치(유형 16): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'mirror') {
+      const board = Array.isArray(puzzle.board) ? puzzle.board : [];
+      const entries = Array.isArray(puzzle.entries) ? puzzle.entries : [];
+      const slots = Array.isArray(puzzle.slots) ? puzzle.slots : [];
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      if (slots.length === entries.length) {
+        for (let i = 0; i < entries.length; i++) {
+          const line = renderMirrorRow(slots[i].digit, slots[i], entries[i]);
+          if (!bodyText.includes(line)) {
+            err('PROP_TEXT', `stage ${n}: 유리판 ${i + 1}번 자리가 소품 본문과 다르다(기대: "${line}")`, n);
+          }
+        }
+      }
+      for (const c of constraints.filter((x) => x && x.kind === 'mirror')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || typeof prop.content !== 'string') continue;
+        const t = MIRROR_TRANSFORMS[c.transform];
+        if (!t) {
+          err('SCHEMA', `stage ${n}: 알 수 없는 조작 ${c.transform}`, n);
+          continue;
+        }
+        const idx = slots.findIndex((s) => s && s.digit === c.digit);
+        if (idx < 0 || idx >= entries.length) {
+          err('SCHEMA', `stage ${n}: 끝자리 ${c.digit} 자리가 유리판에 없다`, n);
+          continue;
+        }
+        if (!board.includes(t.apply(entries[idx]))) {
+          err('SCHEMA', `stage ${n}: 조작을 되돌려 읽은 이름이 방 항목에 없다`, n);
+          continue;
+        }
+        if (!prop.content.includes(renderMirrorClue(c))) {
+          err('PROP_TEXT', `stage ${n}: 규칙 카드 소품 본문이 구조화된 조작·자리 정보와 다르다`, n);
         }
       }
     }

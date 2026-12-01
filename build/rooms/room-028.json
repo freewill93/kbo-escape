@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 9,
+      "typeId": 12,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,106 +27,18 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 트로피 → 591\n· 손글씨 유리병 → 226\n· 손글씨 헬멧 → 845\n· 밀봉된 브래체트 → 995\n· 빛바랜 케이스 → 171\n· 밀봉된 스카프 → 582"
         },
         {
-          "id": "p1-names",
-          "kind": "list",
-          "zone": 1,
-          "title": "선수 카드 목록",
-          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 하트\n· 2. 문보경"
-        },
-        {
-          "id": "p1-rule",
-          "kind": "rule",
-          "zone": 1,
-          "title": "규칙 카드",
-          "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 9,
-        "format": "firstsounds",
-        "question": "선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "닳은 트로피",
-          "손글씨 유리병",
-          "손글씨 헬멧",
-          "밀봉된 브래체트",
-          "빛바랜 케이스",
-          "밀봉된 스카프"
-        ],
-        "nameList": [
-          "하트",
-          "문보경"
-        ],
-        "constraints": [
-          {
-            "prop": "p1-rule",
-            "kind": "firstSounds",
-            "names": [
-              "하트",
-              "문보경"
-            ]
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "firstsounds",
-          "keyItem": "손글씨 헬멧"
-        }
-      },
-      "answer": "845",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다."
-        },
-        {
-          "tier": 2,
-          "text": "목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다."
-        },
-        {
-          "tier": 3,
-          "text": "모은 소리는 'ㅎㅁ'이고 이 초성의 물건은 '손글씨 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 660,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 860,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "typeId": 12,
-      "unlock": "drawer",
-      "title": "잠긴 서랍",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 트로피 → 591\n· 손글씨 유리병 → 226\n· 손글씨 헬멧 → 845\n· 밀봉된 브래체트 → 995\n· 빛바랜 케이스 → 171\n· 밀봉된 스카프 → 582"
-        },
-        {
-          "id": "p2-roster",
+          "id": "p1-roster",
           "kind": "list",
           "zone": 1,
           "title": "보관 카드 목록",
-          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 닳은 트로피 — 2026 한국시리즈우승팀 · 삼성\n· 손글씨 유리병 — 2025 루타 355 · 디아즈\n· 손글씨 헬멧 — 2023 삼성 라이온즈 정규시즌 8위\n· 빛바랜 케이스 — 2025 터프세이브 7 · 유영찬\n· 밀봉된 브래체트 — 2025 안타 187 · 레이예스"
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 밀봉된 브래체트 — 2022 KIA 타이거즈 정규시즌 5위\n· 손글씨 헬멧 — 2022 평균자책점 2.11 · 안우진 (키움 히어로즈)\n· 닳은 트로피 — 2025 삼진 확률 7.3 · 허경민\n· 손글씨 유리병 — 2025 FA 이적 KT → 한화 · 심우준\n· 밀봉된 스카프 — 2024 타점 132 · 오스틴"
         },
         {
-          "id": "p2-note",
+          "id": "p1-note",
           "kind": "note",
-          "zone": 2,
+          "zone": 1,
           "title": "안내문",
-          "content": "열쇠 항목은 '2025 루타 355 · 디아즈' 카드를 보관하고 있다."
+          "content": "열쇠 항목은 '2025 FA 이적 KT → 한화 · 심우준' 카드를 보관하고 있다."
         }
       ],
       "puzzle": {
@@ -134,22 +46,22 @@
         "format": "lookup",
         "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
+          "밀봉된 브래체트",
+          "손글씨 헬멧",
           "닳은 트로피",
           "손글씨 유리병",
-          "손글씨 헬멧",
-          "빛바랜 케이스",
-          "밀봉된 브래체트"
+          "밀봉된 스카프"
         ],
         "itemCards": {
-          "닳은 트로피": "2026 한국시리즈우승팀 · 삼성",
-          "손글씨 유리병": "2025 루타 355 · 디아즈",
-          "손글씨 헬멧": "2023 삼성 라이온즈 정규시즌 8위",
-          "빛바랜 케이스": "2025 터프세이브 7 · 유영찬",
-          "밀봉된 브래체트": "2025 안타 187 · 레이예스"
+          "밀봉된 브래체트": "2022 KIA 타이거즈 정규시즌 5위",
+          "손글씨 헬멧": "2022 평균자책점 2.11 · 안우진 (키움 히어로즈)",
+          "닳은 트로피": "2025 삼진 확률 7.3 · 허경민",
+          "손글씨 유리병": "2025 FA 이적 KT → 한화 · 심우준",
+          "밀봉된 스카프": "2024 타점 132 · 오스틴"
         },
         "constraints": [
           {
-            "prop": "p2-note",
+            "prop": "p1-note",
             "kind": "identify",
             "item": "손글씨 유리병"
           }
@@ -177,14 +89,129 @@
       ],
       "factsUsed": [
         {
-          "id": 688,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+          "id": 540,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         },
         {
-          "id": 854,
+          "id": 555,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 871,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 968,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 652,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 15,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 트로피 → 591\n· 손글씨 유리병 → 226\n· 손글씨 헬멧 → 845\n· 밀봉된 브래체트 → 995\n· 빛바랜 케이스 → 171\n· 밀봉된 스카프 → 582"
+        },
+        {
+          "id": "p2-slots",
+          "kind": "list",
+          "zone": 1,
+          "title": "자리표",
+          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 밀봉된 브래체트 — 끝자리 0(2022년 한화 이글스 정규시즌 순위)\n2번 자리: 손글씨 유리병 — 끝자리 1(2023년 LG 트윈스 정규시즌 순위)\n3번 자리: 닳은 트로피 — 끝자리 6(2022년 NC 다이노스 정규시즌 순위)\n4번 자리: 손글씨 헬멧 — 끝자리 7(2023년 롯데 자이언츠 정규시즌 순위)\n5번 자리: 밀봉된 스카프 — 끝자리 8(2023년 삼성 라이온즈 정규시즌 순위)\n6번 자리: 빛바랜 케이스 — 끝자리 9(2025년 두산 베어스 정규시즌 순위)"
+        },
+        {
+          "id": "p2-rearrange",
+          "kind": "rule",
+          "zone": 2,
+          "title": "재배열 규칙 카드",
+          "content": "재배열 규칙: 짝수 번째 항목들을 앞으로, 홀수 번째 항목들을 뒤로 옮긴다(상대 순서 유지). 규칙을 한 번 적용한 뒤 6번째 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 15,
+        "format": "rearrange",
+        "question": "자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "닳은 트로피",
+          "손글씨 유리병",
+          "손글씨 헬멧",
+          "밀봉된 브래체트",
+          "빛바랜 케이스",
+          "밀봉된 스카프"
+        ],
+        "initialOrder": [
+          "밀봉된 브래체트",
+          "손글씨 유리병",
+          "닳은 트로피",
+          "손글씨 헬멧",
+          "밀봉된 스카프",
+          "빛바랜 케이스"
+        ],
+        "constraints": [
+          {
+            "prop": "p2-rearrange",
+            "kind": "rearrange",
+            "rule": "evens-first",
+            "target": 6
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "rearrange",
+          "keyItem": "밀봉된 스카프"
+        }
+      },
+      "answer": "582",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다."
+        },
+        {
+          "tier": 3,
+          "text": "재배열하면 6번째는 '밀봉된 스카프'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 545,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 588,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 541,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 594,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
           "id": 595,
@@ -192,20 +219,15 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 909,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 846,
-          "verification": "single_source",
+          "id": 832,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         }
       ]
     },
     {
       "n": 3,
-      "typeId": 14,
+      "typeId": 2,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -217,94 +239,147 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 트로피 → 591\n· 손글씨 유리병 → 226\n· 손글씨 헬멧 → 845\n· 밀봉된 브래체트 → 995\n· 빛바랜 케이스 → 171\n· 밀봉된 스카프 → 582"
         },
         {
-          "id": "p3-grid",
+          "id": "p3-roster",
           "kind": "list",
           "zone": 1,
-          "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2025년 행: 가열 손글씨 유리병 · 나열 밀봉된 브래체트 · 다열 손글씨 헬멧\n2022년 행: 가열 밀봉된 스카프 · 나열 빛바랜 케이스 · 다열 닳은 트로피"
+          "title": "전시 항목 카드 목록",
+          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 손글씨 유리병 — 2022 정규 시즌 우승팀 · SSG 랜더스\n· 밀봉된 스카프 — 2023 KIA 타이거즈 정규시즌 6위\n· 빛바랜 케이스 — 2026 kt 위즈 정규시즌 1위\n· 손글씨 헬멧 — 2025 출장(타자) 144 · 박해민\n· 밀봉된 브래체트 — 2024 한국시리즈 · 삼성 1 - 4 KIA"
         },
         {
-          "id": "p3-coordinate",
+          "id": "p3-memo1",
+          "kind": "note",
+          "zone": 2,
+          "title": "안내 메모 1",
+          "content": "열쇠 항목의 카드가 2026년 것은 아니다."
+        },
+        {
+          "id": "p3-memo2",
+          "kind": "note",
+          "zone": 2,
+          "title": "안내 메모 2",
+          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
+        },
+        {
+          "id": "p3-memo3",
+          "kind": "note",
+          "zone": 2,
+          "title": "안내 메모 3",
+          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
+        },
+        {
+          "id": "p3-memo4",
           "kind": "note",
           "zone": 3,
-          "title": "좌표 카드",
-          "content": "2022년 행, 다열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+          "title": "안내 메모 4",
+          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
         }
       ],
       "puzzle": {
-        "typeId": 14,
-        "format": "coordinate",
-        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 2,
+        "format": "elimination",
+        "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "닳은 트로피",
           "손글씨 유리병",
-          "손글씨 헬멧",
-          "밀봉된 브래체트",
+          "밀봉된 스카프",
           "빛바랜 케이스",
-          "밀봉된 스카프"
+          "손글씨 헬멧",
+          "밀봉된 브래체트"
         ],
-        "cols": [
-          "가",
-          "나",
-          "다"
-        ],
-        "grid": {
-          "2022": [
-            "밀봉된 스카프",
-            "빛바랜 케이스",
-            "닳은 트로피"
-          ],
-          "2025": [
-            "손글씨 유리병",
-            "밀봉된 브래체트",
-            "손글씨 헬멧"
-          ]
+        "attributes": {
+          "손글씨 유리병": {
+            "season": 2022
+          },
+          "밀봉된 스카프": {
+            "season": 2023
+          },
+          "빛바랜 케이스": {
+            "season": 2026
+          },
+          "손글씨 헬멧": {
+            "season": 2025
+          },
+          "밀봉된 브래체트": {
+            "season": 2024
+          }
         },
         "constraints": [
           {
-            "prop": "p3-coordinate",
-            "kind": "coordinate",
-            "season": 2022,
-            "col": "다"
+            "prop": "p3-memo1",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2026
+          },
+          {
+            "prop": "p3-memo2",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2022
+          },
+          {
+            "prop": "p3-memo3",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2023
+          },
+          {
+            "prop": "p3-memo4",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2024
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "coordinate",
-          "keyItem": "닳은 트로피"
+          "via": "elimination",
+          "keyItem": "손글씨 헬멧"
         }
       },
-      "answer": "591",
+      "answer": "845",
       "hints": [
         {
           "tier": 1,
-          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 어떤 항목 하나만 조건을 통과하는지 좁혀 보자."
         },
         {
           "tier": 2,
-          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
+          "text": "전시 항목 카드 목록에서 항목별 카드(연도)를 확인하고, 안내 메모들의 조건으로 후보를 하나씩 지워 나가자."
         },
         {
           "tier": 3,
-          "text": "그 칸에는 '닳은 트로피'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "조건을 모두 적용하면 '손글씨 헬멧'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 815,
+          "id": 527,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 593,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 690,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 842,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 541,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+          "id": 637,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 1,
+      "typeId": 16,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -316,94 +391,139 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 트로피 → 591\n· 손글씨 유리병 → 226\n· 손글씨 헬멧 → 845\n· 밀봉된 브래체트 → 995\n· 빛바랜 케이스 → 171\n· 밀봉된 스카프 → 582"
         },
         {
-          "id": "p4-cards",
+          "id": "p4-glass",
           "kind": "list",
           "zone": 1,
-          "title": "항목 카드 문장 목록",
-          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 빛바랜 케이스 — \"기준 카드의 정규시즌 순위는 10위 이내이다.\"\n· 밀봉된 브래체트 — \"기준 카드의 정규시즌 순위는 9위이다.\"\n· 밀봉된 스카프 — \"기준 카드의 시즌은 2026년 이후(그 해도 포함)이다.\"\n· 닳은 트로피 — \"기준 카드의 정규시즌 순위 숫자는 1보다 크거나 같다.\"\n· 손글씨 헬멧 — \"기준 카드의 정규시즌 순위는 6위가 아니다.\""
+          "title": "유리판",
+          "content": "유리판에 글자가 적혀 있다.\n끝자리 8(2025년 KIA 타이거즈 정규시즌 순위) 자리의 유리판 글자: 프봉된 스카밀\n끝자리 4(2024년 두산 베어스 정규시즌 순위) 자리의 유리판 글자: 병글씨 유리손\n끝자리 6(2024년 SSG 랜더스 정규시즌 순위) 자리의 유리판 글자: 멧글씨 헬손\n끝자리 3(2025년 SSG 랜더스 정규시즌 순위) 자리의 유리판 글자: 피은 트로닳\n끝자리 5(2024년 kt 위즈 정규시즌 순위) 자리의 유리판 글자: 트봉된 브래체밀\n끝자리 9(2023년 한화 이글스 정규시즌 순위) 자리의 유리판 글자: 스바랜 케이빛"
         },
         {
-          "id": "p4-reference",
-          "kind": "note",
+          "id": "p4-mirror",
+          "kind": "rule",
           "zone": 4,
-          "title": "기준 카드 실물",
-          "content": "기준 카드: 2025년 정규시즌 9위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+          "title": "읽기 규칙 카드",
+          "content": "유리판 글자는 조작되어 있다: 첫 글자와 끝 글자를 맞바꿔 놓았다(다시 맞바꿔 읽어라) 끝자리가 3인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 1,
-        "format": "liar",
-        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "typeId": 16,
+        "format": "mirror",
+        "question": "규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "빛바랜 케이스",
-          "밀봉된 브래체트",
-          "밀봉된 스카프",
           "닳은 트로피",
-          "손글씨 헬멧"
+          "손글씨 유리병",
+          "손글씨 헬멧",
+          "밀봉된 브래체트",
+          "빛바랜 케이스",
+          "밀봉된 스카프"
         ],
-        "statements": {
-          "빛바랜 케이스": {
-            "attr": "rank",
-            "op": "lte",
-            "value": 10
+        "board": [
+          "밀봉된 스카프",
+          "손글씨 유리병",
+          "손글씨 헬멧",
+          "닳은 트로피",
+          "밀봉된 브래체트",
+          "빛바랜 케이스"
+        ],
+        "entries": [
+          "프봉된 스카밀",
+          "병글씨 유리손",
+          "멧글씨 헬손",
+          "피은 트로닳",
+          "트봉된 브래체밀",
+          "스바랜 케이빛"
+        ],
+        "slots": [
+          {
+            "digit": 8,
+            "season": 2025,
+            "team": "kia"
           },
-          "밀봉된 브래체트": {
-            "attr": "rank",
-            "op": "eq",
-            "value": 9
+          {
+            "digit": 4,
+            "season": 2024,
+            "team": "doosan"
           },
-          "밀봉된 스카프": {
-            "attr": "season",
-            "op": "gte",
-            "value": 2026
+          {
+            "digit": 6,
+            "season": 2024,
+            "team": "ssg"
           },
-          "닳은 트로피": {
-            "attr": "rank",
-            "op": "gte",
-            "value": 1
+          {
+            "digit": 3,
+            "season": 2025,
+            "team": "ssg"
           },
-          "손글씨 헬멧": {
-            "attr": "rank",
-            "op": "neq",
-            "value": 6
+          {
+            "digit": 5,
+            "season": 2024,
+            "team": "kt"
+          },
+          {
+            "digit": 9,
+            "season": 2023,
+            "team": "hanwha"
           }
-        },
+        ],
         "constraints": [
           {
-            "prop": "p4-reference",
-            "kind": "referenceFact",
-            "fact": {
-              "season": 2025,
-              "rank": 9
-            }
+            "prop": "p4-mirror",
+            "kind": "mirror",
+            "transform": "swap-ends",
+            "digit": 3
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "liar",
-          "keyItem": "밀봉된 스카프"
+          "via": "mirror",
+          "keyItem": "닳은 트로피"
         }
       },
-      "answer": "582",
+      "answer": "591",
       "hints": [
         {
           "tier": 1,
-          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+          "text": "유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자."
         },
         {
           "tier": 2,
-          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+          "text": "규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자."
         },
         {
           "tier": 3,
-          "text": "기준 카드와 다른 문장은 '밀봉된 스카프'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "끝자리 3 자리의 글자를 원래대로 읽으면 '닳은 트로피'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 832,
+          "id": 831,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 645,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 826,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 644,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 596,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     }

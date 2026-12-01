@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 4,
+      "typeId": 3,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,84 +27,327 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 752\n· 녹슨 티켓 → 509\n· 작은 사진첩 → 961\n· 은색 나무상자 → 609\n· 은색 포스터 → 527\n· 작은 트로피 → 962"
         },
         {
-          "id": "p1-ledgerA",
+          "id": "p1-roster",
           "kind": "list",
           "zone": 1,
-          "title": "장부 A",
-          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 작은 트로피 — 2023년 정규시즌 5위\n· 작은 사진첩 — 2025년 정규시즌 9위\n· 작은 모자 — 2026년 정규시즌 5위\n· 녹슨 티켓 — 2022년 정규시즌 9위\n· 은색 포스터 — 2024년 정규시즌 4위"
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 작은 트로피 — 키움 히어로즈 정규시즌 3위\n· 은색 나무상자 — 롯데 자이언츠 슬로건 \"투혼 투지\"\n· 은색 포스터 — 선발 WAR 8.38 · 폰세\n· 녹슨 티켓 — 준플레이오프 · NC 3 - 0 SSG\n· 작은 모자 — 한화 이글스 슬로건 \"IT IS OUR TURN\""
         },
         {
-          "id": "p1-ledgerB",
-          "kind": "list",
+          "id": "p1-memo1",
+          "kind": "note",
           "zone": 1,
-          "title": "장부 B",
-          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 작은 트로피 — 2023년 정규시즌 8위\n· 작은 사진첩 — 2025년 정규시즌 9위\n· 작은 모자 — 2026년 정규시즌 5위\n· 녹슨 티켓 — 2022년 정규시즌 9위\n· 은색 포스터 — 2024년 정규시즌 4위"
+          "title": "진열 메모 1",
+          "content": "진열대의 1번째에 오는 것은 작은 모자가 아니다."
+        },
+        {
+          "id": "p1-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 2",
+          "content": "작은 트로피는 은색 포스터보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p1-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 3",
+          "content": "진열대의 5번째에 오는 것은 은색 포스터가 아니다."
+        },
+        {
+          "id": "p1-memo4",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 4",
+          "content": "진열대의 3번째에 오는 것은 녹슨 티켓이 아니다."
+        },
+        {
+          "id": "p1-memo5",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 5",
+          "content": "진열대의 2번째에 오는 것은 은색 나무상자가 아니다."
+        },
+        {
+          "id": "p1-memo6",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 6",
+          "content": "진열대의 3번째에 오는 것은 작은 모자가 아니다."
+        },
+        {
+          "id": "p1-memo7",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 7",
+          "content": "은색 포스터가 진열대의 4번째에 놓여 있다."
+        },
+        {
+          "id": "p1-memo8",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 8",
+          "content": "진열대의 1번째에 오는 것은 은색 나무상자가 아니다."
+        },
+        {
+          "id": "p1-memo9",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 9",
+          "content": "녹슨 티켓은 은색 포스터보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p1-memo10",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 10",
+          "content": "녹슨 티켓이 진열대의 2번째에 놓여 있다."
         }
       ],
       "puzzle": {
-        "typeId": 4,
-        "format": "contradiction",
-        "question": "두 장부에서 기록이 다른 항목은 정확히 하나다. 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 4번째 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "작은 트로피",
-          "작은 사진첩",
-          "작은 모자",
+          "은색 나무상자",
+          "은색 포스터",
           "녹슨 티켓",
-          "은색 포스터"
+          "작은 모자"
         ],
-        "recordA": {
+        "itemCards": {
           "작은 트로피": {
-            "season": 2023,
-            "rank": 5
+            "factId": 538,
+            "season": 2022
           },
-          "작은 사진첩": {
-            "season": 2025,
-            "rank": 9
-          },
-          "작은 모자": {
-            "season": 2026,
-            "rank": 5
-          },
-          "녹슨 티켓": {
-            "season": 2022,
-            "rank": 9
+          "은색 나무상자": {
+            "factId": 676,
+            "season": 2024
           },
           "은색 포스터": {
-            "season": 2024,
-            "rank": 4
+            "factId": 892,
+            "season": 2025
+          },
+          "녹슨 티켓": {
+            "factId": 583,
+            "season": 2023
+          },
+          "작은 모자": {
+            "factId": 757,
+            "season": 2026
           }
         },
         "constraints": [
           {
-            "prop": "p1-ledgerB",
-            "kind": "recordB",
-            "entries": {
-              "작은 트로피": {
-                "season": 2023,
-                "rank": 8
-              },
-              "작은 사진첩": {
-                "season": 2025,
-                "rank": 9
-              },
-              "작은 모자": {
-                "season": 2026,
-                "rank": 5
-              },
-              "녹슨 티켓": {
-                "season": 2022,
-                "rank": 9
-              },
-              "은색 포스터": {
-                "season": 2024,
-                "rank": 4
-              }
-            }
+            "prop": "p1-memo1",
+            "kind": "positionNot",
+            "item": "작은 모자",
+            "pos": 1
+          },
+          {
+            "prop": "p1-memo2",
+            "kind": "before",
+            "a": "작은 트로피",
+            "b": "은색 포스터"
+          },
+          {
+            "prop": "p1-memo3",
+            "kind": "positionNot",
+            "item": "은색 포스터",
+            "pos": 5
+          },
+          {
+            "prop": "p1-memo4",
+            "kind": "positionNot",
+            "item": "녹슨 티켓",
+            "pos": 3
+          },
+          {
+            "prop": "p1-memo5",
+            "kind": "positionNot",
+            "item": "은색 나무상자",
+            "pos": 2
+          },
+          {
+            "prop": "p1-memo6",
+            "kind": "positionNot",
+            "item": "작은 모자",
+            "pos": 3
+          },
+          {
+            "prop": "p1-memo7",
+            "kind": "positionIs",
+            "item": "은색 포스터",
+            "pos": 4
+          },
+          {
+            "prop": "p1-memo8",
+            "kind": "positionNot",
+            "item": "은색 나무상자",
+            "pos": 1
+          },
+          {
+            "prop": "p1-memo9",
+            "kind": "before",
+            "a": "녹슨 티켓",
+            "b": "은색 포스터"
+          },
+          {
+            "prop": "p1-memo10",
+            "kind": "positionIs",
+            "item": "녹슨 티켓",
+            "pos": 2
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "contradiction",
+          "via": "position",
+          "position": 4,
+          "keyItem": "은색 포스터"
+        }
+      },
+      "answer": "527",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
+        },
+        {
+          "tier": 3,
+          "text": "완성되는 순서에서 4번째는 '은색 포스터'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 538,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 676,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 892,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 583,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 757,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 16,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 752\n· 녹슨 티켓 → 509\n· 작은 사진첩 → 961\n· 은색 나무상자 → 609\n· 은색 포스터 → 527\n· 작은 트로피 → 962"
+        },
+        {
+          "id": "p2-glass",
+          "kind": "list",
+          "zone": 1,
+          "title": "유리판",
+          "content": "유리판에 글자가 적혀 있다.\n끝자리 6(2024년 SSG 랜더스 정규시즌 순위) 자리의 유리판 글자: 켓슨 티녹\n끝자리 1(2024년 KIA 타이거즈 정규시즌 순위) 자리의 유리판 글자: 첩은 사진작\n끝자리 7(2023년 롯데 자이언츠 정규시즌 순위) 자리의 유리판 글자: 터색 포스은\n끝자리 2(2026년 삼성 라이온즈 정규시즌 순위) 자리의 유리판 글자: 자색 나무상은\n끝자리 4(2023년 NC 다이노스 정규시즌 순위) 자리의 유리판 글자: 피은 트로작\n끝자리 8(2024년 한화 이글스 정규시즌 순위) 자리의 유리판 글자: 자은 모작"
+        },
+        {
+          "id": "p2-mirror",
+          "kind": "rule",
+          "zone": 2,
+          "title": "읽기 규칙 카드",
+          "content": "유리판 글자는 조작되어 있다: 첫 글자와 끝 글자를 맞바꿔 놓았다(다시 맞바꿔 읽어라) 끝자리가 4인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 16,
+        "format": "mirror",
+        "question": "규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "작은 모자",
+          "녹슨 티켓",
+          "작은 사진첩",
+          "은색 나무상자",
+          "은색 포스터",
+          "작은 트로피"
+        ],
+        "board": [
+          "녹슨 티켓",
+          "작은 사진첩",
+          "은색 포스터",
+          "은색 나무상자",
+          "작은 트로피",
+          "작은 모자"
+        ],
+        "entries": [
+          "켓슨 티녹",
+          "첩은 사진작",
+          "터색 포스은",
+          "자색 나무상은",
+          "피은 트로작",
+          "자은 모작"
+        ],
+        "slots": [
+          {
+            "digit": 6,
+            "season": 2024,
+            "team": "ssg"
+          },
+          {
+            "digit": 1,
+            "season": 2024,
+            "team": "kia"
+          },
+          {
+            "digit": 7,
+            "season": 2023,
+            "team": "lotte"
+          },
+          {
+            "digit": 2,
+            "season": 2026,
+            "team": "samsung"
+          },
+          {
+            "digit": 4,
+            "season": 2023,
+            "team": "nc"
+          },
+          {
+            "digit": 8,
+            "season": 2024,
+            "team": "hanwha"
+          }
+        ],
+        "constraints": [
+          {
+            "prop": "p2-mirror",
+            "kind": "mirror",
+            "transform": "swap-ends",
+            "digit": 4
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "mirror",
           "keyItem": "작은 트로피"
         }
       },
@@ -112,28 +355,139 @@
       "hints": [
         {
           "tier": 1,
-          "text": "코드표를 보기 전에, 장부 두 개를 항목별로 나란히 비교해 다른 기록 하나를 찾아야 한다."
+          "text": "유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자."
         },
         {
           "tier": 2,
-          "text": "장부 A와 장부 B에서 같은 항목의 시즌과 순위가 모두 같은지 하나씩 대조해 보자."
+          "text": "규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자."
         },
         {
           "tier": 3,
-          "text": "기록이 다른 항목은 '작은 트로피'뿐이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "끝자리 4 자리의 글자를 원래대로 읽으면 '작은 트로피'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 592,
+          "id": 645,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 640,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 594,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
-          "id": 832,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+          "id": 691,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
+        {
+          "id": 591,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 647,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 10,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 752\n· 녹슨 티켓 → 509\n· 작은 사진첩 → 961\n· 은색 나무상자 → 609\n· 은색 포스터 → 527\n· 작은 트로피 → 962"
+        },
+        {
+          "id": "p3-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 작은 트로피 — 2026년 정규시즌 第五位\n· 2. 은색 나무상자 — 2022년 정규시즌 第九位\n· 3. 작은 모자 — 2024년 정규시즌 第四位\n· 4. 은색 포스터 — 2025년 정규시즌 第九位\n· 5. 작은 사진첩 — 2023년 정규시즌 第五位"
+        },
+        {
+          "id": "p3-rule",
+          "kind": "rule",
+          "zone": 3,
+          "title": "읽기 규칙 카드",
+          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 10,
+        "format": "hanja",
+        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
+        "list": [
+          "작은 트로피",
+          "은색 나무상자",
+          "작은 모자",
+          "은색 포스터",
+          "작은 사진첩"
+        ],
+        "cards": {
+          "작은 트로피": {
+            "season": 2026,
+            "rank": 5
+          },
+          "은색 나무상자": {
+            "season": 2022,
+            "rank": 9
+          },
+          "작은 모자": {
+            "season": 2024,
+            "rank": 4
+          },
+          "은색 포스터": {
+            "season": 2025,
+            "rank": 9
+          },
+          "작은 사진첩": {
+            "season": 2023,
+            "rank": 5
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p3-rule",
+            "kind": "hanjaRule"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "hanja",
+          "keyItem": "은색 나무상자"
+        }
+      },
+      "answer": "609",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '은색 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
         {
           "id": 694,
           "verification": "corroborated",
@@ -148,14 +502,24 @@
           "id": 643,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         }
       ]
     },
     {
-      "n": 2,
+      "n": 4,
       "typeId": 7,
-      "unlock": "drawer",
-      "title": "잠긴 서랍",
+      "unlock": "exit",
+      "title": "출구 도어락",
       "props": [
         {
           "id": "prop-codetable",
@@ -165,18 +529,18 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 752\n· 녹슨 티켓 → 509\n· 작은 사진첩 → 961\n· 은색 나무상자 → 609\n· 은색 포스터 → 527\n· 작은 트로피 → 962"
         },
         {
-          "id": "p2-persons",
+          "id": "p4-persons",
           "kind": "list",
           "zone": 1,
           "title": "선수 카드 목록",
-          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 작은 사진첩 — 김호준 선수 카드\n· 은색 포스터 — 강민호 선수 카드\n· 작은 모자 — 폰세 선수 카드\n· 녹슨 티켓 — 고영표 선수 카드\n· 작은 트로피 — 조수행 선수 카드"
+          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 작은 모자 — 한석현 선수 카드\n· 작은 트로피 — 디아즈 선수 카드\n· 은색 나무상자 — 레이예스 선수 카드\n· 은색 포스터 — 김진성 선수 카드\n· 녹슨 티켓 — 구자욱 선수 카드"
         },
         {
-          "id": "p2-choseong",
+          "id": "p4-choseong",
           "kind": "note",
-          "zone": 2,
+          "zone": 4,
           "title": "초성 카드",
-          "content": "초성 카드: ㄱㅇㅍ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+          "content": "초성 카드: ㄱㅈㅇ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
         }
       ],
       "puzzle": {
@@ -184,24 +548,24 @@
         "format": "choseong",
         "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "작은 사진첩",
-          "은색 포스터",
           "작은 모자",
-          "녹슨 티켓",
-          "작은 트로피"
+          "작은 트로피",
+          "은색 나무상자",
+          "은색 포스터",
+          "녹슨 티켓"
         ],
         "personCards": {
-          "작은 사진첩": "김호준",
-          "은색 포스터": "강민호",
-          "작은 모자": "폰세",
-          "녹슨 티켓": "고영표",
-          "작은 트로피": "조수행"
+          "작은 모자": "한석현",
+          "작은 트로피": "디아즈",
+          "은색 나무상자": "레이예스",
+          "은색 포스터": "김진성",
+          "녹슨 티켓": "구자욱"
         },
         "constraints": [
           {
-            "prop": "p2-choseong",
+            "prop": "p4-choseong",
             "kind": "choseongMatch",
-            "text": "ㄱㅇㅍ"
+            "text": "ㄱㅈㅇ"
           }
         ],
         "resolve": {
@@ -222,286 +586,34 @@
         },
         {
           "tier": 3,
-          "text": "초성이 일치하는 선수는 '고영표'이고 그 카드를 가진 항목은 '녹슨 티켓'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "초성이 일치하는 선수는 '구자욱'이고 그 카드를 가진 항목은 '녹슨 티켓'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 940,
+          "id": 853,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 667,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 931,
+          "id": 856,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 948,
+          "id": 841,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 657,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 9,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 752\n· 녹슨 티켓 → 509\n· 작은 사진첩 → 961\n· 은색 나무상자 → 609\n· 은색 포스터 → 527\n· 작은 트로피 → 962"
-        },
-        {
-          "id": "p3-names",
-          "kind": "list",
-          "zone": 1,
-          "title": "선수 카드 목록",
-          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 노시환\n· 2. 문보경\n· 3. 송성문\n· 4. 전사민"
-        },
-        {
-          "id": "p3-rule",
-          "kind": "rule",
-          "zone": 3,
-          "title": "규칙 카드",
-          "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 9,
-        "format": "firstsounds",
-        "question": "선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "작은 모자",
-          "녹슨 티켓",
-          "작은 사진첩",
-          "은색 나무상자",
-          "은색 포스터",
-          "작은 트로피"
-        ],
-        "nameList": [
-          "노시환",
-          "문보경",
-          "송성문",
-          "전사민"
-        ],
-        "constraints": [
-          {
-            "prop": "p3-rule",
-            "kind": "firstSounds",
-            "names": [
-              "노시환",
-              "문보경",
-              "송성문",
-              "전사민"
-            ]
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "firstsounds",
-          "keyItem": "은색 나무상자"
-        }
-      },
-      "answer": "609",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다."
-        },
-        {
-          "tier": 2,
-          "text": "목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다."
-        },
-        {
-          "tier": 3,
-          "text": "모은 소리는 'ㄴㅁㅅㅈ'이고 이 초성의 물건은 '은색 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 839,
+          "id": 907,
           "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
-          "id": 860,
-          "verification": "single_source",
+          "id": 857,
+          "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 835,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 912,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 6,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 752\n· 녹슨 티켓 → 509\n· 작은 사진첩 → 961\n· 은색 나무상자 → 609\n· 은색 포스터 → 527\n· 작은 트로피 → 962"
-        },
-        {
-          "id": "p4-envelopes",
-          "kind": "list",
-          "zone": 1,
-          "title": "봉투 목록",
-          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 은색 포스터의 봉투\n· 작은 사진첩의 봉투\n· 작은 트로피의 봉투\n· 작은 모자의 봉투\n· 녹슨 티켓의 봉투"
-        },
-        {
-          "id": "p4-cards",
-          "kind": "list",
-          "zone": 1,
-          "title": "기록 카드 목록",
-          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2026 한화 이글스 슬로건 \"IT IS OUR TURN\"\n· 2025 투구 수 3037 · 로건\n· 2024 LG 트윈스 슬로건 \"무적 LG! 끝까지 TWINS! 승리를 향해, 하나의 트윈스!\"\n· 2023 두산 베어스 슬로건 \"TEAM DOOSAN! 2023\"\n· 2022 주관 · KBO"
-        },
-        {
-          "id": "p4-clue1",
-          "kind": "note",
-          "zone": 3,
-          "title": "배정 메모 1",
-          "content": "은색 포스터의 봉투에는 2026년 기록 카드가 들어 있다."
-        },
-        {
-          "id": "p4-clue2",
-          "kind": "note",
-          "zone": 3,
-          "title": "배정 메모 2",
-          "content": "작은 모자의 봉투에는 2023년 기록 카드가 들어 있다."
-        },
-        {
-          "id": "p4-clue3",
-          "kind": "note",
-          "zone": 3,
-          "title": "배정 메모 3",
-          "content": "작은 트로피의 봉투에는 2024년 기록 카드가 들어 있다."
-        },
-        {
-          "id": "p4-clue4",
-          "kind": "note",
-          "zone": 4,
-          "title": "배정 메모 4",
-          "content": "작은 사진첩의 봉투에는 2025년 기록 카드가 들어 있다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 6,
-        "format": "gridmatch",
-        "question": "배정 메모를 모두 적용하면 2025년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "은색 포스터",
-          "작은 사진첩",
-          "작은 트로피",
-          "작은 모자",
-          "녹슨 티켓"
-        ],
-        "seasons": [
-          2022,
-          2023,
-          2024,
-          2025,
-          2026
-        ],
-        "constraints": [
-          {
-            "prop": "p4-clue1",
-            "kind": "pair",
-            "item": "은색 포스터",
-            "season": 2026
-          },
-          {
-            "prop": "p4-clue2",
-            "kind": "pair",
-            "item": "작은 모자",
-            "season": 2023
-          },
-          {
-            "prop": "p4-clue3",
-            "kind": "pair",
-            "item": "작은 트로피",
-            "season": 2024
-          },
-          {
-            "prop": "p4-clue4",
-            "kind": "pair",
-            "item": "작은 사진첩",
-            "season": 2025
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "gridmatch",
-          "season": 2025,
-          "keyItem": "작은 사진첩"
-        }
-      },
-      "answer": "961",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
-        },
-        {
-          "tier": 2,
-          "text": "배정 메모를 표에 옮겨 적으며 2025년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
-        },
-        {
-          "tier": 3,
-          "text": "2025년 카드가 든 봉투는 '작은 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 757,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 928,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 670,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 626,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 524,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     }

@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 5,
+      "typeId": 4,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,139 +27,18 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 나무상자 → 345\n· 닳은 글러브 → 285\n· 밀봉된 모자 → 700\n· 녹슨 배지 → 967\n· 오래된 사진첩 → 192\n· 오래된 유리병 → 487"
         },
         {
-          "id": "p1-list",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열 순서 목록",
-          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 밀봉된 모자 — 2023 두산 베어스 정규시즌 5위\n· 2. 찢어진 나무상자 — 2025 두산 베어스 정규시즌 9위\n· 3. 녹슨 배지 — 2024 두산 베어스 정규시즌 4위\n· 4. 닳은 글러브 — 2022 두산 베어스 정규시즌 9위\n· 5. 오래된 사진첩 — 2026 두산 베어스 정규시즌 5위"
-        },
-        {
-          "id": "p1-rule",
-          "kind": "rule",
-          "zone": 1,
-          "title": "규칙 카드",
-          "content": "목록에서 2025년 이후(그 해 포함) 카드인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 5,
-        "format": "counting",
-        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
-        "list": [
-          "밀봉된 모자",
-          "찢어진 나무상자",
-          "녹슨 배지",
-          "닳은 글러브",
-          "오래된 사진첩"
-        ],
-        "attributes": {
-          "밀봉된 모자": {
-            "season": 2023,
-            "rank": 5
-          },
-          "찢어진 나무상자": {
-            "season": 2025,
-            "rank": 9
-          },
-          "녹슨 배지": {
-            "season": 2024,
-            "rank": 4
-          },
-          "닳은 글러브": {
-            "season": 2022,
-            "rank": 9
-          },
-          "오래된 사진첩": {
-            "season": 2026,
-            "rank": 5
-          }
-        },
-        "constraints": [
-          {
-            "prop": "p1-rule",
-            "kind": "rule",
-            "rule": {
-              "attr": "season",
-              "op": "gte",
-              "value": 2025
-            }
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "count",
-          "keyItem": "찢어진 나무상자"
-        }
-      },
-      "answer": "345",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
-        },
-        {
-          "tier": 3,
-          "text": "조건에 맞는 항목은 2개이고, 목록의 2번째는 '찢어진 나무상자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 592,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 832,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 643,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "typeId": 4,
-      "unlock": "drawer",
-      "title": "잠긴 서랍",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 나무상자 → 345\n· 닳은 글러브 → 285\n· 밀봉된 모자 → 700\n· 녹슨 배지 → 967\n· 오래된 사진첩 → 192\n· 오래된 유리병 → 487"
-        },
-        {
-          "id": "p2-ledgerA",
+          "id": "p1-ledgerA",
           "kind": "list",
           "zone": 1,
           "title": "장부 A",
-          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 밀봉된 모자 — 2023년 정규시즌 5위\n· 오래된 유리병 — 2024년 정규시즌 4위\n· 닳은 글러브 — 2026년 정규시즌 5위\n· 찢어진 나무상자 — 2022년 정규시즌 9위\n· 녹슨 배지 — 2025년 정규시즌 9위"
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 녹슨 배지 — 2026년 정규시즌 5위\n· 오래된 사진첩 — 2023년 정규시즌 5위\n· 밀봉된 모자 — 2024년 정규시즌 4위\n· 찢어진 나무상자 — 2022년 정규시즌 9위\n· 오래된 유리병 — 2025년 정규시즌 9위"
         },
         {
-          "id": "p2-ledgerB",
+          "id": "p1-ledgerB",
           "kind": "list",
-          "zone": 2,
+          "zone": 1,
           "title": "장부 B",
-          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 밀봉된 모자 — 2023년 정규시즌 6위\n· 오래된 유리병 — 2024년 정규시즌 4위\n· 닳은 글러브 — 2026년 정규시즌 5위\n· 찢어진 나무상자 — 2022년 정규시즌 9위\n· 녹슨 배지 — 2025년 정규시즌 9위"
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 녹슨 배지 — 2026년 정규시즌 1위\n· 오래된 사진첩 — 2023년 정규시즌 5위\n· 밀봉된 모자 — 2024년 정규시즌 4위\n· 찢어진 나무상자 — 2022년 정규시즌 9위\n· 오래된 유리병 — 2025년 정규시즌 9위"
         }
       ],
       "puzzle": {
@@ -167,56 +46,56 @@
         "format": "contradiction",
         "question": "두 장부에서 기록이 다른 항목은 정확히 하나다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
+          "녹슨 배지",
+          "오래된 사진첩",
           "밀봉된 모자",
-          "오래된 유리병",
-          "닳은 글러브",
           "찢어진 나무상자",
-          "녹슨 배지"
+          "오래된 유리병"
         ],
         "recordA": {
-          "밀봉된 모자": {
+          "녹슨 배지": {
+            "season": 2026,
+            "rank": 5
+          },
+          "오래된 사진첩": {
             "season": 2023,
             "rank": 5
           },
-          "오래된 유리병": {
+          "밀봉된 모자": {
             "season": 2024,
             "rank": 4
-          },
-          "닳은 글러브": {
-            "season": 2026,
-            "rank": 5
           },
           "찢어진 나무상자": {
             "season": 2022,
             "rank": 9
           },
-          "녹슨 배지": {
+          "오래된 유리병": {
             "season": 2025,
             "rank": 9
           }
         },
         "constraints": [
           {
-            "prop": "p2-ledgerB",
+            "prop": "p1-ledgerB",
             "kind": "recordB",
             "entries": {
-              "밀봉된 모자": {
-                "season": 2023,
-                "rank": 6
+              "녹슨 배지": {
+                "season": 2026,
+                "rank": 1
               },
-              "오래된 유리병": {
+              "오래된 사진첩": {
+                "season": 2023,
+                "rank": 5
+              },
+              "밀봉된 모자": {
                 "season": 2024,
                 "rank": 4
-              },
-              "닳은 글러브": {
-                "season": 2026,
-                "rank": 5
               },
               "찢어진 나무상자": {
                 "season": 2022,
                 "rank": 9
               },
-              "녹슨 배지": {
+              "오래된 유리병": {
                 "season": 2025,
                 "rank": 9
               }
@@ -226,10 +105,10 @@
         "resolve": {
           "kind": "codetable",
           "via": "contradiction",
-          "keyItem": "밀봉된 모자"
+          "keyItem": "녹슨 배지"
         }
       },
-      "answer": "700",
+      "answer": "967",
       "hints": [
         {
           "tier": 1,
@@ -241,10 +120,15 @@
         },
         {
           "tier": 3,
-          "text": "기록이 다른 항목은 '밀봉된 모자'뿐이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "기록이 다른 항목은 '녹슨 배지'뿐이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
         {
           "id": 592,
           "verification": "corroborated",
@@ -254,11 +138,6 @@
           "id": 643,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
           "id": 544,
@@ -273,8 +152,164 @@
       ]
     },
     {
+      "n": 2,
+      "typeId": 17,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 나무상자 → 345\n· 닳은 글러브 → 285\n· 밀봉된 모자 → 700\n· 녹슨 배지 → 967\n· 오래된 사진첩 → 192\n· 오래된 유리병 → 487"
+        },
+        {
+          "id": "p2-listA",
+          "kind": "list",
+          "zone": 1,
+          "title": "A 명단",
+          "content": "A 명단 1번 자리(끝자리 1, 2025년 LG 트윈스 정규시즌 순위): 밀봉된 모자\nA 명단 2번 자리(끝자리 0, 2024년 키움 히어로즈 정규시즌 순위): 녹슨 배지\nA 명단 3번 자리(끝자리 4, 2024년 두산 베어스 정규시즌 순위): 오래된 유리병\nA 명단 4번 자리(끝자리 9, 2024년 NC 다이노스 정규시즌 순위): 찢어진 나무상자\nA 명단 5번 자리(끝자리 3, 2025년 SSG 랜더스 정규시즌 순위): 오래된 사진첩\nA 명단 6번 자리(끝자리 2, 2022년 LG 트윈스 정규시즌 순위): 닳은 글러브"
+        },
+        {
+          "id": "p2-listB",
+          "kind": "list",
+          "zone": 1,
+          "title": "B 명단",
+          "content": "B 명단 1번 자리(끝자리 1, 2025년 LG 트윈스 정규시즌 순위): 밀봉된 모자\nB 명단 2번 자리(끝자리 0, 2024년 키움 히어로즈 정규시즌 순위): 녹슨 배지\nB 명단 3번 자리(끝자리 4, 2024년 두산 베어스 정규시즌 순위): 찢어진 나무상자\nB 명단 4번 자리(끝자리 9, 2024년 NC 다이노스 정규시즌 순위): 찢어진 나무상자\nB 명단 5번 자리(끝자리 3, 2025년 SSG 랜더스 정규시즌 순위): 오래된 사진첩\nB 명단 6번 자리(끝자리 2, 2022년 LG 트윈스 정규시즌 순위): 닳은 글러브"
+        },
+        {
+          "id": "p2-mismatch",
+          "kind": "note",
+          "zone": 2,
+          "title": "쪽지",
+          "content": "두 명단을 같은 자리끼리 견주면 한 자리만 다르다. 그 자리의 B 명단 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 17,
+        "format": "mismatch",
+        "question": "두 명단에서 서로 다른 한 자리를 찾아, 쪽지가 가리키는 쪽 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "찢어진 나무상자",
+          "닳은 글러브",
+          "밀봉된 모자",
+          "녹슨 배지",
+          "오래된 사진첩",
+          "오래된 유리병"
+        ],
+        "listA": [
+          "밀봉된 모자",
+          "녹슨 배지",
+          "오래된 유리병",
+          "찢어진 나무상자",
+          "오래된 사진첩",
+          "닳은 글러브"
+        ],
+        "listB": [
+          "밀봉된 모자",
+          "녹슨 배지",
+          "찢어진 나무상자",
+          "찢어진 나무상자",
+          "오래된 사진첩",
+          "닳은 글러브"
+        ],
+        "slots": [
+          {
+            "digit": 1,
+            "season": 2025,
+            "team": "lg"
+          },
+          {
+            "digit": 0,
+            "season": 2024,
+            "team": "kiwoom"
+          },
+          {
+            "digit": 4,
+            "season": 2024,
+            "team": "doosan"
+          },
+          {
+            "digit": 9,
+            "season": 2024,
+            "team": "nc"
+          },
+          {
+            "digit": 3,
+            "season": 2025,
+            "team": "ssg"
+          },
+          {
+            "digit": 2,
+            "season": 2022,
+            "team": "lg"
+          }
+        ],
+        "constraints": [
+          {
+            "prop": "p2-mismatch",
+            "kind": "mismatch",
+            "side": "B"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "mismatch",
+          "keyItem": "찢어진 나무상자"
+        }
+      },
+      "answer": "345",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "두 명단을 따로 보지 말고, 같은 자리 번호끼리 견주어 보자."
+        },
+        {
+          "tier": 2,
+          "text": "다른 자리는 정확히 하나다. 그 자리를 찾은 뒤 쪽지가 가리키는 쪽 명단을 읽자."
+        },
+        {
+          "tier": 3,
+          "text": "다른 자리는 3번 자리이고, B 명단에는 '찢어진 나무상자'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 824,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 649,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 648,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 826,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 537,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        }
+      ]
+    },
+    {
       "n": 3,
-      "typeId": 7,
+      "typeId": 5,
       "unlock": "cabinet",
       "title": "진열 캐비닛",
       "props": [
@@ -286,97 +321,116 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 나무상자 → 345\n· 닳은 글러브 → 285\n· 밀봉된 모자 → 700\n· 녹슨 배지 → 967\n· 오래된 사진첩 → 192\n· 오래된 유리병 → 487"
         },
         {
-          "id": "p3-persons",
+          "id": "p3-list",
           "kind": "list",
           "zone": 1,
-          "title": "선수 카드 목록",
-          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 오래된 유리병 — 박해민 선수 카드\n· 닳은 글러브 — 디아즈 선수 카드\n· 오래된 사진첩 — 라일리 선수 카드\n· 찢어진 나무상자 — 폰세 선수 카드\n· 녹슨 배지 — 에레디아 선수 카드"
+          "title": "진열 순서 목록",
+          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 오래된 유리병 — 2024 두산 베어스 정규시즌 4위\n· 2. 오래된 사진첩 — 2022 두산 베어스 정규시즌 9위\n· 3. 녹슨 배지 — 2025 두산 베어스 정규시즌 9위\n· 4. 밀봉된 모자 — 2023 두산 베어스 정규시즌 5위\n· 5. 찢어진 나무상자 — 2026 두산 베어스 정규시즌 5위"
         },
         {
-          "id": "p3-choseong",
-          "kind": "note",
+          "id": "p3-rule",
+          "kind": "rule",
           "zone": 3,
-          "title": "초성 카드",
-          "content": "초성 카드: ㅇㄹㄷㅇ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+          "title": "규칙 카드",
+          "content": "목록에서 2025년 이후(그 해 포함) 카드인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 7,
-        "format": "choseong",
-        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
+        "typeId": 5,
+        "format": "counting",
+        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
+        "list": [
           "오래된 유리병",
-          "닳은 글러브",
           "오래된 사진첩",
-          "찢어진 나무상자",
-          "녹슨 배지"
+          "녹슨 배지",
+          "밀봉된 모자",
+          "찢어진 나무상자"
         ],
-        "personCards": {
-          "오래된 유리병": "박해민",
-          "닳은 글러브": "디아즈",
-          "오래된 사진첩": "라일리",
-          "찢어진 나무상자": "폰세",
-          "녹슨 배지": "에레디아"
+        "attributes": {
+          "오래된 유리병": {
+            "season": 2024,
+            "rank": 4
+          },
+          "오래된 사진첩": {
+            "season": 2022,
+            "rank": 9
+          },
+          "녹슨 배지": {
+            "season": 2025,
+            "rank": 9
+          },
+          "밀봉된 모자": {
+            "season": 2023,
+            "rank": 5
+          },
+          "찢어진 나무상자": {
+            "season": 2026,
+            "rank": 5
+          }
         },
         "constraints": [
           {
-            "prop": "p3-choseong",
-            "kind": "choseongMatch",
-            "text": "ㅇㄹㄷㅇ"
+            "prop": "p3-rule",
+            "kind": "rule",
+            "rule": {
+              "attr": "season",
+              "op": "gte",
+              "value": 2025
+            }
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "choseong",
-          "keyItem": "녹슨 배지"
+          "via": "count",
+          "keyItem": "오래된 사진첩"
         }
       },
-      "answer": "967",
+      "answer": "192",
       "hints": [
         {
           "tier": 1,
-          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
+          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
         },
         {
           "tier": 2,
-          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
+          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
         },
         {
           "tier": 3,
-          "text": "초성이 일치하는 선수는 '에레디아'이고 그 카드를 가진 항목은 '녹슨 배지'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "조건에 맞는 항목은 2개이고, 목록의 2번째는 '오래된 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 852,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 956,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 902,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 891,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 650,
-          "verification": "single_source",
+          "id": 643,
+          "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     },
     {
       "n": 4,
-      "typeId": 15,
+      "typeId": 6,
       "unlock": "exit",
       "title": "출구 도어락",
       "props": [
@@ -388,99 +442,139 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 찢어진 나무상자 → 345\n· 닳은 글러브 → 285\n· 밀봉된 모자 → 700\n· 녹슨 배지 → 967\n· 오래된 사진첩 → 192\n· 오래된 유리병 → 487"
         },
         {
-          "id": "p4-slots",
+          "id": "p4-envelopes",
           "kind": "list",
           "zone": 1,
-          "title": "자리표",
-          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 밀봉된 모자 — 끝자리 0(2026년 키움 히어로즈 정규시즌 순위)\n2번 자리: 녹슨 배지 — 끝자리 3(2025년 SSG 랜더스 정규시즌 순위)\n3번 자리: 오래된 사진첩 — 끝자리 6(2022년 NC 다이노스 정규시즌 순위)\n4번 자리: 찢어진 나무상자 — 끝자리 7(2024년 롯데 자이언츠 정규시즌 순위)\n5번 자리: 오래된 유리병 — 끝자리 8(2025년 KIA 타이거즈 정규시즌 순위)\n6번 자리: 닳은 글러브 — 끝자리 9(2022년 두산 베어스 정규시즌 순위)"
+          "title": "봉투 목록",
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 오래된 유리병의 봉투\n· 녹슨 배지의 봉투\n· 밀봉된 모자의 봉투\n· 오래된 사진첩의 봉투\n· 찢어진 나무상자의 봉투"
         },
         {
-          "id": "p4-rearrange",
-          "kind": "rule",
+          "id": "p4-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2022 키움 히어로즈 정규시즌 3위\n· 2023 키움 히어로즈 정규시즌 10위\n· 2025 출장(투수) 82 · 정현수\n· 2026 KIA 타이거즈 슬로건 \"다시, 뜨겁게 ALWAYS KIA TIGERS\"\n· 2024 KIA 타이거즈 정규시즌 1위"
+        },
+        {
+          "id": "p4-clue1",
+          "kind": "note",
+          "zone": 3,
+          "title": "배정 메모 1",
+          "content": "녹슨 배지의 봉투에는 2022년 기록 카드가 들어 있지 않다."
+        },
+        {
+          "id": "p4-clue2",
+          "kind": "note",
+          "zone": 3,
+          "title": "배정 메모 2",
+          "content": "찢어진 나무상자의 봉투에는 2024년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p4-clue3",
+          "kind": "note",
+          "zone": 3,
+          "title": "배정 메모 3",
+          "content": "오래된 사진첩의 봉투에는 2026년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p4-clue4",
+          "kind": "note",
           "zone": 4,
-          "title": "재배열 규칙 카드",
-          "content": "재배열 규칙: 짝수 번째 항목들을 앞으로, 홀수 번째 항목들을 뒤로 옮긴다(상대 순서 유지). 규칙을 한 번 적용한 뒤 5번째 항목의 코드표 숫자가 열쇠다."
+          "title": "배정 메모 4",
+          "content": "밀봉된 모자의 봉투에는 2025년 기록 카드가 들어 있다."
         }
       ],
       "puzzle": {
-        "typeId": 15,
-        "format": "rearrange",
-        "question": "자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.",
+        "typeId": 6,
+        "format": "gridmatch",
+        "question": "배정 메모를 모두 적용하면 2022년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "찢어진 나무상자",
-          "닳은 글러브",
-          "밀봉된 모자",
-          "녹슨 배지",
-          "오래된 사진첩",
-          "오래된 유리병"
-        ],
-        "initialOrder": [
-          "밀봉된 모자",
-          "녹슨 배지",
-          "오래된 사진첩",
-          "찢어진 나무상자",
           "오래된 유리병",
-          "닳은 글러브"
+          "녹슨 배지",
+          "밀봉된 모자",
+          "오래된 사진첩",
+          "찢어진 나무상자"
+        ],
+        "seasons": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
         ],
         "constraints": [
           {
-            "prop": "p4-rearrange",
-            "kind": "rearrange",
-            "rule": "evens-first",
-            "target": 5
+            "prop": "p4-clue1",
+            "kind": "pairNot",
+            "item": "녹슨 배지",
+            "season": 2022
+          },
+          {
+            "prop": "p4-clue2",
+            "kind": "pair",
+            "item": "찢어진 나무상자",
+            "season": 2024
+          },
+          {
+            "prop": "p4-clue3",
+            "kind": "pair",
+            "item": "오래된 사진첩",
+            "season": 2026
+          },
+          {
+            "prop": "p4-clue4",
+            "kind": "pair",
+            "item": "밀봉된 모자",
+            "season": 2025
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "rearrange",
-          "keyItem": "오래된 사진첩"
+          "via": "gridmatch",
+          "season": 2022,
+          "keyItem": "오래된 유리병"
         }
       },
-      "answer": "192",
+      "answer": "487",
       "hints": [
         {
           "tier": 1,
-          "text": "자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다."
+          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
         },
         {
           "tier": 2,
-          "text": "규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다."
+          "text": "배정 메모를 표에 옮겨 적으며 2022년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
         },
         {
           "tier": 3,
-          "text": "재배열하면 5번째는 '오래된 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "2022년 카드가 든 봉투는 '오래된 유리병'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 699,
+          "id": 538,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 597,
           "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 894,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 763,
+          "verification": "single_source",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 826,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 541,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 646,
+          "id": 640,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 831,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 544,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
         }
       ]
     }

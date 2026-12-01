@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 7,
+      "typeId": 10,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,471 +27,16 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 케이스 → 878\n· 닳은 다이어리 → 812\n· 밀봉된 티켓 → 164\n· 손글씨 다이어리 → 860\n· 오래된 사진첩 → 818\n· 녹슨 트로피 → 229"
         },
         {
-          "id": "p1-persons",
-          "kind": "list",
-          "zone": 1,
-          "title": "선수 카드 목록",
-          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 손글씨 다이어리 — 곽빈 선수 카드\n· 오래된 사진첩 — 후라도 선수 카드\n· 밀봉된 케이스 — 폰세 선수 카드\n· 닳은 다이어리 — 전사민 선수 카드\n· 밀봉된 티켓 — 라일리 선수 카드"
-        },
-        {
-          "id": "p1-choseong",
-          "kind": "note",
-          "zone": 1,
-          "title": "초성 카드",
-          "content": "초성 카드: ㅎㄹㄷ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 7,
-        "format": "choseong",
-        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "손글씨 다이어리",
-          "오래된 사진첩",
-          "밀봉된 케이스",
-          "닳은 다이어리",
-          "밀봉된 티켓"
-        ],
-        "personCards": {
-          "손글씨 다이어리": "곽빈",
-          "오래된 사진첩": "후라도",
-          "밀봉된 케이스": "폰세",
-          "닳은 다이어리": "전사민",
-          "밀봉된 티켓": "라일리"
-        },
-        "constraints": [
-          {
-            "prop": "p1-choseong",
-            "kind": "choseongMatch",
-            "text": "ㅎㄹㄷ"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "choseong",
-          "keyItem": "오래된 사진첩"
-        }
-      },
-      "answer": "818",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
-        },
-        {
-          "tier": 2,
-          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
-        },
-        {
-          "tier": 3,
-          "text": "초성이 일치하는 선수는 '후라도'이고 그 카드를 가진 항목은 '오래된 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 665,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 937,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 892,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 912,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 946,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "typeId": 3,
-      "unlock": "drawer",
-      "title": "잠긴 서랍",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 케이스 → 878\n· 닳은 다이어리 → 812\n· 밀봉된 티켓 → 164\n· 손글씨 다이어리 → 860\n· 오래된 사진첩 → 818\n· 녹슨 트로피 → 229"
-        },
-        {
-          "id": "p2-roster",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열 항목 보관 카드",
-          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 손글씨 다이어리 — kt 위즈 정규시즌 2위\n· 닳은 다이어리 — 키움 히어로즈 정규시즌 10위\n· 오래된 사진첩 — 한국시리즈최우수선수 · 김강민\n· 녹슨 트로피 — 완봉 2 · 후라도\n· 밀봉된 케이스 — 시즌 MVP · 김도영"
-        },
-        {
-          "id": "p2-memo1",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 1",
-          "content": "밀봉된 케이스는 녹슨 트로피보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p2-memo2",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 2",
-          "content": "손글씨 다이어리는 녹슨 트로피보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p2-memo3",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 3",
-          "content": "진열대의 2번째에 오는 것은 닳은 다이어리가 아니다."
-        },
-        {
-          "id": "p2-memo4",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 4",
-          "content": "진열대의 1번째에 오는 것은 손글씨 다이어리가 아니다."
-        },
-        {
-          "id": "p2-memo5",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 5",
-          "content": "진열대의 4번째에 오는 것은 밀봉된 케이스가 아니다."
-        },
-        {
-          "id": "p2-memo6",
-          "kind": "note",
-          "zone": 2,
-          "title": "진열 메모 6",
-          "content": "녹슨 트로피의 바로 앞에는 밀봉된 케이스가 있다."
-        },
-        {
-          "id": "p2-memo7",
-          "kind": "note",
-          "zone": 2,
-          "title": "진열 메모 7",
-          "content": "닳은 다이어리의 바로 앞에는 녹슨 트로피가 있다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 3,
-        "format": "ordering",
-        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 4번째 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "손글씨 다이어리",
-          "닳은 다이어리",
-          "오래된 사진첩",
-          "녹슨 트로피",
-          "밀봉된 케이스"
-        ],
-        "itemCards": {
-          "손글씨 다이어리": {
-            "factId": 589,
-            "season": 2023
-          },
-          "닳은 다이어리": {
-            "factId": 699,
-            "season": 2026
-          },
-          "오래된 사진첩": {
-            "factId": 535,
-            "season": 2022
-          },
-          "녹슨 트로피": {
-            "factId": 899,
-            "season": 2025
-          },
-          "밀봉된 케이스": {
-            "factId": 632,
-            "season": 2024
-          }
-        },
-        "constraints": [
-          {
-            "prop": "p2-memo1",
-            "kind": "before",
-            "a": "밀봉된 케이스",
-            "b": "녹슨 트로피"
-          },
-          {
-            "prop": "p2-memo2",
-            "kind": "before",
-            "a": "손글씨 다이어리",
-            "b": "녹슨 트로피"
-          },
-          {
-            "prop": "p2-memo3",
-            "kind": "positionNot",
-            "item": "닳은 다이어리",
-            "pos": 2
-          },
-          {
-            "prop": "p2-memo4",
-            "kind": "positionNot",
-            "item": "손글씨 다이어리",
-            "pos": 1
-          },
-          {
-            "prop": "p2-memo5",
-            "kind": "positionNot",
-            "item": "밀봉된 케이스",
-            "pos": 4
-          },
-          {
-            "prop": "p2-memo6",
-            "kind": "immediatelyBefore",
-            "a": "밀봉된 케이스",
-            "b": "녹슨 트로피"
-          },
-          {
-            "prop": "p2-memo7",
-            "kind": "immediatelyBefore",
-            "a": "녹슨 트로피",
-            "b": "닳은 다이어리"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "position",
-          "position": 4,
-          "keyItem": "녹슨 트로피"
-        }
-      },
-      "answer": "229",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
-        },
-        {
-          "tier": 2,
-          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
-        },
-        {
-          "tier": 3,
-          "text": "완성되는 순서에서 4번째는 '녹슨 트로피'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 589,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 699,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 535,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 899,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 632,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 17,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 케이스 → 878\n· 닳은 다이어리 → 812\n· 밀봉된 티켓 → 164\n· 손글씨 다이어리 → 860\n· 오래된 사진첩 → 818\n· 녹슨 트로피 → 229"
-        },
-        {
-          "id": "p3-listA",
-          "kind": "list",
-          "zone": 1,
-          "title": "A 명단",
-          "content": "A 명단 1번 자리(끝자리 1, 2022년 SSG 랜더스 정규시즌 순위): 밀봉된 티켓\nA 명단 2번 자리(끝자리 0, 2025년 키움 히어로즈 정규시즌 순위): 밀봉된 케이스\nA 명단 3번 자리(끝자리 6, 2023년 KIA 타이거즈 정규시즌 순위): 녹슨 트로피\nA 명단 4번 자리(끝자리 4, 2026년 LG 트윈스 정규시즌 순위): 닳은 다이어리\nA 명단 5번 자리(끝자리 2, 2024년 삼성 라이온즈 정규시즌 순위): 손글씨 다이어리\nA 명단 6번 자리(끝자리 9, 2023년 한화 이글스 정규시즌 순위): 오래된 사진첩"
-        },
-        {
-          "id": "p3-listB",
-          "kind": "list",
-          "zone": 1,
-          "title": "B 명단",
-          "content": "B 명단 1번 자리(끝자리 1, 2022년 SSG 랜더스 정규시즌 순위): 밀봉된 티켓\nB 명단 2번 자리(끝자리 0, 2025년 키움 히어로즈 정규시즌 순위): 밀봉된 케이스\nB 명단 3번 자리(끝자리 6, 2023년 KIA 타이거즈 정규시즌 순위): 녹슨 트로피\nB 명단 4번 자리(끝자리 4, 2026년 LG 트윈스 정규시즌 순위): 닳은 다이어리\nB 명단 5번 자리(끝자리 2, 2024년 삼성 라이온즈 정규시즌 순위): 손글씨 다이어리\nB 명단 6번 자리(끝자리 9, 2023년 한화 이글스 정규시즌 순위): 손글씨 다이어리"
-        },
-        {
-          "id": "p3-mismatch",
-          "kind": "note",
-          "zone": 3,
-          "title": "쪽지",
-          "content": "두 명단을 같은 자리끼리 견주면 한 자리만 다르다. 그 자리의 A 명단 항목의 코드표 숫자가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 17,
-        "format": "mismatch",
-        "question": "두 명단에서 서로 다른 한 자리를 찾아, 쪽지가 가리키는 쪽 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "밀봉된 케이스",
-          "닳은 다이어리",
-          "밀봉된 티켓",
-          "손글씨 다이어리",
-          "오래된 사진첩",
-          "녹슨 트로피"
-        ],
-        "listA": [
-          "밀봉된 티켓",
-          "밀봉된 케이스",
-          "녹슨 트로피",
-          "닳은 다이어리",
-          "손글씨 다이어리",
-          "오래된 사진첩"
-        ],
-        "listB": [
-          "밀봉된 티켓",
-          "밀봉된 케이스",
-          "녹슨 트로피",
-          "닳은 다이어리",
-          "손글씨 다이어리",
-          "손글씨 다이어리"
-        ],
-        "slots": [
-          {
-            "digit": 1,
-            "season": 2022,
-            "team": "ssg"
-          },
-          {
-            "digit": 0,
-            "season": 2025,
-            "team": "kiwoom"
-          },
-          {
-            "digit": 6,
-            "season": 2023,
-            "team": "kia"
-          },
-          {
-            "digit": 4,
-            "season": 2026,
-            "team": "lg"
-          },
-          {
-            "digit": 2,
-            "season": 2024,
-            "team": "samsung"
-          },
-          {
-            "digit": 9,
-            "season": 2023,
-            "team": "hanwha"
-          }
-        ],
-        "constraints": [
-          {
-            "prop": "p3-mismatch",
-            "kind": "mismatch",
-            "side": "A"
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "mismatch",
-          "keyItem": "오래된 사진첩"
-        }
-      },
-      "answer": "818",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "두 명단을 따로 보지 말고, 같은 자리 번호끼리 견주어 보자."
-        },
-        {
-          "tier": 2,
-          "text": "다른 자리는 정확히 하나다. 그 자리를 찾은 뒤 쪽지가 가리키는 쪽 명단을 읽자."
-        },
-        {
-          "tier": 3,
-          "text": "다른 자리는 6번 자리이고, A 명단에는 '오래된 사진첩'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 536,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 833,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 593,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 693,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 641,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 596,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 10,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 케이스 → 878\n· 닳은 다이어리 → 812\n· 밀봉된 티켓 → 164\n· 손글씨 다이어리 → 860\n· 오래된 사진첩 → 818\n· 녹슨 트로피 → 229"
-        },
-        {
-          "id": "p4-cards",
+          "id": "p1-cards",
           "kind": "list",
           "zone": 1,
           "title": "기록 카드 목록",
-          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 오래된 사진첩 — 2024년 정규시즌 第四位\n· 2. 닳은 다이어리 — 2022년 정규시즌 第九位\n· 3. 녹슨 트로피 — 2026년 정규시즌 第五位\n· 4. 밀봉된 케이스 — 2023년 정규시즌 第五位\n· 5. 밀봉된 티켓 — 2025년 정규시즌 第九位"
+          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 손글씨 다이어리 — 2025년 정규시즌 第九位\n· 2. 닳은 다이어리 — 2024년 정규시즌 第四位\n· 3. 밀봉된 케이스 — 2022년 정규시즌 第九位\n· 4. 녹슨 트로피 — 2026년 정규시즌 第五位\n· 5. 밀봉된 티켓 — 2023년 정규시즌 第五位"
         },
         {
-          "id": "p4-rule",
+          "id": "p1-rule",
           "kind": "rule",
-          "zone": 4,
+          "zone": 1,
           "title": "읽기 규칙 카드",
           "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
         }
@@ -501,18 +46,22 @@
         "format": "hanja",
         "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
         "list": [
-          "오래된 사진첩",
+          "손글씨 다이어리",
           "닳은 다이어리",
-          "녹슨 트로피",
           "밀봉된 케이스",
+          "녹슨 트로피",
           "밀봉된 티켓"
         ],
         "cards": {
-          "오래된 사진첩": {
+          "손글씨 다이어리": {
+            "season": 2025,
+            "rank": 9
+          },
+          "닳은 다이어리": {
             "season": 2024,
             "rank": 4
           },
-          "닳은 다이어리": {
+          "밀봉된 케이스": {
             "season": 2022,
             "rank": 9
           },
@@ -520,18 +69,14 @@
             "season": 2026,
             "rank": 5
           },
-          "밀봉된 케이스": {
+          "밀봉된 티켓": {
             "season": 2023,
             "rank": 5
-          },
-          "밀봉된 티켓": {
-            "season": 2025,
-            "rank": 9
           }
         },
         "constraints": [
           {
-            "prop": "p4-rule",
+            "prop": "p1-rule",
             "kind": "hanjaRule"
           }
         ],
@@ -558,6 +103,11 @@
       ],
       "factsUsed": [
         {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
           "id": 643,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
@@ -576,11 +126,351 @@
           "id": 592,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 4,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 케이스 → 878\n· 닳은 다이어리 → 812\n· 밀봉된 티켓 → 164\n· 손글씨 다이어리 → 860\n· 오래된 사진첩 → 818\n· 녹슨 트로피 → 229"
+        },
+        {
+          "id": "p2-ledgerA",
+          "kind": "list",
+          "zone": 1,
+          "title": "장부 A",
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 녹슨 트로피 — 2022년 정규시즌 9위\n· 손글씨 다이어리 — 2024년 정규시즌 4위\n· 닳은 다이어리 — 2026년 정규시즌 5위\n· 밀봉된 케이스 — 2023년 정규시즌 5위\n· 밀봉된 티켓 — 2025년 정규시즌 9위"
+        },
+        {
+          "id": "p2-ledgerB",
+          "kind": "list",
+          "zone": 2,
+          "title": "장부 B",
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 녹슨 트로피 — 2022년 정규시즌 9위\n· 손글씨 다이어리 — 2024년 정규시즌 4위\n· 닳은 다이어리 — 2026년 정규시즌 5위\n· 밀봉된 케이스 — 2023년 정규시즌 5위\n· 밀봉된 티켓 — 2025년 정규시즌 5위"
+        }
+      ],
+      "puzzle": {
+        "typeId": 4,
+        "format": "contradiction",
+        "question": "두 장부에서 기록이 다른 항목은 정확히 하나다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "녹슨 트로피",
+          "손글씨 다이어리",
+          "닳은 다이어리",
+          "밀봉된 케이스",
+          "밀봉된 티켓"
+        ],
+        "recordA": {
+          "녹슨 트로피": {
+            "season": 2022,
+            "rank": 9
+          },
+          "손글씨 다이어리": {
+            "season": 2024,
+            "rank": 4
+          },
+          "닳은 다이어리": {
+            "season": 2026,
+            "rank": 5
+          },
+          "밀봉된 케이스": {
+            "season": 2023,
+            "rank": 5
+          },
+          "밀봉된 티켓": {
+            "season": 2025,
+            "rank": 9
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p2-ledgerB",
+            "kind": "recordB",
+            "entries": {
+              "녹슨 트로피": {
+                "season": 2022,
+                "rank": 9
+              },
+              "손글씨 다이어리": {
+                "season": 2024,
+                "rank": 4
+              },
+              "닳은 다이어리": {
+                "season": 2026,
+                "rank": 5
+              },
+              "밀봉된 케이스": {
+                "season": 2023,
+                "rank": 5
+              },
+              "밀봉된 티켓": {
+                "season": 2025,
+                "rank": 5
+              }
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "contradiction",
+          "keyItem": "밀봉된 티켓"
+        }
+      },
+      "answer": "164",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표를 보기 전에, 장부 두 개를 항목별로 나란히 비교해 다른 기록 하나를 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "장부 A와 장부 B에서 같은 항목의 시즌과 순위가 모두 같은지 하나씩 대조해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "기록이 다른 항목은 '밀봉된 티켓'뿐이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
         },
         {
           "id": 832,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 13,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 케이스 → 878\n· 닳은 다이어리 → 812\n· 밀봉된 티켓 → 164\n· 손글씨 다이어리 → 860\n· 오래된 사진첩 → 818\n· 녹슨 트로피 → 229"
+        },
+        {
+          "id": "p3-cipherkey",
+          "kind": "list",
+          "zone": 1,
+          "title": "아이콘 대응표",
+          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 🧢 — 2024년 한화 이글스 정규시즌 순위의 끝자리와 같은 수\n· 🧤 — 2024년 KIA 타이거즈 정규시즌 순위의 끝자리와 같은 수"
+        },
+        {
+          "id": "p3-cipher",
+          "kind": "note",
+          "zone": 3,
+          "title": "암호문 쪽지",
+          "content": "암호문: 🧢 🧤 🧢\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 13,
+        "format": "substitution",
+        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
+        "candidates": [
+          "밀봉된 케이스",
+          "닳은 다이어리",
+          "밀봉된 티켓",
+          "손글씨 다이어리",
+          "오래된 사진첩",
+          "녹슨 트로피"
+        ],
+        "mapping": {
+          "🧢": {
+            "digit": 8,
+            "season": 2024,
+            "team": "hanwha"
+          },
+          "🧤": {
+            "digit": 1,
+            "season": 2024,
+            "team": "kia"
+          }
+        },
+        "itemCodes": {
+          "밀봉된 케이스": "878",
+          "닳은 다이어리": "812",
+          "밀봉된 티켓": "164",
+          "손글씨 다이어리": "860",
+          "오래된 사진첩": "818",
+          "녹슨 트로피": "229"
+        },
+        "constraints": [
+          {
+            "prop": "p3-cipher",
+            "kind": "cipherText",
+            "icons": [
+              "🧢",
+              "🧤",
+              "🧢"
+            ]
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "substitution",
+          "keyItem": "오래된 사진첩"
+        }
+      },
+      "answer": "818",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
+        },
+        {
+          "tier": 3,
+          "text": "암호문은 818로 풀리고 코드표에서 그 숫자를 가진 항목은 '오래된 사진첩'이다. 그 숫자를 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 647,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 640,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 12,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 케이스 → 878\n· 닳은 다이어리 → 812\n· 밀봉된 티켓 → 164\n· 손글씨 다이어리 → 860\n· 오래된 사진첩 → 818\n· 녹슨 트로피 → 229"
+        },
+        {
+          "id": "p4-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "보관 카드 목록",
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 닳은 다이어리 — 2022 월간 MVP(4월) 한동희 · 내야수\n· 오래된 사진첩 — 2025 번트 안타 9 · 김성윤\n· 밀봉된 티켓 — 2025 사이영 포인트 94.5 · 폰세\n· 손글씨 다이어리 — 2023 롯데 자이언츠 정규시즌 7위\n· 녹슨 트로피 — 2026 한화 이글스 슬로건 \"IT IS OUR TURN\""
+        },
+        {
+          "id": "p4-note",
+          "kind": "note",
+          "zone": 4,
+          "title": "안내문",
+          "content": "열쇠 항목은 '2026 한화 이글스 슬로건 \"IT IS OUR TURN\"' 카드를 보관하고 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 12,
+        "format": "lookup",
+        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "닳은 다이어리",
+          "오래된 사진첩",
+          "밀봉된 티켓",
+          "손글씨 다이어리",
+          "녹슨 트로피"
+        ],
+        "itemCards": {
+          "닳은 다이어리": "2022 월간 MVP(4월) 한동희 · 내야수",
+          "오래된 사진첩": "2025 번트 안타 9 · 김성윤",
+          "밀봉된 티켓": "2025 사이영 포인트 94.5 · 폰세",
+          "손글씨 다이어리": "2023 롯데 자이언츠 정규시즌 7위",
+          "녹슨 트로피": "2026 한화 이글스 슬로건 \"IT IS OUR TURN\""
+        },
+        "constraints": [
+          {
+            "prop": "p4-note",
+            "kind": "identify",
+            "item": "녹슨 트로피"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "identify",
+          "keyItem": "녹슨 트로피"
+        }
+      },
+      "answer": "229",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
+        },
+        {
+          "tier": 3,
+          "text": "그 카드를 보관한 항목은 '녹슨 트로피'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 560,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 847,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 931,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 594,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 757,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     }

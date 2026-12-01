@@ -15,7 +15,7 @@
   "stages": [
     {
       "n": 1,
-      "typeId": 14,
+      "typeId": 16,
       "unlock": "safe",
       "title": "잠금 금고",
       "props": [
@@ -27,24 +27,24 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 모자 → 692\n· 작은 카세트 → 234\n· 작은 브래체트 → 393\n· 오래된 글러브 → 623\n· 각진 브래체트 → 624\n· 빛바랜 티켓 → 266"
         },
         {
-          "id": "p1-grid",
+          "id": "p1-glass",
           "kind": "list",
           "zone": 1,
-          "title": "진열 표",
-          "content": "항목들이 다음 표에 놓여 있다.\n2026년 행: 가열 작은 카세트 · 나열 각진 브래체트 · 다열 빛바랜 티켓\n2023년 행: 가열 오래된 글러브 · 나열 밀봉된 모자 · 다열 작은 브래체트"
+          "title": "유리판",
+          "content": "유리판에 글자가 적혀 있다.\n끝자리 1(2026년 kt 위즈 정규시즌 순위) 자리의 유리판 글자: 켓티 랜바빛\n끝자리 2(2023년 kt 위즈 정규시즌 순위) 자리의 유리판 글자: 트세카 은작\n끝자리 4(2023년 NC 다이노스 정규시즌 순위) 자리의 유리판 글자: 트체래브 은작\n끝자리 9(2023년 한화 이글스 정규시즌 순위) 자리의 유리판 글자: 자모 된봉밀\n끝자리 8(2026년 NC 다이노스 정규시즌 순위) 자리의 유리판 글자: 브러글 된래오\n끝자리 7(2026년 롯데 자이언츠 정규시즌 순위) 자리의 유리판 글자: 트체래브 진각"
         },
         {
-          "id": "p1-coordinate",
-          "kind": "note",
+          "id": "p1-mirror",
+          "kind": "rule",
           "zone": 1,
-          "title": "좌표 카드",
-          "content": "2023년 행, 나열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+          "title": "읽기 규칙 카드",
+          "content": "유리판 글자는 조작되어 있다: 글자를 거꾸로 뒤집어 놓았다(거울에 비추듯 읽어라) 끝자리가 7인 자리의 글자를 원래대로 읽으면 항목 이름이 된다. 그 항목의 코드표 숫자가 열쇠다."
         }
       ],
       "puzzle": {
-        "typeId": 14,
-        "format": "coordinate",
-        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
+        "typeId": 16,
+        "format": "mirror",
+        "question": "규칙 카드대로 유리판 글자를 원래대로 읽어, 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
           "밀봉된 모자",
           "작은 카세트",
@@ -53,68 +53,119 @@
           "각진 브래체트",
           "빛바랜 티켓"
         ],
-        "cols": [
-          "가",
-          "나",
-          "다"
+        "board": [
+          "빛바랜 티켓",
+          "작은 카세트",
+          "작은 브래체트",
+          "밀봉된 모자",
+          "오래된 글러브",
+          "각진 브래체트"
         ],
-        "grid": {
-          "2023": [
-            "오래된 글러브",
-            "밀봉된 모자",
-            "작은 브래체트"
-          ],
-          "2026": [
-            "작은 카세트",
-            "각진 브래체트",
-            "빛바랜 티켓"
-          ]
-        },
+        "entries": [
+          "켓티 랜바빛",
+          "트세카 은작",
+          "트체래브 은작",
+          "자모 된봉밀",
+          "브러글 된래오",
+          "트체래브 진각"
+        ],
+        "slots": [
+          {
+            "digit": 1,
+            "season": 2026,
+            "team": "kt"
+          },
+          {
+            "digit": 2,
+            "season": 2023,
+            "team": "kt"
+          },
+          {
+            "digit": 4,
+            "season": 2023,
+            "team": "nc"
+          },
+          {
+            "digit": 9,
+            "season": 2023,
+            "team": "hanwha"
+          },
+          {
+            "digit": 8,
+            "season": 2026,
+            "team": "nc"
+          },
+          {
+            "digit": 7,
+            "season": 2026,
+            "team": "lotte"
+          }
+        ],
         "constraints": [
           {
-            "prop": "p1-coordinate",
-            "kind": "coordinate",
-            "season": 2023,
-            "col": "나"
+            "prop": "p1-mirror",
+            "kind": "mirror",
+            "transform": "mirror",
+            "digit": 7
           }
         ],
         "resolve": {
           "kind": "codetable",
-          "via": "coordinate",
-          "keyItem": "밀봉된 모자"
+          "via": "mirror",
+          "keyItem": "각진 브래체트"
         }
       },
-      "answer": "692",
+      "answer": "624",
       "hints": [
         {
           "tier": 1,
-          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
+          "text": "유리판의 글자는 그대로 읽는 것이 아니다. 규칙 카드의 조작 방식을 먼저 확인하자."
         },
         {
           "tier": 2,
-          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
+          "text": "규칙 카드가 가리키는 자리(끝자리)의 글자를 골라 조작을 되돌려 읽어 보자."
         },
         {
           "tier": 3,
-          "text": "그 칸에는 '밀봉된 모자'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+          "text": "끝자리 7 자리의 글자를 원래대로 읽으면 '각진 브래체트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
         }
       ],
       "factsUsed": [
         {
-          "id": 763,
-          "verification": "single_source",
+          "id": 690,
+          "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
-          "id": 624,
-          "verification": "single_source",
+          "id": 589,
+          "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 591,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 596,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 697,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 696,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     },
     {
       "n": 2,
-      "typeId": 3,
+      "typeId": 4,
       "unlock": "drawer",
       "title": "잠긴 서랍",
       "props": [
@@ -126,351 +177,18 @@
           "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 모자 → 692\n· 작은 카세트 → 234\n· 작은 브래체트 → 393\n· 오래된 글러브 → 623\n· 각진 브래체트 → 624\n· 빛바랜 티켓 → 266"
         },
         {
-          "id": "p2-roster",
-          "kind": "list",
-          "zone": 1,
-          "title": "진열 항목 보관 카드",
-          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 각진 브래체트 — KIA 타이거즈 정규시즌 6위\n· 오래된 글러브 — 두산 베어스 슬로건 \"TIME TO MOVE ON\"\n· 작은 카세트 — 최우수 신인 · 김택연\n· 작은 브래체트 — 안타 187 · 레이예스\n· 빛바랜 티켓 — 삼성 라이온즈 슬로건 \"ONE TEAM ONE BODY 渾然1體(혼연일체)\""
-        },
-        {
-          "id": "p2-memo1",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 1",
-          "content": "진열대의 5번째에 오는 것은 빛바랜 티켓이 아니다."
-        },
-        {
-          "id": "p2-memo2",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 2",
-          "content": "작은 카세트는 작은 브래체트보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p2-memo3",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 3",
-          "content": "진열대의 1번째에 오는 것은 오래된 글러브가 아니다."
-        },
-        {
-          "id": "p2-memo4",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 4",
-          "content": "빛바랜 티켓은 작은 카세트보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p2-memo5",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 5",
-          "content": "작은 카세트는 오래된 글러브보다 먼저 진열되어 있다."
-        },
-        {
-          "id": "p2-memo6",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 6",
-          "content": "진열대의 5번째에 오는 것은 각진 브래체트가 아니다."
-        },
-        {
-          "id": "p2-memo7",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 7",
-          "content": "진열대의 4번째에 오는 것은 각진 브래체트가 아니다."
-        },
-        {
-          "id": "p2-memo8",
-          "kind": "note",
-          "zone": 1,
-          "title": "진열 메모 8",
-          "content": "오래된 글러브가 진열대의 5번째에 놓여 있다."
-        },
-        {
-          "id": "p2-memo9",
-          "kind": "note",
-          "zone": 2,
-          "title": "진열 메모 9",
-          "content": "각진 브래체트가 진열대의 2번째에 놓여 있다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 3,
-        "format": "ordering",
-        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 2번째 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "각진 브래체트",
-          "오래된 글러브",
-          "작은 카세트",
-          "작은 브래체트",
-          "빛바랜 티켓"
-        ],
-        "itemCards": {
-          "각진 브래체트": {
-            "factId": 593,
-            "season": 2023
-          },
-          "오래된 글러브": {
-            "factId": 764,
-            "season": 2026
-          },
-          "작은 카세트": {
-            "factId": 633,
-            "season": 2024
-          },
-          "작은 브래체트": {
-            "factId": 846,
-            "season": 2025
-          },
-          "빛바랜 티켓": {
-            "factId": 568,
-            "season": 2022
-          }
-        },
-        "constraints": [
-          {
-            "prop": "p2-memo1",
-            "kind": "positionNot",
-            "item": "빛바랜 티켓",
-            "pos": 5
-          },
-          {
-            "prop": "p2-memo2",
-            "kind": "before",
-            "a": "작은 카세트",
-            "b": "작은 브래체트"
-          },
-          {
-            "prop": "p2-memo3",
-            "kind": "positionNot",
-            "item": "오래된 글러브",
-            "pos": 1
-          },
-          {
-            "prop": "p2-memo4",
-            "kind": "before",
-            "a": "빛바랜 티켓",
-            "b": "작은 카세트"
-          },
-          {
-            "prop": "p2-memo5",
-            "kind": "before",
-            "a": "작은 카세트",
-            "b": "오래된 글러브"
-          },
-          {
-            "prop": "p2-memo6",
-            "kind": "positionNot",
-            "item": "각진 브래체트",
-            "pos": 5
-          },
-          {
-            "prop": "p2-memo7",
-            "kind": "positionNot",
-            "item": "각진 브래체트",
-            "pos": 4
-          },
-          {
-            "prop": "p2-memo8",
-            "kind": "positionIs",
-            "item": "오래된 글러브",
-            "pos": 5
-          },
-          {
-            "prop": "p2-memo9",
-            "kind": "positionIs",
-            "item": "각진 브래체트",
-            "pos": 2
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "position",
-          "position": 2,
-          "keyItem": "각진 브래체트"
-        }
-      },
-      "answer": "624",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
-        },
-        {
-          "tier": 2,
-          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
-        },
-        {
-          "tier": 3,
-          "text": "완성되는 순서에서 2번째는 '각진 브래체트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 593,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
-        },
-        {
-          "id": 764,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
-        },
-        {
-          "id": 633,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 846,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 568,
-          "verification": "single_source",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "typeId": 15,
-      "unlock": "cabinet",
-      "title": "진열 캐비닛",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 모자 → 692\n· 작은 카세트 → 234\n· 작은 브래체트 → 393\n· 오래된 글러브 → 623\n· 각진 브래체트 → 624\n· 빛바랜 티켓 → 266"
-        },
-        {
-          "id": "p3-slots",
-          "kind": "list",
-          "zone": 1,
-          "title": "자리표",
-          "content": "항목들이 기록의 끝자리 오름차순으로 놓여 있다.\n1번 자리: 빛바랜 티켓 — 끝자리 0(2024년 키움 히어로즈 정규시즌 순위)\n2번 자리: 작은 카세트 — 끝자리 1(2022년 SSG 랜더스 정규시즌 순위)\n3번 자리: 각진 브래체트 — 끝자리 2(2024년 삼성 라이온즈 정규시즌 순위)\n4번 자리: 오래된 글러브 — 끝자리 5(2025년 NC 다이노스 정규시즌 순위)\n5번 자리: 밀봉된 모자 — 끝자리 6(2024년 SSG 랜더스 정규시즌 순위)\n6번 자리: 작은 브래체트 — 끝자리 7(2022년 삼성 라이온즈 정규시즌 순위)"
-        },
-        {
-          "id": "p3-rearrange",
-          "kind": "rule",
-          "zone": 3,
-          "title": "재배열 규칙 카드",
-          "content": "재배열 규칙: 앞쪽 절반과 뒤쪽 절반의 자리를 통째로 바꾼다. 규칙을 한 번 적용한 뒤 4번째 항목의 코드표 숫자가 열쇠다."
-        }
-      ],
-      "puzzle": {
-        "typeId": 15,
-        "format": "rearrange",
-        "question": "자리표를 규칙대로 재배열한 뒤, 규칙 카드가 가리키는 번째 항목의 코드표 숫자를 입력하라.",
-        "candidates": [
-          "밀봉된 모자",
-          "작은 카세트",
-          "작은 브래체트",
-          "오래된 글러브",
-          "각진 브래체트",
-          "빛바랜 티켓"
-        ],
-        "initialOrder": [
-          "빛바랜 티켓",
-          "작은 카세트",
-          "각진 브래체트",
-          "오래된 글러브",
-          "밀봉된 모자",
-          "작은 브래체트"
-        ],
-        "constraints": [
-          {
-            "prop": "p3-rearrange",
-            "kind": "rearrange",
-            "rule": "swap-halves",
-            "target": 4
-          }
-        ],
-        "resolve": {
-          "kind": "codetable",
-          "via": "rearrange",
-          "keyItem": "빛바랜 티켓"
-        }
-      },
-      "answer": "266",
-      "hints": [
-        {
-          "tier": 1,
-          "text": "자리표의 현재 순서를 그대로 쓰는 것이 아니다. 규칙 카드의 재배열을 먼저 적용해야 한다."
-        },
-        {
-          "tier": 2,
-          "text": "규칙을 한 번 적용해 새 순서를 종이에 적어 보자. 그 다음 몇 번째인지는 규칙 카드가 알려 준다."
-        },
-        {
-          "tier": 3,
-          "text": "재배열하면 4번째는 '빛바랜 티켓'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
-        }
-      ],
-      "factsUsed": [
-        {
-          "id": 649,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 536,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 641,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 828,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
-        },
-        {
-          "id": 645,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
-        },
-        {
-          "id": 542,
-          "verification": "partial",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        }
-      ]
-    },
-    {
-      "n": 4,
-      "typeId": 4,
-      "unlock": "exit",
-      "title": "출구 도어락",
-      "props": [
-        {
-          "id": "prop-codetable",
-          "kind": "codetable",
-          "zone": 1,
-          "title": "방 코드표",
-          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 모자 → 692\n· 작은 카세트 → 234\n· 작은 브래체트 → 393\n· 오래된 글러브 → 623\n· 각진 브래체트 → 624\n· 빛바랜 티켓 → 266"
-        },
-        {
-          "id": "p4-ledgerA",
+          "id": "p2-ledgerA",
           "kind": "list",
           "zone": 1,
           "title": "장부 A",
-          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 밀봉된 모자 — 2022년 정규시즌 9위\n· 작은 브래체트 — 2026년 정규시즌 5위\n· 각진 브래체트 — 2025년 정규시즌 9위\n· 빛바랜 티켓 — 2024년 정규시즌 4위\n· 작은 카세트 — 2023년 정규시즌 5위"
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 작은 브래체트 — 2024년 정규시즌 4위\n· 밀봉된 모자 — 2022년 정규시즌 9위\n· 오래된 글러브 — 2025년 정규시즌 9위\n· 작은 카세트 — 2023년 정규시즌 5위\n· 각진 브래체트 — 2026년 정규시즌 5위"
         },
         {
-          "id": "p4-ledgerB",
+          "id": "p2-ledgerB",
           "kind": "list",
-          "zone": 4,
+          "zone": 2,
           "title": "장부 B",
-          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 밀봉된 모자 — 2022년 정규시즌 9위\n· 작은 브래체트 — 2026년 정규시즌 8위\n· 각진 브래체트 — 2025년 정규시즌 9위\n· 빛바랜 티켓 — 2024년 정규시즌 4위\n· 작은 카세트 — 2023년 정규시즌 5위"
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 작은 브래체트 — 2024년 정규시즌 6위\n· 밀봉된 모자 — 2022년 정규시즌 9위\n· 오래된 글러브 — 2025년 정규시즌 9위\n· 작은 카세트 — 2023년 정규시즌 5위\n· 각진 브래체트 — 2026년 정규시즌 5위"
         }
       ],
       "puzzle": {
@@ -478,57 +196,57 @@
         "format": "contradiction",
         "question": "두 장부에서 기록이 다른 항목은 정확히 하나다. 그 항목의 코드표 숫자를 입력하라.",
         "candidates": [
-          "밀봉된 모자",
           "작은 브래체트",
-          "각진 브래체트",
-          "빛바랜 티켓",
-          "작은 카세트"
+          "밀봉된 모자",
+          "오래된 글러브",
+          "작은 카세트",
+          "각진 브래체트"
         ],
         "recordA": {
+          "작은 브래체트": {
+            "season": 2024,
+            "rank": 4
+          },
           "밀봉된 모자": {
             "season": 2022,
             "rank": 9
           },
-          "작은 브래체트": {
-            "season": 2026,
-            "rank": 5
-          },
-          "각진 브래체트": {
+          "오래된 글러브": {
             "season": 2025,
             "rank": 9
           },
-          "빛바랜 티켓": {
-            "season": 2024,
-            "rank": 4
-          },
           "작은 카세트": {
             "season": 2023,
+            "rank": 5
+          },
+          "각진 브래체트": {
+            "season": 2026,
             "rank": 5
           }
         },
         "constraints": [
           {
-            "prop": "p4-ledgerB",
+            "prop": "p2-ledgerB",
             "kind": "recordB",
             "entries": {
+              "작은 브래체트": {
+                "season": 2024,
+                "rank": 6
+              },
               "밀봉된 모자": {
                 "season": 2022,
                 "rank": 9
               },
-              "작은 브래체트": {
-                "season": 2026,
-                "rank": 8
-              },
-              "각진 브래체트": {
+              "오래된 글러브": {
                 "season": 2025,
                 "rank": 9
               },
-              "빛바랜 티켓": {
-                "season": 2024,
-                "rank": 4
-              },
               "작은 카세트": {
                 "season": 2023,
+                "rank": 5
+              },
+              "각진 브래체트": {
+                "season": 2026,
                 "rank": 5
               }
             }
@@ -557,14 +275,14 @@
       ],
       "factsUsed": [
         {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
           "id": 544,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
-        },
-        {
-          "id": 694,
-          "verification": "corroborated",
-          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         },
         {
           "id": 832,
@@ -572,14 +290,250 @@
           "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
         },
         {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 5,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 모자 → 692\n· 작은 카세트 → 234\n· 작은 브래체트 → 393\n· 오래된 글러브 → 623\n· 각진 브래체트 → 624\n· 빛바랜 티켓 → 266"
+        },
+        {
+          "id": "p3-list",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 순서 목록",
+          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 각진 브래체트 — 2026 두산 베어스 정규시즌 5위\n· 2. 빛바랜 티켓 — 2024 두산 베어스 정규시즌 4위\n· 3. 작은 카세트 — 2022 두산 베어스 정규시즌 9위\n· 4. 오래된 글러브 — 2025 두산 베어스 정규시즌 9위\n· 5. 작은 브래체트 — 2023 두산 베어스 정규시즌 5위"
+        },
+        {
+          "id": "p3-rule",
+          "kind": "rule",
+          "zone": 3,
+          "title": "규칙 카드",
+          "content": "목록에서 정규시즌 순위가 6위보다 낮은(숫자가 더 큰) 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 5,
+        "format": "counting",
+        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
+        "list": [
+          "각진 브래체트",
+          "빛바랜 티켓",
+          "작은 카세트",
+          "오래된 글러브",
+          "작은 브래체트"
+        ],
+        "attributes": {
+          "각진 브래체트": {
+            "season": 2026,
+            "rank": 5
+          },
+          "빛바랜 티켓": {
+            "season": 2024,
+            "rank": 4
+          },
+          "작은 카세트": {
+            "season": 2022,
+            "rank": 9
+          },
+          "오래된 글러브": {
+            "season": 2025,
+            "rank": 9
+          },
+          "작은 브래체트": {
+            "season": 2023,
+            "rank": 5
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p3-rule",
+            "kind": "rule",
+            "rule": {
+              "attr": "rank",
+              "op": "gte",
+              "value": 6
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "count",
+          "keyItem": "빛바랜 티켓"
+        }
+      },
+      "answer": "266",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
+        },
+        {
+          "tier": 3,
+          "text": "조건에 맞는 항목은 2개이고, 목록의 2번째는 '빛바랜 티켓'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
           "id": 643,
           "verification": "partial",
           "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
         },
         {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
           "id": 592,
           "verification": "corroborated",
           "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 13,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 모자 → 692\n· 작은 카세트 → 234\n· 작은 브래체트 → 393\n· 오래된 글러브 → 623\n· 각진 브래체트 → 624\n· 빛바랜 티켓 → 266"
+        },
+        {
+          "id": "p4-cipherkey",
+          "kind": "list",
+          "zone": 1,
+          "title": "아이콘 대응표",
+          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 📣 — 2023년 kt 위즈 정규시즌 순위의 끝자리와 같은 수\n· 📯 — 2025년 SSG 랜더스 정규시즌 순위의 끝자리와 같은 수\n· 🥎 — 2026년 LG 트윈스 정규시즌 순위의 끝자리와 같은 수"
+        },
+        {
+          "id": "p4-cipher",
+          "kind": "note",
+          "zone": 4,
+          "title": "암호문 쪽지",
+          "content": "암호문: 📣 📯 🥎\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 13,
+        "format": "substitution",
+        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
+        "candidates": [
+          "밀봉된 모자",
+          "작은 카세트",
+          "작은 브래체트",
+          "오래된 글러브",
+          "각진 브래체트",
+          "빛바랜 티켓"
+        ],
+        "mapping": {
+          "📣": {
+            "digit": 2,
+            "season": 2023,
+            "team": "kt"
+          },
+          "📯": {
+            "digit": 3,
+            "season": 2025,
+            "team": "ssg"
+          },
+          "🥎": {
+            "digit": 4,
+            "season": 2026,
+            "team": "lg"
+          }
+        },
+        "itemCodes": {
+          "밀봉된 모자": "692",
+          "작은 카세트": "234",
+          "작은 브래체트": "393",
+          "오래된 글러브": "623",
+          "각진 브래체트": "624",
+          "빛바랜 티켓": "266"
+        },
+        "constraints": [
+          {
+            "prop": "p4-cipher",
+            "kind": "cipherText",
+            "icons": [
+              "📣",
+              "📯",
+              "🥎"
+            ]
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "substitution",
+          "keyItem": "작은 카세트"
+        }
+      },
+      "answer": "234",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
+        },
+        {
+          "tier": 3,
+          "text": "암호문은 234로 풀리고 코드표에서 그 숫자를 가진 항목은 '작은 카세트'이다. 그 숫자를 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 589,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 826,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 693,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
         }
       ]
     }
