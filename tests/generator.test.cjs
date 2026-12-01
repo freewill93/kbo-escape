@@ -161,6 +161,33 @@ test('유형 1(거짓말쟁이) 단계는 구조와 유일성을 갖춘다', () 
   }
 });
 
+test('유형 4(모순 찾기) 단계는 구조와 유일성을 갖춘다', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  assert.deepEqual(failures, []);
+  const stages4 = rooms.flatMap((room) =>
+    room.stages.filter((s) => s.typeId === 4).map((s) => ({ room, stage: s }))
+  );
+  assert.ok(stages4.length >= 1, '10방 중 적어도 하나는 유형 4를 포함해야 한다');
+  for (const { room, stage } of stages4) {
+    assert.equal(stage.puzzle.format, 'contradiction');
+    const cands = stage.puzzle.candidates;
+    assert.equal(Object.keys(stage.puzzle.recordA).length, cands.length);
+    const rbCs = stage.puzzle.constraints.filter((c) => c.kind === 'recordB');
+    assert.equal(rbCs.length, 1, '장부 B 제약은 정확히 하나');
+    const bProp = stage.props.find((p) => p.id === rbCs[0].prop);
+    assert.ok(bProp, '장부 B 소품이 있어야 한다');
+    assert.equal(bProp.zone, stage.n);
+    // 두 장부가 다른 항목은 정확히 하나이고 그것이 열쇠 항목이다
+    const diffs = cands.filter((it) => {
+      const ea = stage.puzzle.recordA[it];
+      const eb = rbCs[0].entries[it];
+      return !ea || !eb || ea.season !== eb.season || ea.rank !== eb.rank;
+    });
+    assert.deepEqual(diffs, [stage.puzzle.resolve.keyItem]);
+    assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
+  }
+});
+
 test('verification 등급 옵션이 사실 풀을 제한한다', () => {
   const pool = createFactPool({ team: 'doosan', allowedVerifications: ['corroborated'] });
   assert.ok(pool.facts.length > 0);

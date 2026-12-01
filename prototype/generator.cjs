@@ -6,7 +6,7 @@
  * - 한 방 = 4단계 자물쇠(unlock: safe → drawer → cabinet → exit).
  *   단계 N의 정답 재료는 구역 1~N에만 있고, 정답 결정 정보는 자물쇠 N-1을 연 뒤
  *   드러나는 구역 N 소품에만 둔다. 구역 1만 처음부터 보인다.
- * - 이 단계에서 구현한 유형은 5종: 1(거짓말쟁이 한 명), 2(소거 추리), 3(순서 논리), 5(기록 셈), 12(코드표 조회).
+ * - 이 단계에서 구현한 유형은 6종: 1(거짓말쟁이 한 명), 2(소거 추리), 3(순서 논리), 4(모순 찾기), 5(기록 셈), 12(코드표 조회).
  *   한 방의 4단계는 이 유형들 중 4종을 각각 정확히 한 번씩 배정한다(시드 기반 순열).
  * - 방마다 "이 방만의 코드표"(항목 이름 → 3자리 숫자)를 매 판 새로 만든다.
  *   코드표 값은 사실 DB의 자연 수치(연도·순위·기록 값·연도 끝자리 등)와 겹치지 않는다.
@@ -19,7 +19,7 @@
  *   (3) 힌트 정확히 3단, (4) 유형 11 미사용, (5) 코드표 경유를 검사하고,
  *   통과한 방만 seed로 저장한다.
  *
- * TODO(다음 단계 유형 구현): 4 모순 찾기, 6 조건 표 맞추기,
+ * TODO(다음 단계 유형 구현): 6 조건 표 맞추기,
  *   7 초성 복원, 8 이중 읽기, 9 첫소리 모으기, 10 한자 숫자 읽기,
  *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 13 치환 암호, 14 좌표 읽기,
  *   15 재배열 규칙, 16 뒤집기·거울·겹치기, 17 불일치 찾기, 18 세기,
@@ -42,9 +42,9 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 5, 12];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 12];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
-const FORMAT_BY_TYPE = { 1: 'liar', 2: 'elimination', 3: 'ordering', 5: 'counting', 12: 'lookup' };
+const FORMAT_BY_TYPE = { 1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 12: 'lookup' };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
 const MAX_BUILD_ATTEMPTS = 25; // 사실 부족 등 일시적 빌드 실패 재시도 상한
@@ -703,7 +703,74 @@ function buildLiar(ctx) {
   };
 }
 
-const BUILDERS = { 1: buildLiar, 2: buildElimination, 3: buildOrdering, 5: buildCounting, 12: buildLookup };
+// ── 유형 빌더: 4 모순 찾기 ────────────────────────────────────────────────
+// 사실 주입: 항목마다 서로 다른 시즌의 실제 정규시즌 순위를 배정해 "장부 A"를 꾸민다(구역 1).
+// 결정 정보: "장부 B" 소품(구역 N) — A와 항목이 같지만 정확히 한 항목의 기록만 다르다.
+
+/** 장부 한 줄. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderContradictionLine(item, entry) {
+  return `· ${item} — ${entry.season}년 정규시즌 ${entry.rank}위`;
+}
+
+function buildContradiction(ctx) {
+  const { rng, pool, items, codeOf, stageN } = ctx;
+  const standings = pool.standingsBySeason({ team: pool.team });
+  if (standings.length < 4) throw new BuildError('모순 찾기: 팀 정규시즌 순위 사실이 4개 미만이다');
+  const size = Math.min(5, standings.length, items.length);
+  const picked = sample(rng, standings, size);
+  const candidates = sample(rng, items, size);
+  const rows = picked.map((s, i) => ({ item: candidates[i], season: s.season, rank: s.rank, fact: s.fact }));
+
+  // 열쇠 항목: 한 방에서 아직 열쇠로 쓰지 않은 항목을 우선한다(정답 코드 겹침 방지).
+  const freshRows = rows.filter((r) => !ctx.usedKeyItems.has(r.item));
+  const keyPool = freshRows.length ? freshRows : rows;
+  const keyRow = keyPool[rngInt(rng, 0, keyPool.length - 1)];
+
+  const recordA = {};
+  for (const r of rows) recordA[r.item] = { season: r.season, rank: r.rank };
+  // 장부 B: 열쇠 항목의 순위만 다른 값으로 바꾼 사본. 나머지는 그대로.
+  const wrongRanks = [];
+  for (let r = 1; r <= 10; r++) if (r !== keyRow.rank) wrongRanks.push(r);
+  const wrongRank = wrongRanks[rngInt(rng, 0, wrongRanks.length - 1)];
+  const recordB = JSON.parse(JSON.stringify(recordA));
+  recordB[keyRow.item] = { season: keyRow.season, rank: wrongRank };
+
+  const intro = '두 장부의 항목은 같지만, 한 항목의 기록만 다르다.';
+  const props = [{
+    id: `p${stageN}-ledgerA`, kind: 'list', zone: 1,
+    title: '장부 A',
+    content: intro + '\n' + rows.map((r) => renderContradictionLine(r.item, recordA[r.item])).join('\n'),
+  }];
+  const bId = `p${stageN}-ledgerB`;
+  props.push({
+    id: bId, kind: 'list', zone: stageN,
+    title: '장부 B',
+    content: intro + '\n' + rows.map((r) => renderContradictionLine(r.item, recordB[r.item])).join('\n'),
+  });
+
+  const puzzle = {
+    typeId: 4,
+    format: 'contradiction',
+    question: '두 장부에서 기록이 다른 항목은 정확히 하나다. 그 항목의 코드표 숫자를 입력하라.',
+    candidates,
+    recordA,
+    constraints: [{ prop: bId, kind: 'recordB', entries: recordB }],
+    resolve: { kind: 'codetable', via: 'contradiction', keyItem: keyRow.item },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyRow.item),
+    hints: [
+      { tier: 1, text: '코드표를 보기 전에, 장부 두 개를 항목별로 나란히 비교해 다른 기록 하나를 찾아야 한다.' },
+      { tier: 2, text: '장부 A와 장부 B에서 같은 항목의 시즌과 순위가 모두 같은지 하나씩 대조해 보자.' },
+      { tier: 3, text: `기록이 다른 항목은 '${keyRow.item}'뿐이다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
+const BUILDERS = { 1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction, 5: buildCounting, 12: buildLookup };
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
 // stage.puzzle의 구조화된 제약만 사용한다(소품 본문 텍스트를 파싱하지 않는다).
@@ -782,6 +849,18 @@ function solveStage(stage, zoneLimit) {
         return !claim || !liarClaimHolds(claim, refC.fact);
       });
       return { items: liars };
+    }
+    case 'contradiction': {
+      const recordA = puzzle.recordA || {};
+      const rb = cs.find((c) => c.kind === 'recordB' && c.entries);
+      if (!rb) return { items: (puzzle.candidates || []).slice() }; // 장부 B 미공개 → 항목 미확정
+      const diffs = (puzzle.candidates || []).filter((it) => {
+        const ea = recordA[it];
+        const eb = rb.entries[it];
+        if (!ea || !eb) return true; // 누락도 불일치로 본다(구조 오류는 ANSWER_UNIQUE가 잡는다)
+        return ea.season !== eb.season || ea.rank !== eb.rank;
+      });
+      return { items: diffs };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -910,6 +989,34 @@ function validateRoom(room, opts = {}) {
         }
         if (!prop.content.includes(refLine)) {
           err('PROP_TEXT', `stage ${n}: 기준 카드 소품 본문이 구조화된 기준 사실과 다르다`, n);
+        }
+      }
+    }
+
+    // 장부 소품 텍스트와 구조화된 기록의 일치(유형 4): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'contradiction') {
+      const candidatesList = Array.isArray(puzzle.candidates) ? puzzle.candidates : [];
+      const recordA = puzzle.recordA && typeof puzzle.recordA === 'object' && !Array.isArray(puzzle.recordA)
+        ? puzzle.recordA : {};
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      for (const item of candidatesList) {
+        const entry = recordA[item];
+        if (!entry) { err('SCHEMA', `stage ${n}: 장부 A에 항목 "${item}"이 없다`, n); continue; }
+        const line = renderContradictionLine(item, entry);
+        if (!bodyText.includes(line)) {
+          err('PROP_TEXT', `stage ${n}: 장부 A의 항목 "${item}" 기록이 소품 본문과 다르다(기대: "${line}")`, n);
+        }
+      }
+      for (const c of constraints.filter((x) => x && x.kind === 'recordB')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || !c.entries || typeof prop.content !== 'string') continue;
+        for (const item of candidatesList) {
+          const entry = c.entries[item];
+          if (!entry) { err('SCHEMA', `stage ${n}: 장부 B에 항목 "${item}"이 없다`, n); continue; }
+          const line = renderContradictionLine(item, entry);
+          if (!prop.content.includes(line)) {
+            err('PROP_TEXT', `stage ${n}: 장부 B의 항목 "${item}" 기록이 소품 본문과 다르다(기대: "${line}")`, n);
+          }
         }
       }
     }
