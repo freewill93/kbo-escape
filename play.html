@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08121d">
+<title>KBO 방탈출 v2 — 생성된 방 플레이</title>
+<meta name="description" content="생성기가 만든 KBO 방탈출 방을 플레이합니다">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .v2-room { display:grid; grid-template-columns: 1.6fr 1fr; gap:14px; }
+  @media (max-width: 900px) { .v2-room { grid-template-columns: 1fr; } }
+  .prop-card { margin-bottom:10px; }
+  .prop-card pre { white-space: pre-line; font-family: inherit; font-size: 13.5px; line-height: 1.55; margin: 6px 0 0; color: #d7e4f2; }
+  .prop-zone { font-size: 11px; color:#8aa2bd; }
+  .answer-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .answer-row input { width: 110px; font-size: 20px; letter-spacing: 6px; text-align:center; padding:8px; background:#0c1a29; border:1px solid #23405e; color:#eaf3fc; border-radius:8px; }
+  .lockout { color:#ffb3b3; font-size:13px; margin-top:6px; }
+  .feedback { font-size:13.5px; margin-top:6px; min-height:18px; }
+  .feedback.ok { color:#9fe8b0; } .feedback.bad { color:#ffb3b3; }
+  .code-table { display:grid; grid-template-columns:1fr auto; gap:4px 12px; font-size:13.5px; }
+  .code-table b { letter-spacing:2px; }
+  .hint-item { font-size:13.5px; margin:6px 0; padding:7px 9px; background:#0c1a29; border-radius:8px; border-left:3px solid #2f6db3; }
+  .fact-item { font-size:12.5px; margin:5px 0; color:#b9c9dc; word-break:break-all; }
+  .fact-item a { color:#7fb3f0; }
+  .stage-list { display:flex; gap:6px; }
+  .stage-chip { font-size:12px; padding:4px 8px; border-radius:999px; background:#10233a; color:#9db4cf; border:1px solid #23405e; }
+  .stage-chip.on { background:#1d4e89; color:#fff; }
+  .stage-chip.done { background:#14532d; color:#b7f4cd; border-color:#1f7a43; }
+  .room-pick { display:flex; flex-wrap:wrap; gap:8px; }
+  .room-pick a { display:block; padding:8px 10px; background:#10233a; border:1px solid #23405e; border-radius:8px; color:#cfe0ee; text-decoration:none; font-size:13px; }
+  .room-pick a:hover { background:#1d4e89; }
+</style>
+<body>
+
+<header class="hud">
+  <div class="hud-in">
+    <div class="brand">
+      <span class="ball" aria-hidden="true">⚾</span>
+      <div>
+        <b>KBO 방탈출 v2</b>
+        <span class="s" id="roomSub">생성된 방</span>
+      </div>
+    </div>
+    <div class="stage-list" id="stageList"></div>
+    <div class="hud-tools">
+      <span class="clock" id="clock" aria-label="경과 시간">00:00</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" id="pickerWrap" hidden>
+  <section class="card" style="grid-column:1/-1">
+    <div class="card-h"><span>방 고르기</span><span class="dim" id="pickerCount"></span></div>
+    <p class="dim" style="font-size:13.5px">생성기가 만든 방 목록입니다. 시드를 골라 시작하세요.</p>
+    <div class="room-pick" id="roomPick"></div>
+  </section>
+</div>
+
+<div class="wrap v2-room" id="roomWrap" hidden>
+  <section>
+    <section class="card">
+      <div class="card-h"><span id="stageTitle">—</span><span class="badge" id="stageBadge">1단계</span></div>
+      <p class="dim" id="stageQuestion" style="font-size:14px"></p>
+      <div class="answer-row">
+        <input id="answerInput" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="코드" autocomplete="off">
+        <button class="btn primary sm" id="submitBtn">열기</button>
+      </div>
+      <p class="lockout" id="lockout" hidden></p>
+      <p class="feedback" id="feedback"></p>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span>방 안의 소품</span><span class="dim" id="propCount"></span></div>
+      <div id="propList"></div>
+    </section>
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <div class="card-h"><span>방 코드표</span><span class="dim">모든 자물쇠는 이 표를 거친다</span></div>
+      <div class="code-table" id="codeTable"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span>힌트</span><span class="dim" id="hintCount">0 / 3</span></div>
+      <div id="hintList"></div>
+      <button class="btn wide" id="hintBtn">힌트 열기</button>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span>단서 출처</span><span class="dim" id="factStage"></span></div>
+      <div id="factList"></div>
+    </section>
+  </aside>
+</div>
+
+<div class="cover" id="winView" hidden>
+  <div class="cover-card" style="position:static;transform:none">
+    <h1 style="margin:0 0 8px">탈출 성공</h1>
+    <p class="lead" id="winStats" style="font-size:15px"></p>
+    <div class="foot" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <a class="btn primary" href="play.html">다른 방 고르기</a>
+      <a class="btn ghost" id="againBtn" href="#">같은 시드로 다시</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/v2core.cjs"></script>
+<script src="js/v2app.js"></script>
+</body>
+</html>

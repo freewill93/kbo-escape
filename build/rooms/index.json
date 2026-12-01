@@ -1,0 +1,505 @@
+{
+  "generatedAt": "2026-12-01T04:09:33.776Z",
+  "rooms": [
+    {
+      "seed": 1000,
+      "file": "room-001.json",
+      "types": [
+        5,
+        17,
+        6,
+        4
+      ]
+    },
+    {
+      "seed": 1001,
+      "file": "room-002.json",
+      "types": [
+        5,
+        12,
+        13,
+        6
+      ]
+    },
+    {
+      "seed": 1002,
+      "file": "room-003.json",
+      "types": [
+        1,
+        18,
+        12,
+        5
+      ]
+    },
+    {
+      "seed": 1003,
+      "file": "room-004.json",
+      "types": [
+        9,
+        15,
+        1,
+        12
+      ]
+    },
+    {
+      "seed": 1004,
+      "file": "room-005.json",
+      "types": [
+        13,
+        14,
+        5,
+        8
+      ]
+    },
+    {
+      "seed": 1005,
+      "file": "room-006.json",
+      "types": [
+        15,
+        9,
+        12,
+        3
+      ]
+    },
+    {
+      "seed": 1006,
+      "file": "room-007.json",
+      "types": [
+        7,
+        14,
+        2,
+        16
+      ]
+    },
+    {
+      "seed": 1007,
+      "file": "room-008.json",
+      "types": [
+        1,
+        5,
+        15,
+        7
+      ]
+    },
+    {
+      "seed": 1008,
+      "file": "room-009.json",
+      "types": [
+        9,
+        13,
+        14,
+        20
+      ]
+    },
+    {
+      "seed": 1009,
+      "file": "room-010.json",
+      "types": [
+        8,
+        18,
+        17,
+        10
+      ]
+    },
+    {
+      "seed": 1010,
+      "file": "room-011.json",
+      "types": [
+        12,
+        10,
+        9,
+        7
+      ]
+    },
+    {
+      "seed": 1011,
+      "file": "room-012.json",
+      "types": [
+        12,
+        20,
+        3,
+        5
+      ]
+    },
+    {
+      "seed": 1012,
+      "file": "room-013.json",
+      "types": [
+        16,
+        13,
+        14,
+        18
+      ]
+    },
+    {
+      "seed": 1013,
+      "file": "room-014.json",
+      "types": [
+        10,
+        12,
+        7,
+        16
+      ]
+    },
+    {
+      "seed": 1014,
+      "file": "room-015.json",
+      "types": [
+        14,
+        3,
+        1,
+        16
+      ]
+    },
+    {
+      "seed": 1015,
+      "file": "room-016.json",
+      "types": [
+        15,
+        14,
+        9,
+        20
+      ]
+    },
+    {
+      "seed": 1016,
+      "file": "room-017.json",
+      "types": [
+        10,
+        12,
+        18,
+        6
+      ]
+    },
+    {
+      "seed": 1017,
+      "file": "room-018.json",
+      "types": [
+        5,
+        8,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 1018,
+      "file": "room-019.json",
+      "types": [
+        20,
+        13,
+        2,
+        4
+      ]
+    },
+    {
+      "seed": 1019,
+      "file": "room-020.json",
+      "types": [
+        4,
+        20,
+        9,
+        7
+      ]
+    },
+    {
+      "seed": 1020,
+      "file": "room-021.json",
+      "types": [
+        6,
+        15,
+        7,
+        1
+      ]
+    },
+    {
+      "seed": 1021,
+      "file": "room-022.json",
+      "types": [
+        9,
+        12,
+        16,
+        18
+      ]
+    },
+    {
+      "seed": 1022,
+      "file": "room-023.json",
+      "types": [
+        2,
+        1,
+        20,
+        16
+      ]
+    },
+    {
+      "seed": 1023,
+      "file": "room-024.json",
+      "types": [
+        10,
+        12,
+        9,
+        7
+      ]
+    },
+    {
+      "seed": 1024,
+      "file": "room-025.json",
+      "types": [
+        4,
+        8,
+        20,
+        17
+      ]
+    },
+    {
+      "seed": 1025,
+      "file": "room-026.json",
+      "types": [
+        20,
+        8,
+        6,
+        10
+      ]
+    },
+    {
+      "seed": 1026,
+      "file": "room-027.json",
+      "types": [
+        12,
+        17,
+        10,
+        4
+      ]
+    },
+    {
+      "seed": 1027,
+      "file": "room-028.json",
+      "types": [
+        16,
+        15,
+        13,
+        1
+      ]
+    },
+    {
+      "seed": 1028,
+      "file": "room-029.json",
+      "types": [
+        1,
+        5,
+        10,
+        3
+      ]
+    },
+    {
+      "seed": 1029,
+      "file": "room-030.json",
+      "types": [
+        5,
+        10,
+        18,
+        15
+      ]
+    },
+    {
+      "seed": 1030,
+      "file": "room-031.json",
+      "types": [
+        1,
+        18,
+        4,
+        15
+      ]
+    },
+    {
+      "seed": 1031,
+      "file": "room-032.json",
+      "types": [
+        7,
+        18,
+        6,
+        15
+      ]
+    },
+    {
+      "seed": 1032,
+      "file": "room-033.json",
+      "types": [
+        1,
+        13,
+        15,
+        20
+      ]
+    },
+    {
+      "seed": 1033,
+      "file": "room-034.json",
+      "types": [
+        2,
+        4,
+        10,
+        12
+      ]
+    },
+    {
+      "seed": 1034,
+      "file": "room-035.json",
+      "types": [
+        7,
+        2,
+        10,
+        9
+      ]
+    },
+    {
+      "seed": 1035,
+      "file": "room-036.json",
+      "types": [
+        13,
+        4,
+        8,
+        16
+      ]
+    },
+    {
+      "seed": 1036,
+      "file": "room-037.json",
+      "types": [
+        7,
+        3,
+        4,
+        1
+      ]
+    },
+    {
+      "seed": 1037,
+      "file": "room-038.json",
+      "types": [
+        13,
+        6,
+        4,
+        1
+      ]
+    },
+    {
+      "seed": 1038,
+      "file": "room-039.json",
+      "types": [
+        8,
+        10,
+        18,
+        9
+      ]
+    },
+    {
+      "seed": 1001042,
+      "file": "room-040.json",
+      "types": [
+        20,
+        16,
+        6,
+        9
+      ]
+    },
+    {
+      "seed": 1040,
+      "file": "room-041.json",
+      "types": [
+        18,
+        3,
+        17,
+        5
+      ]
+    },
+    {
+      "seed": 1041,
+      "file": "room-042.json",
+      "types": [
+        6,
+        3,
+        14,
+        16
+      ]
+    },
+    {
+      "seed": 1042,
+      "file": "room-043.json",
+      "types": [
+        9,
+        10,
+        2,
+        4
+      ]
+    },
+    {
+      "seed": 1043,
+      "file": "room-044.json",
+      "types": [
+        15,
+        17,
+        10,
+        3
+      ]
+    },
+    {
+      "seed": 1044,
+      "file": "room-045.json",
+      "types": [
+        15,
+        14,
+        7,
+        12
+      ]
+    },
+    {
+      "seed": 1045,
+      "file": "room-046.json",
+      "types": [
+        18,
+        14,
+        6,
+        4
+      ]
+    },
+    {
+      "seed": 1046,
+      "file": "room-047.json",
+      "types": [
+        20,
+        2,
+        9,
+        8
+      ]
+    },
+    {
+      "seed": 1047,
+      "file": "room-048.json",
+      "types": [
+        17,
+        6,
+        14,
+        5
+      ]
+    },
+    {
+      "seed": 1048,
+      "file": "room-049.json",
+      "types": [
+        6,
+        13,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1049,
+      "file": "room-050.json",
+      "types": [
+        8,
+        18,
+        4,
+        10
+      ]
+    }
+  ]
+}
