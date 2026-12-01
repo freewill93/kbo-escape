@@ -6,8 +6,8 @@
  * - 한 방 = 4단계 자물쇠(unlock: safe → drawer → cabinet → exit).
  *   단계 N의 정답 재료는 구역 1~N에만 있고, 정답 결정 정보는 자물쇠 N-1을 연 뒤
  *   드러나는 구역 N 소품에만 둔다. 구역 1만 처음부터 보인다.
- * - 이 단계에서 구현한 유형은 7종: 1(거짓말쟁이 한 명), 2(소거 추리), 3(순서 논리), 4(모순 찾기),
- *   5(기록 셈), 6(조건 표 맞추기), 12(코드표 조회).
+ * - 이 단계에서 구현한 유형은 8종: 1(거짓말쟁이 한 명), 2(소거 추리), 3(순서 논리), 4(모순 찾기),
+ *   5(기록 셈), 6(조건 표 맞추기), 7(초성 복원), 12(코드표 조회).
  *   한 방의 4단계는 이 유형들 중 4종을 각각 정확히 한 번씩 배정한다(시드 기반 순열).
  * - 방마다 "이 방만의 코드표"(항목 이름 → 3자리 숫자)를 매 판 새로 만든다.
  *   코드표 값은 사실 DB의 자연 수치(연도·순위·기록 값·연도 끝자리 등)와 겹치지 않는다.
@@ -21,7 +21,7 @@
  *   통과한 방만 seed로 저장한다.
  *
  * TODO(다음 단계 유형 구현):
- *   7 초성 복원, 8 이중 읽기, 9 첫소리 모으기, 10 한자 숫자 읽기,
+ *   8 이중 읽기, 9 첫소리 모으기, 10 한자 숫자 읽기,
  *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 13 치환 암호, 14 좌표 읽기,
  *   15 재배열 규칙, 16 뒤집기·거울·겹치기, 17 불일치 찾기, 18 세기,
  *   19 소리 조작, 20 연결 사슬 — 각 유형의 builder/solver를 IMPLEMENTED_TYPES에 추가한다.
@@ -43,9 +43,12 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 12];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 12];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
-const FORMAT_BY_TYPE = { 1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch', 12: 'lookup' };
+const FORMAT_BY_TYPE = {
+  1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch',
+  7: 'choseong', 12: 'lookup',
+};
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
 const MAX_BUILD_ATTEMPTS = 25; // 사실 부족 등 일시적 빌드 실패 재시도 상한
@@ -888,7 +891,94 @@ function buildGridmatch(ctx) {
   };
 }
 
-const BUILDERS = { 1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction, 5: buildCounting, 6: buildGridmatch, 12: buildLookup };
+// ── 유형 빌더: 7 초성 복원 ────────────────────────────────────────────────
+// 사실 주입: 항목마다 실제 선수 이름이 적힌 선수 카드를 한 장씩 둔다(구역 1 목록).
+// 결정 정보: 초성 카드(구역 N) — 초성이 일치하는 선수 카드가 목록에 하나뿐이어야 한다.
+
+const CHOSEONG_INITIALS = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+
+/** 한글 음절은 초성으로, 공백·숫자 등은 그대로 둔다. */
+function choseongOf(text) {
+  let out = '';
+  for (const ch of String(text)) {
+    const code = ch.charCodeAt(0);
+    if (code >= 0xac00 && code <= 0xd7a3) out += CHOSEONG_INITIALS[Math.floor((code - 0xac00) / 588)];
+    else out += ch;
+  }
+  return out;
+}
+
+/** 선수 카드 목록 한 줄 / 초성 카드 한 줄. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderChoseongCardLine(item, person) {
+  return `· ${item} — ${person} 선수 카드`;
+}
+function renderChoseongHint(c) {
+  return `초성 카드: ${c.text}`;
+}
+
+function buildChoseong(ctx) {
+  const { rng, pool, items, codeOf, stageN, takeFact } = ctx;
+  const size = Math.min(5, items.length);
+  const candidates = sample(rng, items, size);
+  const isCleanName = (p) => typeof p === 'string' && /^[가-힣]{2,4}$/.test(p);
+
+  const rows = [];
+  const usedNames = new Set();
+  for (let i = 0; i < size; i++) {
+    const fact = takeFact((f) => isCleanName(f.person) && !usedNames.has(f.person));
+    if (!fact) throw new BuildError('초성 복원: 깨끗한 선수 이름 사실이 부족하다');
+    usedNames.add(fact.person);
+    rows.push({ item: candidates[i], person: fact.person, fact });
+  }
+
+  // 열쇠 항목: 초성이 목록에서 유일하고, 한 방에서 아직 열쇠로 쓰지 않은 항목을 우선한다.
+  const patternOf = (r) => choseongOf(r.person);
+  const uniqueRows = rows.filter((r) => rows.filter((x) => patternOf(x) === patternOf(r)).length === 1);
+  if (!uniqueRows.length) throw new BuildError('초성 복원: 초성이 유일한 선수 카드가 없다');
+  const freshRows = uniqueRows.filter((r) => !ctx.usedKeyItems.has(r.item));
+  const keyPool = freshRows.length ? freshRows : uniqueRows;
+  const keyRow = keyPool[rngInt(rng, 0, keyPool.length - 1)];
+  const pattern = patternOf(keyRow);
+
+  const props = [{
+    id: `p${stageN}-persons`, kind: 'list', zone: 1,
+    title: '선수 카드 목록',
+    content: '항목마다 선수 카드가 한 장씩 놓여 있다.\n' +
+      rows.map((r) => renderChoseongCardLine(r.item, r.person)).join('\n'),
+  }];
+  const hintId = `p${stageN}-choseong`;
+  props.push({
+    id: hintId, kind: 'note', zone: stageN,
+    title: '초성 카드',
+    content: renderChoseongHint({ text: pattern }) + '\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다.',
+  });
+
+  const puzzle = {
+    typeId: 7,
+    format: 'choseong',
+    question: '초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.',
+    candidates,
+    personCards: Object.fromEntries(rows.map((r) => [r.item, r.person])),
+    constraints: [{ prop: hintId, kind: 'choseongMatch', text: pattern }],
+    resolve: { kind: 'codetable', via: 'choseong', keyItem: keyRow.item },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyRow.item),
+    hints: [
+      { tier: 1, text: '선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다.' },
+      { tier: 2, text: '각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자.' },
+      { tier: 3, text: `초성이 일치하는 선수는 '${keyRow.person}'이고 그 카드를 가진 항목은 '${keyRow.item}'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rows.map((r) => pool.ref(r.fact)),
+  };
+}
+
+const BUILDERS = {
+  1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction,
+  5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 12: buildLookup,
+};
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
 // stage.puzzle의 구조화된 제약만 사용한다(소품 본문 텍스트를 파싱하지 않는다).
@@ -999,6 +1089,16 @@ function solveStage(stage, zoneLimit) {
         if (ok) answers.add(items[perm.indexOf(target)]);
       }
       return { items: [...answers] };
+    }
+    case 'choseong': {
+      const cards = puzzle.personCards || {};
+      const c0 = cs.find((c) => c.kind === 'choseongMatch' && typeof c.text === 'string');
+      if (!c0) return { items: (puzzle.candidates || []).slice() }; // 초성 카드 미공개 → 항목 미확정
+      const matches = (puzzle.candidates || []).filter((it) => {
+        const person = cards[it];
+        return typeof person === 'string' && choseongOf(person) === c0.text;
+      });
+      return { items: matches };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -1170,6 +1270,29 @@ function validateRoom(room, opts = {}) {
         }
         if (!bodyText.includes(line)) {
           err('PROP_TEXT', `stage ${n}: 배정 단서가 소품 본문과 다르다(기대: "${line}")`, n);
+        }
+      }
+    }
+
+    // 선수 카드·초성 카드 텍스트와 구조화된 데이터의 일치(유형 7): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'choseong') {
+      const candidatesList = Array.isArray(puzzle.candidates) ? puzzle.candidates : [];
+      const cards = puzzle.personCards && typeof puzzle.personCards === 'object' && !Array.isArray(puzzle.personCards)
+        ? puzzle.personCards : {};
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      for (const item of candidatesList) {
+        const person = cards[item];
+        if (typeof person !== 'string') { err('SCHEMA', `stage ${n}: 항목 "${item}"의 선수 카드가 없다`, n); continue; }
+        const line = renderChoseongCardLine(item, person);
+        if (!bodyText.includes(line)) {
+          err('PROP_TEXT', `stage ${n}: 항목 "${item}"의 선수 카드가 소품 본문과 다르다(기대: "${line}")`, n);
+        }
+      }
+      for (const c of constraints.filter((x) => x && x.kind === 'choseongMatch')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || typeof c.text !== 'string' || typeof prop.content !== 'string') continue;
+        if (!prop.content.includes(renderChoseongHint(c))) {
+          err('PROP_TEXT', `stage ${n}: 초성 카드 소품 본문이 구조화된 초성과 다르다`, n);
         }
       }
     }
