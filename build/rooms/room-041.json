@@ -1,0 +1,524 @@
+{
+  "version": 2,
+  "seed": 1040,
+  "team": "doosan",
+  "difficulty": "easy",
+  "attemptLimit": 5,
+  "codeTable": {
+    "번호표 달린 배지": "674",
+    "작은 카세트": "152",
+    "찢어진 스카프": "475",
+    "은색 모자": "599",
+    "금색 배지": "695",
+    "손글씨 사진첩": "460"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "typeId": 7,
+      "unlock": "safe",
+      "title": "잠금 금고",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 배지 → 674\n· 작은 카세트 → 152\n· 찢어진 스카프 → 475\n· 은색 모자 → 599\n· 금색 배지 → 695\n· 손글씨 사진첩 → 460"
+        },
+        {
+          "id": "p1-persons",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 찢어진 스카프 — 폰세 선수 카드\n· 은색 모자 — 김주원 선수 카드\n· 손글씨 사진첩 — 허경민 선수 카드\n· 작은 카세트 — 치리노스 선수 카드\n· 번호표 달린 배지 — 김성윤 선수 카드"
+        },
+        {
+          "id": "p1-choseong",
+          "kind": "note",
+          "zone": 1,
+          "title": "초성 카드",
+          "content": "초성 카드: ㅊㄹㄴㅅ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 7,
+        "format": "choseong",
+        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "찢어진 스카프",
+          "은색 모자",
+          "손글씨 사진첩",
+          "작은 카세트",
+          "번호표 달린 배지"
+        ],
+        "personCards": {
+          "찢어진 스카프": "폰세",
+          "은색 모자": "김주원",
+          "손글씨 사진첩": "허경민",
+          "작은 카세트": "치리노스",
+          "번호표 달린 배지": "김성윤"
+        },
+        "constraints": [
+          {
+            "prop": "p1-choseong",
+            "kind": "choseongMatch",
+            "text": "ㅊㄹㄴㅅ"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "choseong",
+          "keyItem": "작은 카세트"
+        }
+      },
+      "answer": "152",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
+        },
+        {
+          "tier": 2,
+          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
+        },
+        {
+          "tier": 3,
+          "text": "초성이 일치하는 선수는 '치리노스'이고 그 카드를 가진 항목은 '작은 카세트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 903,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 859,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 970,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 921,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 847,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 3,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 배지 → 674\n· 작은 카세트 → 152\n· 찢어진 스카프 → 475\n· 은색 모자 → 599\n· 금색 배지 → 695\n· 손글씨 사진첩 → 460"
+        },
+        {
+          "id": "p2-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 찢어진 스카프 — SSG 랜더스 슬로건 \"NO LIMITS AMAZING LANDERS\"\n· 작은 카세트 — 타점 132 · 오스틴\n· 번호표 달린 배지 — 순출루율 0.147 · 권희동\n· 손글씨 사진첩 — 한국시리즈최우수선수 · 김강민\n· 은색 모자 — kt 위즈 슬로건 \"THE BIGINNING 마법의 시작, 위대한 도약 GREAT KT\""
+        },
+        {
+          "id": "p2-memo1",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 1",
+          "content": "은색 모자가 진열대의 5번째에 놓여 있다."
+        },
+        {
+          "id": "p2-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 2",
+          "content": "진열대의 3번째에 오는 것은 번호표 달린 배지가 아니다."
+        },
+        {
+          "id": "p2-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 3",
+          "content": "진열대의 2번째에 오는 것은 번호표 달린 배지가 아니다."
+        },
+        {
+          "id": "p2-memo4",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 4",
+          "content": "손글씨 사진첩은 찢어진 스카프보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p2-memo5",
+          "kind": "note",
+          "zone": 2,
+          "title": "진열 메모 5",
+          "content": "은색 모자의 바로 앞에는 번호표 달린 배지가 있다."
+        },
+        {
+          "id": "p2-memo6",
+          "kind": "note",
+          "zone": 2,
+          "title": "진열 메모 6",
+          "content": "번호표 달린 배지의 바로 앞에는 작은 카세트가 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 4번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "찢어진 스카프",
+          "작은 카세트",
+          "번호표 달린 배지",
+          "손글씨 사진첩",
+          "은색 모자"
+        ],
+        "itemCards": {
+          "찢어진 스카프": {
+            "factId": 618,
+            "season": 2023
+          },
+          "작은 카세트": {
+            "factId": 652,
+            "season": 2024
+          },
+          "번호표 달린 배지": {
+            "factId": 875,
+            "season": 2025
+          },
+          "손글씨 사진첩": {
+            "factId": 535,
+            "season": 2022
+          },
+          "은색 모자": {
+            "factId": 761,
+            "season": 2026
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p2-memo1",
+            "kind": "positionIs",
+            "item": "은색 모자",
+            "pos": 5
+          },
+          {
+            "prop": "p2-memo2",
+            "kind": "positionNot",
+            "item": "번호표 달린 배지",
+            "pos": 3
+          },
+          {
+            "prop": "p2-memo3",
+            "kind": "positionNot",
+            "item": "번호표 달린 배지",
+            "pos": 2
+          },
+          {
+            "prop": "p2-memo4",
+            "kind": "before",
+            "a": "손글씨 사진첩",
+            "b": "찢어진 스카프"
+          },
+          {
+            "prop": "p2-memo5",
+            "kind": "immediatelyBefore",
+            "a": "번호표 달린 배지",
+            "b": "은색 모자"
+          },
+          {
+            "prop": "p2-memo6",
+            "kind": "immediatelyBefore",
+            "a": "작은 카세트",
+            "b": "번호표 달린 배지"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "position",
+          "position": 4,
+          "keyItem": "번호표 달린 배지"
+        }
+      },
+      "answer": "674",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
+        },
+        {
+          "tier": 3,
+          "text": "완성되는 순서에서 4번째는 '번호표 달린 배지'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 618,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 652,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 875,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 535,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 761,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 10,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 배지 → 674\n· 작은 카세트 → 152\n· 찢어진 스카프 → 475\n· 은색 모자 → 599\n· 금색 배지 → 695\n· 손글씨 사진첩 → 460"
+        },
+        {
+          "id": "p3-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 손글씨 사진첩 — 2026년 정규시즌 第五位\n· 2. 금색 배지 — 2022년 정규시즌 第九位\n· 3. 작은 카세트 — 2023년 정규시즌 第五位\n· 4. 은색 모자 — 2025년 정규시즌 第九位\n· 5. 번호표 달린 배지 — 2024년 정규시즌 第四位"
+        },
+        {
+          "id": "p3-rule",
+          "kind": "rule",
+          "zone": 3,
+          "title": "읽기 규칙 카드",
+          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 10,
+        "format": "hanja",
+        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
+        "list": [
+          "손글씨 사진첩",
+          "금색 배지",
+          "작은 카세트",
+          "은색 모자",
+          "번호표 달린 배지"
+        ],
+        "cards": {
+          "손글씨 사진첩": {
+            "season": 2026,
+            "rank": 5
+          },
+          "금색 배지": {
+            "season": 2022,
+            "rank": 9
+          },
+          "작은 카세트": {
+            "season": 2023,
+            "rank": 5
+          },
+          "은색 모자": {
+            "season": 2025,
+            "rank": 9
+          },
+          "번호표 달린 배지": {
+            "season": 2024,
+            "rank": 4
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p3-rule",
+            "kind": "hanjaRule"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "hanja",
+          "keyItem": "금색 배지"
+        }
+      },
+      "answer": "695",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '금색 배지'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 1,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 배지 → 674\n· 작은 카세트 → 152\n· 찢어진 스카프 → 475\n· 은색 모자 → 599\n· 금색 배지 → 695\n· 손글씨 사진첩 → 460"
+        },
+        {
+          "id": "p4-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "항목 카드 문장 목록",
+          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 번호표 달린 배지 — \"기준 카드의 시즌은 2022년이 아니다.\"\n· 작은 카세트 — \"기준 카드의 정규시즌 순위는 8위가 아니다.\"\n· 금색 배지 — \"기준 카드의 정규시즌 순위 숫자는 1보다 크거나 같다.\"\n· 찢어진 스카프 — \"기준 카드의 정규시즌 순위는 6위이다.\"\n· 은색 모자 — \"기준 카드의 시즌은 2021년 이후(그 해도 포함)이다.\""
+        },
+        {
+          "id": "p4-reference",
+          "kind": "note",
+          "zone": 4,
+          "title": "기준 카드 실물",
+          "content": "기준 카드: 2026년 정규시즌 5위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 1,
+        "format": "liar",
+        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "번호표 달린 배지",
+          "작은 카세트",
+          "금색 배지",
+          "찢어진 스카프",
+          "은색 모자"
+        ],
+        "statements": {
+          "번호표 달린 배지": {
+            "attr": "season",
+            "op": "neq",
+            "value": 2022
+          },
+          "작은 카세트": {
+            "attr": "rank",
+            "op": "neq",
+            "value": 8
+          },
+          "금색 배지": {
+            "attr": "rank",
+            "op": "gte",
+            "value": 1
+          },
+          "찢어진 스카프": {
+            "attr": "rank",
+            "op": "eq",
+            "value": 6
+          },
+          "은색 모자": {
+            "attr": "season",
+            "op": "gte",
+            "value": 2021
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p4-reference",
+            "kind": "referenceFact",
+            "fact": {
+              "season": 2026,
+              "rank": 5
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "liar",
+          "keyItem": "찢어진 스카프"
+        }
+      },
+      "answer": "475",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "기준 카드와 다른 문장은 '찢어진 스카프'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,584 @@
+{
+  "version": 2,
+  "seed": 1037,
+  "team": "doosan",
+  "difficulty": "easy",
+  "attemptLimit": 5,
+  "codeTable": {
+    "손글씨 브래체트": "864",
+    "금색 브래체트": "927",
+    "빛바랜 트로피": "490",
+    "빛바랜 티켓": "433",
+    "빛바랜 브래체트": "499",
+    "은색 모자": "287"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "typeId": 4,
+      "unlock": "safe",
+      "title": "잠금 금고",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 브래체트 → 864\n· 금색 브래체트 → 927\n· 빛바랜 트로피 → 490\n· 빛바랜 티켓 → 433\n· 빛바랜 브래체트 → 499\n· 은색 모자 → 287"
+        },
+        {
+          "id": "p1-ledgerA",
+          "kind": "list",
+          "zone": 1,
+          "title": "장부 A",
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 은색 모자 — 2024년 정규시즌 4위\n· 금색 브래체트 — 2022년 정규시즌 9위\n· 빛바랜 티켓 — 2023년 정규시즌 5위\n· 빛바랜 트로피 — 2025년 정규시즌 9위\n· 빛바랜 브래체트 — 2026년 정규시즌 5위"
+        },
+        {
+          "id": "p1-ledgerB",
+          "kind": "list",
+          "zone": 1,
+          "title": "장부 B",
+          "content": "두 장부의 항목은 같지만, 한 항목의 기록만 다르다.\n· 은색 모자 — 2024년 정규시즌 8위\n· 금색 브래체트 — 2022년 정규시즌 9위\n· 빛바랜 티켓 — 2023년 정규시즌 5위\n· 빛바랜 트로피 — 2025년 정규시즌 9위\n· 빛바랜 브래체트 — 2026년 정규시즌 5위"
+        }
+      ],
+      "puzzle": {
+        "typeId": 4,
+        "format": "contradiction",
+        "question": "두 장부에서 기록이 다른 항목은 정확히 하나다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "은색 모자",
+          "금색 브래체트",
+          "빛바랜 티켓",
+          "빛바랜 트로피",
+          "빛바랜 브래체트"
+        ],
+        "recordA": {
+          "은색 모자": {
+            "season": 2024,
+            "rank": 4
+          },
+          "금색 브래체트": {
+            "season": 2022,
+            "rank": 9
+          },
+          "빛바랜 티켓": {
+            "season": 2023,
+            "rank": 5
+          },
+          "빛바랜 트로피": {
+            "season": 2025,
+            "rank": 9
+          },
+          "빛바랜 브래체트": {
+            "season": 2026,
+            "rank": 5
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p1-ledgerB",
+            "kind": "recordB",
+            "entries": {
+              "은색 모자": {
+                "season": 2024,
+                "rank": 8
+              },
+              "금색 브래체트": {
+                "season": 2022,
+                "rank": 9
+              },
+              "빛바랜 티켓": {
+                "season": 2023,
+                "rank": 5
+              },
+              "빛바랜 트로피": {
+                "season": 2025,
+                "rank": 9
+              },
+              "빛바랜 브래체트": {
+                "season": 2026,
+                "rank": 5
+              }
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "contradiction",
+          "keyItem": "은색 모자"
+        }
+      },
+      "answer": "287",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표를 보기 전에, 장부 두 개를 항목별로 나란히 비교해 다른 기록 하나를 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "장부 A와 장부 B에서 같은 항목의 시즌과 순위가 모두 같은지 하나씩 대조해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "기록이 다른 항목은 '은색 모자'뿐이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 3,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 브래체트 → 864\n· 금색 브래체트 → 927\n· 빛바랜 트로피 → 490\n· 빛바랜 티켓 → 433\n· 빛바랜 브래체트 → 499\n· 은색 모자 → 287"
+        },
+        {
+          "id": "p2-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 빛바랜 브래체트 — 롯데 자이언츠 슬로건 \"투혼 투지\"\n· 금색 브래체트 — 타점 101 · 노시환 (한화 이글스)\n· 손글씨 브래체트 — 승률 0.846 · 엄상백 (kt 위즈)\n· 은색 모자 — 키움 히어로즈 정규시즌 10위\n· 빛바랜 티켓 — 슬라이더 구종가치 32.2 · 올러"
+        },
+        {
+          "id": "p2-memo1",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 1",
+          "content": "손글씨 브래체트는 빛바랜 티켓보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p2-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 2",
+          "content": "진열대의 1번째에 오는 것은 금색 브래체트가 아니다."
+        },
+        {
+          "id": "p2-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 3",
+          "content": "진열대의 3번째에 오는 것은 손글씨 브래체트가 아니다."
+        },
+        {
+          "id": "p2-memo4",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 4",
+          "content": "진열대의 2번째에 오는 것은 빛바랜 티켓이 아니다."
+        },
+        {
+          "id": "p2-memo5",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 5",
+          "content": "진열대의 4번째에 오는 것은 금색 브래체트가 아니다."
+        },
+        {
+          "id": "p2-memo6",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 6",
+          "content": "진열대의 4번째에 오는 것은 빛바랜 브래체트가 아니다."
+        },
+        {
+          "id": "p2-memo7",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 7",
+          "content": "진열대의 5번째에 오는 것은 빛바랜 브래체트가 아니다."
+        },
+        {
+          "id": "p2-memo8",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 8",
+          "content": "진열대의 1번째에 오는 것은 은색 모자가 아니다."
+        },
+        {
+          "id": "p2-memo9",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 9",
+          "content": "금색 브래체트가 진열대의 2번째에 놓여 있다."
+        },
+        {
+          "id": "p2-memo10",
+          "kind": "note",
+          "zone": 2,
+          "title": "진열 메모 10",
+          "content": "빛바랜 티켓의 바로 앞에는 빛바랜 브래체트가 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 3번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "빛바랜 브래체트",
+          "금색 브래체트",
+          "손글씨 브래체트",
+          "은색 모자",
+          "빛바랜 티켓"
+        ],
+        "itemCards": {
+          "빛바랜 브래체트": {
+            "factId": 676,
+            "season": 2024
+          },
+          "금색 브래체트": {
+            "factId": 600,
+            "season": 2023
+          },
+          "손글씨 브래체트": {
+            "factId": 559,
+            "season": 2022
+          },
+          "은색 모자": {
+            "factId": 699,
+            "season": 2026
+          },
+          "빛바랜 티켓": {
+            "factId": 947,
+            "season": 2025
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p2-memo1",
+            "kind": "before",
+            "a": "손글씨 브래체트",
+            "b": "빛바랜 티켓"
+          },
+          {
+            "prop": "p2-memo2",
+            "kind": "positionNot",
+            "item": "금색 브래체트",
+            "pos": 1
+          },
+          {
+            "prop": "p2-memo3",
+            "kind": "positionNot",
+            "item": "손글씨 브래체트",
+            "pos": 3
+          },
+          {
+            "prop": "p2-memo4",
+            "kind": "positionNot",
+            "item": "빛바랜 티켓",
+            "pos": 2
+          },
+          {
+            "prop": "p2-memo5",
+            "kind": "positionNot",
+            "item": "금색 브래체트",
+            "pos": 4
+          },
+          {
+            "prop": "p2-memo6",
+            "kind": "positionNot",
+            "item": "빛바랜 브래체트",
+            "pos": 4
+          },
+          {
+            "prop": "p2-memo7",
+            "kind": "positionNot",
+            "item": "빛바랜 브래체트",
+            "pos": 5
+          },
+          {
+            "prop": "p2-memo8",
+            "kind": "positionNot",
+            "item": "은색 모자",
+            "pos": 1
+          },
+          {
+            "prop": "p2-memo9",
+            "kind": "positionIs",
+            "item": "금색 브래체트",
+            "pos": 2
+          },
+          {
+            "prop": "p2-memo10",
+            "kind": "immediatelyBefore",
+            "a": "빛바랜 브래체트",
+            "b": "빛바랜 티켓"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "position",
+          "position": 3,
+          "keyItem": "빛바랜 브래체트"
+        }
+      },
+      "answer": "499",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
+        },
+        {
+          "tier": 3,
+          "text": "완성되는 순서에서 3번째는 '빛바랜 브래체트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 676,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 600,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 559,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 699,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 947,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 9,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 브래체트 → 864\n· 금색 브래체트 → 927\n· 빛바랜 트로피 → 490\n· 빛바랜 티켓 → 433\n· 빛바랜 브래체트 → 499\n· 은색 모자 → 287"
+        },
+        {
+          "id": "p3-names",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 문보경\n· 2. 정현수"
+        },
+        {
+          "id": "p3-rule",
+          "kind": "rule",
+          "zone": 3,
+          "title": "규칙 카드",
+          "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 9,
+        "format": "firstsounds",
+        "question": "선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "손글씨 브래체트",
+          "금색 브래체트",
+          "빛바랜 트로피",
+          "빛바랜 티켓",
+          "빛바랜 브래체트",
+          "은색 모자"
+        ],
+        "nameList": [
+          "문보경",
+          "정현수"
+        ],
+        "constraints": [
+          {
+            "prop": "p3-rule",
+            "kind": "firstSounds",
+            "names": [
+              "문보경",
+              "정현수"
+            ]
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "firstsounds",
+          "keyItem": "은색 모자"
+        }
+      },
+      "answer": "287",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다."
+        },
+        {
+          "tier": 2,
+          "text": "목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다."
+        },
+        {
+          "tier": 3,
+          "text": "모은 소리는 'ㅁㅈ'이고 이 초성의 물건은 '은색 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 860,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 939,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 1,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 브래체트 → 864\n· 금색 브래체트 → 927\n· 빛바랜 트로피 → 490\n· 빛바랜 티켓 → 433\n· 빛바랜 브래체트 → 499\n· 은색 모자 → 287"
+        },
+        {
+          "id": "p4-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "항목 카드 문장 목록",
+          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 빛바랜 티켓 — \"기준 카드의 시즌은 2023년이다.\"\n· 빛바랜 트로피 — \"기준 카드의 정규시즌 순위는 2위이다.\"\n· 빛바랜 브래체트 — \"기준 카드의 시즌은 2022년이 아니다.\"\n· 금색 브래체트 — \"기준 카드의 정규시즌 순위 숫자는 1보다 크거나 같다.\"\n· 은색 모자 — \"기준 카드의 정규시즌 순위는 10위 이내이다.\""
+        },
+        {
+          "id": "p4-reference",
+          "kind": "note",
+          "zone": 4,
+          "title": "기준 카드 실물",
+          "content": "기준 카드: 2023년 정규시즌 5위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 1,
+        "format": "liar",
+        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "빛바랜 티켓",
+          "빛바랜 트로피",
+          "빛바랜 브래체트",
+          "금색 브래체트",
+          "은색 모자"
+        ],
+        "statements": {
+          "빛바랜 티켓": {
+            "attr": "season",
+            "op": "eq",
+            "value": 2023
+          },
+          "빛바랜 트로피": {
+            "attr": "rank",
+            "op": "eq",
+            "value": 2
+          },
+          "빛바랜 브래체트": {
+            "attr": "season",
+            "op": "neq",
+            "value": 2022
+          },
+          "금색 브래체트": {
+            "attr": "rank",
+            "op": "gte",
+            "value": 1
+          },
+          "은색 모자": {
+            "attr": "rank",
+            "op": "lte",
+            "value": 10
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p4-reference",
+            "kind": "referenceFact",
+            "fact": {
+              "season": 2023,
+              "rank": 5
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "liar",
+          "keyItem": "빛바랜 트로피"
+        }
+      },
+      "answer": "490",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "기준 카드와 다른 문장은 '빛바랜 트로피'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    }
+  ]
+}

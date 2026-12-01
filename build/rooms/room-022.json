@@ -1,0 +1,581 @@
+{
+  "version": 2,
+  "seed": 1021,
+  "team": "doosan",
+  "difficulty": "easy",
+  "attemptLimit": 5,
+  "codeTable": {
+    "작은 모자": "753",
+    "손글씨 다이어리": "814",
+    "금색 유리병": "684",
+    "빛바랜 케이스": "652",
+    "금색 나무상자": "372",
+    "작은 포스터": "998"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "typeId": 6,
+      "unlock": "safe",
+      "title": "잠금 금고",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 753\n· 손글씨 다이어리 → 814\n· 금색 유리병 → 684\n· 빛바랜 케이스 → 652\n· 금색 나무상자 → 372\n· 작은 포스터 → 998"
+        },
+        {
+          "id": "p1-envelopes",
+          "kind": "list",
+          "zone": 1,
+          "title": "봉투 목록",
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 작은 모자의 봉투\n· 금색 나무상자의 봉투\n· 빛바랜 케이스의 봉투\n· 금색 유리병의 봉투\n· 작은 포스터의 봉투"
+        },
+        {
+          "id": "p1-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2025 타자 WAR 당 연봉 488만원 · 안현민\n· 2023 KIA 타이거즈 정규시즌 6위\n· 2024 한화 이글스 정규시즌 8위\n· 2022 삼성 라이온즈 정규시즌 7위\n· 2026 NC 다이노스 정규시즌 8위"
+        },
+        {
+          "id": "p1-clue1",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 1",
+          "content": "작은 포스터의 봉투에는 2026년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p1-clue2",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 2",
+          "content": "빛바랜 케이스의 봉투에는 2024년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p1-clue3",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 3",
+          "content": "금색 유리병의 봉투에는 2022년 기록 카드가 들어 있다."
+        },
+        {
+          "id": "p1-clue4",
+          "kind": "note",
+          "zone": 1,
+          "title": "배정 메모 4",
+          "content": "작은 모자의 봉투에는 2023년 기록 카드가 들어 있지 않다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 6,
+        "format": "gridmatch",
+        "question": "배정 메모를 모두 적용하면 2025년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "작은 모자",
+          "금색 나무상자",
+          "빛바랜 케이스",
+          "금색 유리병",
+          "작은 포스터"
+        ],
+        "seasons": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "constraints": [
+          {
+            "prop": "p1-clue1",
+            "kind": "pair",
+            "item": "작은 포스터",
+            "season": 2026
+          },
+          {
+            "prop": "p1-clue2",
+            "kind": "pair",
+            "item": "빛바랜 케이스",
+            "season": 2024
+          },
+          {
+            "prop": "p1-clue3",
+            "kind": "pair",
+            "item": "금색 유리병",
+            "season": 2022
+          },
+          {
+            "prop": "p1-clue4",
+            "kind": "pairNot",
+            "item": "작은 모자",
+            "season": 2023
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "gridmatch",
+          "season": 2025,
+          "keyItem": "작은 모자"
+        }
+      },
+      "answer": "753",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "배정 메모를 표에 옮겨 적으며 2025년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
+        },
+        {
+          "tier": 3,
+          "text": "2025년 카드가 든 봉투는 '작은 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 878,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 593,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 647,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 542,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 697,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 7,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 753\n· 손글씨 다이어리 → 814\n· 금색 유리병 → 684\n· 빛바랜 케이스 → 652\n· 금색 나무상자 → 372\n· 작은 포스터 → 998"
+        },
+        {
+          "id": "p2-persons",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 작은 포스터 — 이유찬 선수 카드\n· 작은 모자 — 정현수 선수 카드\n· 금색 유리병 — 송성문 선수 카드\n· 손글씨 다이어리 — 박찬호 선수 카드\n· 빛바랜 케이스 — 노시환 선수 카드"
+        },
+        {
+          "id": "p2-choseong",
+          "kind": "note",
+          "zone": 2,
+          "title": "초성 카드",
+          "content": "초성 카드: ㅅㅅㅁ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 7,
+        "format": "choseong",
+        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "작은 포스터",
+          "작은 모자",
+          "금색 유리병",
+          "손글씨 다이어리",
+          "빛바랜 케이스"
+        ],
+        "personCards": {
+          "작은 포스터": "이유찬",
+          "작은 모자": "정현수",
+          "금색 유리병": "송성문",
+          "손글씨 다이어리": "박찬호",
+          "빛바랜 케이스": "노시환"
+        },
+        "constraints": [
+          {
+            "prop": "p2-choseong",
+            "kind": "choseongMatch",
+            "text": "ㅅㅅㅁ"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "choseong",
+          "keyItem": "금색 유리병"
+        }
+      },
+      "answer": "684",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
+        },
+        {
+          "tier": 2,
+          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
+        },
+        {
+          "tier": 3,
+          "text": "초성이 일치하는 선수는 '송성문'이고 그 카드를 가진 항목은 '금색 유리병'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 890,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 896,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 843,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 887,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 615,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 9,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 753\n· 손글씨 다이어리 → 814\n· 금색 유리병 → 684\n· 빛바랜 케이스 → 652\n· 금색 나무상자 → 372\n· 작은 포스터 → 998"
+        },
+        {
+          "id": "p3-names",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 디아즈\n· 2. 안현민\n· 3. 원태인\n· 4. 로건"
+        },
+        {
+          "id": "p3-rule",
+          "kind": "rule",
+          "zone": 3,
+          "title": "규칙 카드",
+          "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 9,
+        "format": "firstsounds",
+        "question": "선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "작은 모자",
+          "손글씨 다이어리",
+          "금색 유리병",
+          "빛바랜 케이스",
+          "금색 나무상자",
+          "작은 포스터"
+        ],
+        "nameList": [
+          "디아즈",
+          "안현민",
+          "원태인",
+          "로건"
+        ],
+        "constraints": [
+          {
+            "prop": "p3-rule",
+            "kind": "firstSounds",
+            "names": [
+              "디아즈",
+              "안현민",
+              "원태인",
+              "로건"
+            ]
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "firstsounds",
+          "keyItem": "손글씨 다이어리"
+        }
+      },
+      "answer": "814",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다."
+        },
+        {
+          "tier": 2,
+          "text": "목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다."
+        },
+        {
+          "tier": 3,
+          "text": "모은 소리는 'ㄷㅇㅇㄹ'이고 이 초성의 물건은 '손글씨 다이어리'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 850,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 954,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 919,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 928,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 3,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 작은 모자 → 753\n· 손글씨 다이어리 → 814\n· 금색 유리병 → 684\n· 빛바랜 케이스 → 652\n· 금색 나무상자 → 372\n· 작은 포스터 → 998"
+        },
+        {
+          "id": "p4-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 작은 포스터 — NC 다이노스 슬로건 \"THE ROAD TO GREATNESS\"\n· 빛바랜 케이스 — 월간 MVP(8월) 양의지 · 포수\n· 금색 나무상자 — 탈삼진 209 · 에릭 페디 (NC 다이노스)\n· 작은 모자 — WAR 8.58 · 송성문\n· 손글씨 다이어리 — LG 트윈스 슬로건 \"무적 LG! 끝까지트윈스! 승리를 향해, 하나의 트윈스!\""
+        },
+        {
+          "id": "p4-memo1",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 1",
+          "content": "진열대의 3번째에 오는 것은 빛바랜 케이스가 아니다."
+        },
+        {
+          "id": "p4-memo2",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 2",
+          "content": "작은 포스터는 작은 모자보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p4-memo3",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 3",
+          "content": "진열대의 3번째에 오는 것은 손글씨 다이어리가 아니다."
+        },
+        {
+          "id": "p4-memo4",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 4",
+          "content": "금색 나무상자는 작은 포스터보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p4-memo5",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 5",
+          "content": "작은 모자의 바로 앞에는 작은 포스터가 있다."
+        },
+        {
+          "id": "p4-memo6",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 6",
+          "content": "진열대의 2번째에 오는 것은 손글씨 다이어리가 아니다."
+        },
+        {
+          "id": "p4-memo7",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 7",
+          "content": "진열대의 1번째에 오는 것은 금색 나무상자가 아니다."
+        },
+        {
+          "id": "p4-memo8",
+          "kind": "note",
+          "zone": 4,
+          "title": "진열 메모 8",
+          "content": "작은 포스터는 손글씨 다이어리보다 먼저 진열되어 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 3번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "작은 포스터",
+          "빛바랜 케이스",
+          "금색 나무상자",
+          "작은 모자",
+          "손글씨 다이어리"
+        ],
+        "itemCards": {
+          "작은 포스터": {
+            "factId": 673,
+            "season": 2024
+          },
+          "빛바랜 케이스": {
+            "factId": 564,
+            "season": 2022
+          },
+          "금색 나무상자": {
+            "factId": 608,
+            "season": 2023
+          },
+          "작은 모자": {
+            "factId": 834,
+            "season": 2025
+          },
+          "손글씨 다이어리": {
+            "factId": 756,
+            "season": 2026
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p4-memo1",
+            "kind": "positionNot",
+            "item": "빛바랜 케이스",
+            "pos": 3
+          },
+          {
+            "prop": "p4-memo2",
+            "kind": "before",
+            "a": "작은 포스터",
+            "b": "작은 모자"
+          },
+          {
+            "prop": "p4-memo3",
+            "kind": "positionNot",
+            "item": "손글씨 다이어리",
+            "pos": 3
+          },
+          {
+            "prop": "p4-memo4",
+            "kind": "before",
+            "a": "금색 나무상자",
+            "b": "작은 포스터"
+          },
+          {
+            "prop": "p4-memo5",
+            "kind": "immediatelyBefore",
+            "a": "작은 포스터",
+            "b": "작은 모자"
+          },
+          {
+            "prop": "p4-memo6",
+            "kind": "positionNot",
+            "item": "손글씨 다이어리",
+            "pos": 2
+          },
+          {
+            "prop": "p4-memo7",
+            "kind": "positionNot",
+            "item": "금색 나무상자",
+            "pos": 1
+          },
+          {
+            "prop": "p4-memo8",
+            "kind": "before",
+            "a": "작은 포스터",
+            "b": "손글씨 다이어리"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "position",
+          "position": 3,
+          "keyItem": "작은 포스터"
+        }
+      },
+      "answer": "998",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
+        },
+        {
+          "tier": 3,
+          "text": "완성되는 순서에서 3번째는 '작은 포스터'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 673,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 564,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 608,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 834,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 756,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    }
+  ]
+}

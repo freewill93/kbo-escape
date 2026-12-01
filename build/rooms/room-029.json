@@ -1,0 +1,480 @@
+{
+  "version": 2,
+  "seed": 1028,
+  "team": "doosan",
+  "difficulty": "easy",
+  "attemptLimit": 5,
+  "codeTable": {
+    "닳은 포스터": "565",
+    "번호표 달린 헬멧": "962",
+    "번호표 달린 배지": "988",
+    "닳은 브래체트": "618",
+    "찢어진 사진첩": "973",
+    "빛바랜 티켓": "539"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "typeId": 9,
+      "unlock": "safe",
+      "title": "잠금 금고",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 포스터 → 565\n· 번호표 달린 헬멧 → 962\n· 번호표 달린 배지 → 988\n· 닳은 브래체트 → 618\n· 찢어진 사진첩 → 973\n· 빛바랜 티켓 → 539"
+        },
+        {
+          "id": "p1-names",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 송성문\n· 2. 조병현\n· 3. 치리노스"
+        },
+        {
+          "id": "p1-rule",
+          "kind": "rule",
+          "zone": 1,
+          "title": "규칙 카드",
+          "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 9,
+        "format": "firstsounds",
+        "question": "선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "닳은 포스터",
+          "번호표 달린 헬멧",
+          "번호표 달린 배지",
+          "닳은 브래체트",
+          "찢어진 사진첩",
+          "빛바랜 티켓"
+        ],
+        "nameList": [
+          "송성문",
+          "조병현",
+          "치리노스"
+        ],
+        "constraints": [
+          {
+            "prop": "p1-rule",
+            "kind": "firstSounds",
+            "names": [
+              "송성문",
+              "조병현",
+              "치리노스"
+            ]
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "firstsounds",
+          "keyItem": "찢어진 사진첩"
+        }
+      },
+      "answer": "973",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다."
+        },
+        {
+          "tier": 2,
+          "text": "목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다."
+        },
+        {
+          "tier": 3,
+          "text": "모은 소리는 'ㅅㅈㅊ'이고 이 초성의 물건은 '찢어진 사진첩'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 844,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 897,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 921,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 1,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 포스터 → 565\n· 번호표 달린 헬멧 → 962\n· 번호표 달린 배지 → 988\n· 닳은 브래체트 → 618\n· 찢어진 사진첩 → 973\n· 빛바랜 티켓 → 539"
+        },
+        {
+          "id": "p2-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "항목 카드 문장 목록",
+          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 닳은 브래체트 — \"기준 카드의 정규시즌 순위 숫자는 1보다 크거나 같다.\"\n· 닳은 포스터 — \"기준 카드의 정규시즌 순위는 9위이다.\"\n· 빛바랜 티켓 — \"기준 카드의 시즌은 2025년이다.\"\n· 번호표 달린 헬멧 — \"기준 카드의 정규시즌 순위는 3위이다.\"\n· 번호표 달린 배지 — \"기준 카드의 정규시즌 순위는 10위가 아니다.\""
+        },
+        {
+          "id": "p2-reference",
+          "kind": "note",
+          "zone": 2,
+          "title": "기준 카드 실물",
+          "content": "기준 카드: 2025년 정규시즌 9위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 1,
+        "format": "liar",
+        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "닳은 브래체트",
+          "닳은 포스터",
+          "빛바랜 티켓",
+          "번호표 달린 헬멧",
+          "번호표 달린 배지"
+        ],
+        "statements": {
+          "닳은 브래체트": {
+            "attr": "rank",
+            "op": "gte",
+            "value": 1
+          },
+          "닳은 포스터": {
+            "attr": "rank",
+            "op": "eq",
+            "value": 9
+          },
+          "빛바랜 티켓": {
+            "attr": "season",
+            "op": "eq",
+            "value": 2025
+          },
+          "번호표 달린 헬멧": {
+            "attr": "rank",
+            "op": "eq",
+            "value": 3
+          },
+          "번호표 달린 배지": {
+            "attr": "rank",
+            "op": "neq",
+            "value": 10
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p2-reference",
+            "kind": "referenceFact",
+            "fact": {
+              "season": 2025,
+              "rank": 9
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "liar",
+          "keyItem": "번호표 달린 헬멧"
+        }
+      },
+      "answer": "962",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "기준 카드와 다른 문장은 '번호표 달린 헬멧'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 2,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 포스터 → 565\n· 번호표 달린 헬멧 → 962\n· 번호표 달린 배지 → 988\n· 닳은 브래체트 → 618\n· 찢어진 사진첩 → 973\n· 빛바랜 티켓 → 539"
+        },
+        {
+          "id": "p3-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "전시 항목 카드 목록",
+          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 찢어진 사진첩 — 2025 월간 MVP(5월) 최형우 · 외야수\n· 빛바랜 티켓 — 2023 LG 트윈스 슬로건 \"승리를 향해, 하나의 트윈스! 무적 LG! 끝까지 TWINS!\"\n· 번호표 달린 배지 — 2022 참가팀수 · 10\n· 닳은 브래체트 — 2024 평균자책점 2.53 · 네일\n· 닳은 포스터 — 2026 키움 히어로즈 슬로건 \"영웅, 도전, 승리.\""
+        },
+        {
+          "id": "p3-memo1",
+          "kind": "note",
+          "zone": 2,
+          "title": "안내 메모 1",
+          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
+        },
+        {
+          "id": "p3-memo2",
+          "kind": "note",
+          "zone": 2,
+          "title": "안내 메모 2",
+          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
+        },
+        {
+          "id": "p3-memo3",
+          "kind": "note",
+          "zone": 2,
+          "title": "안내 메모 3",
+          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
+        },
+        {
+          "id": "p3-memo4",
+          "kind": "note",
+          "zone": 3,
+          "title": "안내 메모 4",
+          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 2,
+        "format": "elimination",
+        "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "찢어진 사진첩",
+          "빛바랜 티켓",
+          "번호표 달린 배지",
+          "닳은 브래체트",
+          "닳은 포스터"
+        ],
+        "attributes": {
+          "찢어진 사진첩": {
+            "season": 2025
+          },
+          "빛바랜 티켓": {
+            "season": 2023
+          },
+          "번호표 달린 배지": {
+            "season": 2022
+          },
+          "닳은 브래체트": {
+            "season": 2024
+          },
+          "닳은 포스터": {
+            "season": 2026
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p3-memo1",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2023
+          },
+          {
+            "prop": "p3-memo2",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2022
+          },
+          {
+            "prop": "p3-memo3",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2024
+          },
+          {
+            "prop": "p3-memo4",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2025
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "elimination",
+          "keyItem": "닳은 포스터"
+        }
+      },
+      "answer": "565",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 어떤 항목 하나만 조건을 통과하는지 좁혀 보자."
+        },
+        {
+          "tier": 2,
+          "text": "전시 항목 카드 목록에서 항목별 카드(연도)를 확인하고, 안내 메모들의 조건으로 후보를 하나씩 지워 나가자."
+        },
+        {
+          "tier": 3,
+          "text": "조건을 모두 적용하면 '닳은 포스터'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 952,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 620,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 526,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 659,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 765,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 6,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 닳은 포스터 → 565\n· 번호표 달린 헬멧 → 962\n· 번호표 달린 배지 → 988\n· 닳은 브래체트 → 618\n· 찢어진 사진첩 → 973\n· 빛바랜 티켓 → 539"
+        },
+        {
+          "id": "p4-envelopes",
+          "kind": "list",
+          "zone": 1,
+          "title": "봉투 목록",
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 찢어진 사진첩의 봉투\n· 닳은 브래체트의 봉투\n· 번호표 달린 헬멧의 봉투\n· 닳은 포스터의 봉투\n· 번호표 달린 배지의 봉투"
+        },
+        {
+          "id": "p4-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2022 월간 MVP(4월) 한동희 · 내야수\n· 2024 NC 다이노스 슬로건 \"THE ROAD TO GREATNESS\"\n· 2025 와일드카드 결정전 · NC 1 - 2 삼성\n· 2026 키움 히어로즈 정규시즌 10위\n· 2023 KIA 타이거즈 정규시즌 6위"
+        },
+        {
+          "id": "p4-clue1",
+          "kind": "note",
+          "zone": 4,
+          "title": "배정 메모 1",
+          "content": "닳은 브래체트의 봉투에는 2024년 기록 카드가 들어 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 6,
+        "format": "gridmatch",
+        "question": "배정 메모를 모두 적용하면 2024년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "찢어진 사진첩",
+          "닳은 브래체트",
+          "번호표 달린 헬멧",
+          "닳은 포스터",
+          "번호표 달린 배지"
+        ],
+        "seasons": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "constraints": [
+          {
+            "prop": "p4-clue1",
+            "kind": "pair",
+            "item": "닳은 브래체트",
+            "season": 2024
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "gridmatch",
+          "season": 2024,
+          "keyItem": "닳은 브래체트"
+        }
+      },
+      "answer": "618",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "배정 메모를 표에 옮겨 적으며 2024년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
+        },
+        {
+          "tier": 3,
+          "text": "2024년 카드가 든 봉투는 '닳은 브래체트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 560,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 673,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 818,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 699,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 593,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    }
+  ]
+}

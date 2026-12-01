@@ -1,0 +1,460 @@
+{
+  "version": 2,
+  "seed": 1034,
+  "team": "doosan",
+  "difficulty": "easy",
+  "attemptLimit": 5,
+  "codeTable": {
+    "손글씨 깃발": "454",
+    "밀봉된 트로피": "506",
+    "각진 나무상자": "752",
+    "오래된 깃발": "542",
+    "은색 포스터": "108",
+    "녹슨 다이어리": "586"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "typeId": 13,
+      "unlock": "safe",
+      "title": "잠금 금고",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 깃발 → 454\n· 밀봉된 트로피 → 506\n· 각진 나무상자 → 752\n· 오래된 깃발 → 542\n· 은색 포스터 → 108\n· 녹슨 다이어리 → 586"
+        },
+        {
+          "id": "p1-cipherkey",
+          "kind": "list",
+          "zone": 1,
+          "title": "아이콘 대응표",
+          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 🧢 — 2022년 KIA 타이거즈 정규시즌 순위의 끝자리와 같은 수\n· 🎫 — 2025년 삼성 라이온즈 정규시즌 순위의 끝자리와 같은 수\n· 🏟 — 2026년 삼성 라이온즈 정규시즌 순위의 끝자리와 같은 수"
+        },
+        {
+          "id": "p1-cipher",
+          "kind": "note",
+          "zone": 1,
+          "title": "암호문 쪽지",
+          "content": "암호문: 🧢 🎫 🏟\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 13,
+        "format": "substitution",
+        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
+        "candidates": [
+          "손글씨 깃발",
+          "밀봉된 트로피",
+          "각진 나무상자",
+          "오래된 깃발",
+          "은색 포스터",
+          "녹슨 다이어리"
+        ],
+        "mapping": {
+          "🧢": {
+            "digit": 5,
+            "season": 2022,
+            "team": "kia"
+          },
+          "🎫": {
+            "digit": 4,
+            "season": 2025,
+            "team": "samsung"
+          },
+          "🏟": {
+            "digit": 2,
+            "season": 2026,
+            "team": "samsung"
+          }
+        },
+        "itemCodes": {
+          "손글씨 깃발": "454",
+          "밀봉된 트로피": "506",
+          "각진 나무상자": "752",
+          "오래된 깃발": "542",
+          "은색 포스터": "108",
+          "녹슨 다이어리": "586"
+        },
+        "constraints": [
+          {
+            "prop": "p1-cipher",
+            "kind": "cipherText",
+            "icons": [
+              "🧢",
+              "🎫",
+              "🏟"
+            ]
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "substitution",
+          "keyItem": "오래된 깃발"
+        }
+      },
+      "answer": "542",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
+        },
+        {
+          "tier": 3,
+          "text": "암호문은 542로 풀리고 코드표에서 그 숫자를 가진 항목은 '오래된 깃발'이다. 그 숫자를 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 540,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 827,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 691,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 1,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 깃발 → 454\n· 밀봉된 트로피 → 506\n· 각진 나무상자 → 752\n· 오래된 깃발 → 542\n· 은색 포스터 → 108\n· 녹슨 다이어리 → 586"
+        },
+        {
+          "id": "p2-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "항목 카드 문장 목록",
+          "content": "기준 카드 하나를 두고 항목마다 카드에 한 문장씩 적어 두었다. 이 중 정확히 하나만 거짓이다.\n· 녹슨 다이어리 — \"기준 카드의 시즌은 2023년 이후(그 해도 포함)이다.\"\n· 밀봉된 트로피 — \"기준 카드의 시즌은 2022년이다.\"\n· 손글씨 깃발 — \"기준 카드의 정규시즌 순위는 9위이다.\"\n· 오래된 깃발 — \"기준 카드의 시즌은 2017년 이후(그 해도 포함)이다.\"\n· 은색 포스터 — \"기준 카드의 정규시즌 순위는 10위 이내이다.\""
+        },
+        {
+          "id": "p2-reference",
+          "kind": "note",
+          "zone": 2,
+          "title": "기준 카드 실물",
+          "content": "기준 카드: 2022년 정규시즌 9위\n이 카드와 다른 문장을 적은 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 1,
+        "format": "liar",
+        "question": "기준 카드와 다른 문장을 적은 카드는 정확히 하나다. 그 카드가 달린 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "녹슨 다이어리",
+          "밀봉된 트로피",
+          "손글씨 깃발",
+          "오래된 깃발",
+          "은색 포스터"
+        ],
+        "statements": {
+          "녹슨 다이어리": {
+            "attr": "season",
+            "op": "gte",
+            "value": 2023
+          },
+          "밀봉된 트로피": {
+            "attr": "season",
+            "op": "eq",
+            "value": 2022
+          },
+          "손글씨 깃발": {
+            "attr": "rank",
+            "op": "eq",
+            "value": 9
+          },
+          "오래된 깃발": {
+            "attr": "season",
+            "op": "gte",
+            "value": 2017
+          },
+          "은색 포스터": {
+            "attr": "rank",
+            "op": "lte",
+            "value": 10
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p2-reference",
+            "kind": "referenceFact",
+            "fact": {
+              "season": 2022,
+              "rank": 9
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "liar",
+          "keyItem": "녹슨 다이어리"
+        }
+      },
+      "answer": "586",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표를 보기 전에, 카드 문장 중 기준 카드와 다른 것 하나를 먼저 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "기준 카드 실물의 시즌과 순위를 확인하고, 항목 카드 문장이 하나씩 참인지 대조해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "기준 카드와 다른 문장은 '녹슨 다이어리'의 카드다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 5,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 깃발 → 454\n· 밀봉된 트로피 → 506\n· 각진 나무상자 → 752\n· 오래된 깃발 → 542\n· 은색 포스터 → 108\n· 녹슨 다이어리 → 586"
+        },
+        {
+          "id": "p3-list",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 순서 목록",
+          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 각진 나무상자 — 2026 두산 베어스 정규시즌 5위\n· 2. 오래된 깃발 — 2022 두산 베어스 정규시즌 9위\n· 3. 손글씨 깃발 — 2024 두산 베어스 정규시즌 4위\n· 4. 녹슨 다이어리 — 2025 두산 베어스 정규시즌 9위\n· 5. 밀봉된 트로피 — 2023 두산 베어스 정규시즌 5위"
+        },
+        {
+          "id": "p3-rule",
+          "kind": "rule",
+          "zone": 3,
+          "title": "규칙 카드",
+          "content": "목록에서 정규시즌 순위가 5위 이내인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 5,
+        "format": "counting",
+        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
+        "list": [
+          "각진 나무상자",
+          "오래된 깃발",
+          "손글씨 깃발",
+          "녹슨 다이어리",
+          "밀봉된 트로피"
+        ],
+        "attributes": {
+          "각진 나무상자": {
+            "season": 2026,
+            "rank": 5
+          },
+          "오래된 깃발": {
+            "season": 2022,
+            "rank": 9
+          },
+          "손글씨 깃발": {
+            "season": 2024,
+            "rank": 4
+          },
+          "녹슨 다이어리": {
+            "season": 2025,
+            "rank": 9
+          },
+          "밀봉된 트로피": {
+            "season": 2023,
+            "rank": 5
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p3-rule",
+            "kind": "rule",
+            "rule": {
+              "attr": "rank",
+              "op": "lte",
+              "value": 5
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "count",
+          "keyItem": "손글씨 깃발"
+        }
+      },
+      "answer": "454",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
+        },
+        {
+          "tier": 3,
+          "text": "조건에 맞는 항목은 3개이고, 목록의 3번째는 '손글씨 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 7,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 손글씨 깃발 → 454\n· 밀봉된 트로피 → 506\n· 각진 나무상자 → 752\n· 오래된 깃발 → 542\n· 은색 포스터 → 108\n· 녹슨 다이어리 → 586"
+        },
+        {
+          "id": "p4-persons",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "항목마다 선수 카드가 한 장씩 놓여 있다.\n· 녹슨 다이어리 — 조병현 선수 카드\n· 밀봉된 트로피 — 허경민 선수 카드\n· 각진 나무상자 — 라일리 선수 카드\n· 은색 포스터 — 박해민 선수 카드\n· 손글씨 깃발 — 디아즈 선수 카드"
+        },
+        {
+          "id": "p4-choseong",
+          "kind": "note",
+          "zone": 4,
+          "title": "초성 카드",
+          "content": "초성 카드: ㅎㄱㅁ\n이 초성으로 읽히는 선수 카드를 가진 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 7,
+        "format": "choseong",
+        "question": "초성 카드와 초성이 일치하는 선수 카드는 목록에 하나뿐이다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "녹슨 다이어리",
+          "밀봉된 트로피",
+          "각진 나무상자",
+          "은색 포스터",
+          "손글씨 깃발"
+        ],
+        "personCards": {
+          "녹슨 다이어리": "조병현",
+          "밀봉된 트로피": "허경민",
+          "각진 나무상자": "라일리",
+          "은색 포스터": "박해민",
+          "손글씨 깃발": "디아즈"
+        },
+        "constraints": [
+          {
+            "prop": "p4-choseong",
+            "kind": "choseongMatch",
+            "text": "ㅎㄱㅁ"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "choseong",
+          "keyItem": "밀봉된 트로피"
+        }
+      },
+      "answer": "506",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 카드의 이름을 받침 없이 초성만 펼쳐 보는 것이 시작이다."
+        },
+        {
+          "tier": 2,
+          "text": "각 항목의 선수 이름에서 초성만 모아 초성 카드와 하나씩 견줘 보자."
+        },
+        {
+          "tier": 3,
+          "text": "초성이 일치하는 선수는 '허경민'이고 그 카드를 가진 항목은 '밀봉된 트로피'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 893,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 970,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 946,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 883,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 868,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    }
+  ]
+}

@@ -300,6 +300,27 @@ test('유형 13(치환 암호) 단계는 구조와 유일성을 갖춘다', () =
   }
 });
 
+test('유형 14(좌표 읽기) 단계는 구조와 유일성을 갖춘다', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 25 });
+  assert.deepEqual(failures, []);
+  const stages14 = rooms.flatMap((room) =>
+    room.stages.filter((s) => s.typeId === 14).map((s) => ({ room, stage: s }))
+  );
+  assert.ok(stages14.length >= 1, '25방 중 적어도 하나는 유형 14를 포함해야 한다');
+  for (const { room, stage } of stages14) {
+    assert.equal(stage.puzzle.format, 'coordinate');
+    const clueCs = stage.puzzle.constraints.filter((c) => c.kind === 'coordinate');
+    assert.equal(clueCs.length, 1, '좌표 카드 제약은 정확히 하나');
+    const clueProp = stage.props.find((p) => p.id === clueCs[0].prop);
+    assert.ok(clueProp, '좌표 카드 소품이 있어야 한다');
+    assert.equal(clueProp.zone, stage.n);
+    const { season, col } = clueCs[0];
+    const idx = stage.puzzle.cols.indexOf(col);
+    assert.equal(stage.puzzle.grid[season][idx], stage.puzzle.resolve.keyItem);
+    assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
+  }
+});
+
 test('verification 등급 옵션이 사실 풀을 제한한다', () => {
   const pool = createFactPool({ team: 'doosan', allowedVerifications: ['corroborated'] });
   assert.ok(pool.facts.length > 0);

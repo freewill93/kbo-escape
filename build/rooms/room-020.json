@@ -1,0 +1,494 @@
+{
+  "version": 2,
+  "seed": 1019,
+  "team": "doosan",
+  "difficulty": "easy",
+  "attemptLimit": 5,
+  "codeTable": {
+    "빛바랜 케이스": "671",
+    "손글씨 브래체트": "932",
+    "밀봉된 헬멧": "118",
+    "빛바랜 모자": "572",
+    "녹슨 포스터": "286",
+    "찢어진 카세트": "547"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "typeId": 3,
+      "unlock": "safe",
+      "title": "잠금 금고",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 케이스 → 671\n· 손글씨 브래체트 → 932\n· 밀봉된 헬멧 → 118\n· 빛바랜 모자 → 572\n· 녹슨 포스터 → 286\n· 찢어진 카세트 → 547"
+        },
+        {
+          "id": "p1-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 빛바랜 케이스 — 삼성 라이온즈 정규시즌 4위\n· 찢어진 카세트 — 키움 히어로즈 슬로건 \"영웅, 도전, 승리.\"\n· 손글씨 브래체트 — kt 위즈 슬로건 \"WE ARE GREAT MAGIC WINNING KT\"\n· 녹슨 포스터 — 월간 MVP(9월) 에릭 페디 · 투수\n· 밀봉된 헬멧 — 주관 · KBO"
+        },
+        {
+          "id": "p1-memo1",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 1",
+          "content": "손글씨 브래체트가 진열대의 3번째에 놓여 있다."
+        },
+        {
+          "id": "p1-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 2",
+          "content": "빛바랜 케이스가 진열대의 4번째에 놓여 있다."
+        },
+        {
+          "id": "p1-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 3",
+          "content": "밀봉된 헬멧이 진열대의 1번째에 놓여 있다."
+        },
+        {
+          "id": "p1-memo4",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 4",
+          "content": "진열대의 5번째에 오는 것은 녹슨 포스터가 아니다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 2번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "빛바랜 케이스",
+          "찢어진 카세트",
+          "손글씨 브래체트",
+          "녹슨 포스터",
+          "밀봉된 헬멧"
+        ],
+        "itemCards": {
+          "빛바랜 케이스": {
+            "factId": 827,
+            "season": 2025
+          },
+          "찢어진 카세트": {
+            "factId": 765,
+            "season": 2026
+          },
+          "손글씨 브래체트": {
+            "factId": 671,
+            "season": 2024
+          },
+          "녹슨 포스터": {
+            "factId": 617,
+            "season": 2023
+          },
+          "밀봉된 헬멧": {
+            "factId": 524,
+            "season": 2022
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p1-memo1",
+            "kind": "positionIs",
+            "item": "손글씨 브래체트",
+            "pos": 3
+          },
+          {
+            "prop": "p1-memo2",
+            "kind": "positionIs",
+            "item": "빛바랜 케이스",
+            "pos": 4
+          },
+          {
+            "prop": "p1-memo3",
+            "kind": "positionIs",
+            "item": "밀봉된 헬멧",
+            "pos": 1
+          },
+          {
+            "prop": "p1-memo4",
+            "kind": "positionNot",
+            "item": "녹슨 포스터",
+            "pos": 5
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "position",
+          "position": 2,
+          "keyItem": "녹슨 포스터"
+        }
+      },
+      "answer": "286",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
+        },
+        {
+          "tier": 3,
+          "text": "완성되는 순서에서 2번째는 '녹슨 포스터'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 827,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 765,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 671,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 617,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 524,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 13,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 케이스 → 671\n· 손글씨 브래체트 → 932\n· 밀봉된 헬멧 → 118\n· 빛바랜 모자 → 572\n· 녹슨 포스터 → 286\n· 찢어진 카세트 → 547"
+        },
+        {
+          "id": "p2-cipherkey",
+          "kind": "list",
+          "zone": 1,
+          "title": "아이콘 대응표",
+          "content": "아이콘과 숫자는 일대일로 대응한다.\n· 🥎 — 2022년 KIA 타이거즈 정규시즌 순위의 끝자리와 같은 수\n· 📯 — 2026년 롯데 자이언츠 정규시즌 순위의 끝자리와 같은 수\n· 🧢 — 2026년 삼성 라이온즈 정규시즌 순위의 끝자리와 같은 수"
+        },
+        {
+          "id": "p2-cipher",
+          "kind": "note",
+          "zone": 2,
+          "title": "암호문 쪽지",
+          "content": "암호문: 🥎 📯 🧢\n대응표로 풀어 나온 세 자리 수와 코드표 숫자가 같은 항목이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 13,
+        "format": "substitution",
+        "question": "암호문의 아이콘을 대응표로 숫자로 풀어라. 풀이한 세 자리 수와 같은 코드표 숫자를 가진 항목의 코드를 입력하라.",
+        "candidates": [
+          "빛바랜 케이스",
+          "손글씨 브래체트",
+          "밀봉된 헬멧",
+          "빛바랜 모자",
+          "녹슨 포스터",
+          "찢어진 카세트"
+        ],
+        "mapping": {
+          "🥎": {
+            "digit": 5,
+            "season": 2022,
+            "team": "kia"
+          },
+          "📯": {
+            "digit": 7,
+            "season": 2026,
+            "team": "lotte"
+          },
+          "🧢": {
+            "digit": 2,
+            "season": 2026,
+            "team": "samsung"
+          }
+        },
+        "itemCodes": {
+          "빛바랜 케이스": "671",
+          "손글씨 브래체트": "932",
+          "밀봉된 헬멧": "118",
+          "빛바랜 모자": "572",
+          "녹슨 포스터": "286",
+          "찢어진 카세트": "547"
+        },
+        "constraints": [
+          {
+            "prop": "p2-cipher",
+            "kind": "cipherText",
+            "icons": [
+              "🥎",
+              "📯",
+              "🧢"
+            ]
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "substitution",
+          "keyItem": "빛바랜 모자"
+        }
+      },
+      "answer": "572",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "아이콘이 곧 숫자는 아니다. 대응표에서 각 아이콘이 가리키는 수를 먼저 찾아야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "대응표의 순위 기록 끝자리를 읽어 암호문의 아이콘을 차례로 숫자로 바꿔 보자."
+        },
+        {
+          "tier": 3,
+          "text": "암호문은 572로 풀리고 코드표에서 그 숫자를 가진 항목은 '빛바랜 모자'이다. 그 숫자를 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 540,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 696,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 691,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 10,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 케이스 → 671\n· 손글씨 브래체트 → 932\n· 밀봉된 헬멧 → 118\n· 빛바랜 모자 → 572\n· 녹슨 포스터 → 286\n· 찢어진 카세트 → 547"
+        },
+        {
+          "id": "p3-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 빛바랜 모자 — 2024년 정규시즌 第四位\n· 2. 손글씨 브래체트 — 2023년 정규시즌 第五位\n· 3. 밀봉된 헬멧 — 2022년 정규시즌 第九位\n· 4. 찢어진 카세트 — 2025년 정규시즌 第九位\n· 5. 녹슨 포스터 — 2026년 정규시즌 第五位"
+        },
+        {
+          "id": "p3-rule",
+          "kind": "rule",
+          "zone": 3,
+          "title": "읽기 규칙 카드",
+          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 10,
+        "format": "hanja",
+        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
+        "list": [
+          "빛바랜 모자",
+          "손글씨 브래체트",
+          "밀봉된 헬멧",
+          "찢어진 카세트",
+          "녹슨 포스터"
+        ],
+        "cards": {
+          "빛바랜 모자": {
+            "season": 2024,
+            "rank": 4
+          },
+          "손글씨 브래체트": {
+            "season": 2023,
+            "rank": 5
+          },
+          "밀봉된 헬멧": {
+            "season": 2022,
+            "rank": 9
+          },
+          "찢어진 카세트": {
+            "season": 2025,
+            "rank": 9
+          },
+          "녹슨 포스터": {
+            "season": 2026,
+            "rank": 5
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p3-rule",
+            "kind": "hanjaRule"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "hanja",
+          "keyItem": "손글씨 브래체트"
+        }
+      },
+      "answer": "932",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '손글씨 브래체트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 9,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 빛바랜 케이스 → 671\n· 손글씨 브래체트 → 932\n· 밀봉된 헬멧 → 118\n· 빛바랜 모자 → 572\n· 녹슨 포스터 → 286\n· 찢어진 카세트 → 547"
+        },
+        {
+          "id": "p4-names",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 후라도\n· 2. 문보경"
+        },
+        {
+          "id": "p4-rule",
+          "kind": "rule",
+          "zone": 4,
+          "title": "규칙 카드",
+          "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 9,
+        "format": "firstsounds",
+        "question": "선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "빛바랜 케이스",
+          "손글씨 브래체트",
+          "밀봉된 헬멧",
+          "빛바랜 모자",
+          "녹슨 포스터",
+          "찢어진 카세트"
+        ],
+        "nameList": [
+          "후라도",
+          "문보경"
+        ],
+        "constraints": [
+          {
+            "prop": "p4-rule",
+            "kind": "firstSounds",
+            "names": [
+              "후라도",
+              "문보경"
+            ]
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "firstsounds",
+          "keyItem": "밀봉된 헬멧"
+        }
+      },
+      "answer": "118",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다."
+        },
+        {
+          "tier": 2,
+          "text": "목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다."
+        },
+        {
+          "tier": 3,
+          "text": "모은 소리는 'ㅎㅁ'이고 이 초성의 물건은 '밀봉된 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 898,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 860,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    }
+  ]
+}

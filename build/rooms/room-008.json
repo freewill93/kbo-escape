@@ -1,0 +1,434 @@
+{
+  "version": 2,
+  "seed": 1007,
+  "team": "doosan",
+  "difficulty": "easy",
+  "attemptLimit": 5,
+  "codeTable": {
+    "밀봉된 카세트": "716",
+    "찢어진 카세트": "559",
+    "녹슨 유리병": "825",
+    "은색 포스터": "385",
+    "작은 브래체트": "852",
+    "빛바랜 카세트": "239"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "typeId": 5,
+      "unlock": "safe",
+      "title": "잠금 금고",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 카세트 → 716\n· 찢어진 카세트 → 559\n· 녹슨 유리병 → 825\n· 은색 포스터 → 385\n· 작은 브래체트 → 852\n· 빛바랜 카세트 → 239"
+        },
+        {
+          "id": "p1-list",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 순서 목록",
+          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 빛바랜 카세트 — 2022 두산 베어스 정규시즌 9위\n· 2. 밀봉된 카세트 — 2026 두산 베어스 정규시즌 5위\n· 3. 찢어진 카세트 — 2025 두산 베어스 정규시즌 9위\n· 4. 은색 포스터 — 2023 두산 베어스 정규시즌 5위\n· 5. 작은 브래체트 — 2024 두산 베어스 정규시즌 4위"
+        },
+        {
+          "id": "p1-rule",
+          "kind": "rule",
+          "zone": 1,
+          "title": "규칙 카드",
+          "content": "목록에서 정규시즌 순위가 8위 이내인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 5,
+        "format": "counting",
+        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
+        "list": [
+          "빛바랜 카세트",
+          "밀봉된 카세트",
+          "찢어진 카세트",
+          "은색 포스터",
+          "작은 브래체트"
+        ],
+        "attributes": {
+          "빛바랜 카세트": {
+            "season": 2022,
+            "rank": 9
+          },
+          "밀봉된 카세트": {
+            "season": 2026,
+            "rank": 5
+          },
+          "찢어진 카세트": {
+            "season": 2025,
+            "rank": 9
+          },
+          "은색 포스터": {
+            "season": 2023,
+            "rank": 5
+          },
+          "작은 브래체트": {
+            "season": 2024,
+            "rank": 4
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p1-rule",
+            "kind": "rule",
+            "rule": {
+              "attr": "rank",
+              "op": "lte",
+              "value": 8
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "count",
+          "keyItem": "찢어진 카세트"
+        }
+      },
+      "answer": "559",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
+        },
+        {
+          "tier": 3,
+          "text": "조건에 맞는 항목은 3개이고, 목록의 3번째는 '찢어진 카세트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 9,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 카세트 → 716\n· 찢어진 카세트 → 559\n· 녹슨 유리병 → 825\n· 은색 포스터 → 385\n· 작은 브래체트 → 852\n· 빛바랜 카세트 → 239"
+        },
+        {
+          "id": "p2-names",
+          "kind": "list",
+          "zone": 1,
+          "title": "선수 카드 목록",
+          "content": "선수 카드가 다음 순서로 꽂혀 있다.\n· 1. 앤더슨\n· 2. 레이예스\n· 3. 박해민"
+        },
+        {
+          "id": "p2-rule",
+          "kind": "rule",
+          "zone": 2,
+          "title": "규칙 카드",
+          "content": "선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 9,
+        "format": "firstsounds",
+        "question": "선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "밀봉된 카세트",
+          "찢어진 카세트",
+          "녹슨 유리병",
+          "은색 포스터",
+          "작은 브래체트",
+          "빛바랜 카세트"
+        ],
+        "nameList": [
+          "앤더슨",
+          "레이예스",
+          "박해민"
+        ],
+        "constraints": [
+          {
+            "prop": "p2-rule",
+            "kind": "firstSounds",
+            "names": [
+              "앤더슨",
+              "레이예스",
+              "박해민"
+            ]
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "firstsounds",
+          "keyItem": "녹슨 유리병"
+        }
+      },
+      "answer": "825",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다."
+        },
+        {
+          "tier": 2,
+          "text": "목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다."
+        },
+        {
+          "tier": 3,
+          "text": "모은 소리는 'ㅇㄹㅂ'이고 이 초성의 물건은 '녹슨 유리병'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 933,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 841,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 842,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 14,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 카세트 → 716\n· 찢어진 카세트 → 559\n· 녹슨 유리병 → 825\n· 은색 포스터 → 385\n· 작은 브래체트 → 852\n· 빛바랜 카세트 → 239"
+        },
+        {
+          "id": "p3-grid",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 표",
+          "content": "항목들이 다음 표에 놓여 있다.\n2025년 행: 가열 밀봉된 카세트 · 나열 녹슨 유리병 · 다열 작은 브래체트\n2026년 행: 가열 은색 포스터 · 나열 빛바랜 카세트 · 다열 찢어진 카세트"
+        },
+        {
+          "id": "p3-coordinate",
+          "kind": "note",
+          "zone": 3,
+          "title": "좌표 카드",
+          "content": "2026년 행, 가열을 읽어라. 그 칸에 적힌 항목의 코드표 숫자가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 14,
+        "format": "coordinate",
+        "question": "좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "밀봉된 카세트",
+          "찢어진 카세트",
+          "녹슨 유리병",
+          "은색 포스터",
+          "작은 브래체트",
+          "빛바랜 카세트"
+        ],
+        "cols": [
+          "가",
+          "나",
+          "다"
+        ],
+        "grid": {
+          "2025": [
+            "밀봉된 카세트",
+            "녹슨 유리병",
+            "작은 브래체트"
+          ],
+          "2026": [
+            "은색 포스터",
+            "빛바랜 카세트",
+            "찢어진 카세트"
+          ]
+        },
+        "constraints": [
+          {
+            "prop": "p3-coordinate",
+            "kind": "coordinate",
+            "season": 2026,
+            "col": "가"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "coordinate",
+          "keyItem": "은색 포스터"
+        }
+      },
+      "answer": "385",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다."
+        },
+        {
+          "tier": 2,
+          "text": "좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자."
+        },
+        {
+          "tier": 3,
+          "text": "그 칸에는 '은색 포스터'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 908,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 756,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 12,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 카세트 → 716\n· 찢어진 카세트 → 559\n· 녹슨 유리병 → 825\n· 은색 포스터 → 385\n· 작은 브래체트 → 852\n· 빛바랜 카세트 → 239"
+        },
+        {
+          "id": "p4-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "보관 카드 목록",
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 밀봉된 카세트 — 2025 SSG 랜더스 정규시즌 3위\n· 작은 브래체트 — 2024 KIA 타이거즈 정규시즌 1위\n· 빛바랜 카세트 — 2025 사이영 포인트 94.5 · 폰세\n· 은색 포스터 — 2023 월간 MVP(7월) 노시환 · 내야수\n· 녹슨 유리병 — 2022 타점 113 · 이정후 (키움 히어로즈)"
+        },
+        {
+          "id": "p4-note",
+          "kind": "note",
+          "zone": 4,
+          "title": "안내문",
+          "content": "열쇠 항목은 '2024 KIA 타이거즈 정규시즌 1위' 카드를 보관하고 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 12,
+        "format": "lookup",
+        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "밀봉된 카세트",
+          "작은 브래체트",
+          "빛바랜 카세트",
+          "은색 포스터",
+          "녹슨 유리병"
+        ],
+        "itemCards": {
+          "밀봉된 카세트": "2025 SSG 랜더스 정규시즌 3위",
+          "작은 브래체트": "2024 KIA 타이거즈 정규시즌 1위",
+          "빛바랜 카세트": "2025 사이영 포인트 94.5 · 폰세",
+          "은색 포스터": "2023 월간 MVP(7월) 노시환 · 내야수",
+          "녹슨 유리병": "2022 타점 113 · 이정후 (키움 히어로즈)"
+        },
+        "constraints": [
+          {
+            "prop": "p4-note",
+            "kind": "identify",
+            "item": "작은 브래체트"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "identify",
+          "keyItem": "작은 브래체트"
+        }
+      },
+      "answer": "852",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
+        },
+        {
+          "tier": 3,
+          "text": "그 카드를 보관한 항목은 '작은 브래체트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 826,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 640,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 931,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 615,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 548,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        }
+      ]
+    }
+  ]
+}

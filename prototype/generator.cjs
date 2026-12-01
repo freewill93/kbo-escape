@@ -22,8 +22,7 @@
  *
  * TODO(다음 단계 유형 구현):
  *   8 이중 읽기,
- *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 14 좌표 읽기,
- *   15 재배열 규칙, 16 뒤집기·거울·겹치기, 17 불일치 찾기, 18 세기,
+ *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 15 재배열 규칙, 16 뒤집기·거울·겹치기, 17 불일치 찾기, 18 세기,
  *   19 소리 조작, 20 연결 사슬 — 각 유형의 builder/solver를 IMPLEMENTED_TYPES에 추가한다.
  */
 
@@ -43,11 +42,11 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
 const FORMAT_BY_TYPE = {
   1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch',
-  7: 'choseong', 9: 'firstsounds', 10: 'hanja', 12: 'lookup', 13: 'substitution',
+  7: 'choseong', 9: 'firstsounds', 10: 'hanja', 12: 'lookup', 13: 'substitution', 14: 'coordinate',
 };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
@@ -1241,10 +1240,86 @@ function buildSubstitution(ctx) {
   };
 }
 
+// ── 유형 빌더: 14 좌표 읽기 ───────────────────────────────────────────────
+// 사실 주입: 행 표지는 실제 시즌의 순위 기록(구역 1 표의 행 제목).
+// 결정 정보: 좌표 카드(구역 N) — 지정한 행·열의 칸에 적힌 항목이 열쇠다.
+
+const COORD_COLS = ['가', '나', '다'];
+
+/** 표 행 한 줄 / 좌표 카드 본문. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderCoordinateRow(season, cells, cols) {
+  return `${season}년 행: ` + cells.map((item, i) => `${cols[i]}열 ${item}`).join(' · ');
+}
+function renderCoordinateClue(c) {
+  return `${c.season}년 행, ${c.col}열을 읽어라.`;
+}
+
+function buildCoordinate(ctx) {
+  const { rng, pool, items, codeOf, stageN, takeFact } = ctx;
+  const seasons = pool.seasons();
+  if (seasons.length < 2) throw new BuildError('좌표 읽기: 시즌별 사실이 2종 미만이다');
+  const candidates = items.slice(); // 방의 6개 항목 = 2행 × 3열
+  const rowSeasons = sample(rng, seasons, 2);
+  const cols = COORD_COLS.slice(0, Math.ceil(candidates.length / 2));
+  const cells = shuffle(rng, candidates);
+  const grid = {};
+  rowSeasons.forEach((season, r) => {
+    grid[season] = cells.slice(r * cols.length, (r + 1) * cols.length);
+  });
+  const rowFacts = [];
+  for (const season of rowSeasons) {
+    const fact = takeFact((f) => f.season === season);
+    if (!fact) throw new BuildError(`좌표 읽기: ${season} 시즌 사실이 없다`);
+    rowFacts.push(fact);
+  }
+
+  // 열쇠 항목: 아직 열쇠로 쓰지 않은 항목을 우선한다(정답 코드 겹침 방지).
+  const freshItems = candidates.filter((it) => !ctx.usedKeyItems.has(it));
+  const keyPool = freshItems.length ? freshItems : candidates;
+  const keyItem = keyPool[rngInt(rng, 0, keyPool.length - 1)];
+  const keyRowSeason = rowSeasons.find((s) => grid[s].includes(keyItem));
+  const keyCol = cols[grid[keyRowSeason].indexOf(keyItem)];
+
+  const props = [{
+    id: `p${stageN}-grid`, kind: 'list', zone: 1,
+    title: '진열 표',
+    content: '항목들이 다음 표에 놓여 있다.\n' +
+      rowSeasons.map((s) => renderCoordinateRow(s, grid[s], cols)).join('\n'),
+  }];
+  const clueId = `p${stageN}-coordinate`;
+  props.push({
+    id: clueId, kind: 'note', zone: stageN,
+    title: '좌표 카드',
+    content: renderCoordinateClue({ season: keyRowSeason, col: keyCol }) + ' 그 칸에 적힌 항목의 코드표 숫자가 열쇠다.',
+  });
+
+  const puzzle = {
+    typeId: 14,
+    format: 'coordinate',
+    question: '좌표 카드가 가리키는 칸을 표에서 읽고, 그 항목의 코드표 숫자를 입력하라.',
+    candidates,
+    cols,
+    grid,
+    constraints: [{ prop: clueId, kind: 'coordinate', season: keyRowSeason, col: keyCol }],
+    resolve: { kind: 'codetable', via: 'coordinate', keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '표의 행과 열을 찾는 것이 먼저다. 행은 연도, 열은 글자로 되어 있다.' },
+      { tier: 2, text: '좌표 카드의 연도 행과 글자 열이 만나는 칸을 표에서 읽어 보자.' },
+      { tier: 3, text: `그 칸에는 '${keyItem}'이 있다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: rowFacts.map((f) => pool.ref(f)),
+  };
+}
+
 const BUILDERS = {
   1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction,
   5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 9: buildFirstSounds,
-  10: buildHanja, 12: buildLookup, 13: buildSubstitution,
+  10: buildHanja, 12: buildLookup, 13: buildSubstitution, 14: buildCoordinate,
 };
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
@@ -1409,6 +1484,17 @@ function solveStage(stage, zoneLimit) {
       }
       const matches = (puzzle.candidates || []).filter((it) => itemCodes[it] === code);
       return { items: matches };
+    }
+    case 'coordinate': {
+      const grid = puzzle.grid || {};
+      const cols = puzzle.cols || [];
+      const c0 = cs.find((c) => c.kind === 'coordinate');
+      if (!c0) return { items: (puzzle.candidates || []).slice() }; // 좌표 카드 미공개 → 항목 미확정
+      const row = grid[c0.season];
+      if (!Array.isArray(row)) throw new BuildError(`좌표 읽기: ${c0.season}년 행이 표에 없다`);
+      const idx = cols.indexOf(c0.col);
+      if (idx < 0 || idx >= row.length) throw new BuildError(`좌표 읽기: ${c0.col}열이 표에 없다`);
+      return { items: [row[idx]] };
     }
     default:
       throw new BuildError(`알 수 없는 퍼즐 형식: ${puzzle.format}`);
@@ -1681,6 +1767,31 @@ function validateRoom(room, opts = {}) {
         }
         if (!prop.content.includes(renderCipherText(c.icons))) {
           err('PROP_TEXT', `stage ${n}: 암호문 소품 본문이 구조화된 암호문과 다르다`, n);
+        }
+      }
+    }
+
+    // 진열 표·좌표 카드 텍스트와 구조화된 데이터의 일치(유형 14): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'coordinate') {
+      const grid = puzzle.grid && typeof puzzle.grid === 'object' && !Array.isArray(puzzle.grid)
+        ? puzzle.grid : {};
+      const cols = Array.isArray(puzzle.cols) ? puzzle.cols : [];
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      for (const [season, cells] of Object.entries(grid)) {
+        if (!Array.isArray(cells) || cells.length !== cols.length) {
+          err('SCHEMA', `stage ${n}: ${season}년 행의 칸 수가 열 수와 다르다`, n);
+          continue;
+        }
+        const line = renderCoordinateRow(Number(season), cells, cols);
+        if (!bodyText.includes(line)) {
+          err('PROP_TEXT', `stage ${n}: ${season}년 행이 소품 본문과 다르다(기대: "${line}")`, n);
+        }
+      }
+      for (const c of constraints.filter((x) => x && x.kind === 'coordinate')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || typeof prop.content !== 'string') continue;
+        if (!prop.content.includes(renderCoordinateClue(c))) {
+          err('PROP_TEXT', `stage ${n}: 좌표 카드 소품 본문이 구조화된 좌표와 다르다`, n);
         }
       }
     }

@@ -1,0 +1,580 @@
+{
+  "version": 2,
+  "seed": 1043,
+  "team": "doosan",
+  "difficulty": "easy",
+  "attemptLimit": 5,
+  "codeTable": {
+    "은색 글러브": "638",
+    "작은 유리병": "368",
+    "각진 유리병": "821",
+    "손글씨 사진첩": "998",
+    "작은 브래체트": "767",
+    "녹슨 헬멧": "709"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "typeId": 3,
+      "unlock": "safe",
+      "title": "잠금 금고",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 은색 글러브 → 638\n· 작은 유리병 → 368\n· 각진 유리병 → 821\n· 손글씨 사진첩 → 998\n· 작은 브래체트 → 767\n· 녹슨 헬멧 → 709"
+        },
+        {
+          "id": "p1-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 녹슨 헬멧 — 정규 시즌 우승팀 · SSG 랜더스\n· 은색 글러브 — 참가팀수 · 10\n· 작은 유리병 — 두산 베어스 슬로건 \"247 TEAM DOOSAN\"\n· 작은 브래체트 — SSG 랜더스 정규시즌 6위\n· 손글씨 사진첩 — 홈런 50 · 디아즈"
+        },
+        {
+          "id": "p1-memo1",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 1",
+          "content": "작은 브래체트의 바로 앞에는 손글씨 사진첩이 있다."
+        },
+        {
+          "id": "p1-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 2",
+          "content": "은색 글러브는 손글씨 사진첩보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p1-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 3",
+          "content": "녹슨 헬멧은 손글씨 사진첩보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p1-memo4",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 4",
+          "content": "은색 글러브의 바로 앞에는 녹슨 헬멧이 있다."
+        },
+        {
+          "id": "p1-memo5",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 5",
+          "content": "손글씨 사진첩이 진열대의 4번째에 놓여 있다."
+        },
+        {
+          "id": "p1-memo6",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 6",
+          "content": "손글씨 사진첩의 바로 앞에는 작은 유리병이 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 2번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "녹슨 헬멧",
+          "은색 글러브",
+          "작은 유리병",
+          "작은 브래체트",
+          "손글씨 사진첩"
+        ],
+        "itemCards": {
+          "녹슨 헬멧": {
+            "factId": 527,
+            "season": 2022
+          },
+          "은색 글러브": {
+            "factId": 578,
+            "season": 2023
+          },
+          "작은 유리병": {
+            "factId": 674,
+            "season": 2024
+          },
+          "작은 브래체트": {
+            "factId": 695,
+            "season": 2026
+          },
+          "손글씨 사진첩": {
+            "factId": 850,
+            "season": 2025
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p1-memo1",
+            "kind": "immediatelyBefore",
+            "a": "손글씨 사진첩",
+            "b": "작은 브래체트"
+          },
+          {
+            "prop": "p1-memo2",
+            "kind": "before",
+            "a": "은색 글러브",
+            "b": "손글씨 사진첩"
+          },
+          {
+            "prop": "p1-memo3",
+            "kind": "before",
+            "a": "녹슨 헬멧",
+            "b": "손글씨 사진첩"
+          },
+          {
+            "prop": "p1-memo4",
+            "kind": "immediatelyBefore",
+            "a": "녹슨 헬멧",
+            "b": "은색 글러브"
+          },
+          {
+            "prop": "p1-memo5",
+            "kind": "positionIs",
+            "item": "손글씨 사진첩",
+            "pos": 4
+          },
+          {
+            "prop": "p1-memo6",
+            "kind": "immediatelyBefore",
+            "a": "작은 유리병",
+            "b": "손글씨 사진첩"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "position",
+          "position": 2,
+          "keyItem": "은색 글러브"
+        }
+      },
+      "answer": "638",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
+        },
+        {
+          "tier": 3,
+          "text": "완성되는 순서에서 2번째는 '은색 글러브'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 527,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 578,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 674,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 695,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 850,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 2,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 은색 글러브 → 638\n· 작은 유리병 → 368\n· 각진 유리병 → 821\n· 손글씨 사진첩 → 998\n· 작은 브래체트 → 767\n· 녹슨 헬멧 → 709"
+        },
+        {
+          "id": "p2-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "전시 항목 카드 목록",
+          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 각진 유리병 — 2026 롯데 자이언츠 정규시즌 7위\n· 손글씨 사진첩 — 2022 주관 · KBO\n· 은색 글러브 — 2025 그라운드 홈런 1 · 김규성\n· 작은 브래체트 — 2023 월간 MVP(4월) 나균안 · 투수\n· 작은 유리병 — 2024 승리 15 · 곽빈, 원태인"
+        },
+        {
+          "id": "p2-memo1",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 1",
+          "content": "열쇠 항목의 카드가 2026년 것은 아니다."
+        },
+        {
+          "id": "p2-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 2",
+          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
+        },
+        {
+          "id": "p2-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 3",
+          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
+        },
+        {
+          "id": "p2-memo4",
+          "kind": "note",
+          "zone": 2,
+          "title": "안내 메모 4",
+          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 2,
+        "format": "elimination",
+        "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "각진 유리병",
+          "손글씨 사진첩",
+          "은색 글러브",
+          "작은 브래체트",
+          "작은 유리병"
+        ],
+        "attributes": {
+          "각진 유리병": {
+            "season": 2026
+          },
+          "손글씨 사진첩": {
+            "season": 2022
+          },
+          "은색 글러브": {
+            "season": 2025
+          },
+          "작은 브래체트": {
+            "season": 2023
+          },
+          "작은 유리병": {
+            "season": 2024
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p2-memo1",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2026
+          },
+          {
+            "prop": "p2-memo2",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2025
+          },
+          {
+            "prop": "p2-memo3",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2023
+          },
+          {
+            "prop": "p2-memo4",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2024
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "elimination",
+          "keyItem": "손글씨 사진첩"
+        }
+      },
+      "answer": "998",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 어떤 항목 하나만 조건을 통과하는지 좁혀 보자."
+        },
+        {
+          "tier": 2,
+          "text": "전시 항목 카드 목록에서 항목별 카드(연도)를 확인하고, 안내 메모들의 조건으로 후보를 하나씩 지워 나가자."
+        },
+        {
+          "tier": 3,
+          "text": "조건을 모두 적용하면 '손글씨 사진첩'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 696,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 524,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 851,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 612,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 658,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 6,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 은색 글러브 → 638\n· 작은 유리병 → 368\n· 각진 유리병 → 821\n· 손글씨 사진첩 → 998\n· 작은 브래체트 → 767\n· 녹슨 헬멧 → 709"
+        },
+        {
+          "id": "p3-envelopes",
+          "kind": "list",
+          "zone": 1,
+          "title": "봉투 목록",
+          "content": "봉투마다 기록 카드가 한 장씩 들어 있다. 어느 봉투에 어느 카드인지는 아직 모른다.\n· 녹슨 헬멧의 봉투\n· 작은 브래체트의 봉투\n· 각진 유리병의 봉투\n· 은색 글러브의 봉투\n· 손글씨 사진첩의 봉투"
+        },
+        {
+          "id": "p3-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "이 방에 있는 기록 카드는 다음과 같다.\n· 2026 한국시리즈 · 삼성 4 - 1 kt\n· 2022 KIA 타이거즈 정규시즌 5위\n· 2024 월간 MVP(7월) 강민호 · 포수\n· 2023 KIA 타이거즈 정규시즌 6위\n· 2025 3연투 7 · 정현수"
+        },
+        {
+          "id": "p3-clue1",
+          "kind": "note",
+          "zone": 3,
+          "title": "배정 메모 1",
+          "content": "녹슨 헬멧의 봉투에는 2026년 기록 카드가 들어 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 6,
+        "format": "gridmatch",
+        "question": "배정 메모를 모두 적용하면 2026년 기록 카드가 든 봉투가 하나로 정해진다. 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "녹슨 헬멧",
+          "작은 브래체트",
+          "각진 유리병",
+          "은색 글러브",
+          "손글씨 사진첩"
+        ],
+        "seasons": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "constraints": [
+          {
+            "prop": "p3-clue1",
+            "kind": "pair",
+            "item": "녹슨 헬멧",
+            "season": 2026
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "gridmatch",
+          "season": 2026,
+          "keyItem": "녹슨 헬멧"
+        }
+      },
+      "answer": "709",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "봉투와 기록 카드를 짝지어야 한다. 배정 메모들이 봉투와 카드의 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "배정 메모를 표에 옮겨 적으며 2026년 카드가 들어갈 수 있는 봉투를 좁혀 보자."
+        },
+        {
+          "tier": 3,
+          "text": "2026년 카드가 든 봉투는 '녹슨 헬멧'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 687,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 540,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 667,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 593,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 939,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 10,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 은색 글러브 → 638\n· 작은 유리병 → 368\n· 각진 유리병 → 821\n· 손글씨 사진첩 → 998\n· 작은 브래체트 → 767\n· 녹슨 헬멧 → 709"
+        },
+        {
+          "id": "p4-cards",
+          "kind": "list",
+          "zone": 1,
+          "title": "기록 카드 목록",
+          "content": "기록 카드가 다음 순서로 꽂혀 있다. 순위는 한자로 적혀 있다.\n· 1. 은색 글러브 — 2022년 정규시즌 第九位\n· 2. 작은 유리병 — 2024년 정규시즌 第四位\n· 3. 각진 유리병 — 2026년 정규시즌 第五位\n· 4. 작은 브래체트 — 2025년 정규시즌 第九位\n· 5. 손글씨 사진첩 — 2023년 정규시즌 第五位"
+        },
+        {
+          "id": "p4-rule",
+          "kind": "rule",
+          "zone": 4,
+          "title": "읽기 규칙 카드",
+          "content": "각 기록 카드의 한자 숫자(一=1, 二=2, …, 十=10)를 아라비아 숫자로 바꿔 모두 더해라. 합계에서 1을 뺀 값을 카드 수로 나눈 나머지에 1을 더한 순번의 항목 코드가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 10,
+        "format": "hanja",
+        "question": "읽기 규칙대로 한자 숫자를 풀어 순번을 정하고, 그 순번 항목의 코드표 숫자를 입력하라.",
+        "list": [
+          "은색 글러브",
+          "작은 유리병",
+          "각진 유리병",
+          "작은 브래체트",
+          "손글씨 사진첩"
+        ],
+        "cards": {
+          "은색 글러브": {
+            "season": 2022,
+            "rank": 9
+          },
+          "작은 유리병": {
+            "season": 2024,
+            "rank": 4
+          },
+          "각진 유리병": {
+            "season": 2026,
+            "rank": 5
+          },
+          "작은 브래체트": {
+            "season": 2025,
+            "rank": 9
+          },
+          "손글씨 사진첩": {
+            "season": 2023,
+            "rank": 5
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p4-rule",
+            "kind": "hanjaRule"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "hanja",
+          "keyItem": "작은 유리병"
+        }
+      },
+      "answer": "368",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "한자 숫자를 그대로 코드로 쓰는 것이 아니다. 먼저 아라비아 숫자로 바꿔야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "각 카드의 한자 숫자를 바꿔 모두 더하고, 읽기 규칙의 계산대로 순번을 구해 보자."
+        },
+        {
+          "tier": 3,
+          "text": "순위 합계는 32이고 규칙이 가리키는 순번은 2번, 즉 '작은 유리병'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    }
+  ]
+}
