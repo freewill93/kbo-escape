@@ -6,8 +6,8 @@
  * - 한 방 = 4단계 자물쇠(unlock: safe → drawer → cabinet → exit).
  *   단계 N의 정답 재료는 구역 1~N에만 있고, 정답 결정 정보는 자물쇠 N-1을 연 뒤
  *   드러나는 구역 N 소품에만 둔다. 구역 1만 처음부터 보인다.
- * - 이 단계에서 구현한 유형은 8종: 1(거짓말쟁이 한 명), 2(소거 추리), 3(순서 논리), 4(모순 찾기),
- *   5(기록 셈), 6(조건 표 맞추기), 7(초성 복원), 12(코드표 조회).
+ * - 이 단계에서 구현한 유형은 9종: 1(거짓말쟁이 한 명), 2(소거 추리), 3(순서 논리), 4(모순 찾기),
+ *   5(기록 셈), 6(조건 표 맞추기), 7(초성 복원), 9(첫소리 모으기), 12(코드표 조회).
  *   한 방의 4단계는 이 유형들 중 4종을 각각 정확히 한 번씩 배정한다(시드 기반 순열).
  * - 방마다 "이 방만의 코드표"(항목 이름 → 3자리 숫자)를 매 판 새로 만든다.
  *   코드표 값은 사실 DB의 자연 수치(연도·순위·기록 값·연도 끝자리 등)와 겹치지 않는다.
@@ -21,7 +21,7 @@
  *   통과한 방만 seed로 저장한다.
  *
  * TODO(다음 단계 유형 구현):
- *   8 이중 읽기, 9 첫소리 모으기, 10 한자 숫자 읽기,
+ *   8 이중 읽기, 10 한자 숫자 읽기,
  *   11 말규칙 뒤집기(핵심 자물쇠 금지 — seasoning 전용), 13 치환 암호, 14 좌표 읽기,
  *   15 재배열 규칙, 16 뒤집기·거울·겹치기, 17 불일치 찾기, 18 세기,
  *   19 소리 조작, 20 연결 사슬 — 각 유형의 builder/solver를 IMPLEMENTED_TYPES에 추가한다.
@@ -43,11 +43,11 @@ const ROOM_VERSION = 2;
 const STAGE_COUNT = 4;
 const UNLOCKS = ['safe', 'drawer', 'cabinet', 'exit'];
 const STAGE_TITLES = { safe: '잠금 금고', drawer: '잠긴 서랍', cabinet: '진열 캐비닛', exit: '출구 도어락' };
-const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 12];
+const IMPLEMENTED_TYPES = [1, 2, 3, 4, 5, 6, 7, 9, 12];
 const CORE_BANNED_TYPES = [11]; // 유형 11(말규칙 뒤집기)은 핵심 자물쇠 금지
 const FORMAT_BY_TYPE = {
   1: 'liar', 2: 'elimination', 3: 'ordering', 4: 'contradiction', 5: 'counting', 6: 'gridmatch',
-  7: 'choseong', 12: 'lookup',
+  7: 'choseong', 9: 'firstsounds', 12: 'lookup',
 };
 const CODE_LENGTH = 3; // 모든 자물쇠 답은 3자리 코드
 const ITEM_COUNT = 6;  // 방 코드표 항목 수
@@ -975,9 +975,103 @@ function buildChoseong(ctx) {
   };
 }
 
+// ── 유형 빌더: 9 첫소리 모으기 ────────────────────────────────────────────
+// 사실 주입: 실제 선수 이름들이 적힌 선수 카드 목록(구역 1, 순서 고정).
+// 결정 정보: 규칙 카드(구역 N) — 목록 순서대로 첫 소리를 모으면 어떤 물건 이름의 초성이 된다.
+// 이름의 첫 소리로 항목 명사의 초성을 철자할 수 있어야 하므로, 사실 풀에 해당 초성의
+// 선수 이름이 없는 명사(예: ㅌ/ㅋ으로 시작하는 글자가 필요한 명사)는 열쇠에서 제외한다.
+
+/** 선수 카드 목록 한 줄 / 규칙 카드 본문. 소품 본문과 검증기(PROP_TEXT)가 같은 렌더러를 쓴다. */
+function renderFirstSoundsNameLine(index, person) {
+  return `· ${index + 1}. ${person}`;
+}
+function renderFirstSoundsRule() {
+  return '선수 카드 목록 순서대로 이름의 첫 소리(초성 한 글자)를 모아라. 완성되는 소리와 초성이 같은 물건이 열쇠다.';
+}
+
+function buildFirstSounds(ctx) {
+  const { rng, pool, items, codeOf, stageN, takeFact } = ctx;
+  const candidates = items.slice(); // 방의 6개 항목 전부가 후보
+  const isCleanName = (p) => typeof p === 'string' && /^[가-힣]{2,4}$/.test(p);
+  const nounOf = (item) => String(item).split(' ').pop();
+  const nounChoOf = (item) => choseongOf(nounOf(item));
+
+  // 해당 초성의 쓸 수 있는 선수 이름 수(중복 사용 불가)를 미리 센다.
+  const personsByInitial = new Map();
+  for (const f of pool.facts) {
+    if (!isCleanName(f.person)) continue;
+    const ini = choseongOf(f.person).charAt(0);
+    if (!personsByInitial.has(ini)) personsByInitial.set(ini, new Set());
+    personsByInitial.get(ini).add(f.person);
+  }
+  const spellable = (ncho) => {
+    const need = {};
+    for (const ch of ncho) need[ch] = (need[ch] || 0) + 1;
+    return Object.entries(need).every(([ch, n]) => (personsByInitial.get(ch) || new Set()).size >= n);
+  };
+
+  // 열쇠 후보: 명사 초성이 방 안에서 유일하고 철자 가능한 항목. 미사용 열쇠 우선.
+  const feasible = candidates.filter((it) => {
+    const ncho = nounChoOf(it);
+    return spellable(ncho) && candidates.filter((x) => nounChoOf(x) === ncho).length === 1;
+  });
+  if (!feasible.length) throw new BuildError('첫소리 모으기: 철자 가능하고 유일한 명사가 없다');
+  const freshItems = feasible.filter((it) => !ctx.usedKeyItems.has(it));
+  const keyPool = freshItems.length ? freshItems : feasible;
+  const keyItem = keyPool[rngInt(rng, 0, keyPool.length - 1)];
+  const sounds = nounChoOf(keyItem);
+
+  // 각 초성에 맞는 선수 이름을 순서대로 배정한다.
+  const nameList = [];
+  const usedNames = new Set();
+  const nameFacts = [];
+  for (const ch of sounds) {
+    const fact = takeFact((f) =>
+      isCleanName(f.person) && !usedNames.has(f.person) && choseongOf(f.person).charAt(0) === ch);
+    if (!fact) throw new BuildError(`첫소리 모으기: 초성 ${ch}의 선수 이름이 부족하다`);
+    usedNames.add(fact.person);
+    nameList.push(fact.person);
+    nameFacts.push(fact);
+  }
+
+  const props = [{
+    id: `p${stageN}-names`, kind: 'list', zone: 1,
+    title: '선수 카드 목록',
+    content: '선수 카드가 다음 순서로 꽂혀 있다.\n' +
+      nameList.map((p, i) => renderFirstSoundsNameLine(i, p)).join('\n'),
+  }];
+  const ruleId = `p${stageN}-rule`;
+  props.push({
+    id: ruleId, kind: 'rule', zone: stageN,
+    title: '규칙 카드',
+    content: renderFirstSoundsRule(),
+  });
+
+  const puzzle = {
+    typeId: 9,
+    format: 'firstsounds',
+    question: '선수 카드 목록의 첫 소리를 순서대로 모으면 어떤 물건 이름의 초성이 된다. 그 물건의 코드표 숫자를 입력하라.',
+    candidates,
+    nameList,
+    constraints: [{ prop: ruleId, kind: 'firstSounds', names: nameList }],
+    resolve: { kind: 'codetable', via: 'firstsounds', keyItem },
+  };
+  return {
+    props,
+    puzzle,
+    answer: codeOf(keyItem),
+    hints: [
+      { tier: 1, text: '선수 이름 전체가 아니라 맨 앞 글자의 소리만 필요하다.' },
+      { tier: 2, text: '목록에 적힌 순서대로 각 이름의 첫 소리를 모으면 어떤 물건 이름의 초성과 같아진다.' },
+      { tier: 3, text: `모은 소리는 '${sounds}'이고 이 초성의 물건은 '${keyItem}'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자.` },
+    ],
+    factsUsed: nameFacts.map((f) => pool.ref(f)),
+  };
+}
+
 const BUILDERS = {
   1: buildLiar, 2: buildElimination, 3: buildOrdering, 4: buildContradiction,
-  5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 12: buildLookup,
+  5: buildCounting, 6: buildGridmatch, 7: buildChoseong, 9: buildFirstSounds, 12: buildLookup,
 };
 
 // ── 열거형 솔버 (유일성 점검기의 엔진) ──────────────────────────────────────
@@ -1097,6 +1191,16 @@ function solveStage(stage, zoneLimit) {
       const matches = (puzzle.candidates || []).filter((it) => {
         const person = cards[it];
         return typeof person === 'string' && choseongOf(person) === c0.text;
+      });
+      return { items: matches };
+    }
+    case 'firstsounds': {
+      const c0 = cs.find((c) => c.kind === 'firstSounds' && Array.isArray(c.names));
+      if (!c0) return { items: (puzzle.candidates || []).slice() }; // 규칙 카드 미공개 → 항목 미확정
+      const sounds = c0.names.map((n) => choseongOf(String(n)).charAt(0)).join('');
+      const matches = (puzzle.candidates || []).filter((it) => {
+        const noun = String(it).split(' ').pop();
+        return choseongOf(noun) === sounds;
       });
       return { items: matches };
     }
@@ -1293,6 +1397,30 @@ function validateRoom(room, opts = {}) {
         if (!prop || typeof c.text !== 'string' || typeof prop.content !== 'string') continue;
         if (!prop.content.includes(renderChoseongHint(c))) {
           err('PROP_TEXT', `stage ${n}: 초성 카드 소품 본문이 구조화된 초성과 다르다`, n);
+        }
+      }
+    }
+
+    // 선수 카드·규칙 카드 텍스트와 구조화된 데이터의 일치(유형 9): 소품 본문만 손봐도 잡아낸다
+    if (puzzle.format === 'firstsounds') {
+      const names = Array.isArray(puzzle.nameList) ? puzzle.nameList : [];
+      const bodyText = props.map((p) => (p && typeof p.content === 'string' ? p.content : '')).join('\n');
+      if (!names.length) err('SCHEMA', `stage ${n}: 선수 카드 목록이 비어 있다`, n);
+      names.forEach((person, i) => {
+        const line = renderFirstSoundsNameLine(i, person);
+        if (!bodyText.includes(line)) {
+          err('PROP_TEXT', `stage ${n}: 선수 카드 ${i + 1}번이 소품 본문과 다르다(기대: "${line}")`, n);
+        }
+      });
+      for (const c of constraints.filter((x) => x && x.kind === 'firstSounds')) {
+        const prop = props.find((p) => p && p.id === c.prop);
+        if (!prop || typeof prop.content !== 'string') continue;
+        if (!prop.content.includes(renderFirstSoundsRule())) {
+          err('PROP_TEXT', `stage ${n}: 규칙 카드 소품 본문이 규칙 텍스트와 다르다`, n);
+        }
+        // 규칙 제약의 names는 퍼즐의 목록과 같아야 한다
+        if (!Array.isArray(c.names) || JSON.stringify(c.names) !== JSON.stringify(names)) {
+          err('SCHEMA', `stage ${n}: 규칙 제약의 names가 선수 카드 목록과 다르다`, n);
         }
       }
     }

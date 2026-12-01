@@ -230,6 +230,27 @@ test('유형 7(초성 복원) 단계는 구조와 유일성을 갖춘다', () =>
   }
 });
 
+test('유형 9(첫소리 모으기) 단계는 구조와 유일성을 갖춘다', () => {
+  const { rooms, failures } = generateRooms({ team: 'doosan', seed: 42, count: 10 });
+  assert.deepEqual(failures, []);
+  const stages9 = rooms.flatMap((room) =>
+    room.stages.filter((s) => s.typeId === 9).map((s) => ({ room, stage: s }))
+  );
+  assert.ok(stages9.length >= 1, '10방 중 적어도 하나는 유형 9를 포함해야 한다');
+  for (const { room, stage } of stages9) {
+    assert.equal(stage.puzzle.format, 'firstsounds');
+    assert.ok(stage.puzzle.nameList.length >= 2, '선수 카드가 2장 이상이어야 한다');
+    const ruleCs = stage.puzzle.constraints.filter((c) => c.kind === 'firstSounds');
+    assert.equal(ruleCs.length, 1, '규칙 카드 제약은 정확히 하나');
+    const ruleProp = stage.props.find((p) => p.id === ruleCs[0].prop);
+    assert.ok(ruleProp, '규칙 카드 소품이 있어야 한다');
+    assert.equal(ruleProp.zone, stage.n);
+    const { solveStage } = require('../prototype/generator.cjs');
+    assert.deepEqual(solveStage(stage, stage.n).items, [stage.puzzle.resolve.keyItem]);
+    assert.equal(room.codeTable[stage.puzzle.resolve.keyItem], stage.answer);
+  }
+});
+
 test('verification 등급 옵션이 사실 풀을 제한한다', () => {
   const pool = createFactPool({ team: 'doosan', allowedVerifications: ['corroborated'] });
   assert.ok(pool.facts.length > 0);
