@@ -1,0 +1,602 @@
+{
+  "version": 2,
+  "seed": 1012,
+  "team": "doosan",
+  "difficulty": "easy",
+  "attemptLimit": 5,
+  "codeTable": {
+    "밀봉된 헬멧": "807",
+    "금색 카세트": "780",
+    "찢어진 케이스": "845",
+    "은색 유리병": "251",
+    "닳은 깃발": "271",
+    "오래된 카세트": "389"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "typeId": 3,
+      "unlock": "safe",
+      "title": "잠금 금고",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 헬멧 → 807\n· 금색 카세트 → 780\n· 찢어진 케이스 → 845\n· 은색 유리병 → 251\n· 닳은 깃발 → 271\n· 오래된 카세트 → 389"
+        },
+        {
+          "id": "p1-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 닳은 깃발 — 한국시리즈 · 삼성 4 - 1 kt\n· 밀봉된 헬멧 — 마무리등판 55 · 조병현\n· 금색 카세트 — 평균자책점 2.00 · 에릭 페디 (NC 다이노스)\n· 은색 유리병 — 장타율 0.647 · 김도영\n· 오래된 카세트 — 두산 베어스 슬로건 \"TEAM DOOSAN! 2022\""
+        },
+        {
+          "id": "p1-memo1",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 1",
+          "content": "진열대의 4번째에 오는 것은 금색 카세트가 아니다."
+        },
+        {
+          "id": "p1-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 2",
+          "content": "진열대의 1번째에 오는 것은 닳은 깃발이 아니다."
+        },
+        {
+          "id": "p1-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 3",
+          "content": "진열대의 4번째에 오는 것은 은색 유리병이 아니다."
+        },
+        {
+          "id": "p1-memo4",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 4",
+          "content": "진열대의 5번째에 오는 것은 오래된 카세트가 아니다."
+        },
+        {
+          "id": "p1-memo5",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 5",
+          "content": "오래된 카세트는 은색 유리병보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p1-memo6",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 6",
+          "content": "금색 카세트가 진열대의 2번째에 놓여 있다."
+        },
+        {
+          "id": "p1-memo7",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 7",
+          "content": "은색 유리병의 바로 앞에는 금색 카세트가 있다."
+        },
+        {
+          "id": "p1-memo8",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 8",
+          "content": "밀봉된 헬멧은 닳은 깃발보다 먼저 진열되어 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 1번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "닳은 깃발",
+          "밀봉된 헬멧",
+          "금색 카세트",
+          "은색 유리병",
+          "오래된 카세트"
+        ],
+        "itemCards": {
+          "닳은 깃발": {
+            "factId": 687,
+            "season": 2026
+          },
+          "밀봉된 헬멧": {
+            "factId": 897,
+            "season": 2025
+          },
+          "금색 카세트": {
+            "factId": 607,
+            "season": 2023
+          },
+          "은색 유리병": {
+            "factId": 656,
+            "season": 2024
+          },
+          "오래된 카세트": {
+            "factId": 567,
+            "season": 2022
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p1-memo1",
+            "kind": "positionNot",
+            "item": "금색 카세트",
+            "pos": 4
+          },
+          {
+            "prop": "p1-memo2",
+            "kind": "positionNot",
+            "item": "닳은 깃발",
+            "pos": 1
+          },
+          {
+            "prop": "p1-memo3",
+            "kind": "positionNot",
+            "item": "은색 유리병",
+            "pos": 4
+          },
+          {
+            "prop": "p1-memo4",
+            "kind": "positionNot",
+            "item": "오래된 카세트",
+            "pos": 5
+          },
+          {
+            "prop": "p1-memo5",
+            "kind": "before",
+            "a": "오래된 카세트",
+            "b": "은색 유리병"
+          },
+          {
+            "prop": "p1-memo6",
+            "kind": "positionIs",
+            "item": "금색 카세트",
+            "pos": 2
+          },
+          {
+            "prop": "p1-memo7",
+            "kind": "immediatelyBefore",
+            "a": "금색 카세트",
+            "b": "은색 유리병"
+          },
+          {
+            "prop": "p1-memo8",
+            "kind": "before",
+            "a": "밀봉된 헬멧",
+            "b": "닳은 깃발"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "position",
+          "position": 1,
+          "keyItem": "오래된 카세트"
+        }
+      },
+      "answer": "389",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
+        },
+        {
+          "tier": 3,
+          "text": "완성되는 순서에서 1번째는 '오래된 카세트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 687,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 897,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 607,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 656,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 567,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 5,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 헬멧 → 807\n· 금색 카세트 → 780\n· 찢어진 케이스 → 845\n· 은색 유리병 → 251\n· 닳은 깃발 → 271\n· 오래된 카세트 → 389"
+        },
+        {
+          "id": "p2-list",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 순서 목록",
+          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 금색 카세트 — 2025 두산 베어스 정규시즌 9위\n· 2. 밀봉된 헬멧 — 2022 두산 베어스 정규시즌 9위\n· 3. 찢어진 케이스 — 2026 두산 베어스 정규시즌 5위\n· 4. 닳은 깃발 — 2024 두산 베어스 정규시즌 4위\n· 5. 오래된 카세트 — 2023 두산 베어스 정규시즌 5위"
+        },
+        {
+          "id": "p2-rule",
+          "kind": "rule",
+          "zone": 2,
+          "title": "규칙 카드",
+          "content": "목록에서 정규시즌 순위가 7위 이내인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 5,
+        "format": "counting",
+        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
+        "list": [
+          "금색 카세트",
+          "밀봉된 헬멧",
+          "찢어진 케이스",
+          "닳은 깃발",
+          "오래된 카세트"
+        ],
+        "attributes": {
+          "금색 카세트": {
+            "season": 2025,
+            "rank": 9
+          },
+          "밀봉된 헬멧": {
+            "season": 2022,
+            "rank": 9
+          },
+          "찢어진 케이스": {
+            "season": 2026,
+            "rank": 5
+          },
+          "닳은 깃발": {
+            "season": 2024,
+            "rank": 4
+          },
+          "오래된 카세트": {
+            "season": 2023,
+            "rank": 5
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p2-rule",
+            "kind": "rule",
+            "rule": {
+              "attr": "rank",
+              "op": "lte",
+              "value": 7
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "count",
+          "keyItem": "찢어진 케이스"
+        }
+      },
+      "answer": "845",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
+        },
+        {
+          "tier": 3,
+          "text": "조건에 맞는 항목은 3개이고, 목록의 3번째는 '찢어진 케이스'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 12,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 헬멧 → 807\n· 금색 카세트 → 780\n· 찢어진 케이스 → 845\n· 은색 유리병 → 251\n· 닳은 깃발 → 271\n· 오래된 카세트 → 389"
+        },
+        {
+          "id": "p3-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "보관 카드 목록",
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 오래된 카세트 — 2023 홀드 32 · 박영현 (kt 위즈)\n· 찢어진 케이스 — 2023 한국시리즈최우수선수 · 오지환\n· 닳은 깃발 — 2024 SSG 랜더스 정규시즌 6위\n· 밀봉된 헬멧 — 2025 키움 히어로즈 정규시즌 10위\n· 은색 유리병 — 2025 BB/K 6.15 · 폰세"
+        },
+        {
+          "id": "p3-note",
+          "kind": "note",
+          "zone": 3,
+          "title": "안내문",
+          "content": "열쇠 항목은 '2024 SSG 랜더스 정규시즌 6위' 카드를 보관하고 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 12,
+        "format": "lookup",
+        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "오래된 카세트",
+          "찢어진 케이스",
+          "닳은 깃발",
+          "밀봉된 헬멧",
+          "은색 유리병"
+        ],
+        "itemCards": {
+          "오래된 카세트": "2023 홀드 32 · 박영현 (kt 위즈)",
+          "찢어진 케이스": "2023 한국시리즈최우수선수 · 오지환",
+          "닳은 깃발": "2024 SSG 랜더스 정규시즌 6위",
+          "밀봉된 헬멧": "2025 키움 히어로즈 정규시즌 10위",
+          "은색 유리병": "2025 BB/K 6.15 · 폰세"
+        },
+        "constraints": [
+          {
+            "prop": "p3-note",
+            "kind": "identify",
+            "item": "닳은 깃발"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "identify",
+          "keyItem": "닳은 깃발"
+        }
+      },
+      "answer": "271",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
+        },
+        {
+          "tier": 3,
+          "text": "그 카드를 보관한 항목은 '닳은 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 610,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 587,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 645,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 833,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 920,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 2,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 밀봉된 헬멧 → 807\n· 금색 카세트 → 780\n· 찢어진 케이스 → 845\n· 은색 유리병 → 251\n· 닳은 깃발 → 271\n· 오래된 카세트 → 389"
+        },
+        {
+          "id": "p4-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "전시 항목 카드 목록",
+          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 은색 유리병 — 2026 삼성 라이온즈 정규시즌 2위\n· 금색 카세트 — 2024 삼성 라이온즈 슬로건 \"WIN OR WOW\"\n· 찢어진 케이스 — 2025 완봉 2 · 후라도\n· 밀봉된 헬멧 — 2023 삼성 라이온즈 슬로건 \"WIN OR WOW\"\n· 닳은 깃발 — 2022 KIA 타이거즈 슬로건 \"포효하라_ALWAYS KIA TIGERS\""
+        },
+        {
+          "id": "p4-memo1",
+          "kind": "note",
+          "zone": 3,
+          "title": "안내 메모 1",
+          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
+        },
+        {
+          "id": "p4-memo2",
+          "kind": "note",
+          "zone": 3,
+          "title": "안내 메모 2",
+          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
+        },
+        {
+          "id": "p4-memo3",
+          "kind": "note",
+          "zone": 3,
+          "title": "안내 메모 3",
+          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
+        },
+        {
+          "id": "p4-memo4",
+          "kind": "note",
+          "zone": 4,
+          "title": "안내 메모 4",
+          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 2,
+        "format": "elimination",
+        "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "은색 유리병",
+          "금색 카세트",
+          "찢어진 케이스",
+          "밀봉된 헬멧",
+          "닳은 깃발"
+        ],
+        "attributes": {
+          "은색 유리병": {
+            "season": 2026
+          },
+          "금색 카세트": {
+            "season": 2024
+          },
+          "찢어진 케이스": {
+            "season": 2025
+          },
+          "밀봉된 헬멧": {
+            "season": 2023
+          },
+          "닳은 깃발": {
+            "season": 2022
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p4-memo1",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2022
+          },
+          {
+            "prop": "p4-memo2",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2025
+          },
+          {
+            "prop": "p4-memo3",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2023
+          },
+          {
+            "prop": "p4-memo4",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2024
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "elimination",
+          "keyItem": "은색 유리병"
+        }
+      },
+      "answer": "251",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 어떤 항목 하나만 조건을 통과하는지 좁혀 보자."
+        },
+        {
+          "tier": 2,
+          "text": "전시 항목 카드 목록에서 항목별 카드(연도)를 확인하고, 안내 메모들의 조건으로 후보를 하나씩 지워 나가자."
+        },
+        {
+          "tier": 3,
+          "text": "조건을 모두 적용하면 '은색 유리병'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 691,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 677,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 899,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 624,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 574,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        }
+      ]
+    }
+  ]
+}

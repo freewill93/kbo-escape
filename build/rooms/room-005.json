@@ -1,0 +1,628 @@
+{
+  "version": 2,
+  "seed": 1004,
+  "team": "doosan",
+  "difficulty": "easy",
+  "attemptLimit": 5,
+  "codeTable": {
+    "번호표 달린 케이스": "464",
+    "은색 포스터": "432",
+    "작은 모자": "427",
+    "금색 트로피": "216",
+    "밀봉된 카세트": "673",
+    "오래된 깃발": "137"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "typeId": 5,
+      "unlock": "safe",
+      "title": "잠금 금고",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 케이스 → 464\n· 은색 포스터 → 432\n· 작은 모자 → 427\n· 금색 트로피 → 216\n· 밀봉된 카세트 → 673\n· 오래된 깃발 → 137"
+        },
+        {
+          "id": "p1-list",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 순서 목록",
+          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 은색 포스터 — 2023 두산 베어스 정규시즌 5위\n· 2. 밀봉된 카세트 — 2026 두산 베어스 정규시즌 5위\n· 3. 오래된 깃발 — 2022 두산 베어스 정규시즌 9위\n· 4. 작은 모자 — 2025 두산 베어스 정규시즌 9위\n· 5. 번호표 달린 케이스 — 2024 두산 베어스 정규시즌 4위"
+        },
+        {
+          "id": "p1-rule",
+          "kind": "rule",
+          "zone": 1,
+          "title": "규칙 카드",
+          "content": "목록에서 정규시즌 순위가 6위 이내인 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 5,
+        "format": "counting",
+        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
+        "list": [
+          "은색 포스터",
+          "밀봉된 카세트",
+          "오래된 깃발",
+          "작은 모자",
+          "번호표 달린 케이스"
+        ],
+        "attributes": {
+          "은색 포스터": {
+            "season": 2023,
+            "rank": 5
+          },
+          "밀봉된 카세트": {
+            "season": 2026,
+            "rank": 5
+          },
+          "오래된 깃발": {
+            "season": 2022,
+            "rank": 9
+          },
+          "작은 모자": {
+            "season": 2025,
+            "rank": 9
+          },
+          "번호표 달린 케이스": {
+            "season": 2024,
+            "rank": 4
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p1-rule",
+            "kind": "rule",
+            "rule": {
+              "attr": "rank",
+              "op": "lte",
+              "value": 6
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "count",
+          "keyItem": "오래된 깃발"
+        }
+      },
+      "answer": "137",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
+        },
+        {
+          "tier": 3,
+          "text": "조건에 맞는 항목은 3개이고, 목록의 3번째는 '오래된 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 12,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 케이스 → 464\n· 은색 포스터 → 432\n· 작은 모자 → 427\n· 금색 트로피 → 216\n· 밀봉된 카세트 → 673\n· 오래된 깃발 → 137"
+        },
+        {
+          "id": "p2-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "보관 카드 목록",
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 작은 모자 — 2023 키움 히어로즈 슬로건 \"함께 더 높게 WE GO UP, WIN THE CHAMPIONSHIP\"\n· 금색 트로피 — 2022 kt 위즈 정규시즌 4위\n· 오래된 깃발 — 2025 선발승 17 · 폰세\n· 밀봉된 카세트 — 2025 세이브 35 · 박영현\n· 은색 포스터 — 2026 NC 다이노스 슬로건 \"거침없이 가자 위풍당당\""
+        },
+        {
+          "id": "p2-note",
+          "kind": "note",
+          "zone": 2,
+          "title": "안내문",
+          "content": "열쇠 항목은 '2025 세이브 35 · 박영현' 카드를 보관하고 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 12,
+        "format": "lookup",
+        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "작은 모자",
+          "금색 트로피",
+          "오래된 깃발",
+          "밀봉된 카세트",
+          "은색 포스터"
+        ],
+        "itemCards": {
+          "작은 모자": "2023 키움 히어로즈 슬로건 \"함께 더 높게 WE GO UP, WIN THE CHAMPIONSHIP\"",
+          "금색 트로피": "2022 kt 위즈 정규시즌 4위",
+          "오래된 깃발": "2025 선발승 17 · 폰세",
+          "밀봉된 카세트": "2025 세이브 35 · 박영현",
+          "은색 포스터": "2026 NC 다이노스 슬로건 \"거침없이 가자 위풍당당\""
+        },
+        "constraints": [
+          {
+            "prop": "p2-note",
+            "kind": "identify",
+            "item": "밀봉된 카세트"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "identify",
+          "keyItem": "밀봉된 카세트"
+        }
+      },
+      "answer": "673",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
+        },
+        {
+          "tier": 3,
+          "text": "그 카드를 보관한 항목은 '밀봉된 카세트'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 619,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 539,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 903,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 908,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 760,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 2,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 케이스 → 464\n· 은색 포스터 → 432\n· 작은 모자 → 427\n· 금색 트로피 → 216\n· 밀봉된 카세트 → 673\n· 오래된 깃발 → 137"
+        },
+        {
+          "id": "p3-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "전시 항목 카드 목록",
+          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 은색 포스터 — 2024 플레이오프우승팀 · LG 1 - 3 삼성\n· 오래된 깃발 — 2022 한화 이글스 정규시즌 10위\n· 번호표 달린 케이스 — 2026 KIA 타이거즈 정규시즌 3위\n· 작은 모자 — 2023 플레이오프우승팀 · NC 2 - 3 kt\n· 밀봉된 카세트 — 2025 논인플레이타석 비율 44.5 · 앤더슨"
+        },
+        {
+          "id": "p3-memo1",
+          "kind": "note",
+          "zone": 2,
+          "title": "안내 메모 1",
+          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
+        },
+        {
+          "id": "p3-memo2",
+          "kind": "note",
+          "zone": 2,
+          "title": "안내 메모 2",
+          "content": "열쇠 항목의 카드가 2026년 것은 아니다."
+        },
+        {
+          "id": "p3-memo3",
+          "kind": "note",
+          "zone": 2,
+          "title": "안내 메모 3",
+          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
+        },
+        {
+          "id": "p3-memo4",
+          "kind": "note",
+          "zone": 3,
+          "title": "안내 메모 4",
+          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 2,
+        "format": "elimination",
+        "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "은색 포스터",
+          "오래된 깃발",
+          "번호표 달린 케이스",
+          "작은 모자",
+          "밀봉된 카세트"
+        ],
+        "attributes": {
+          "은색 포스터": {
+            "season": 2024
+          },
+          "오래된 깃발": {
+            "season": 2022
+          },
+          "번호표 달린 케이스": {
+            "season": 2026
+          },
+          "작은 모자": {
+            "season": 2023
+          },
+          "밀봉된 카세트": {
+            "season": 2025
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p3-memo1",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2025
+          },
+          {
+            "prop": "p3-memo2",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2026
+          },
+          {
+            "prop": "p3-memo3",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2024
+          },
+          {
+            "prop": "p3-memo4",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2022
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "elimination",
+          "keyItem": "작은 모자"
+        }
+      },
+      "answer": "427",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 어떤 항목 하나만 조건을 통과하는지 좁혀 보자."
+        },
+        {
+          "tier": 2,
+          "text": "전시 항목 카드 목록에서 항목별 카드(연도)를 확인하고, 안내 메모들의 조건으로 후보를 하나씩 지워 나가자."
+        },
+        {
+          "tier": 3,
+          "text": "조건을 모두 적용하면 '작은 모자'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 636,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 545,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 692,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 584,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 933,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 3,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 번호표 달린 케이스 → 464\n· 은색 포스터 → 432\n· 작은 모자 → 427\n· 금색 트로피 → 216\n· 밀봉된 카세트 → 673\n· 오래된 깃발 → 137"
+        },
+        {
+          "id": "p4-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 작은 모자 — 잔루율 83.2 · 폰세\n· 은색 포스터 — LG 트윈스 슬로건 \"무적 LG! 끝까지트윈스! 승리를 향해, 하나의 트윈스!\"\n· 번호표 달린 케이스 — 한화 이글스 슬로건 \"OUR TIME HAS COME\"\n· 금색 트로피 — 타율 0.339 · 손아섭 (NC 다이노스)\n· 밀봉된 카세트 — 와일드카드 결정전 · kt 2 - 0 두산"
+        },
+        {
+          "id": "p4-memo1",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 1",
+          "content": "진열대의 1번째에 오는 것은 은색 포스터가 아니다."
+        },
+        {
+          "id": "p4-memo2",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 2",
+          "content": "진열대의 4번째에 오는 것은 밀봉된 카세트가 아니다."
+        },
+        {
+          "id": "p4-memo3",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 3",
+          "content": "진열대의 3번째에 오는 것은 번호표 달린 케이스가 아니다."
+        },
+        {
+          "id": "p4-memo4",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 4",
+          "content": "진열대의 1번째에 오는 것은 밀봉된 카세트가 아니다."
+        },
+        {
+          "id": "p4-memo5",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 5",
+          "content": "진열대의 5번째에 오는 것은 금색 트로피가 아니다."
+        },
+        {
+          "id": "p4-memo6",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 6",
+          "content": "진열대의 5번째에 오는 것은 번호표 달린 케이스가 아니다."
+        },
+        {
+          "id": "p4-memo7",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 7",
+          "content": "번호표 달린 케이스는 밀봉된 카세트보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p4-memo8",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 8",
+          "content": "진열대의 1번째에 오는 것은 작은 모자가 아니다."
+        },
+        {
+          "id": "p4-memo9",
+          "kind": "note",
+          "zone": 3,
+          "title": "진열 메모 9",
+          "content": "금색 트로피의 바로 앞에는 번호표 달린 케이스가 있다."
+        },
+        {
+          "id": "p4-memo10",
+          "kind": "note",
+          "zone": 4,
+          "title": "진열 메모 10",
+          "content": "작은 모자의 바로 앞에는 밀봉된 카세트가 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 5번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "작은 모자",
+          "은색 포스터",
+          "번호표 달린 케이스",
+          "금색 트로피",
+          "밀봉된 카세트"
+        ],
+        "itemCards": {
+          "작은 모자": {
+            "factId": 923,
+            "season": 2025
+          },
+          "은색 포스터": {
+            "factId": 756,
+            "season": 2026
+          },
+          "번호표 달린 케이스": {
+            "factId": 575,
+            "season": 2022
+          },
+          "금색 트로피": {
+            "factId": 598,
+            "season": 2023
+          },
+          "밀봉된 카세트": {
+            "factId": 634,
+            "season": 2024
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p4-memo1",
+            "kind": "positionNot",
+            "item": "은색 포스터",
+            "pos": 1
+          },
+          {
+            "prop": "p4-memo2",
+            "kind": "positionNot",
+            "item": "밀봉된 카세트",
+            "pos": 4
+          },
+          {
+            "prop": "p4-memo3",
+            "kind": "positionNot",
+            "item": "번호표 달린 케이스",
+            "pos": 3
+          },
+          {
+            "prop": "p4-memo4",
+            "kind": "positionNot",
+            "item": "밀봉된 카세트",
+            "pos": 1
+          },
+          {
+            "prop": "p4-memo5",
+            "kind": "positionNot",
+            "item": "금색 트로피",
+            "pos": 5
+          },
+          {
+            "prop": "p4-memo6",
+            "kind": "positionNot",
+            "item": "번호표 달린 케이스",
+            "pos": 5
+          },
+          {
+            "prop": "p4-memo7",
+            "kind": "before",
+            "a": "번호표 달린 케이스",
+            "b": "밀봉된 카세트"
+          },
+          {
+            "prop": "p4-memo8",
+            "kind": "positionNot",
+            "item": "작은 모자",
+            "pos": 1
+          },
+          {
+            "prop": "p4-memo9",
+            "kind": "immediatelyBefore",
+            "a": "번호표 달린 케이스",
+            "b": "금색 트로피"
+          },
+          {
+            "prop": "p4-memo10",
+            "kind": "immediatelyBefore",
+            "a": "밀봉된 카세트",
+            "b": "작은 모자"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "position",
+          "position": 5,
+          "keyItem": "은색 포스터"
+        }
+      },
+      "answer": "432",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
+        },
+        {
+          "tier": 3,
+          "text": "완성되는 순서에서 5번째는 '은색 포스터'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 923,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 756,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 575,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 598,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 634,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    }
+  ]
+}

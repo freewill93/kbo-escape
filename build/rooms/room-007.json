@@ -1,0 +1,602 @@
+{
+  "version": 2,
+  "seed": 1006,
+  "team": "doosan",
+  "difficulty": "easy",
+  "attemptLimit": 5,
+  "codeTable": {
+    "각진 스카프": "662",
+    "각진 모자": "474",
+    "손글씨 글러브": "408",
+    "밀봉된 깃발": "554",
+    "금색 스카프": "617",
+    "각진 다이어리": "353"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "typeId": 2,
+      "unlock": "safe",
+      "title": "잠금 금고",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 스카프 → 662\n· 각진 모자 → 474\n· 손글씨 글러브 → 408\n· 밀봉된 깃발 → 554\n· 금색 스카프 → 617\n· 각진 다이어리 → 353"
+        },
+        {
+          "id": "p1-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "전시 항목 카드 목록",
+          "content": "전시 항목마다 기록 카드가 한 장씩 보관되어 있다.\n· 금색 스카프 — 2022 홈런 35 · 박병호 (kt 위즈)\n· 각진 스카프 — 2026 kt 위즈 슬로건 \"THE BIGINNING 마법의 시작, 위대한 도약 GREAT KT\"\n· 손글씨 글러브 — 2024 월간 MVP(6월) 김도영 · 내야수\n· 밀봉된 깃발 — 2025 타자 WAR 당 연봉 488만원 · 안현민\n· 각진 다이어리 — 2023 LG 트윈스 슬로건 \"승리를 향해, 하나의 트윈스! 무적 LG! 끝까지 TWINS!\""
+        },
+        {
+          "id": "p1-memo1",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 1",
+          "content": "열쇠 항목의 카드가 2024년 것은 아니다."
+        },
+        {
+          "id": "p1-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 2",
+          "content": "열쇠 항목의 카드가 2023년 것은 아니다."
+        },
+        {
+          "id": "p1-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 3",
+          "content": "열쇠 항목의 카드가 2022년 것은 아니다."
+        },
+        {
+          "id": "p1-memo4",
+          "kind": "note",
+          "zone": 1,
+          "title": "안내 메모 4",
+          "content": "열쇠 항목의 카드가 2025년 것은 아니다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 2,
+        "format": "elimination",
+        "question": "안내 메모의 조건을 모두 통과하는 항목 하나를 남기고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "금색 스카프",
+          "각진 스카프",
+          "손글씨 글러브",
+          "밀봉된 깃발",
+          "각진 다이어리"
+        ],
+        "attributes": {
+          "금색 스카프": {
+            "season": 2022
+          },
+          "각진 스카프": {
+            "season": 2026
+          },
+          "손글씨 글러브": {
+            "season": 2024
+          },
+          "밀봉된 깃발": {
+            "season": 2025
+          },
+          "각진 다이어리": {
+            "season": 2023
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p1-memo1",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2024
+          },
+          {
+            "prop": "p1-memo2",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2023
+          },
+          {
+            "prop": "p1-memo3",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2022
+          },
+          {
+            "prop": "p1-memo4",
+            "kind": "attrNot",
+            "attr": "season",
+            "value": 2025
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "elimination",
+          "keyItem": "각진 스카프"
+        }
+      },
+      "answer": "662",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 어떤 항목 하나만 조건을 통과하는지 좁혀 보자."
+        },
+        {
+          "tier": 2,
+          "text": "전시 항목 카드 목록에서 항목별 카드(연도)를 확인하고, 안내 메모들의 조건으로 후보를 하나씩 지워 나가자."
+        },
+        {
+          "tier": 3,
+          "text": "조건을 모두 적용하면 '각진 스카프'만 남는다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 547,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 761,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 666,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 878,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 620,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "typeId": 3,
+      "unlock": "drawer",
+      "title": "잠긴 서랍",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 스카프 → 662\n· 각진 모자 → 474\n· 손글씨 글러브 → 408\n· 밀봉된 깃발 → 554\n· 금색 스카프 → 617\n· 각진 다이어리 → 353"
+        },
+        {
+          "id": "p2-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 항목 보관 카드",
+          "content": "각 항목에는 기록 카드가 한 장씩 들어 있다.\n· 금색 스카프 — 한화 이글스 정규시즌 10위\n· 각진 다이어리 — 주관 · KBO\n· 각진 스카프 — LG 트윈스 정규시즌 4위\n· 각진 모자 — 월간 MVP(5월) 최형우 · 외야수\n· 손글씨 글러브 — 한화 이글스 슬로건 \"DIFFERENT US : 2024\""
+        },
+        {
+          "id": "p2-memo1",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 1",
+          "content": "손글씨 글러브의 바로 앞에는 각진 다이어리가 있다."
+        },
+        {
+          "id": "p2-memo2",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 2",
+          "content": "진열대의 2번째에 오는 것은 각진 모자가 아니다."
+        },
+        {
+          "id": "p2-memo3",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 3",
+          "content": "진열대의 4번째에 오는 것은 각진 스카프가 아니다."
+        },
+        {
+          "id": "p2-memo4",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 4",
+          "content": "각진 모자는 각진 스카프보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p2-memo5",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 5",
+          "content": "진열대의 5번째에 오는 것은 손글씨 글러브가 아니다."
+        },
+        {
+          "id": "p2-memo6",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 6",
+          "content": "각진 다이어리는 각진 스카프보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p2-memo7",
+          "kind": "note",
+          "zone": 1,
+          "title": "진열 메모 7",
+          "content": "금색 스카프는 손글씨 글러브보다 먼저 진열되어 있다."
+        },
+        {
+          "id": "p2-memo8",
+          "kind": "note",
+          "zone": 2,
+          "title": "진열 메모 8",
+          "content": "손글씨 글러브는 각진 모자보다 먼저 진열되어 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 3,
+        "format": "ordering",
+        "question": "진열 메모의 관계를 모두 만족하는 진열 순서는 하나뿐이다. 4번째 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "금색 스카프",
+          "각진 다이어리",
+          "각진 스카프",
+          "각진 모자",
+          "손글씨 글러브"
+        ],
+        "itemCards": {
+          "금색 스카프": {
+            "factId": 545,
+            "season": 2022
+          },
+          "각진 다이어리": {
+            "factId": 576,
+            "season": 2023
+          },
+          "각진 스카프": {
+            "factId": 693,
+            "season": 2026
+          },
+          "각진 모자": {
+            "factId": 952,
+            "season": 2025
+          },
+          "손글씨 글러브": {
+            "factId": 678,
+            "season": 2024
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p2-memo1",
+            "kind": "immediatelyBefore",
+            "a": "각진 다이어리",
+            "b": "손글씨 글러브"
+          },
+          {
+            "prop": "p2-memo2",
+            "kind": "positionNot",
+            "item": "각진 모자",
+            "pos": 2
+          },
+          {
+            "prop": "p2-memo3",
+            "kind": "positionNot",
+            "item": "각진 스카프",
+            "pos": 4
+          },
+          {
+            "prop": "p2-memo4",
+            "kind": "before",
+            "a": "각진 모자",
+            "b": "각진 스카프"
+          },
+          {
+            "prop": "p2-memo5",
+            "kind": "positionNot",
+            "item": "손글씨 글러브",
+            "pos": 5
+          },
+          {
+            "prop": "p2-memo6",
+            "kind": "before",
+            "a": "각진 다이어리",
+            "b": "각진 스카프"
+          },
+          {
+            "prop": "p2-memo7",
+            "kind": "before",
+            "a": "금색 스카프",
+            "b": "손글씨 글러브"
+          },
+          {
+            "prop": "p2-memo8",
+            "kind": "before",
+            "a": "손글씨 글러브",
+            "b": "각진 모자"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "position",
+          "position": 4,
+          "keyItem": "각진 모자"
+        }
+      },
+      "answer": "474",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "진열 순서를 먼저 확정해야 한다. 메모들은 항목들 사이의 앞뒤 관계를 알려 준다."
+        },
+        {
+          "tier": 2,
+          "text": "확실한 관계부터 곱씹어 전체 순서를 하나로 맞춰 보자. 모든 관계를 만족하는 순서는 하나뿐이다."
+        },
+        {
+          "tier": 3,
+          "text": "완성되는 순서에서 4번째는 '각진 모자'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 545,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 576,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 693,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 952,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 678,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "typeId": 12,
+      "unlock": "cabinet",
+      "title": "진열 캐비닛",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 스카프 → 662\n· 각진 모자 → 474\n· 손글씨 글러브 → 408\n· 밀봉된 깃발 → 554\n· 금색 스카프 → 617\n· 각진 다이어리 → 353"
+        },
+        {
+          "id": "p3-roster",
+          "kind": "list",
+          "zone": 1,
+          "title": "보관 카드 목록",
+          "content": "항목마다 보관 중인 기록 카드는 다음과 같다.\n· 각진 스카프 — 2025 NC 다이노스 정규시즌 5위\n· 밀봉된 깃발 — 2023 롯데 자이언츠 정규시즌 7위\n· 금색 스카프 — 2022 승리 16 · 케이시 켈리 (LG 트윈스)\n· 각진 모자 — 2024 도루 64 · 조수행\n· 손글씨 글러브 — 2023 안타 187 · 손아섭 (NC 다이노스)"
+        },
+        {
+          "id": "p3-note",
+          "kind": "note",
+          "zone": 3,
+          "title": "안내문",
+          "content": "열쇠 항목은 '2023 롯데 자이언츠 정규시즌 7위' 카드를 보관하고 있다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 12,
+        "format": "lookup",
+        "question": "안내문이 가리키는 카드를 보관 목록에서 찾고, 그 항목의 코드표 숫자를 입력하라.",
+        "candidates": [
+          "각진 스카프",
+          "밀봉된 깃발",
+          "금색 스카프",
+          "각진 모자",
+          "손글씨 글러브"
+        ],
+        "itemCards": {
+          "각진 스카프": "2025 NC 다이노스 정규시즌 5위",
+          "밀봉된 깃발": "2023 롯데 자이언츠 정규시즌 7위",
+          "금색 스카프": "2022 승리 16 · 케이시 켈리 (LG 트윈스)",
+          "각진 모자": "2024 도루 64 · 조수행",
+          "손글씨 글러브": "2023 안타 187 · 손아섭 (NC 다이노스)"
+        },
+        "constraints": [
+          {
+            "prop": "p3-note",
+            "kind": "identify",
+            "item": "밀봉된 깃발"
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "identify",
+          "keyItem": "밀봉된 깃발"
+        }
+      },
+      "answer": "554",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "코드표의 항목 이름을 그대로 입력하면 안 된다. 보관 카드 목록과 안내문을 함께 봐야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "안내문이 가리키는 카드가 보관 목록의 어느 항목에 들어 있는지 찾아보자."
+        },
+        {
+          "tier": 3,
+          "text": "그 카드를 보관한 항목은 '밀봉된 깃발'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 828,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 594,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        },
+        {
+          "id": 554,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 657,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 602,
+          "verification": "single_source",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "typeId": 5,
+      "unlock": "exit",
+      "title": "출구 도어락",
+      "props": [
+        {
+          "id": "prop-codetable",
+          "kind": "codetable",
+          "zone": 1,
+          "title": "방 코드표",
+          "content": "이 방의 자물쇠 숫자는 모두 이 표를 거쳐야 한다. 항목 이름 그대로가 정답이 아니다.\n· 각진 스카프 → 662\n· 각진 모자 → 474\n· 손글씨 글러브 → 408\n· 밀봉된 깃발 → 554\n· 금색 스카프 → 617\n· 각진 다이어리 → 353"
+        },
+        {
+          "id": "p4-list",
+          "kind": "list",
+          "zone": 1,
+          "title": "진열 순서 목록",
+          "content": "기록 카드가 진열대에 놓인 순서는 다음과 같다.\n· 1. 밀봉된 깃발 — 2026 두산 베어스 정규시즌 5위\n· 2. 금색 스카프 — 2024 두산 베어스 정규시즌 4위\n· 3. 손글씨 글러브 — 2022 두산 베어스 정규시즌 9위\n· 4. 각진 스카프 — 2025 두산 베어스 정규시즌 9위\n· 5. 각진 모자 — 2023 두산 베어스 정규시즌 5위"
+        },
+        {
+          "id": "p4-rule",
+          "kind": "rule",
+          "zone": 4,
+          "title": "규칙 카드",
+          "content": "목록에서 정규시즌 순위가 8위보다 낮은(숫자가 더 큰) 항목의 개수를 세어라.\n세어 나온 개수와 같은 순번의 항목 코드가 열쇠다."
+        }
+      ],
+      "puzzle": {
+        "typeId": 5,
+        "format": "counting",
+        "question": "규칙 카드의 조건으로 개수를 세고, 그 순번의 항목 코드를 코드표에서 찾아 입력하라.",
+        "list": [
+          "밀봉된 깃발",
+          "금색 스카프",
+          "손글씨 글러브",
+          "각진 스카프",
+          "각진 모자"
+        ],
+        "attributes": {
+          "밀봉된 깃발": {
+            "season": 2026,
+            "rank": 5
+          },
+          "금색 스카프": {
+            "season": 2024,
+            "rank": 4
+          },
+          "손글씨 글러브": {
+            "season": 2022,
+            "rank": 9
+          },
+          "각진 스카프": {
+            "season": 2025,
+            "rank": 9
+          },
+          "각진 모자": {
+            "season": 2023,
+            "rank": 5
+          }
+        },
+        "constraints": [
+          {
+            "prop": "p4-rule",
+            "kind": "rule",
+            "rule": {
+              "attr": "rank",
+              "op": "gte",
+              "value": 8
+            }
+          }
+        ],
+        "resolve": {
+          "kind": "codetable",
+          "via": "count",
+          "keyItem": "금색 스카프"
+        }
+      },
+      "answer": "617",
+      "hints": [
+        {
+          "tier": 1,
+          "text": "기록의 숫자 값 자체가 답이 아니다. 조건에 맞는 항목을 세어서 순번으로 바꿔야 한다."
+        },
+        {
+          "tier": 2,
+          "text": "규칙 카드의 조건을 진열 순서 목록 전체에 적용해 개수를 세고, 그 순번의 항목을 찾아보자."
+        },
+        {
+          "tier": 3,
+          "text": "조건에 맞는 항목은 2개이고, 목록의 2번째는 '금색 스카프'이다. 코드표에서 이 항목의 숫자를 찾아 입력하자."
+        }
+      ],
+      "factsUsed": [
+        {
+          "id": 694,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2026%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42809739"
+        },
+        {
+          "id": 643,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2024%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791879"
+        },
+        {
+          "id": 544,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2022%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791855"
+        },
+        {
+          "id": 832,
+          "verification": "partial",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2025%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42834328"
+        },
+        {
+          "id": 592,
+          "verification": "corroborated",
+          "source": "https://ko.wikipedia.org/w/index.php?title=2023%EB%85%84_KBO_%EB%A6%AC%EA%B7%B8&oldid=42791857"
+        }
+      ]
+    }
+  ]
+}
