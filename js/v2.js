@@ -77,7 +77,7 @@ async function newGame(minutes) {
   document.body.classList.remove('tension');
   applyState(result.data.state);
   startTimer();
-  toast('문이 잠겼다. 구역 1 금고부터 열어라.');
+  toast('🧩 먼저 코드판부터! 아래 코드판 버튼을 눌러 클루를 보고 숫자 타일을 배치하세요.', 'good', 5200);
 }
 
 function startTimer() {
@@ -137,6 +137,10 @@ function renderAll() {
       : '먼저 코드판 버튼을 눌러 클루 카드를 보고 숫자 타일을 이름 옆에 배치하세요. 배치를 맞추기 전에는 숫자를 조회할 수 없습니다.';
     $('#codeBtn').textContent = S.codeAligned ? '📋 코드판' : '🧩 코드판 배치!';
     $('#codeBtn').classList.toggle('alert', !S.codeAligned);
+    const fab = $('#codeFab');
+    fab.classList.remove('hidden');
+    fab.classList.toggle('alert', !S.codeAligned);
+    fab.textContent = S.codeAligned ? '📋 코드판 보기' : '🧩 코드판부터 풀기';
     $('#attempts').textContent = `시도 ${S.attempts[cur]} / ${S.maxAttempts}회 · 힌트 ${S.hintLevel[cur]} / 3단 사용`;
   } else if (!S) {
     $('#objTitle').textContent = '난이도를 골라 시작하세요';
@@ -205,6 +209,7 @@ async function openProp(z, p) {
   }
   const prop = propCache.get(id);
   seen.add(id);
+  if (S && !S.codeAligned) toast('🧩 숫자를 보려면 코드판 배치를 먼저 맞춰야 합니다. 아래 코드판 버튼을 누르세요.', '', 4200);
   openSheet(`${prop.icon} ${prop.title}`, `단서 유형 · ${prop.type}`, esc(prop.body));
   renderHotspots(); renderClues();
 }
@@ -271,10 +276,10 @@ $('#codeBtn').onclick = async () => {
     openSheet('🧩 코드판 타일이 흩어졌다!', '클루를 보고 숫자 타일을 이름 옆에 배치하세요',
       `<div class="code-layout">
          <div class="code-side">
+           <p class="code-status ${allOk ? 'ok' : ''}">클루 ${okCount}/${data.clues.length} 성립 중${allOk ? ' — 지금 제출하면 됩니다!' : ''}</p>
            <div class="clue-cards">${data.clues.map((c, i) =>
              `<div class="clue-card ${clueOk[i] ? 'ok' : ''}"><span class="clue-mark">${clueOk[i] ? '✅' : '⬜'}</span>${esc(c.text)}</div>`).join('')}
            </div>
-           <p class="code-status ${allOk ? 'ok' : ''}">클루 ${okCount}/${data.clues.length} 성립 중${allOk ? ' — 지금 제출하면 됩니다!' : ''}</p>
          </div>
          <div class="code-main">
            <div class="code-board" id="codeBoard">${data.names.map(n =>
@@ -484,7 +489,7 @@ function openKeypad(zi) {
       const wasStage = S.stage;
       applyState(data.state);
       fxUnlock(wasStage);
-      if (!data.state.over) toast(`🔓 ${stages()[wasStage].lock} 열림! 쿵 — 충격으로 코드판 타일이 또 흩어졌다.`, 'good');
+      if (!data.state.over) toast(`🔓 ${stages()[wasStage].lock} 열림! 쿵 — 코드판 타일이 또 흩어졌다. 아래 코드판 버튼으로 먼저 다시 맞추세요.`, 'good', 5200);
     } else {
       snd.bad(); input = '';
       document.body.classList.add('shake', 'alarm-flash');
@@ -506,6 +511,7 @@ let endingShown = false;
 function endGame() {
   if (endingShown || !S || !S.over) return;
   endingShown = true;
+  $('#codeFab').classList.add('hidden');
   clearInterval(timerInt); clearInterval(heartInt); clearInterval(syncInt);
   closeSheet(); focusZone(-1); document.body.classList.remove('tension');
   const win = S.win;
@@ -540,10 +546,11 @@ function endGame() {
 }
 
 /* ---------- 기타 ---------- */
-function toast(msg, kind) {
+function toast(msg, kind, ms) {
   const t = document.createElement('div'); t.className = 'toast' + (kind ? ' ' + kind : ''); t.textContent = msg;
-  $('#toasts').appendChild(t); setTimeout(() => t.remove(), 3400);
+  $('#toasts').appendChild(t); setTimeout(() => t.remove(), ms || 3400);
 }
+$('#codeFab').onclick = () => $('#codeBtn').click();
 document.querySelectorAll('.diff-btn[data-min]').forEach(b => b.onclick = () => newGame(+b.dataset.min));
 $('#restartBtn').onclick = () => location.reload();
 $('#wideBtn').onclick = () => focusZone(-1);
