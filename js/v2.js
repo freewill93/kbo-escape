@@ -100,7 +100,16 @@ function tickClock() {
 }
 
 /* ---------- 렌더 ---------- */
-const ZONE_X = [13.5, 38.5, 63.5, 88.5];
+/* 시안 B 그림 위 좌표(%) — 금고/서랍/캐비닛/출구와 단서 물건 칸.
+   그림이 바뀌면 이 좌표만 고치면 된다(기획안 시안 B). */
+const ZONE_X = [13, 45, 72, 92];
+const LOCK_POS = [[14.5, 60], [59, 77], [72.5, 43], [93.5, 46]];
+const PROP_POS = [
+  [[7.5, 17], [15.5, 30], [13, 85]],        // 포스터 · 마스코트 · 쌓인 상자
+  [[29, 49], [38.5, 62], [54, 57]],          // 스탠드 · 봉투 · 라디오
+  [[70, 11], [72, 52], [71, 76]],            // 모자 · 트로피 · 선수상
+  [[95, 23], [84, 49], [95, 79]],            // 설계도 · 스위치 · 수건 바구니
+];
 function stages() { return S ? S.stages : PREVIEW_STAGES; }
 function curStage() { return S ? S.stage : 0; }
 function focusZone(z) {
@@ -113,15 +122,21 @@ function renderAll() {
   const st = stages(), cur = curStage();
   $('#ribbon').innerHTML = st.map((s, i) =>
     `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${i < cur ? '🔓' : '🔒'} ${s.lock}</li>`).join('');
-  document.querySelectorAll('.zone').forEach((el, i) => {
+  document.querySelectorAll('.zone-shade').forEach((el, i) => {
     el.classList.toggle('locked', i > cur);
+    el.classList.toggle('now', i === cur && !!S && !S.over);
     el.classList.toggle('opened', i < cur);
   });
+  document.body.classList.toggle('lockout', !!(S && !S.over && S.lockoutSec > 0));
   $('#stageBadge').textContent = `${Math.min(cur + 1, 4)} / 4`;
   if (S && cur < 4) {
     const s = st[cur];
     $('#objTitle').textContent = `${s.zone} — ${s.lock} 열기 (${s.codeLength}자리)`;
-    $('#objDesc').textContent = '단서 소품 3개를 모아 숫자를 확정하고 자물쇠를 눌러 입력하세요. 다음 구역은 이 자물쇠를 열어야 드러납니다.';
+    $('#objDesc').textContent = S.codeAligned
+      ? '단서 소품 3개를 모아 숫자를 확정하고 자물쇠를 눌러 입력하세요. 다음 구역은 이 자물쇠를 열어야 드러납니다.'
+      : '먼저 코드판 버튼을 눌러 어긋난 숫자 타일을 넌센스 메모대로 돌려 맞추세요. 정렬 전에는 숫자를 조회할 수 없습니다.';
+    $('#codeBtn').textContent = S.codeAligned ? '📋 코드판' : '🧩 코드판 어긋남!';
+    $('#codeBtn').classList.toggle('alert', !S.codeAligned);
     $('#attempts').textContent = `시도 ${S.attempts[cur]} / ${S.maxAttempts}회 · 힌트 ${S.hintLevel[cur]} / 3단 사용`;
   } else if (!S) {
     $('#objTitle').textContent = '난이도를 골라 시작하세요';
@@ -134,19 +149,22 @@ function renderHotspots() {
   const box = $('#hotspots'); box.innerHTML = '';
   const cur = curStage();
   stages().forEach((st, zi) => {
-    const cx = ZONE_X[zi];
     const lock = document.createElement('button');
-    lock.className = 'hot lock'; lock.style.left = cx + '%'; lock.style.top = '58%';
-    lock.textContent = zi < cur ? '🔓 열림' : `🔒 ${st.lock}`;
+    lock.className = 'hot lock' + (zi < cur ? ' open' : '') + (LOCK_POS[zi][0] > 90 ? ' edge' : '');
+    lock.style.left = LOCK_POS[zi][0] + '%'; lock.style.top = LOCK_POS[zi][1] + '%';
+    lock.setAttribute('aria-label', st.lock + ' 자물쇠');
+    lock.innerHTML = `${zi < cur ? '🔓' : '🔒'}<span class="tag">${zi < cur ? '열림' : st.lock}</span>`;
     lock.disabled = !S || zi !== cur || S.over;
     lock.onclick = () => openKeypad(zi);
     box.appendChild(lock);
     st.props.forEach((p, pi) => {
       const b = document.createElement('button');
       const id = zi + '-' + pi;
-      b.className = 'hot' + (seen.has(id) ? ' seen' : '');
-      b.style.left = (cx - 7 + pi * 7) + '%'; b.style.top = (26 + (pi % 2) * 10) + '%';
-      b.textContent = `${p.icon} ${p.title}`;
+      const pos = PROP_POS[zi][pi] || [ZONE_X[zi], 30 + pi * 14];
+      b.className = 'hot' + (seen.has(id) ? ' seen' : '') + (pos[0] > 90 ? ' edge' : '');
+      b.style.left = pos[0] + '%'; b.style.top = pos[1] + '%';
+      b.setAttribute('aria-label', p.title);
+      b.innerHTML = `${p.icon}<span class="tag">${esc(p.title)}</span>`;
       b.disabled = zi > cur;
       b.onclick = () => openProp(zi, pi);
       box.appendChild(b);
@@ -164,9 +182,12 @@ function renderClues() {
 }
 
 /* ---------- 모달 ---------- */
-function openSheet(title, sub, bodyHTML) {
+function openSheet(title, sub, bodyHTML, kind) {
   $('#sheetTitle').textContent = title; $('#sheetSub').textContent = sub || '';
-  $('#sheetBody').innerHTML = bodyHTML; $('#modal').classList.add('open');
+  $('#sheetBody').innerHTML = bodyHTML;
+  document.querySelector('.sheet').className = 'sheet ' + (kind || 'paper');
+  const m = $('#modal'); m.classList.remove('open'); void m.offsetWidth; // 팝업 애니메이션 재시작
+  m.classList.add('open');
 }
 function closeSheet() { $('#modal').classList.remove('open'); }
 $('#sheetClose').onclick = closeSheet;
@@ -188,19 +209,87 @@ async function openProp(z, p) {
   renderHotspots(); renderClues();
 }
 
+/* ---------- 코드판 조작 장치 ----------
+   숫자 타일 열이 어긋나 있다. 넌센스 메모(숫자 관계)를 보고 타일을 돌려
+   맞춘 뒤에야 진짜 매핑이 열린다. 판정은 서버가 한다. */
 $('#codeBtn').onclick = async () => {
   if (!sessionId) { toast('게임을 먼저 시작하세요.'); return; }
-  if (!codeTableCache) {
-    try {
-      const { status, data } = await api(`/api/session/${sessionId}/codetable`);
-      if (status !== 200) { toast(data.error || '코드표를 열 수 없습니다.', 'bad'); return; }
-      codeTableCache = data;
-    } catch (e) { toast('서버에 연결할 수 없습니다.', 'bad'); return; }
+  let data;
+  try {
+    const r = await api(`/api/session/${sessionId}/codetable`);
+    if (r.status !== 200) { toast(r.data.error || '코드판을 열 수 없습니다.', 'bad'); return; }
+    data = r.data;
+  } catch (e) { toast('서버에 연결할 수 없습니다.', 'bad'); return; }
+  if (data.aligned) {
+    const rows = Object.entries(data.codeTable)
+      .map(([n, d]) => `<tr><td>${esc(n)}</td><td><b>${d}</b></td></tr>`).join('');
+    openSheet('📋 코드판 — 정렬 완료!', '실제 등번호와 무관 · 판마다 새로 생성',
+      `<table><tr><th>이름</th><th>숫자</th></tr>${rows}</table>\n벽 명단 순서: ${data.roster.map(esc).join(' · ')}`);
+    return;
   }
-  const rows = Object.entries(codeTableCache.codeTable)
-    .map(([n, d]) => `<tr><td>${esc(n)}</td><td><b>${d}</b></td></tr>`).join('');
-  openSheet('📋 이 방만의 코드표', '실제 등번호와 무관 · 판마다 새로 생성',
-    `<table><tr><th>이름</th><th>숫자</th></tr>${rows}</table>\n벽 명단 순서: ${codeTableCache.roster.map(esc).join(' · ')}`);
+  let rotation = 0, pending = false;
+  const draw = () => {
+    const tiles = data.names.map((_, i) => data.tiles[(i - rotation + 10) % 10]);
+    const locked = data.lockoutSec > 0;
+    openSheet('🧩 코드판이 어긋났다!', '숫자 타일을 돌려 이름과 맞추세요',
+      `<div class="code-memo">📌 관리인의 넌센스 메모\n${data.relations.map(r => '· ' + esc(r)).join('\n')}\n<span class="memo-note">(숫자는 9 다음에 0으로 돌아온다. 메모가 전부 맞는 정렬이 정답이다.)</span></div>
+       <div class="code-board" id="codeBoard">${data.names.map((n, i) =>
+         `<div class="code-row"><span class="code-name">${esc(n)}</span><span class="code-tile">${tiles[i]}</span></div>`).join('')}
+       </div>
+       <div class="code-controls">
+         <button class="btn code-rot" data-dir="-1" ${locked || pending ? 'disabled' : ''}>▲ 타일 올리기</button>
+         <button class="btn code-rot" data-dir="1" ${locked || pending ? 'disabled' : ''}>▼ 타일 내리기</button>
+       </div>
+       <button class="btn primary wide code-submit" ${locked || pending ? 'disabled' : ''}>${locked ? `코드판 잠금 중 (${data.lockoutSec}초)` : '이 정렬로 맞췄다!'}</button>
+       <p class="code-note">틀리면 -15초 · ${data.maxAttempts}번 틀리면 코드판 30초 잠금 (지금 ${data.attempts}/${data.maxAttempts})</p>`,
+      'metal');
+    document.querySelectorAll('.code-rot').forEach(b => b.onclick = () => {
+      rotation = (rotation + Number(b.dataset.dir) + 10) % 10; snd.key(); draw();
+    });
+    const board = $('#codeBoard');
+    let startY = null;
+    board.addEventListener('pointerdown', e => { startY = e.clientY; });
+    board.addEventListener('pointerup', e => {
+      if (startY === null) return;
+      const dy = e.clientY - startY; startY = null;
+      if (Math.abs(dy) < 24) return;
+      rotation = (rotation + (dy > 0 ? 1 : -1) + 10) % 10; snd.key(); draw();
+    });
+    const submitBtn = document.querySelector('.code-submit');
+    if (submitBtn) submitBtn.onclick = submit;
+  };
+  const submit = async () => {
+    if (pending) return; pending = true; draw();
+    let result;
+    try {
+      result = await api(`/api/session/${sessionId}/codealign`,
+        { method: 'POST', body: JSON.stringify({ rotation }) });
+    } catch (e) { pending = false; toast('서버에 연결할 수 없습니다.', 'bad'); draw(); return; }
+    pending = false;
+    const { status, data: d } = result;
+    if (status !== 200) {
+      if (d.state) applyState(d.state);
+      toast(d.error || '정렬할 수 없습니다.', 'bad');
+      return;
+    }
+    if (d.correct) {
+      snd.ok(); applyState(d.state);
+      toast('🧩 코드판 정렬 완료! 이제 숫자를 조회할 수 있다.', 'good');
+      $('#codeBtn').click(); // 정렬된 표를 바로 보여준다
+    } else {
+      snd.bad();
+      document.body.classList.add('shake', 'alarm-flash');
+      setTimeout(() => document.body.classList.remove('shake', 'alarm-flash'), 700);
+      applyState(d.state);
+      if (d.state.over) return;
+      data.attempts = (data.attempts + 1) % data.maxAttempts;
+      if (d.lockout) { snd.alarm(); data.lockoutSec = 30; toast('🚨 코드판 잠금! 30초 뒤에 다시 돌리세요.', 'bad'); }
+      else toast(`아직 어긋났다 (-${d.penaltySec}초). 메모를 다시 봐라.`, 'bad');
+      draw();
+      if (d.lockout) setTimeout(() => { if ($('#modal').classList.contains('open')) $('#codeBtn').click(); }, 31000);
+    }
+  };
+  draw();
 };
 
 $('#hintBtn').onclick = async () => {
@@ -229,7 +318,7 @@ function openKeypad(zi) {
              : `${st.codeLength}자리 입력 · 시도 ${S.attempts[zi]}/${S.maxAttempts} · 오답 -30초`,
       `<div class="code-display">${input.padEnd(st.codeLength, '·')}</div>
        <div class="keypad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '지움', 0, '입력'].map(k =>
-         `<button data-k="${k}" ${locked || pending ? 'disabled' : ''}>${k}</button>`).join('')}</div>`);
+         `<button data-k="${k}" ${locked || pending ? 'disabled' : ''}>${k}</button>`).join('')}</div>`, 'metal');
     document.querySelectorAll('.keypad button').forEach(b => b.onclick = () => {
       const k = b.dataset.k; snd.key();
       if (k === '지움') input = input.slice(0, -1);
@@ -261,10 +350,12 @@ function openKeypad(zi) {
       snd.ok(); closeSheet();
       const wasStage = S.stage;
       applyState(data.state);
-      if (!data.state.over) toast(`🔓 ${stages()[wasStage].lock} 열림! 다음 구역이 드러났다.`, 'good');
+      fxUnlock(wasStage);
+      if (!data.state.over) toast(`🔓 ${stages()[wasStage].lock} 열림! 쿵 — 충격으로 코드판이 또 어긋났다.`, 'good');
     } else {
       snd.bad(); input = '';
-      document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 500);
+      document.body.classList.add('shake', 'alarm-flash');
+      setTimeout(() => document.body.classList.remove('shake', 'alarm-flash'), 700);
       applyState(data.state);
       if (data.state.over) return;
       if (data.lockout) { snd.alarm(); toast('🚨 경보! 30초간 입력 잠금', 'bad'); }
@@ -285,6 +376,8 @@ function endGame() {
   clearInterval(timerInt); clearInterval(heartInt); clearInterval(syncInt);
   closeSheet(); focusZone(-1); document.body.classList.remove('tension');
   const win = S.win;
+  document.body.classList.add(win ? 'win' : 'lose');
+  document.body.classList.remove('lockout');
   const used = S.totalSec - S.remainingSec;
   let best = null;
   try { best = JSON.parse(localStorage.getItem('kbo-escape-v2-best') || 'null');
@@ -326,5 +419,20 @@ $('#rotateOk').onclick = () => document.body.classList.add('portrait-ok');
 document.addEventListener('visibilitychange', () => { if (!document.hidden) syncState(); });
 try { const best = JSON.parse(localStorage.getItem('kbo-escape-v2-best') || 'null');
   if (best) $('#bestRecord').textContent = `최고 기록: 남은 시간 ${fmt(best.left)} · 힌트 ${best.hints}회 · 오답 ${best.wrong}회 (${best.date})`; } catch (e) {}
+/* 해제 연출: 자물쇠 위치에서 빛이 터지고 다음 구역 덮개가 벗겨진다 */
+function fxUnlock(zi) {
+  const burst = $('#burst');
+  burst.style.left = LOCK_POS[zi][0] + '%'; burst.style.top = LOCK_POS[zi][1] + '%';
+  burst.classList.remove('go'); void burst.offsetWidth; burst.classList.add('go');
+  const next = document.querySelector(`.zone-shade[data-zone="${Math.min(zi + 1, 3)}"]`);
+  if (next) { next.classList.add('just-opened'); setTimeout(() => next.classList.remove('just-opened'), 1300); }
+}
+/* 손전등: 포인터를 따라다니는 빛 (터치 포함) */
+const sceneEl = $('#scene');
+sceneEl.addEventListener('pointermove', e => {
+  const r = sceneEl.getBoundingClientRect();
+  sceneEl.style.setProperty('--tx', ((e.clientX - r.left) / r.width * 100) + '%');
+  sceneEl.style.setProperty('--ty', ((e.clientY - r.top) / r.height * 100) + '%');
+});
 /* 인트로 배경 미리보기 (세션 없이 자물쇠 이름만 표시) */
 renderAll(); tickClock();

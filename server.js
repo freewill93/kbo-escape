@@ -18,6 +18,8 @@ const WRONG_PENALTY_SEC = 30;
 const HINT_PENALTY_SEC = 60;
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_SEC = 30;
+const CODE_ALIGN_PENALTY_SEC = 15; // 코드판 정렬 오답 페널티
+const CODE_ALIGN_MAX_ATTEMPTS = 3; // 넘기면 코드판 30초 잠금 (무차별 회전 방지)
 const SESSION_TTL_MS = 2 * 60 * 60 * 1000;
 const MAX_SESSIONS = 10000;
 
@@ -145,6 +147,48 @@ function genGame() {
   return genGameOnce();
 }
 
+/* ---------- 코드판 조작 장치 ----------
+   코드표는 그냥 읽는 표가 아니다. 이름 행은 고정, 숫자 타일 열이 통째로
+   어긋나(회전해) 붙어 있다. 플레이어는 관리인의 넌센스 메모(숫자 관계)를
+   근거로 타일 열을 돌려 맞춘 뒤에야 진짜 매핑을 조회할 수 있다.
+   정답 회전값과 진짜 매핑은 서버에만 있고, 판정은 서버가 한다.
+   자물쇠가 열릴 때마다 충격으로 코드판이 다시 어긋난다. */
+const CODE_MEMO_TEMPLATES = [
+  (a, b, d) => `${a}는 ${b}보다 ${d}만큼 더 으스댄다.`,
+  (a, b, d) => `${b}가 ${a}를 쫓아가려면 ${d}칸을 더 가야 한다.`,
+  (a, b, d) => `응원석에서 보면 ${a}가 ${b}보다 ${d}칸 앞에 서 있다.`,
+  (a, b, d) => `${a}의 타일은 ${b}의 타일보다 ${d}만큼 무겁다.`,
+];
+function scrambleCodeBoard(game) {
+  const shift = 1 + rnd(9); // 0이면 이미 맞은 상태라 제외
+  const names = game.roster;
+  const tiles = names.map((_, i) => game.codeTable[names[(i + shift) % names.length]]);
+  // 메모 관계만으로 정답 회전이 하나로 정해질 때까지 관계를 모은다.
+  const relations = [];
+  const pairs = shuffle(ENTRIES.flatMap(a => ENTRIES.filter(b => b !== a).map(b => [a, b])));
+  const solutions = rels => {
+    let count = 0;
+    for (let r = 0; r < 10; r++) {
+      const cand = {};
+      names.forEach((n, i) => { cand[n] = tiles[(i - r + 10) % 10]; });
+      if (rels.every(([a, b, d]) => (cand[a] - cand[b] + 10) % 10 === d)) count++;
+    }
+    return count;
+  };
+  for (const [a, b] of pairs) {
+    if (relations.length >= 2 && solutions(relations) === 1) break;
+    const d = (game.codeTable[a] - game.codeTable[b] + 10) % 10;
+    if (relations.some(([x, y]) => (x === a && y === b) || (x === b && y === a))) continue;
+    relations.push([a, b, d]);
+    if (relations.length >= 3) break;
+  }
+  return {
+    shift,
+    tiles,
+    relations: relations.map(([a, b, d], i) => CODE_MEMO_TEMPLATES[i % CODE_MEMO_TEMPLATES.length](a, b, d)),
+  };
+}
+
 /* ---------- 세션 (서버 메모리) ---------- */
 const sessions = new Map();
 
@@ -169,8 +213,13 @@ function createSession(minutes) {
     lockoutUntil: 0,
     over: false,
     win: false,
+    codeAligned: false,
+    codeBoard: null,
+    codeAttempts: 0,
+    codeLockoutUntil: 0,
     createdAt: now,
   };
+  session.codeBoard = scrambleCodeBoard(session.game);
   sessions.set(id, session);
   return session;
 }
@@ -203,6 +252,8 @@ function publicState(s) {
     attempts: [...s.attempts],
     maxAttempts: MAX_ATTEMPTS,
     lockoutSec: Math.max(0, Math.ceil((s.lockoutUntil - Date.now()) / 1000)),
+    codeAligned: s.codeAligned,
+    codeLockoutSec: Math.max(0, Math.ceil((s.codeLockoutUntil - Date.now()) / 1000)),
     over: s.over,
     win: s.win,
     stages: s.game.stages.map(st => ({
@@ -266,11 +317,48 @@ async function handleApi(req, res, url) {
       return sendJson(res, 200, { state: publicState(s) });
     }
 
-    /* 코드표는 방 안에 붙은 단서라 플레이어에게 보여주는 것이 게임 규칙이다.
-       다만 초기 응답에 싣지 않고, 열어볼 때만 내려준다. */
+    /* 코드판: 정렬 전에는 어긋난 타일과 넌센스 메모만 내려간다.
+       진짜 이름-숫자 매핑은 정렬에 성공한 뒤에만 조회할 수 있다. */
     if (req.method === 'GET' && action === 'codetable') {
       checkExpiry(s);
-      return sendJson(res, 200, { codeTable: s.game.codeTable, roster: s.game.roster });
+      if (s.codeAligned)
+        return sendJson(res, 200, { aligned: true, codeTable: s.game.codeTable, roster: s.game.roster });
+      return sendJson(res, 200, {
+        aligned: false,
+        names: s.game.roster,
+        tiles: s.codeBoard.tiles,
+        relations: s.codeBoard.relations,
+        attempts: s.codeAttempts,
+        maxAttempts: CODE_ALIGN_MAX_ATTEMPTS,
+        lockoutSec: Math.max(0, Math.ceil((s.codeLockoutUntil - Date.now()) / 1000)),
+      });
+    }
+
+    /* 코드판 정렬 판정: 플레이어가 돌린 회전값이 정답과 같은지 서버가 본다. */
+    if (req.method === 'POST' && action === 'codealign') {
+      const body = await readJsonBody(req).catch(() => null);
+      checkExpiry(s);
+      if (s.over) return sendJson(res, 409, { error: '이미 끝난 게임입니다.', state: publicState(s) });
+      if (s.codeAligned) return sendJson(res, 200, { correct: true, state: publicState(s) });
+      if (Date.now() < s.codeLockoutUntil)
+        return sendJson(res, 429, { error: '코드판이 잠겼습니다. 잠시 뒤에 다시 돌리세요.', state: publicState(s) });
+      const rotation = body && Number.isInteger(body.rotation) ? ((body.rotation % 10) + 10) % 10 : null;
+      if (rotation === null)
+        return sendJson(res, 400, { error: '회전값이 필요합니다.', state: publicState(s) });
+      if (rotation === s.codeBoard.shift) {
+        s.codeAligned = true;
+        s.codeAttempts = 0;
+        return sendJson(res, 200, { correct: true, state: publicState(s) });
+      }
+      s.codeAttempts++;
+      let lockout = false;
+      if (s.codeAttempts >= CODE_ALIGN_MAX_ATTEMPTS) {
+        s.codeAttempts = 0;
+        s.codeLockoutUntil = Date.now() + LOCKOUT_SEC * 1000;
+        lockout = true;
+      }
+      penalize(s, CODE_ALIGN_PENALTY_SEC);
+      return sendJson(res, 200, { correct: false, lockout, penaltySec: CODE_ALIGN_PENALTY_SEC, state: publicState(s) });
     }
 
     /* 단서 본문은 이미 열린 구역(현재 단계 이하)만 내려준다. */
@@ -301,6 +389,12 @@ async function handleApi(req, res, url) {
       if (code === st.code) {
         s.stage++;
         if (s.stage >= 4) { s.over = true; s.win = true; }
+        else { // 자물쇠가 열리는 충격으로 코드판이 다시 어긋난다
+          s.codeAligned = false;
+          s.codeBoard = scrambleCodeBoard(s.game);
+          s.codeAttempts = 0;
+          s.codeLockoutUntil = 0;
+        }
         return sendJson(res, 200, { correct: true, state: publicState(s) });
       }
       s.wrong++;

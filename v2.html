@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0b0f16">
 <title>아카이브 룸 v2 — KBO 방탈출</title>
 <meta name="description" content="제한시간 안에 4개의 자물쇠를 풀고 보도실 창고를 탈출하는 KBO 방탈출 웹 게임. 판마다 코드표와 퍼즐이 바뀝니다.">
+<link rel="stylesheet" href="css/v2-scene.css">
 <link rel="stylesheet" href="css/v2.css">
 </head>
 <body>
@@ -15,7 +16,7 @@
   <div class="brand"><span>⚾</span><div><b>아카이브 룸 v2</b><small>보도실 창고 · 4개의 자물쇠</small></div></div>
   <ol id="ribbon" class="ribbon" aria-label="단계 진행"></ol>
   <div class="hud-tools">
-    <span id="clock" class="clock" aria-label="남은 시간">20:00</span>
+    <span class="scoreboard"><small>남은 시간</small><span id="clock" class="clock" aria-label="남은 시간">20:00</span></span>
     <button class="ibtn" id="codeBtn">📋 코드표</button>
     <button class="ibtn" id="hintBtn">💡 힌트</button>
     <button class="ibtn" id="soundBtn" aria-pressed="true">🔊</button>
@@ -26,24 +27,16 @@
   <section class="scene-wrap">
     <div class="scene" id="scene" aria-label="방 장면">
       <div class="room" id="room">
-        <div class="wall-sign">PRESS&nbsp;ARCHIVE</div>
-        <div class="zone" data-zone="0">
-          <div class="furn safe"><div class="dial"></div><div class="handle"></div><span class="furn-label">금고</span></div>
-          <div class="shelf"></div>
-        </div>
-        <div class="zone" data-zone="1">
-          <div class="furn desk"><div class="drawer d1"></div><div class="drawer d2"></div><div class="drawer d3"></div><span class="furn-label">서랍 책상</span></div>
-        </div>
-        <div class="zone" data-zone="2">
-          <div class="furn cabinet"><div class="glass"></div><div class="trophy">🏆</div><span class="furn-label">진열 캐비닛</span></div>
-        </div>
-        <div class="zone" data-zone="3">
-          <div class="furn door"><div class="door-win"></div><div class="keypad-mini"></div><span class="furn-label">출구</span></div>
-          <div class="exit-sign">EXIT</div>
-        </div>
+        <div class="zone-shade" data-zone="0"><span class="zone-plate">구역 1 · 금고</span></div>
+        <div class="zone-shade" data-zone="1"><span class="zone-plate">구역 2 · 서랍 책상</span></div>
+        <div class="zone-shade" data-zone="2"><span class="zone-plate">구역 3 · 진열 캐비닛</span></div>
+        <div class="zone-shade" data-zone="3"><span class="zone-plate">구역 4 · 출구</span></div>
         <div id="hotspots"></div>
-        <div id="darkness"></div>
+        <div id="burst"></div>
       </div>
+      <div id="torch"></div>
+      <div id="darkness"></div>
+      <div id="alarm"></div>
     </div>
     <div class="scene-tools">
       <span class="dim">빛나는 소품을 눌러 단서를 모으고, 자물쇠를 눌러 입력하세요.</span>
@@ -89,6 +82,7 @@
       <li>⏱ 제한시간 안에 탈출하지 못하면 실패</li>
       <li>💡 힌트는 단계마다 3단 사다리, 열 때마다 <b>-1분</b></li>
       <li>🔒 오답은 <b>-30초</b>, 자물쇠마다 시도 5회 — 넘기면 경보와 함께 30초 잠금</li>
+      <li>🧩 코드판 숫자 타일은 어긋나 있다. 넌센스 메모를 보고 돌려 맞춰야 숫자를 볼 수 있고, 자물쇠가 열릴 때마다 또 어긋난다</li>
       <li>📱 가로 화면 권장</li>
     </ul>
     <div class="diff" role="group" aria-label="난이도">
