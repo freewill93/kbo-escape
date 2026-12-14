@@ -241,54 +241,71 @@ body.lose .cover::before{filter:brightness(.34) saturate(.5)}
   .room{transition:none}.hot,.clock.danger,body.tension #darkness,body.lockout #alarm{animation:none}
 }
 
-/* ---------- 코드판 조작 장치 ---------- */
+/* ---------- 코드판 드래그 배치 논리 퍼즐 ---------- */
 .ibtn.alert{border-color:var(--accent);color:#ffd98a;font-weight:800;animation:ringpulse 1.7s ease-in-out infinite}
-.code-memo{background:linear-gradient(#f3e8cf,#e7d7ae);color:var(--paper-ink);border:1px solid #b39b5e;
-  border-radius:10px;padding:13px 15px;line-height:1.65;font-size:15.5px;font-weight:600;
-  transform:rotate(-.5deg);box-shadow:0 6px 16px #0009;margin-bottom:15px;white-space:pre-wrap}
-.memo-note{font-size:13px;font-weight:500;opacity:.75}
+/* 클루 카드: 테이프 붙인 종이 메모 느낌 */
+.clue-cards{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;white-space:normal}
+.clue-card{background:linear-gradient(#f3e8cf,#e7d7ae);color:var(--paper-ink);border:1px solid #b39b5e;
+  border-radius:9px;padding:10px 12px;line-height:1.55;font-size:15.5px;font-weight:600;
+  box-shadow:0 5px 13px #0009;transform:rotate(-.4deg)}
+.clue-card:nth-child(even){transform:rotate(.35deg)}
+.clue-card.ok{border-color:#5c8a3a;background:linear-gradient(#eef3cf,#dde7ae)}
+.clue-mark{margin-right:7px}
+.code-status{white-space:normal;font-size:15.5px;font-weight:800;margin:0;color:#ffd98a}
+.code-status.ok{color:#8fe388}
+/* 이름 칸 + 숫자 타일 */
 .code-board{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;white-space:normal;
-  touch-action:pan-x;user-select:none;-webkit-user-select:none}
+  user-select:none;-webkit-user-select:none}
 .code-row{display:flex;align-items:center;justify-content:space-between;gap:10px;
   background:#0d141f;border:1px solid #2b3a50;border-radius:11px;padding:6px 8px 6px 14px;
   box-shadow:inset 0 2px 8px #000}
 .code-name{font-size:16.5px;font-weight:700}
+.code-slot{width:52px;height:52px;border-radius:10px;border:2px dashed #4a5d78;background:#0a101bcc;
+  display:flex;align-items:center;justify-content:center;padding:0;touch-action:none}
+.code-slot.filled{border-style:solid;border-color:#8a6a2a}
+.slot-empty{color:#5d718c;font-size:22px;font-weight:900}
 .code-tile{width:46px;height:46px;display:flex;align-items:center;justify-content:center;
   font-size:25px;font-weight:900;font-family:"Courier New",monospace;color:#241600;
   background:linear-gradient(#ffe9b8,#d9a441 60%,#a9781f);border:1px solid #5e420f;border-radius:9px;
-  box-shadow:0 3px 0 #3a2a08,inset 0 1px 0 #fff8;animation:tilein .22s ease-out}
-@keyframes tilein{from{transform:translateY(-7px);opacity:.4}}
-.code-controls{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:15px 0 11px;white-space:normal}
-.code-rot{padding:15px;font-size:16.5px;font-weight:800;min-height:56px}
-.code-submit{padding:16px;font-size:17.5px;min-height:60px}
-.code-note{text-align:center;color:var(--dim);font-size:13.5px;margin:10px 0 0}
-.memo-line{display:block}
-.memo-line.ok{color:#2e6b1e}
-.code-guide{white-space:normal;font-size:14.5px;line-height:1.6;margin:0 0 10px;color:var(--ink)}
-.code-status{white-space:normal;font-size:15.5px;font-weight:800;margin:0;color:#ffd98a}
-.code-status.ok{color:#8fe388}
+  box-shadow:0 3px 0 #3a2a08,inset 0 1px 0 #fff8;touch-action:none;user-select:none;-webkit-user-select:none}
+.code-tile.sel{outline:3px solid #fff;outline-offset:1px;transform:translateY(-3px)}
+.code-tile.drag-src{opacity:.35}
+.drag-ghost{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-50%) scale(1.12);
+  box-shadow:0 14px 30px #000c}
+/* 숫자 타일 트레이 */
+.tile-tray{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;white-space:normal;
+  background:#0d141f;border:1px solid #2b3a50;border-radius:12px;padding:10px 12px;
+  box-shadow:inset 0 2px 10px #000;min-height:68px}
+.tray-label{font-size:13px;font-weight:800;color:var(--dim);letter-spacing:1px;margin-right:2px}
+.tray-tile{cursor:grab}
+.tray-tile:active{cursor:grabbing}
+.tray-done{color:#8fe388;font-weight:800;font-size:15px}
+.code-submit{padding:16px;font-size:17.5px;min-height:60px;margin-top:12px}
+.code-submit:disabled{opacity:.45;cursor:not-allowed}
+.code-note{text-align:center;color:var(--dim);font-size:13.5px;margin:10px 0 0;white-space:normal}
 /* 제출 버튼이 팝업 아래로 잘리지 않게: 하단 조작 영역을 스크롤 하단에 고정 */
 .code-footer{position:sticky;bottom:-22px;padding-bottom:22px;
   background:linear-gradient(transparent,#0d141f 18%)}
-/* 폰 가로처럼 높이가 낮은 화면: 메모/설명과 보드를 나란히 놓고 전체를 압축해
-   메모+타일+올리기/내리기+제출 버튼이 한 화면에 들어오게 한다 */
+/* 폰 가로처럼 높이가 낮은 화면: 클루와 보드를 나란히 놓고 전체를 압축해
+   클루+이름 칸+타일+제출 버튼이 한 화면에 들어오게 한다 */
 @media(max-height:560px){
   .modal{padding:8px}
-  .sheet.code-sheet{width:min(900px,100%);max-height:96dvh}
+  .sheet.code-sheet{width:min(960px,100%);max-height:96dvh}
   .sheet.code-sheet .sheet-h{padding:10px 16px 0}
   .sheet.code-sheet .sheet-h h2{font-size:18px}
   .sheet.code-sheet .sheet-b{padding:8px 16px 12px}
-  .code-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start}
-  .code-memo{font-size:13.5px;line-height:1.5;padding:9px 11px;margin-bottom:8px}
-  .code-guide{font-size:13px;line-height:1.5;margin-bottom:6px}
+  .code-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;align-items:start}
+  .clue-cards{gap:5px;margin-bottom:7px}
+  .clue-card{font-size:13px;line-height:1.45;padding:6px 9px}
   .code-status{font-size:14px}
   .code-board{gap:5px 10px}
   .code-row{padding:3px 6px 3px 11px;border-radius:9px}
   .code-name{font-size:14.5px}
-  .code-tile{width:34px;height:34px;font-size:19px;border-radius:7px}
+  .code-slot{width:40px;height:40px;border-radius:8px}
+  .slot-empty{font-size:17px}
+  .code-tile{width:36px;height:36px;font-size:20px;border-radius:7px}
+  .tile-tray{gap:6px;margin-top:8px;padding:7px 9px;min-height:52px}
   .code-footer{bottom:-12px;padding-bottom:12px}
-  .code-controls{gap:8px;margin:8px 0 7px}
-  .code-rot{padding:9px;font-size:14.5px;min-height:44px}
-  .code-submit{padding:10px;font-size:16px;min-height:48px}
+  .code-submit{padding:10px;font-size:16px;min-height:48px;margin-top:8px}
   .code-note{font-size:12px;margin-top:6px}
 }

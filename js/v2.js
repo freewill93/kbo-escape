@@ -134,8 +134,8 @@ function renderAll() {
     $('#objTitle').textContent = `${s.zone} — ${s.lock} 열기 (${s.codeLength}자리)`;
     $('#objDesc').textContent = S.codeAligned
       ? '단서 소품 3개를 모아 숫자를 확정하고 자물쇠를 눌러 입력하세요. 다음 구역은 이 자물쇠를 열어야 드러납니다.'
-      : '먼저 코드판 버튼을 눌러 어긋난 숫자 타일을 넌센스 메모대로 돌려 맞추세요. 정렬 전에는 숫자를 조회할 수 없습니다.';
-    $('#codeBtn').textContent = S.codeAligned ? '📋 코드판' : '🧩 코드판 어긋남!';
+      : '먼저 코드판 버튼을 눌러 클루 카드를 보고 숫자 타일을 이름 옆에 배치하세요. 배치를 맞추기 전에는 숫자를 조회할 수 없습니다.';
+    $('#codeBtn').textContent = S.codeAligned ? '📋 코드판' : '🧩 코드판 배치!';
     $('#codeBtn').classList.toggle('alert', !S.codeAligned);
     $('#attempts').textContent = `시도 ${S.attempts[cur]} / ${S.maxAttempts}회 · 힌트 ${S.hintLevel[cur]} / 3단 사용`;
   } else if (!S) {
@@ -209,9 +209,34 @@ async function openProp(z, p) {
   renderHotspots(); renderClues();
 }
 
-/* ---------- 코드판 조작 장치 ----------
-   숫자 타일 열이 어긋나 있다. 넌센스 메모(숫자 관계)를 보고 타일을 돌려
-   맞춘 뒤에야 진짜 매핑이 열린다. 판정은 서버가 한다. */
+/* ---------- 코드판 드래그 배치 논리 퍼즐 ----------
+   이름 옆 빈 칸에 숫자 타일 0~9를 드래그(또는 선택 후 탭)해 배치한다.
+   클루 카드가 전부 성립하는 배치가 정답이며, 판정은 서버가 한다. */
+const TEAM_NAMES = new Set(['삼성', '롯데', 'NC', '키움']);
+/* 현재 배치에서 클루가 성립하는지. 관련된 이름이 다 놓였을 때만 판정한다. */
+function clueSatisfied(clue, placement) {
+  const A = placement[clue.a], B = placement[clue.b], C = placement[clue.c];
+  const has = x => x !== undefined && x !== null;
+  switch (clue.kind) {
+    case 'parity': return has(A) && A % 2 === clue.v;
+    case 'range': return has(A) && A >= clue.lo && A <= clue.hi;
+    case 'mult3': return has(A) && (A % 3 === 0) === !!clue.v;
+    case 'compare': return has(A) && has(B) && A > B;
+    case 'adjacent': return has(A) && has(B) && Math.abs(A - B) === 1;
+    case 'diff': return has(A) && has(B) && A - B === clue.v;
+    case 'sum': return has(A) && has(B) && A + B === clue.v;
+    case 'sameParity': return has(A) && has(B) && (A % 2 === B % 2) === !!clue.v;
+    case 'order3': return has(A) && has(B) && has(C) && A < B && B < C;
+    case 'sum3': return has(A) && has(B) && has(C) && A + B + C === clue.v;
+    case 'maxOf3': return has(A) && has(B) && has(C) && A > B && A > C;
+    case 'minOf3': return has(A) && has(B) && has(C) && A < B && A < C;
+    case 'catDigit': {
+      const owner = Object.keys(placement).find(n => placement[n] === clue.digit);
+      return !!owner && TEAM_NAMES.has(owner) === (clue.cat === 'team');
+    }
+  }
+  return false;
+}
 $('#codeBtn').onclick = async () => {
   if (!sessionId) { toast('게임을 먼저 시작하세요.'); return; }
   let data;
@@ -223,76 +248,167 @@ $('#codeBtn').onclick = async () => {
   if (data.aligned) {
     const rows = Object.entries(data.codeTable)
       .map(([n, d]) => `<tr><td>${esc(n)}</td><td><b>${d}</b></td></tr>`).join('');
-    openSheet('📋 코드판 — 정렬 완료!', '실제 등번호와 무관 · 판마다 새로 생성',
+    openSheet('📋 코드판 — 배치 완료!', '실제 등번호와 무관 · 판마다 새로 생성',
       `<table><tr><th>이름</th><th>숫자</th></tr>${rows}</table>\n벽 명단 순서: ${data.roster.map(esc).join(' · ')}`);
     return;
   }
-  let rotation = 0, pending = false;
+  const placement = {};           // 이름 -> 숫자 타일 (없으면 null)
+  data.names.forEach(n => placement[n] = null);
+  let selected = null;            // 선택된 타일 숫자 (탭 배치용)
+  let pending = false;
+  const trayDigits = () => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    .filter(d => !Object.values(placement).includes(d));
+  const placedCount = () => Object.values(placement).filter(v => v !== null).length;
+
   const draw = () => {
-    const tiles = data.names.map((_, i) => data.tiles[(i - rotation + 10) % 10]);
+    const sheetEl = document.querySelector('.sheet');
+    const prevScroll = sheetEl ? sheetEl.scrollTop : 0;
     const locked = data.lockoutSec > 0;
-    /* 현재 정렬에서 메모 조건이 몇 개 성립하는지 — 화면 숫자로 직접 계산 가능한 정보만 보여준다. */
-    const byName = {};
-    data.names.forEach((n, i) => { byName[n] = tiles[i]; });
-    const relOk = data.relations.map(r => (byName[r.a] - byName[r.b] + 10) % 10 === r.d);
-    const okCount = relOk.filter(Boolean).length;
-    const allOk = okCount === data.relations.length;
-    openSheet('🧩 코드판이 어긋났다!', '숫자 열 전체를 한 칸씩 돌려 이름과 맞추세요',
+    const clueOk = data.clues.map(c => clueSatisfied(c, placement));
+    const okCount = clueOk.filter(Boolean).length;
+    const allPlaced = placedCount() === 10;
+    const allOk = okCount === data.clues.length;
+    openSheet('🧩 코드판 타일이 흩어졌다!', '클루를 보고 숫자 타일을 이름 옆에 배치하세요',
       `<div class="code-layout">
          <div class="code-side">
-           <div class="code-memo">📌 관리인의 넌센스 메모\n${data.relations.map((r, i) =>
-             `<span class="memo-line ${relOk[i] ? 'ok' : ''}">${relOk[i] ? '✅' : '⬜'} ${esc(r.text)}</span>`).join('\n')}\n<span class="memo-note">(숫자는 9 다음에 0으로 돌아온다. 예: 8 + 3 = 1)</span></div>
-           <p class="code-guide">타일은 하나씩 고르는 게 아니라 <b>숫자 열 전체가 한 칸씩</b> 돌아갑니다. ▲▼ 버튼이나 보드 스와이프로 돌려서, 메모 조건이 <b>전부 ✅</b>가 되는 정렬에서 제출하세요.</p>
-           <p class="code-status ${allOk ? 'ok' : ''}">메모 조건 ${okCount}/${data.relations.length} 성립 중${allOk ? ' — 지금 제출하면 됩니다!' : ''}</p>
+           <div class="clue-cards">${data.clues.map((c, i) =>
+             `<div class="clue-card ${clueOk[i] ? 'ok' : ''}"><span class="clue-mark">${clueOk[i] ? '✅' : '⬜'}</span>${esc(c.text)}</div>`).join('')}
+           </div>
+           <p class="code-status ${allOk ? 'ok' : ''}">클루 ${okCount}/${data.clues.length} 성립 중${allOk ? ' — 지금 제출하면 됩니다!' : ''}</p>
          </div>
          <div class="code-main">
-           <div class="code-board" id="codeBoard">${data.names.map((n, i) =>
-             `<div class="code-row"><span class="code-name">${esc(n)}</span><span class="code-tile">${tiles[i]}</span></div>`).join('')}
+           <div class="code-board" id="codeBoard">${data.names.map(n =>
+             `<div class="code-row"><span class="code-name">${esc(n)}</span>
+                <button class="code-slot ${placement[n] !== null ? 'filled' : ''}" data-name="${esc(n)}"
+                  aria-label="${esc(n)} 칸">${placement[n] !== null
+                    ? `<span class="code-tile ${selected === placement[n] ? 'sel' : ''}" data-digit="${placement[n]}">${placement[n]}</span>`
+                    : '<span class="slot-empty">?</span>'}</button></div>`).join('')}
+           </div>
+           <div class="tile-tray" id="tileTray">
+             <span class="tray-label">숫자 타일</span>
+             ${trayDigits().map(d =>
+               `<button class="code-tile tray-tile ${selected === d ? 'sel' : ''}" data-digit="${d}">${d}</button>`).join('')}
+             ${trayDigits().length === 0 ? '<span class="tray-done">전부 배치했다!</span>' : ''}
            </div>
            <div class="code-footer">
-             <div class="code-controls">
-               <button class="btn code-rot" data-dir="-1" ${locked || pending ? 'disabled' : ''}>▲ 숫자 열 올리기</button>
-               <button class="btn code-rot" data-dir="1" ${locked || pending ? 'disabled' : ''}>▼ 숫자 열 내리기</button>
-             </div>
-             <button class="btn primary wide code-submit" ${locked || pending ? 'disabled' : ''}>${locked ? `코드판 잠금 중 (${data.lockoutSec}초)` : '이 정렬로 맞췄다!'}</button>
-             <p class="code-note">틀리면 -15초 · ${data.maxAttempts}번 틀리면 코드판 30초 잠금 (지금 ${data.attempts}/${data.maxAttempts})</p>
+             <button class="btn primary wide code-submit" ${locked || pending || !allPlaced ? 'disabled' : ''}>${locked
+               ? `코드판 잠금 중 (${data.lockoutSec}초)`
+               : allPlaced ? '이 배치로 맞췄다!' : `타일을 전부 배치하세요 (${placedCount()}/10)`}</button>
+             <p class="code-note">타일을 끌어서 놓거나, 타일을 누른 뒤 칸을 누르세요 · 틀리면 -15초 · ${data.maxAttempts}번 틀리면 코드판 30초 잠금 (지금 ${data.attempts}/${data.maxAttempts})</p>
            </div>
          </div>
        </div>`,
       'metal code-sheet');
-    document.querySelectorAll('.code-rot').forEach(b => b.onclick = () => {
-      rotation = (rotation + Number(b.dataset.dir) + 10) % 10; snd.key(); draw();
+    document.querySelector('.sheet').scrollTop = prevScroll;
+    bindBoard();
+  };
+
+  /* 타일 digit을 이름 칸에 놓는다. 칸에 있던 타일은 원래 자리와 교환하거나 트레이로 돌아간다. */
+  const place = (digit, name) => {
+    const fromName = data.names.find(n => placement[n] === digit);
+    const occupant = placement[name];
+    if (fromName === name) { selected = null; draw(); return; }
+    if (fromName) placement[fromName] = occupant; // 교환 (빈 칸이면 null)
+    placement[name] = digit;
+    selected = null;
+    snd.key(); draw();
+  };
+  const unplace = digit => {
+    const fromName = data.names.find(n => placement[n] === digit);
+    if (fromName) placement[fromName] = null;
+    selected = null;
+    snd.key(); draw();
+  };
+
+  const bindBoard = () => {
+    const locked = data.lockoutSec > 0;
+    /* 칸 탭: 선택된 타일이 있으면 배치, 없으면 칸 안 타일을 선택 */
+    document.querySelectorAll('.code-slot').forEach(slot => {
+      slot.addEventListener('click', () => {
+        if (locked || pending || slot.dataset.dragged) return;
+        const name = slot.dataset.name;
+        if (selected !== null) place(selected, name);
+        else if (placement[name] !== null) { selected = placement[name]; snd.key(); draw(); }
+      });
     });
-    const board = $('#codeBoard');
-    let startY = null;
-    board.addEventListener('pointerdown', e => { startY = e.clientY; });
-    board.addEventListener('pointerup', e => {
-      if (startY === null) return;
-      const dy = e.clientY - startY; startY = null;
-      if (Math.abs(dy) < 24) return;
-      rotation = (rotation + (dy > 0 ? 1 : -1) + 10) % 10; snd.key(); draw();
+    /* 트레이 탭: 타일 선택 토글. 선택된 타일을 다시 누르면 선택 해제 */
+    document.querySelectorAll('.tray-tile').forEach(t => {
+      t.addEventListener('click', () => {
+        if (locked || pending || t.dataset.dragged) return;
+        const d = Number(t.dataset.digit);
+        selected = selected === d ? null : d;
+        snd.key(); draw();
+      });
+    });
+    /* 드래그: 포인터를 따라다니는 타일 복제본을 만들고, 놓은 위치의 칸/트레이를 찾는다 */
+    document.querySelectorAll('.code-tile[data-digit]').forEach(tile => {
+      tile.addEventListener('pointerdown', e => {
+        if (locked || pending) return;
+        const digit = Number(tile.dataset.digit);
+        const startX = e.clientX, startY = e.clientY;
+        let ghost = null, moved = false;
+        const move = ev => {
+          if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) < 8) return;
+          moved = true;
+          if (!ghost) {
+            ghost = tile.cloneNode(true);
+            ghost.className = 'code-tile drag-ghost';
+            document.body.appendChild(ghost);
+            tile.classList.add('drag-src');
+          }
+          ghost.style.left = ev.clientX + 'px';
+          ghost.style.top = ev.clientY + 'px';
+        };
+        const up = ev => {
+          document.removeEventListener('pointermove', move);
+          document.removeEventListener('pointerup', up);
+          document.removeEventListener('pointercancel', up);
+          if (!moved) return; // 탭은 click 핸들러가 처리한다
+          if (ghost) ghost.remove();
+          tile.dataset.dragged = '1';
+          setTimeout(() => delete tile.dataset.dragged, 350);
+          const el = document.elementFromPoint(ev.clientX, ev.clientY);
+          const slot = el && el.closest ? el.closest('.code-slot') : null;
+          const tray = el && el.closest ? el.closest('#tileTray') : null;
+          if (slot) place(digit, slot.dataset.name);
+          else if (tray) unplace(digit);
+          else draw();
+        };
+        document.addEventListener('pointermove', move);
+        document.addEventListener('pointerup', up);
+        document.addEventListener('pointercancel', up);
+      });
+    });
+    /* 선택된 타일을 트레이 빈 곳에 탭하면 칸에서 빼낸다 */
+    const tray = $('#tileTray');
+    if (tray) tray.addEventListener('click', e => {
+      if (locked || pending || selected === null) return;
+      if (e.target.closest('.tray-tile')) return;
+      if (Object.values(placement).includes(selected)) unplace(selected);
     });
     const submitBtn = document.querySelector('.code-submit');
     if (submitBtn) submitBtn.onclick = submit;
   };
+
   const submit = async () => {
-    if (pending) return; pending = true; draw();
+    if (pending || placedCount() !== 10) return;
+    pending = true; draw();
     let result;
     try {
-      result = await api(`/api/session/${sessionId}/codealign`,
-        { method: 'POST', body: JSON.stringify({ rotation }) });
+      result = await api(`/api/session/${sessionId}/codeboard`,
+        { method: 'POST', body: JSON.stringify({ placement }) });
     } catch (e) { pending = false; toast('서버에 연결할 수 없습니다.', 'bad'); draw(); return; }
     pending = false;
     const { status, data: d } = result;
     if (status !== 200) {
       if (d.state) applyState(d.state);
-      toast(d.error || '정렬할 수 없습니다.', 'bad');
+      toast(d.error || '배치할 수 없습니다.', 'bad');
       return;
     }
     if (d.correct) {
       snd.ok(); applyState(d.state);
-      toast('🧩 코드판 정렬 완료! 이제 숫자를 조회할 수 있다.', 'good');
-      $('#codeBtn').click(); // 정렬된 표를 바로 보여준다
+      toast('🧩 코드판 배치 완료! 이제 숫자를 조회할 수 있다.', 'good');
+      $('#codeBtn').click(); // 완성된 표를 바로 보여준다
     } else {
       snd.bad();
       document.body.classList.add('shake', 'alarm-flash');
@@ -300,8 +416,8 @@ $('#codeBtn').onclick = async () => {
       applyState(d.state);
       if (d.state.over) return;
       data.attempts = (data.attempts + 1) % data.maxAttempts;
-      if (d.lockout) { snd.alarm(); data.lockoutSec = 30; toast('🚨 코드판 잠금! 30초 뒤에 다시 돌리세요.', 'bad'); }
-      else toast(`아직 어긋났다 (-${d.penaltySec}초). 메모를 다시 봐라.`, 'bad');
+      if (d.lockout) { snd.alarm(); data.lockoutSec = 30; toast('🚨 코드판 잠금! 30초 뒤에 다시 배치하세요.', 'bad'); }
+      else toast(`아직 어긋났다 (-${d.penaltySec}초). 클루를 다시 봐라.`, 'bad');
       draw();
       if (d.lockout) setTimeout(() => { if ($('#modal').classList.contains('open')) $('#codeBtn').click(); }, 31000);
     }
@@ -368,7 +484,7 @@ function openKeypad(zi) {
       const wasStage = S.stage;
       applyState(data.state);
       fxUnlock(wasStage);
-      if (!data.state.over) toast(`🔓 ${stages()[wasStage].lock} 열림! 쿵 — 충격으로 코드판이 또 어긋났다.`, 'good');
+      if (!data.state.over) toast(`🔓 ${stages()[wasStage].lock} 열림! 쿵 — 충격으로 코드판 타일이 또 흩어졌다.`, 'good');
     } else {
       snd.bad(); input = '';
       document.body.classList.add('shake', 'alarm-flash');
