@@ -153,11 +153,16 @@ function genGame() {
    근거로 타일 열을 돌려 맞춘 뒤에야 진짜 매핑을 조회할 수 있다.
    정답 회전값과 진짜 매핑은 서버에만 있고, 판정은 서버가 한다.
    자물쇠가 열릴 때마다 충격으로 코드판이 다시 어긋난다. */
+/* 넌센스 맛은 유지하되, 괄호 안에 숫자 관계를 그대로 풀어 쓴다.
+   모든 문장은 "a의 숫자 = b의 숫자 + d (9 다음은 0)"라는 뜻이다. */
+const hasBatchim = w => { const c = w.charCodeAt(w.length - 1); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 !== 0; };
+const eunNeun = w => w + (hasBatchim(w) ? '은' : '는');
+const iGa = w => w + (hasBatchim(w) ? '이' : '가');
 const CODE_MEMO_TEMPLATES = [
-  (a, b, d) => `${a}는 ${b}보다 ${d}만큼 더 으스댄다.`,
-  (a, b, d) => `${b}가 ${a}를 쫓아가려면 ${d}칸을 더 가야 한다.`,
-  (a, b, d) => `응원석에서 보면 ${a}가 ${b}보다 ${d}칸 앞에 서 있다.`,
-  (a, b, d) => `${a}의 타일은 ${b}의 타일보다 ${d}만큼 무겁다.`,
+  (a, b, d) => `${eunNeun(a)} ${b}보다 ${d}만큼 더 으스댄다. (${a}의 숫자 = ${b}의 숫자 + ${d})`,
+  (a, b, d) => `${iGa(b)} ${a}를 쫓아가려면 ${d}칸을 더 가야 한다. (${a}의 숫자 = ${b}의 숫자 + ${d})`,
+  (a, b, d) => `응원석에서 보면 ${iGa(a)} ${b}보다 ${d}칸 앞에 서 있다. (${a}의 숫자 = ${b}의 숫자 + ${d})`,
+  (a, b, d) => `${a}의 타일은 ${b}의 타일보다 ${d}만큼 무겁다. (${a}의 숫자 = ${b}의 숫자 + ${d})`,
 ];
 function scrambleCodeBoard(game) {
   const shift = 1 + rnd(9); // 0이면 이미 맞은 상태라 제외
@@ -185,7 +190,11 @@ function scrambleCodeBoard(game) {
   return {
     shift,
     tiles,
-    relations: relations.map(([a, b, d], i) => CODE_MEMO_TEMPLATES[i % CODE_MEMO_TEMPLATES.length](a, b, d)),
+    /* a·b·d는 메모 문장에 이미 적힌 관계라 그대로 내려줘도 정답 회전값은
+       드러나지 않는다. 클라이언트가 현재 정렬에서 조건 성립 개수를 보여주는 데 쓴다. */
+    relations: relations.map(([a, b, d], i) => ({
+      a, b, d, text: CODE_MEMO_TEMPLATES[i % CODE_MEMO_TEMPLATES.length](a, b, d),
+    })),
   };
 }
 

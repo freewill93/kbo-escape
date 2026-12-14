@@ -262,3 +262,33 @@ body.lose .cover::before{filter:brightness(.34) saturate(.5)}
 .code-rot{padding:15px;font-size:16.5px;font-weight:800;min-height:56px}
 .code-submit{padding:16px;font-size:17.5px;min-height:60px}
 .code-note{text-align:center;color:var(--dim);font-size:13.5px;margin:10px 0 0}
+.memo-line{display:block}
+.memo-line.ok{color:#2e6b1e}
+.code-guide{white-space:normal;font-size:14.5px;line-height:1.6;margin:0 0 10px;color:var(--ink)}
+.code-status{white-space:normal;font-size:15.5px;font-weight:800;margin:0;color:#ffd98a}
+.code-status.ok{color:#8fe388}
+/* 제출 버튼이 팝업 아래로 잘리지 않게: 하단 조작 영역을 스크롤 하단에 고정 */
+.code-footer{position:sticky;bottom:-22px;padding-bottom:22px;
+  background:linear-gradient(transparent,#0d141f 18%)}
+/* 폰 가로처럼 높이가 낮은 화면: 메모/설명과 보드를 나란히 놓고 전체를 압축해
+   메모+타일+올리기/내리기+제출 버튼이 한 화면에 들어오게 한다 */
+@media(max-height:560px){
+  .modal{padding:8px}
+  .sheet.code-sheet{width:min(900px,100%);max-height:96dvh}
+  .sheet.code-sheet .sheet-h{padding:10px 16px 0}
+  .sheet.code-sheet .sheet-h h2{font-size:18px}
+  .sheet.code-sheet .sheet-b{padding:8px 16px 12px}
+  .code-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start}
+  .code-memo{font-size:13.5px;line-height:1.5;padding:9px 11px;margin-bottom:8px}
+  .code-guide{font-size:13px;line-height:1.5;margin-bottom:6px}
+  .code-status{font-size:14px}
+  .code-board{gap:5px 10px}
+  .code-row{padding:3px 6px 3px 11px;border-radius:9px}
+  .code-name{font-size:14.5px}
+  .code-tile{width:34px;height:34px;font-size:19px;border-radius:7px}
+  .code-footer{bottom:-12px;padding-bottom:12px}
+  .code-controls{gap:8px;margin:8px 0 7px}
+  .code-rot{padding:9px;font-size:14.5px;min-height:44px}
+  .code-submit{padding:10px;font-size:16px;min-height:48px}
+  .code-note{font-size:12px;margin-top:6px}
+}

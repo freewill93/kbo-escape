@@ -231,18 +231,35 @@ $('#codeBtn').onclick = async () => {
   const draw = () => {
     const tiles = data.names.map((_, i) => data.tiles[(i - rotation + 10) % 10]);
     const locked = data.lockoutSec > 0;
-    openSheet('🧩 코드판이 어긋났다!', '숫자 타일을 돌려 이름과 맞추세요',
-      `<div class="code-memo">📌 관리인의 넌센스 메모\n${data.relations.map(r => '· ' + esc(r)).join('\n')}\n<span class="memo-note">(숫자는 9 다음에 0으로 돌아온다. 메모가 전부 맞는 정렬이 정답이다.)</span></div>
-       <div class="code-board" id="codeBoard">${data.names.map((n, i) =>
-         `<div class="code-row"><span class="code-name">${esc(n)}</span><span class="code-tile">${tiles[i]}</span></div>`).join('')}
-       </div>
-       <div class="code-controls">
-         <button class="btn code-rot" data-dir="-1" ${locked || pending ? 'disabled' : ''}>▲ 타일 올리기</button>
-         <button class="btn code-rot" data-dir="1" ${locked || pending ? 'disabled' : ''}>▼ 타일 내리기</button>
-       </div>
-       <button class="btn primary wide code-submit" ${locked || pending ? 'disabled' : ''}>${locked ? `코드판 잠금 중 (${data.lockoutSec}초)` : '이 정렬로 맞췄다!'}</button>
-       <p class="code-note">틀리면 -15초 · ${data.maxAttempts}번 틀리면 코드판 30초 잠금 (지금 ${data.attempts}/${data.maxAttempts})</p>`,
-      'metal');
+    /* 현재 정렬에서 메모 조건이 몇 개 성립하는지 — 화면 숫자로 직접 계산 가능한 정보만 보여준다. */
+    const byName = {};
+    data.names.forEach((n, i) => { byName[n] = tiles[i]; });
+    const relOk = data.relations.map(r => (byName[r.a] - byName[r.b] + 10) % 10 === r.d);
+    const okCount = relOk.filter(Boolean).length;
+    const allOk = okCount === data.relations.length;
+    openSheet('🧩 코드판이 어긋났다!', '숫자 열 전체를 한 칸씩 돌려 이름과 맞추세요',
+      `<div class="code-layout">
+         <div class="code-side">
+           <div class="code-memo">📌 관리인의 넌센스 메모\n${data.relations.map((r, i) =>
+             `<span class="memo-line ${relOk[i] ? 'ok' : ''}">${relOk[i] ? '✅' : '⬜'} ${esc(r.text)}</span>`).join('\n')}\n<span class="memo-note">(숫자는 9 다음에 0으로 돌아온다. 예: 8 + 3 = 1)</span></div>
+           <p class="code-guide">타일은 하나씩 고르는 게 아니라 <b>숫자 열 전체가 한 칸씩</b> 돌아갑니다. ▲▼ 버튼이나 보드 스와이프로 돌려서, 메모 조건이 <b>전부 ✅</b>가 되는 정렬에서 제출하세요.</p>
+           <p class="code-status ${allOk ? 'ok' : ''}">메모 조건 ${okCount}/${data.relations.length} 성립 중${allOk ? ' — 지금 제출하면 됩니다!' : ''}</p>
+         </div>
+         <div class="code-main">
+           <div class="code-board" id="codeBoard">${data.names.map((n, i) =>
+             `<div class="code-row"><span class="code-name">${esc(n)}</span><span class="code-tile">${tiles[i]}</span></div>`).join('')}
+           </div>
+           <div class="code-footer">
+             <div class="code-controls">
+               <button class="btn code-rot" data-dir="-1" ${locked || pending ? 'disabled' : ''}>▲ 숫자 열 올리기</button>
+               <button class="btn code-rot" data-dir="1" ${locked || pending ? 'disabled' : ''}>▼ 숫자 열 내리기</button>
+             </div>
+             <button class="btn primary wide code-submit" ${locked || pending ? 'disabled' : ''}>${locked ? `코드판 잠금 중 (${data.lockoutSec}초)` : '이 정렬로 맞췄다!'}</button>
+             <p class="code-note">틀리면 -15초 · ${data.maxAttempts}번 틀리면 코드판 30초 잠금 (지금 ${data.attempts}/${data.maxAttempts})</p>
+           </div>
+         </div>
+       </div>`,
+      'metal code-sheet');
     document.querySelectorAll('.code-rot').forEach(b => b.onclick = () => {
       rotation = (rotation + Number(b.dataset.dir) + 10) % 10; snd.key(); draw();
     });
