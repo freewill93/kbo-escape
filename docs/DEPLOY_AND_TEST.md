@@ -37,6 +37,9 @@ node --test tests/             # 카탈로그 14 + 서버/시나리오 16 = 30�
 python3 tools/e2e_playwright.py          # 스크린샷은 results/ 에 저장
 ```
 
+필요한 것: Python 3 + Playwright(`pip install playwright && playwright install chromium`). Node 경로가 다르면
+`NODE_BIN=/usr/local/bin/node python3 tools/e2e_playwright.py` 처럼 넘긴다.
+
 인트로 → 코드판 배치 → 소품·도구 → 숨은 단서 → 다이얼/휠/키패드 4단계 → 탈출 엔딩 → 세로 화면까지
 UI로 직접 진행한다. 같은 시드로 서버가 만든 판을 정답지로 쓰므로 코드가 바뀌어도 그대로 돈다.
 
