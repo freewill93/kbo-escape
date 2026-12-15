@@ -1,6 +1,8 @@
 # Render Blueprint — KBO 방탈출 v2 (무료 Web Service, npm 의존성 0)
 # 저장소를 Render에 연결하면 이 파일을 읽어 서비스를 만든다.
-# 주의: 예전 필드명 `env: node`는 지금 `runtime: node`로 바뀌었다.
+# 주의 1: 예전 필드명 `env: node`는 지금 `runtime: node`로 바뀌었다(구 필드는 폐기 예정).
+# 주의 2: 빌드할 것이 없을 때 빈 문자열("")은 대시보드에선 통하지만 Blueprint/API 검증에서
+#         거부될 수 있어 Render 문서의 무동작 예시대로 `true`를 쓴다(설치·네트워크 없음).
 services:
   - type: web
     name: kbo-escape-v2
@@ -8,8 +10,7 @@ services:
     plan: free
     region: singapore
     branch: feat/escape-polish
-    # 의존성 0 — 빌드 단계가 없다. Render가 빈 값을 거부하면 `npm install --omit=dev`로 바꾼다.
-    buildCommand: ""
+    buildCommand: "true"
     startCommand: node server.js
     healthCheckPath: /healthz
     envVars:

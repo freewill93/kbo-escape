@@ -65,7 +65,7 @@ Blueprint 없이 손으로 만들 경우 같은 값으로 **New + → Web Servic
 | --- | --- |
 | Runtime | Node |
 | Branch | `feat/escape-polish` |
-| Build Command | (비움 — 의존성 0) |
+| Build Command | `true` (무동작 — 의존성 0). `npm install --omit=dev`로 바꿔도 같다 |
 | Start Command | `node server.js` |
 | Health Check Path | `/healthz` |
 | Instance Type | Free |
@@ -102,5 +102,5 @@ Blueprint 없이 손으로 만들 경우 같은 값으로 **New + → Web Servic
 | 첫 접속이 1분 넘게 걸림 | 무료 인스턴스 슬립 → 정상. 한 번 더 새로고침 |
 | "세션을 찾을 수 없습니다" | 서버 재시작/슬립으로 세션 소멸 → 새 판 시작 |
 | `/healthz`가 4xx·5xx | Render 로그 확인. `healthCheckPath`가 `/healthz`인지, Start Command가 `node server.js`인지 |
-| 배포가 "빌드 실패"로 멈춤 | `buildCommand`가 빈 값이라 거부된 경우 `npm install --omit=dev`로 바꾼다 |
+| 배포가 "빌드 실패"로 멈춤 | `buildCommand`가 `true`인지 확인(빈 문자열은 검증에서 막칠 수 있다). 그래도 안 되면 `npm install --omit=dev`로 바꾼다 |
 | 코드판 타일이 안 보임 | 브라우저 폭이 좁으면 세로 스크롤이 생긴다(팝업 안에서 스크롤). 가로 화면 권장 |
