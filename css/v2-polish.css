@@ -1,0 +1,368 @@
+/* KBO 방탈출 v2-polish — 도구(인벤토리)·숨은 단서, 단계별 자물쇠 UI,
+   소품 문서 스타일, 메모장, 시드 공유, 해금 연출. css/v2.css 뒤에 로드한다. */
+
+/* ---------- 시드 칩 (HUD) ---------- */
+.seed-chip{display:inline-flex;align-items:center;gap:7px;background:#0d1420cc;border:1px solid #3c4c64;
+  border-radius:999px;padding:5px 11px;color:#cfe0f5;font-size:12px;min-height:38px}
+.seed-chip span{color:#7d8fa8;letter-spacing:1px}
+.seed-chip b{font-family:"Courier New",monospace;font-size:15px;letter-spacing:2px;color:#ffd98a}
+.seed-chip i{font-style:normal;border-left:1px solid #2b3a50;padding-left:8px;color:#8fe388;font-weight:700}
+.seed-chip:active{border-color:var(--accent)}
+.seed-chip.hidden{display:none}
+
+/* 인트로 시드 입력 */
+.seed-box{margin:16px 0 4px;padding:13px 14px;border:1px dashed #8a6a2a88;border-radius:14px;
+  background:#0a101bb0}
+.seed-box label{display:block;font-size:13px;font-weight:800;color:#ffd98a;letter-spacing:.5px;margin-bottom:8px}
+.seed-line{display:flex;gap:8px}
+.seed-line input{flex:1;min-width:0;background:#05080d;border:1px solid #3c4c64;border-radius:10px;
+  color:#ffd98a;font-family:"Courier New",monospace;font-size:17px;letter-spacing:3px;
+  padding:11px 12px;text-transform:uppercase}
+.seed-line input::placeholder{color:#5d718c;letter-spacing:2px;font-size:15px}
+.seed-box p{margin:8px 0 0}
+.seed-note{color:#8fe388;font-weight:700}
+
+/* ---------- 도구(인벤토리) ---------- */
+.inv-list{display:flex;flex-wrap:wrap;gap:8px}
+.inv-item{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;
+  background:linear-gradient(#1c2a3d,#121c2a);border:1px solid #2b3a50;color:var(--ink);
+  font-size:14px;font-weight:700;box-shadow:0 3px 0 #0006;text-align:left}
+.inv-item .inv-ico{font-size:19px;line-height:1}
+.inv-item .inv-desc{display:block;font-size:11.5px;font-weight:500;color:var(--dim);margin-top:2px}
+.inv-item.on{border-color:#ffd98a;background:linear-gradient(#3a2f16,#241c0c);
+  box-shadow:0 0 0 2px #ffb34055,inset 0 0 18px #ffb3401f}
+.inv-item.on::after{content:"장착";font-size:10.5px;color:#241600;background:linear-gradient(#ffc35c,#f09a1f);
+  border-radius:999px;padding:2px 7px;margin-left:4px}
+.inv-hint{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--dim)}
+body.equipped .inv-hint{color:#ffd98a}
+body.equipped #scene{cursor:crosshair}
+.confirmed{margin:7px 0 0;font-size:13.5px;font-weight:800;color:#8fe388;min-height:0}
+.memo-preview{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:#d6e2f0;
+  white-space:pre-wrap;word-break:break-word;max-height:78px;overflow:hidden}
+
+/* 벽면(구역) 도구 사용 핫스팟 */
+.hot.wall{width:46px;height:46px;font-size:19px;border-color:#9fd3ff;animation:none;
+  background:radial-gradient(circle at 35% 30%,#ffffff30,#0b1420d9 72%);
+  box-shadow:0 0 0 3px #0007,0 0 16px #6fb2ff88,0 6px 14px #000a}
+.hot.wall .tag{border-color:#3d6f96;color:#cfe8ff}
+
+/* ---------- 단서 소품 문서 스타일 ----------
+   시트(.sheet.paper) 위에 문서 종류별 질감을 얹는다. 본문은 서버가 준 text 그대로(줄바꿈 유지). */
+.doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;
+  border-bottom:2px solid #6b5836;padding-bottom:6px;margin-bottom:12px}
+.doc-mast{font-family:Georgia,"Nanum Myeongjo",serif;font-weight:900;font-size:19px;letter-spacing:2px}
+.doc-mast.small{font-size:13px;letter-spacing:1px;border:1px solid #6b5836;padding:1px 6px;border-radius:4px}
+.doc-title{font-size:13px;color:#6b5836;font-weight:700}
+.doc-body{white-space:pre-wrap;word-break:break-word}
+.doc-stamp{position:absolute;right:16px;top:14px;transform:rotate(9deg);border:2px solid #b23b2e;
+  color:#b23b2e;font-weight:900;font-size:12.5px;letter-spacing:1px;padding:3px 8px;border-radius:6px;
+  opacity:.85}
+.doc-quote{display:block;text-align:center;font-size:30px;font-weight:900;letter-spacing:6px;
+  margin:14px 0;padding:14px 8px;border-top:2px dashed #b39b5e;border-bottom:2px dashed #b39b5e}
+
+/* 신문 스크랩 */
+.sheet.doc-newspaper{background:
+    linear-gradient(#00000012 1px,transparent 1px) 0 0/100% 28px,
+    radial-gradient(120% 100% at 25% 0%,#f8f2e2,#ece0c6 58%,#dbcaa6);
+  color:#241d10}
+.sheet.doc-newspaper .doc-body{font-family:Georgia,"Nanum Myeongjo",serif;font-size:16.5px;line-height:1.85}
+.sheet.doc-newspaper .sheet-h h2{font-family:Georgia,"Nanum Myeongjo",serif;letter-spacing:.5px}
+
+/* 손메모: 노란 줄노트에 연필 */
+.sheet.doc-note{transform:rotate(-.8deg);
+  background:repeating-linear-gradient(#f7f0cf 0 27px,#e3d8a6 27px 28px);
+  border:1px solid #b9a468;color:#2c2410}
+.sheet.doc-note::before{content:"";display:block;height:16px;width:96px;margin:-6px auto 8px;
+  background:#ffffff5e;border:1px solid #00000022;transform:rotate(2deg)}
+.sheet.doc-note .doc-body{font-family:"Segoe Print",Georgia,"Nanum Myeongjo",serif;font-size:16.5px;
+  line-height:28px;color:#2f2712}
+
+/* 포스터 */
+.sheet.doc-poster{background:radial-gradient(120% 100% at 30% 0%,#fff8e6,#f2e5c4 60%,#dfcda2);
+  border:3px double #8a6a2a;color:#231a08}
+.sheet.doc-poster .doc-body{font-size:17px;line-height:1.85}
+.sheet.doc-poster .doc-title{letter-spacing:2px}
+
+/* 증언 카드 묶음 */
+.sheet.doc-card{background:linear-gradient(#0f1725,#0a0f18);color:#eef3fa;border:1px solid #3c4c64}
+.sheet.doc-card .doc-head{border-color:#3c4c64}
+.sheet.doc-card .doc-mast,.sheet.doc-card .doc-title{color:#ffd98a}
+.sheet.doc-card .doc-body{font-size:16px;line-height:1.9;background:#0a1220;border:1px solid #26344a;
+  border-radius:10px;padding:14px 16px;box-shadow:inset 0 0 22px #000}
+
+/* 기록표: 실제 표로 그린다 */
+.sheet.doc-table{background:linear-gradient(#fbf7ec,#efe6cd);color:#241d10}
+.sheet.doc-table .doc-body{font-family:"Courier New",monospace;font-size:15.5px}
+.doc-table-el{border-collapse:collapse;width:100%;margin:10px 0;font-family:"Courier New",monospace;
+  font-size:15px;background:#fffdf6}
+.doc-table-el td,.doc-table-el th{border:1px solid #8b7a52;padding:7px 9px;text-align:center}
+.doc-table-el tr:first-child td{background:#e6d7ae;font-weight:800}
+.doc-para{margin:0 0 6px;white-space:pre-wrap}
+
+/* 라디오 대본 */
+.sheet.doc-script{background:linear-gradient(#f2f2ee,#e3e3dc);color:#1d2024;border-color:#9aa0a6}
+.sheet.doc-script .doc-head{border-color:#5f6469}
+.sheet.doc-script .doc-body{font-family:"Courier New",monospace;font-size:15.5px;line-height:1.95;
+  background:#fbfbf7;border:1px solid #b9beb6;border-radius:8px;padding:14px 16px;
+  box-shadow:inset 0 0 0 4px #ffffff, inset 0 0 30px #0000000d}
+
+/* 게시판 */
+.sheet.doc-board{background:radial-gradient(120% 100% at 40% 0%,#c8a678,#a5814f 60%,#7d5f36);
+  color:#1d1508;border:6px solid #5c4222}
+.sheet.doc-board .doc-head{border-color:#5c4222}
+.sheet.doc-board .doc-body{background:#f7f0d8cc;border-radius:8px;padding:14px 16px;
+  box-shadow:0 8px 20px #0006;font-size:16.5px}
+
+/* 봉투 */
+.sheet.doc-envelope{background:linear-gradient(#f6efd8,#e7dbb8);color:#241d10;border-color:#c0ac7c}
+.sheet.doc-envelope .doc-head{border-bottom-style:dashed}
+.sheet.doc-envelope .doc-body{font-family:"Courier New",monospace;font-size:16px;line-height:1.9}
+
+/* UV 형광 글씨: 어두운 바탕에 청록 발광 */
+.sheet.doc-uv{background:linear-gradient(160deg,#0a1220,#050a12 70%);color:#a9f7ff;border-color:#1d4b5a}
+.sheet.doc-uv .doc-head{border-color:#1d4b5a}
+.sheet.doc-uv .doc-mast,.sheet.doc-uv .doc-title{color:#6fe3ff}
+.sheet.doc-uv .doc-body{text-shadow:0 0 10px #26d8ffcc,0 0 26px #0bb8ff66;font-size:17px;letter-spacing:.5px}
+
+/* 단서 팝업의 도구 사용 버튼 */
+.prop-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;padding-top:14px;
+  border-top:1px dashed #8a6a2a88;white-space:normal}
+.prop-actions .used{opacity:.55}
+.found-item{margin:14px 0 0;padding:11px 13px;border-radius:11px;border:1px solid #1e5c3a;
+  background:#0f2418;color:#c9ffe0;font-weight:700;font-size:14.5px;white-space:normal}
+
+/* ---------- 메모장 ---------- */
+.sheet.memo-sheet{width:min(680px,100%)}
+.memo-area{width:100%;min-height:44vh;resize:vertical;background:#0a101b;color:#eef3fa;
+  border:1px solid #3c4c64;border-radius:12px;padding:14px;font:15.5px/1.7 inherit;
+  white-space:pre-wrap}
+.memo-area:focus{outline:2px solid #ffb34066;border-color:var(--accent)}
+.memo-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;white-space:normal}
+.memo-chip{background:#16202f;border:1px solid #2b3a50;color:#cfe0f5;border-radius:999px;
+  padding:7px 12px;font-size:13px}
+.memo-chip:active{border-color:var(--accent)}
+.memo-state{color:#8fe388;font-size:12.5px;margin:8px 0 0}
+
+/* ---------- 단계별 자물쇠 UI ---------- */
+.lock-sub{color:var(--dim);font-size:13.5px;margin:2px 0 0}
+
+/* 1단계 금고: 회전 다이얼 */
+.dial-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.dial-stage{position:relative;width:min(268px,72vw);aspect-ratio:1;touch-action:none}
+.dial{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 38% 30%,#efdfb6,#c39a48 46%,#7a5a1c 78%,#4a360f 100%);
+  border:4px solid #2a1f0a;
+  box-shadow:0 22px 46px #000b,inset 0 3px 8px #fff8,inset 0 -12px 30px #0009}
+.dial-ring{position:absolute;inset:0;transition:transform .5s cubic-bezier(.24,1.4,.4,1)}
+.dial-num{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:"Courier New",monospace;
+  font-size:19px;font-weight:900;color:#2a1f0a;background:#0000000d;
+  box-shadow:inset 0 1px 0 #fff6}
+.dial-num.hit{background:radial-gradient(circle,#fff8dd,#ffca6a);color:#241600;
+  box-shadow:0 0 12px #ffd98acc,inset 0 0 0 2px #fff}
+.dial-pointer{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;
+  border-left:11px solid transparent;border-right:11px solid transparent;border-top:16px solid #ffd98a;
+  filter:drop-shadow(0 3px 5px #000a);z-index:3}
+.dial-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;aspect-ratio:1;
+  border-radius:50%;background:radial-gradient(circle at 40% 32%,#33445e,#141c28 70%);
+  border:2px solid #0a0f18;box-shadow:inset 0 2px 6px #fff3,0 8px 18px #0009;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;color:#eef3fa}
+.dial-hub .hub-digit{font-family:"Courier New",monospace;font-size:30px;font-weight:900;color:#ffd98a;
+  text-shadow:0 0 10px #ffb34099;line-height:1}
+.dial-hub .hub-label{font-size:11px;letter-spacing:1px;color:#9fb2c8}
+.dial-hub:active{transform:translate(-50%,-50%) scale(.97)}
+.dial-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dial-controls .btn{min-width:74px;min-height:54px;font-size:19px;font-weight:900}
+.dial-steps{display:flex;gap:10px;align-items:center;justify-content:center}
+.dial-step{width:44px;height:58px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-family:"Courier New",monospace;font-size:27px;font-weight:900;color:#ffd98a;
+  background:#05070a;border:2px solid #26344a;box-shadow:inset 0 0 16px #000}
+.dial-step.empty{color:#3d4d63}
+
+/* 2단계 서랍: 숫자 휠 3개 */
+.wheels{display:flex;gap:14px;justify-content:center;align-items:center;margin:6px 0 4px}
+.wheel{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wheel button{width:62px;height:42px;border-radius:10px;font-size:17px;color:#cfe0f5;
+  background:linear-gradient(#33445e,#1a2639);border:1px solid #000;box-shadow:0 3px 0 #05080d}
+.wheel button:active{transform:translateY(2px)}
+.wheel .win{width:62px;height:70px;display:flex;align-items:center;justify-content:center;
+  font-family:"Courier New",monospace;font-size:38px;font-weight:900;color:#ffd98a;
+  background:#05070a;border:2px solid #26344a;border-radius:9px;box-shadow:inset 0 0 18px #000}
+.wheel .win.blank{color:#3d4d63}
+.wheel-label{font-size:11.5px;color:#7d8fa8;letter-spacing:1px}
+.drawer-plate{max-width:340px;margin:14px auto 0;padding:12px 14px;border-radius:10px;text-align:center;
+  background:linear-gradient(#2a2116,#161008);border:1px solid #6b5228;color:#e8d9ae;font-size:13px;
+  box-shadow:inset 0 1px 0 #ffe9b833,0 8px 20px #0008}
+
+/* 3·4단계 키패드 판(캐비닛 / 도어락) */
+.sheet.metal.v-cabinet{background:
+    radial-gradient(circle at 12px 12px,#c9d6e3 2.5px,transparent 3px),
+    radial-gradient(circle at calc(100% - 12px) 12px,#c9d6e3 2.5px,transparent 3px),
+    radial-gradient(circle at 12px calc(100% - 12px),#c9d6e3 2.5px,transparent 3px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#c9d6e3 2.5px,transparent 3px),
+    linear-gradient(160deg,#273a35,#12211d 60%,#0a1512)}
+.sheet.metal.v-door{background:
+    linear-gradient(120deg,#2b3240,#161b25 55%,#0a0e15)}
+.sheet.metal.v-door .keypad button{background:linear-gradient(#3c4d69,#1c2739)}
+.door-handle{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 12px;
+  color:#9fb2c8;font-size:12.5px;letter-spacing:1px}
+.door-handle .bar{width:96px;height:9px;border-radius:6px;background:linear-gradient(#cfd8e4,#7c8798);
+  box-shadow:0 3px 6px #000a;transform-origin:right center;transition:transform .5s}
+.sheet.v-door.turning .door-handle .bar{animation:handle .7s ease-out}
+@keyframes handle{45%{transform:rotate(-22deg) translateX(-2px)}100%{transform:rotate(0)}}
+.cab-latch{display:flex;justify-content:center;margin-bottom:10px;font-size:13px;color:#8fe3c0;letter-spacing:1px}
+
+/* ---------- 해금 연출 ---------- */
+#doorlight{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(120% 100% at 96% 52%,#fff6d8e6,transparent 62%)}
+body.fx-door #doorlight{animation:dooropen 1.9s ease-out}
+@keyframes dooropen{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+body.fx-safe .room{animation:safethud .62s ease-out}
+@keyframes safethud{0%,100%{transform:scale(1)}30%{transform:scale(1.012) translateX(-4px)}
+  60%{transform:scale(1.012) translateX(4px)}}
+body.fx-drawer #scene{animation:drawerknock .5s ease-out}
+@keyframes drawerknock{0%,100%{filter:none}40%{filter:brightness(1.16) saturate(1.1)}}
+body.fx-cabinet #scene{animation:cabswing .6s ease-out}
+@keyframes cabswing{0%,100%{transform:none}35%{transform:translateX(3px) rotate(.2deg)}}
+body.fx-door #scene{animation:doorset .8s ease-out}
+@keyframes doorset{0%,100%{transform:none}30%{transform:scale(1.01) translateX(-3px)}}
+.hot.lock.spin{animation:lockspin .8s ease-out}
+@keyframes lockspin{0%{transform:translate(-50%,-50%) rotate(0)}
+  60%{transform:translate(-50%,-50%) rotate(210deg) scale(1.12)}
+  100%{transform:translate(-50%,-50%) rotate(360deg)}}
+.burst-gold{background:radial-gradient(circle,#fff7dd 0%,#ffd98a99 32%,transparent 68%)}
+.burst-wood{background:radial-gradient(circle,#ffe6c0 0%,#d0904866 34%,transparent 68%)}
+.burst-cool{background:radial-gradient(circle,#dff6ff 0%,#6fb2ff77 34%,transparent 68%)}
+
+/* ---------- 좁은 화면 보정 ---------- */
+@media(max-width:900px){
+  .inv-list{gap:7px}
+  .inv-item{font-size:13.5px;padding:8px 10px}
+  .dial-stage{width:min(236px,66vw)}
+  .wheel button{width:54px;height:38px}
+  .wheel .win{width:54px;height:62px;font-size:32px}
+  .seed-chip{padding:4px 9px}
+  .sheet.memo-sheet{max-height:94dvh}
+  .memo-area{min-height:38vh}
+}
+@media(orientation:landscape) and (max-height:560px){
+  .dial-stage{width:186px}
+  .dial-hub .hub-digit{font-size:24px}
+  .sheet-h h2{font-size:19px}
+  .sheet-b{font-size:15.5px}
+  .wheels{gap:9px}
+  .wheel .win{height:54px;font-size:28px}
+  .memo-area{min-height:30vh}
+}
+@media(prefers-reduced-motion:reduce){
+  .dial-ring{transition:none}
+  body.fx-safe .room,body.fx-drawer #scene,body.fx-cabinet #scene,body.fx-door #scene,
+  body.fx-door #doorlight,.hot.lock.spin{animation:none}
+}
+
+/* ---------- 실플레이 피드백 반영 ---------- */
+/* 코드판: 고정(sticky) 푸터가 숫자 타일 트레이를 덮어 가리던 문제 → 흐름 배치로 바꾼다 */
+.sheet.code-sheet .code-footer{position:static;padding-bottom:0;margin-top:4px}
+.sheet.code-sheet .code-note{margin-bottom:2px}
+/* 왼쪽 끝 라벨이 화면 밖으로 잘리지 않게 */
+.hot.edge-l .tag{left:0;right:auto;transform:none}
+/* 시트가 열려 있는 동안 토스트는 위로 (입력 버튼·타일을 가리지 않게) */
+body.sheet-open #toasts{top:8px;bottom:auto}
+/* 하단 코드판 FAB가 사이드 카드 버튼을 덮지 않게 */
+.side{padding-bottom:86px}
+/* 포스터 큰 글씨가 한 줄에 들어오도록 */
+.doc-quote{font-size:25px;letter-spacing:3px;line-height:1.5}
+html,body{overflow-x:hidden}
+/* 자물쇠·코드판 시트는 열린 뒤 애니메이션이 끝난 상태로 보이게(스크린샷·인쇄 대비) */
+@media(prefers-reduced-motion:reduce){
+  .sheet{animation:none}
+}
+
+/* ---------- 세로 화면(권장 아님, 그래도 플레이 가능하게) ---------- */
+@media (max-width:700px) and (orientation:portrait){
+  .hud{padding:6px 10px;gap:7px}
+  .brand{font-size:15px}
+  .brand small{display:none}
+  .ribbon{order:3;width:100%;margin:0;gap:5px;overflow-x:auto;scrollbar-width:none}
+  .ribbon::-webkit-scrollbar{display:none}
+  .ribbon li{white-space:nowrap;padding:5px 9px;font-size:12px}
+  .hud-tools{margin-left:0;width:100%;gap:6px;flex-wrap:wrap}
+  .seed-chip{padding:4px 8px;min-height:34px}
+  .seed-chip b{font-size:13px;letter-spacing:1px}
+  .seed-chip i{display:none}
+  .scoreboard{padding:2px 9px}
+  .scoreboard small{font-size:9.5px;letter-spacing:1px}
+  .clock{font-size:21px;letter-spacing:2px}
+  .ibtn{padding:6px 10px;font-size:13px;min-height:34px}
+  .layout{padding:8px;gap:10px}
+  .scene{min-height:270px;aspect-ratio:auto}
+  .hot{width:38px;height:38px;font-size:17px}
+  .hot.lock{width:50px;height:50px;font-size:22px}
+  /* 세로에서는 소품 이름표가 서로 겹치므로 자물쇠 이름표만 남긴다 */
+  .hot .tag{display:none}
+  .hot.lock .tag{display:block;font-size:11.5px;padding:2px 7px}
+  .scene-tools{font-size:12.5px;gap:8px}
+  .code-fab{left:10px;right:10px;bottom:10px;font-size:15px;padding:13px;min-height:52px}
+  .cover-card{padding:22px}
+  .cover-card h1{font-size:31px}
+  .lead,.rules{font-size:14.5px}
+  .diff-btn{font-size:14.5px;padding:13px;min-height:50px}
+  .stats b{font-size:24px}
+  .sheet{max-height:92dvh}
+  .dial-stage{width:min(214px,60vw)}
+}
+
+/* 코드판: 1280×800 가로 화면에서 타일·제출 버튼이 스크롤 없이 다 보이게 압축 */
+.sheet.code-sheet .sheet-b{padding:8px 16px 12px}
+.sheet.code-sheet .code-status{font-size:14.5px;margin-bottom:4px}
+.sheet.code-sheet .clue-card{padding:6px 9px;font-size:13.5px;line-height:1.45}
+.sheet.code-sheet .code-board{gap:6px 12px}
+.sheet.code-sheet .code-row{padding:4px 6px 4px 12px}
+.sheet.code-sheet .code-name{font-size:15.5px}
+.sheet.code-sheet .code-slot{width:44px;height:44px}
+.sheet.code-sheet .code-tile{width:38px;height:38px;font-size:22px}
+.sheet.code-sheet .tile-tray{min-height:56px;padding:8px 10px;margin-top:9px;gap:7px}
+.sheet.code-sheet .code-submit{margin-top:9px;padding:12px;font-size:16px;min-height:52px}
+.sheet.code-sheet .code-note{font-size:12px;margin-top:7px}
+
+/* 시트 본문은 pre-wrap이라 템플릿 들여쓰기 줄바꿈이 빈 줄(~29px)로 남는다.
+   조작 UI 컨테이너에서는 줄바꿈을 무시해 버튼·타일이 화면 안에 다 들어오게 한다. */
+.code-layout,.code-side,.code-main,.code-board,.tile-tray,.code-footer,
+.dial-wrap,.dial-stage,.dial-steps,.dial-controls,.wheels,.wheel,
+.keypad,.prop-actions,.memo-bar,.door-handle,.cab-latch,.found-item{white-space:normal}
+
+/* 시트 본문의 기본 pre-wrap을 풀고, 실제로 줄바꿈을 살려야 하는 곳만 유지한다.
+   (템플릿 들여쓰기가 빈 줄로 남아 버튼·휠 사이가 벌어지던 문제) */
+.sheet-b{white-space:normal}
+.doc-body,.doc-para,.memo-area,.memo-preview,.clue-card,.found-item{white-space:pre-wrap}
+/* 시트가 열려 있는 동안 토스트는 시트 바깥(좌하단)으로 — 제목·입력 버튼을 가리지 않게 */
+body.sheet-open #toasts{bottom:14px;top:auto;left:14px;right:auto;transform:none;align-items:flex-start;max-width:min(340px,44vw)}
+body.sheet-open .toast{text-align:left;font-size:14px;padding:10px 15px}
+
+/* 문서 도장은 헤더 안에 인라인으로 — 닫기(✕) 버튼과 겹치지 않게 */
+.doc-head{flex-wrap:wrap}
+.doc-stamp{position:static;transform:rotate(-3deg);margin-left:10px;flex:none}
+.doc-title{margin-left:auto}
+/* 인트로 카드가 800px 높이에 다 들어오게 압축 (넘치면 위가 잘리던 문제) */
+.cover{align-items:safe center}
+.cover-card{padding:26px 30px}
+.cover-card h1{font-size:40px;margin:8px 0}
+.lead{font-size:16px;line-height:1.7}
+.rules{font-size:15px;line-height:1.9;padding-left:20px}
+.seed-box{margin:12px 0 2px;padding:11px 13px}
+@media (max-width:700px) and (orientation:portrait){
+  .hot{width:32px;height:32px;font-size:15px}
+  .hot.lock{width:44px;height:44px;font-size:19px}
+  .scene{min-height:300px}
+}
+
+/* 인트로 카드 높이 미세 조정: 800px 화면에서 아래 링크까지 다 보이게 */
+#intro .cover-card .lead{margin:10px 0}
+#intro .rules{line-height:1.7;font-size:14.5px;margin:10px 0}
+#intro .seed-box{padding:9px 11px}
+#intro .seed-box p{margin-top:6px}
+#intro .diff{margin:14px 0}
+
+/* 어두운 문서(UV·카드·봉투)에는 종이 테이프 장식을 붙이지 않는다 */
+.sheet.doc-uv::before,.sheet.doc-card::before,.sheet.doc-script::before,
+.sheet.doc-board::before,.sheet.doc-envelope::before{display:none}
