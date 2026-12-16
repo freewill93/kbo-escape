@@ -145,3 +145,115 @@ test('기존 g1 링크(hidden 없음)는 그대로 열린다', () => {
   assert.ok(B.checkAnswer(game.s[0], '380'));
   assert.ok(!B.checkAnswer(game.s[0], '381'));
 });
+
+/* ---------- 코드판 자동 생성 ---------- */
+function autoBoardDraft(names) {
+  const draft = B.defaultDraft();
+  const stage = {
+    bg: 'room-archive', lock: '코드판', type: 'board', clue: '', hint: '클루를 하나씩 대입해 보세요.',
+    names: names || [...B.DEFAULT_BOARD_NAMES],
+  };
+  B.autoBoardStage(stage);
+  draft.stages = [stage];
+  return draft;
+}
+/* 생성기와 별개로, 공개 클루 문장 구조만으로 해를 세는 독립 검증(백트래킹). */
+function bruteForceSolutions(names, clues) {
+  const placement = {}; const used = new Set(); let count = 0; const found = [];
+  const order = [...names].sort((a, b) =>
+    clues.filter(c => [c.a, c.b, c.c].includes(b)).length -
+    clues.filter(c => [c.a, c.b, c.c].includes(a)).length);
+  (function bt(i) {
+    if (count >= 2) return;
+    if (i === order.length) {
+      if (clues.every(c => B.CodeBoard.clueSatisfied(c, placement))) {
+        count++; found.push(names.map(n => placement[n]).join(''));
+      }
+      return;
+    }
+    for (let d = 0; d <= 9; d++) {
+      if (used.has(d)) continue;
+      placement[order[i]] = d; used.add(d);
+      const partialOk = clues.every(c => {
+        const vars = [c.a, c.b, c.c].filter(Boolean);
+        return !vars.every(v => placement[v] !== undefined) || B.CodeBoard.clueSatisfied(c, placement);
+      });
+      if (partialOk) bt(i + 1);
+      delete placement[order[i]]; used.delete(d);
+      if (count >= 2) return;
+    }
+  })(0);
+  return { count, found };
+}
+
+test('코드판 자동 생성: 이름 10개, 클루 6~8장, 유일해 보장', () => {
+  const draft = autoBoardDraft();
+  const st = draft.stages[0];
+  assert.strictEqual(st.names.length, 10);
+  assert.ok(st.boardClues.length >= 6 && st.boardClues.length <= 8);
+  assert.match(st.answer, /^[0-9]{10}$/);
+  assert.strictEqual(new Set(st.answer.split('')).size, 10);
+  assert.deepStrictEqual(B.validateDraft(draft).errors, []);
+  const clues = B.CodeBoard.expandClues(st.names, st.boardClues);
+  const brute = bruteForceSolutions(st.names, clues);
+  assert.strictEqual(brute.count, 1, '클루를 만족하는 배치는 정확히 하나여야 한다');
+  assert.strictEqual(brute.found[0], st.answer);
+  // 어느 클루도 이름 하나의 숫자를 직접 말하지 않는다
+  for (const c of clues) assert.ok(!/의 숫자는 [0-9]다/.test(c.text), c.text);
+});
+
+test('코드판 자동 생성: 이름 변경이 클루 문장에 반영된다', () => {
+  const custom = ['가람', '나래', '다온', '라온', '마루', '바람', '사라', '아라', '자라', '차라'];
+  const draft = autoBoardDraft(custom);
+  const texts = B.boardClueTexts(draft.stages[0]);
+  assert.ok(texts.some(t => custom.some(n => t.includes(n))));
+  assert.ok(!texts.some(t => t.includes('박철순')));
+  // 생성 뒤 이름을 바꿔도 인덱스 기반 클루라 문장만 새 이름으로 바뀐다
+  draft.stages[0].names[0] = '새이름';
+  const renamed = B.boardClueTexts(draft.stages[0]);
+  assert.ok(!renamed.some(t => t.includes('가람')));
+  assert.deepStrictEqual(B.validateDraft(draft).errors, []);
+});
+
+test('코드판 정답 배치를 바꾸면 클루를 재생성해 유일해를 유지한다', () => {
+  const draft = autoBoardDraft();
+  const st = draft.stages[0];
+  st.answer = '9876543210';
+  B.regenerateBoardClues(st);
+  assert.strictEqual(st.answer, '9876543210');
+  assert.deepStrictEqual(B.validateDraft(draft).errors, []);
+  const clues = B.CodeBoard.expandClues(st.names, st.boardClues);
+  assert.strictEqual(bruteForceSolutions(st.names, clues).found[0], '9876543210');
+  // 재생성 없이 정답만 바꾸면 검증이 막는다
+  st.answer = '0123456789';
+  assert.ok(B.validateDraft(draft).errors.some(e => e.includes('자동 생성')));
+});
+
+test('자동 생성 코드판 공유 링크 왕복: 클루와 판정이 유지된다', () => {
+  const draft = autoBoardDraft();
+  const st = draft.stages[0];
+  const token = B.encodeGame(B.draftToGame(draft));
+  assert.ok(token.startsWith('g1.'));
+  const game = B.decodeGame(token);
+  assert.deepStrictEqual(game.s[0].names, st.names);
+  assert.deepStrictEqual(game.s[0].bc, st.boardClues);
+  assert.ok(B.checkAnswer(game.s[0], st.answer));
+  assert.ok(!B.checkAnswer(game.s[0], st.answer.split('').reverse().join('')));
+  const clues = B.CodeBoard.expandClues(game.s[0].names, game.s[0].bc);
+  assert.strictEqual(clues.length, st.boardClues.length);
+  const placement = {}; st.names.forEach((n, i) => placement[n] = Number(st.answer[i]));
+  assert.ok(clues.every(c => B.CodeBoard.clueSatisfied(c, placement)));
+});
+
+test('기존 수동 코드판 g1 링크(bc 없음)는 그대로 열린다', () => {
+  const salt = '0123456789abcdef';
+  const legacy = {
+    v: 1, t: '옛 코드판 게임', i: '인트로', m: 15, ib: 'room-locker', eb: 'room-dugout',
+    s: [{ b: 'room-archive', l: '코드판', y: 'board', c: '단서대로 배치하라.', h: '힌트',
+          names: ['삼성', '롯데', 'NC', '키움'],
+          a: B.hashAnswer('3801', salt), k: salt, n: 4 }],
+  };
+  const game = B.decodeGame(B.encodeGame(legacy));
+  assert.strictEqual(game.s[0].bc, undefined);
+  assert.ok(B.checkAnswer(game.s[0], '3801'));
+});

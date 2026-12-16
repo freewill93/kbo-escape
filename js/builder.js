@@ -51,10 +51,7 @@ function typeFields(st, rerender) {
     box.appendChild(field('기록 계산식 (숫자와 + - * / ( )만)', st.expression, v => { st.expression = v; const el = box.querySelector('.calc-result'); if (el) el.textContent = calcText(st); }, { type: 'text', maxlength: 60, placeholder: '예: 54-22-24' }));
     const p = document.createElement('p'); p.className = 'dim calc-result'; p.textContent = calcText(st); box.appendChild(p);
   }
-  if (st.type === 'board') {
-    box.appendChild(field('이름 목록 (쉼표로 구분, 3~6개)', (st.names || []).join(', '), v => st.names = v.split(',').map(x => x.trim()).filter(Boolean), { type: 'text', placeholder: '예: 삼성, 롯데, NC, 키움' }));
-    box.appendChild(field('이름 순서대로 정답 숫자 (서로 다르게)', st.answer, v => st.answer = v, { type: 'text', maxlength: 6, placeholder: '예: 3801' }));
-  }
+  if (st.type === 'board') box.appendChild(boardFields(st));
   if (st.type === 'hidden') {
     const guide = document.createElement('p'); guide.className = 'dim';
     guide.textContent = '위 단서 문장은 처음부터 보이는 안내입니다. 플레이어가 아래 도구 중 맞는 것을 골라야 숨은 단서가 공개되고, 그 뒤에 숫자 코드를 입력합니다.';
@@ -84,6 +81,110 @@ function typeFields(st, rerender) {
   }
   return box;
 }
+
+/* 코드판 단계 입력: 기본은 자동 생성(이름 10개 -> 정답 배치+유일해 클루),
+   수동 클루 입력은 고급 옵션으로 남긴다. */
+function boardPreviewHtml(st) {
+  const names = (st.names || []).map(x => String(x).trim()).filter(Boolean);
+  if (!st.boardAuto) return '<p class="dim">수동 모드입니다. 위 단서 문장에 배치 규칙을 직접 쓰세요. 유일해는 보장되지 않습니다.</p>';
+  const texts = B.boardClueTexts(st);
+  if (!texts.length) return '<p class="dim">아직 생성된 코드표가 없습니다. 이름 10개를 확인하고 <b>코드표 자동 생성</b>을 눌러주세요.</p>';
+  const answerLine = names.map((n, i) => esc(n) + '=' + esc(String(st.answer || '')[i] || '?')).join(' · ');
+  return '<p class="dim"><b>미리보기</b> — 정답 배치: ' + answerLine + '</p>' +
+    '<p class="dim">클루 ' + texts.length + '장, 전부 조합하면 배치가 하나로 정해집니다(유일해 보장). 플레이어에게는 아래 클루 카드만 보입니다.</p>' +
+    '<ol class="board-clue-list">' + texts.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>';
+}
+function boardFields(st) {
+  const box = document.createElement('div');
+  const guide = document.createElement('p'); guide.className = 'dim';
+  guide.textContent = st.boardAuto
+    ? '이름 10개를 넣고 코드표 자동 생성을 누르면 정답 배치와 클루가 자동으로 만들어집니다. 마음에 안 들면 다시 뽑으세요. 정답 배치를 직접 바꾸면 클루를 그 배치에 맞게 다시 뽑습니다.'
+    : '수동 모드(고급): 이름과 정답 숫자를 직접 정하고, 위 단서 문장에 규칙을 쓰세요.';
+  box.appendChild(guide);
+  const preview = document.createElement('div');
+  preview.className = 'board-preview'; preview.innerHTML = boardPreviewHtml(st);
+  const namesField = field(
+    st.boardAuto ? '이름 10개 (쉼표로 구분, 기본값은 실제 선수/구단)' : '이름 목록 (쉼표로 구분, 3~10개)',
+    (st.names || []).join(', '),
+    v => { st.names = v.split(',').map(x => x.trim()).filter(Boolean); preview.innerHTML = boardPreviewHtml(st); },
+    { type: 'text', placeholder: B.DEFAULT_BOARD_NAMES.join(', ') });
+  box.appendChild(namesField);
+
+  const actions = document.createElement('div'); actions.className = 'actions board-actions';
+  const runGenerate = (btn, keepAnswer) => {
+    const names = (st.names || []).map(x => String(x).trim()).filter(Boolean);
+    const namesOk = names.length === 10 && new Set(names).size === 10;
+    btn.disabled = true; btn.textContent = '생성 중…';
+    /* 생성에 1초 가까이 걸릴 수 있어 버튼 상태를 먼저 그린 뒤 실행한다. */
+    setTimeout(() => {
+      try {
+        if (keepAnswer) B.regenerateBoardClues(st);
+        else B.autoBoardStage(st);
+        if (!cleanClue(st)) st.clue = B.AUTO_BOARD_CLUE;
+        changed();
+        toast(namesOk ? '코드표와 클루를 만들었습니다. 미리보기로 확인하세요.'
+          : '이름이 10개가 아니어서 기본 이름(실제 선수/구단)으로 채웠습니다.', namesOk ? 'good' : 'bad');
+      } catch (e) {
+        btn.disabled = false; btn.textContent = '🎲 코드표 자동 생성';
+        toast(e.message || '생성에 실패했습니다. 다시 눌러주세요.', 'bad');
+      }
+    }, 30);
+  };
+  const genBtn = document.createElement('button');
+  genBtn.type = 'button'; genBtn.className = 'btn primary';
+  genBtn.textContent = st.boardAuto && B.boardClueTexts(st).length ? '🎲 다시 뽑기 (새 정답+클루)' : '🎲 코드표 자동 생성';
+  genBtn.onclick = () => runGenerate(genBtn, false);
+  actions.appendChild(genBtn);
+  if (st.boardAuto && B.boardClueTexts(st).length) {
+    const clueBtn = document.createElement('button');
+    clueBtn.type = 'button'; clueBtn.className = 'btn';
+    clueBtn.textContent = '클루만 다시 뽑기 (정답 유지)';
+    clueBtn.onclick = () => runGenerate(clueBtn, true);
+    actions.appendChild(clueBtn);
+  }
+  const modeBtn = document.createElement('button');
+  modeBtn.type = 'button'; modeBtn.className = 'btn ghost';
+  modeBtn.textContent = st.boardAuto ? '수동 입력으로 전환 (고급)' : '자동 생성으로 전환';
+  modeBtn.onclick = () => {
+    if (st.boardAuto) { st.boardAuto = false; delete st.boardClues; }
+    else {
+      st.boardAuto = true;
+      const names = (st.names || []).map(x => String(x).trim()).filter(Boolean);
+      if (names.length !== 10 || new Set(names).size !== 10) st.names = [...B.DEFAULT_BOARD_NAMES];
+      if (!cleanClue(st)) st.clue = B.AUTO_BOARD_CLUE;
+    }
+    changed();
+  };
+  actions.appendChild(modeBtn);
+  box.appendChild(actions);
+
+  /* 정답 배치: 자동 모드에서는 직접 바꾸면 클루를 재생성하고,
+     수동 모드에서는 이름 순서대로 서로 다른 숫자를 입력한다. */
+  const ansLabel = document.createElement('label');
+  ansLabel.textContent = st.boardAuto
+    ? '정답 배치 (이름 순서대로 0~9 한 번씩 — 바꾸면 클루 자동 재생성)'
+    : '이름 순서대로 정답 숫자 (서로 다르게)';
+  const ansInput = document.createElement('input');
+  ansInput.type = 'text'; ansInput.maxLength = 10; ansInput.autocomplete = 'off';
+  ansInput.placeholder = st.boardAuto ? '자동 생성하면 채워집니다' : '예: 3801';
+  ansInput.value = st.answer || '';
+  ansInput.addEventListener('input', () => { st.answer = ansInput.value; save(); refreshShare(false); });
+  ansInput.addEventListener('change', () => {
+    if (!st.boardAuto) return;
+    const v = ansInput.value.replace(/[^0-9]/g, '');
+    if (v.length !== 10 || new Set(v.split('')).size !== 10) {
+      toast('정답 배치는 0~9를 한 번씩 쓰는 10자리여야 합니다.', 'bad'); return;
+    }
+    st.answer = v;
+    runGenerate(genBtn, true);
+  });
+  ansLabel.appendChild(ansInput);
+  box.appendChild(ansLabel);
+  box.appendChild(preview);
+  return box;
+}
+function cleanClue(st) { return String(st.clue || '').trim(); }
+
 function calcText(st) {
   const v = B.evalExpression(st.expression);
   return v === null ? '계산식을 확인하세요.' : '계산 결과(정답): ' + Math.round(v);
@@ -120,7 +221,14 @@ function renderStages() {
   });
 }
 function ensureTypeDefaults(st) {
-  if (st.type === 'board') { st.names = st.names && st.names.length ? st.names : ['삼성', '롯데', 'NC', '키움']; st.answer = st.answer || '3801'; }
+  if (st.type === 'board' && !st.boardAuto && !(st.names && st.names.length)) {
+    /* 새 코드판은 자동 생성 기본: 이름 10개 기본값, 버튼을 누르면 정답+클루 생성 */
+    st.names = [...B.DEFAULT_BOARD_NAMES];
+    st.boardAuto = true;
+    st.answer = '';
+    delete st.boardClues;
+    if (!cleanClue(st)) st.clue = B.AUTO_BOARD_CLUE;
+  }
   if (st.type === 'hidden') {
     if (!B.TOOLS[st.tool]) st.tool = 'driver';
     st.hiddenClue = st.hiddenClue || '패널 뒤 메모: 삼성 2점, 롯데 7점, NC 4점. 세 팀의 점수를 순서대로 눌러라.';

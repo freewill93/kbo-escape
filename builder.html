@@ -27,7 +27,7 @@
 
   <section class="card">
     <div class="row between"><h2>2. 단계(방) 구성</h2><button class="btn" id="addStage">+ 단계 추가</button></div>
-    <p class="dim">단계마다 배경, 퍼즐 틀, 단서와 정답을 정하세요. 순서 버튼으로 방 순서를 바꿀 수 있습니다. 퍼즐 틀에는 돋보기·UV 램프·드라이버 중 맞는 도구를 골라야 숨은 단서가 공개되는 틀도 있습니다. 로고·유니폼·선수 얼굴 이미지는 넣지 마세요.</p>
+    <p class="dim">단계마다 배경, 퍼즐 틀, 단서와 정답을 정하세요. 순서 버튼으로 방 순서를 바꿀 수 있습니다. 코드판 틀은 이름 10개를 넣으면 정답 배치와 유일해 클루를 자동 생성하고, 도구 틀은 돋보기·UV 램프·드라이버 중 맞는 도구를 골라야 숨은 단서가 공개됩니다. 로고·유니폼·선수 얼굴 이미지는 넣지 마세요.</p>
     <div id="stages"></div>
   </section>
 
@@ -46,6 +46,7 @@
   </section>
 </main>
 <div id="toasts" aria-live="polite"></div>
+<script src="js/codeboard-core.js"></script>
 <script src="js/builder-core.js"></script>
 <script src="js/builder.js"></script>
 </body>

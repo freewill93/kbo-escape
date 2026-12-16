@@ -77,3 +77,13 @@ textarea{line-height:1.55;resize:vertical}input:focus,textarea:focus,select:focu
   .top{padding-top:12px}.top h1{font-size:26px}.play-hero{min-height:210px}.play-hero h1{font-size:30px}
   .keypad button{min-height:50px;padding:10px 0}.code-display{font-size:32px;min-height:62px;padding:8px 6px 8px 20px}
 }
+
+.board-preview{margin-top:14px;background:#0d141f;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.board-preview p{margin:6px 0;line-height:1.6}
+.board-clue-list{margin:8px 0 4px;padding-left:22px;line-height:1.75}
+.board-actions .btn{flex:1;min-width:170px}
+.clue-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.clue-card{background:linear-gradient(#fff8e2,#f3e8cf);color:#2a2113;border:1px solid #b39b5e;border-radius:11px;padding:10px 12px;line-height:1.55;font-weight:600}
+.clue-card.ok{outline:3px solid var(--good)}
+.clue-mark{margin-right:6px}
+@media(max-width:760px){.clue-cards{grid-template-columns:1fr}}

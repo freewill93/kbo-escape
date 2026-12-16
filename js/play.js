@@ -48,8 +48,10 @@ function renderStage() {
   } else if (st.y === 'choice') {
     answerHtml = '<div class="choice-list">' + st.opts.map((o, i) => '<button class="btn" data-choice="' + i + '">' + (i + 1) + '. ' + esc(o) + '</button>').join('') + '</div>';
   } else if (st.y === 'board') {
-    boardState = { slots: Array(st.names.length).fill(null), selected: null };
-    answerHtml = '<div class="board-names" id="boardNames"></div><div class="tile-tray" id="tileTray"></div>' +
+    boardState = { slots: Array(st.names.length).fill(null), selected: null,
+      clues: st.bc && B.CodeBoard ? B.CodeBoard.expandClues(st.names, st.bc) : [] };
+    answerHtml = (boardState.clues.length ? '<div id="boardClues"></div>' : '') +
+      '<div class="board-names" id="boardNames"></div><div class="tile-tray" id="tileTray"></div>' +
       '<div class="play-actions"><button class="btn primary" id="boardSubmit">배치 제출</button></div>' +
       '<p class="dim">숫자 타일을 누른 뒤 이름 옆 칸을 누르세요. 칸을 다시 누르면 타일이 돌아옵니다.</p>';
   } else if (st.y === 'hidden') {
@@ -119,6 +121,17 @@ function bindKeypad(st) {
 }
 function bindBoard(st) {
   const draw = () => {
+    const clueBox = document.getElementById('boardClues');
+    if (clueBox && boardState.clues.length) {
+      const placement = {};
+      st.names.forEach((name, i) => placement[name] = boardState.slots[i]);
+      const ok = boardState.clues.map(c => B.CodeBoard.clueSatisfied(c, placement));
+      const okCount = ok.filter(Boolean).length;
+      clueBox.innerHTML = '<p class="dim">클루 ' + okCount + '/' + boardState.clues.length + ' 성립 중' +
+        (okCount === boardState.clues.length ? ' — 지금 제출하면 됩니다!' : ' — 클루를 전부 만족하는 배치는 하나뿐입니다.') + '</p>' +
+        '<div class="clue-cards">' + boardState.clues.map((c, i) =>
+          '<div class="clue-card' + (ok[i] ? ' ok' : '') + '"><span class="clue-mark">' + (ok[i] ? '✅' : '⬜') + '</span>' + esc(c.text) + '</div>').join('') + '</div>';
+    }
     document.getElementById('boardNames').innerHTML = st.names.map((name, i) =>
       '<div class="board-row"><span>' + esc(name) + '</span><button class="board-slot" data-slot="' + i + '">' + (boardState.slots[i] === null ? '·' : boardState.slots[i]) + '</button></div>').join('');
     const used = new Set(boardState.slots.filter(x => x !== null));

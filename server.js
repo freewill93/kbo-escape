@@ -13,6 +13,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const CodeBoard = require('./js/codeboard-core.js');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT = __dirname;
@@ -221,223 +222,25 @@ function genGame(seed) {
 }
 
 /* ---------- 코드판 드래그 배치 논리 퍼즐 ----------
-   코드표는 그냥 읽는 표가 아니다. 이름 10개 옆 빈 칸에 숫자 타일 0~9를
-   드래그해 배치하는 논리 퍼즐이며, 클루 카드 6~8장을 전부 조합하면
-   배치가 정확히 하나로 정해진다(생성 시 해를 세어 유일할 때만 채택).
+   이름 10개 옆 빈 칸에 숫자 타일 0~9를 드래그해 배치하는 논리 퍼즐이며,
+   클루 카드 6~8장을 전부 조합하면 배치가 정확히 하나로 정해진다.
+   생성·유일해 검증 로직은 빌더와 공유하는 js/codeboard-core.js에 있고,
+   여기서는 본 게임 이름/분류와 시드 난수를 주입한다.
    진짜 이름-숫자 매핑은 서버에만 있고, 제출 판정은 서버가 한다.
    자물쇠가 열릴 때마다 타일이 다시 흩어지고 새 클루로 다시 맞춰야 한다. */
-const hasBatchim = w => {
-  const c = w.charCodeAt(w.length - 1);
-  return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 !== 0;
-};
-const eunNeun = w => w + (hasBatchim(w) ? '은' : '는');
-const iGa = w => w + (hasBatchim(w) ? '이' : '가');
-const waGwa = w => w + (hasBatchim(w) ? '과' : '와');
 const TEAM_SET = new Set(TEAMS);
-const ENTRY_INDEX = {}; ENTRIES.forEach((e, i) => ENTRY_INDEX[e] = i);
-
-/* 클루 내부 표현(숫자 배열): [종류, ...인자]
-   0 홀짝(a,v) · 1 범위(a,lo,hi) · 2 대소(a>b) · 3 이웃(|a-b|=1)
-   4 차이(a-b=v) · 5 합(a+b=v) · 6 순서(a<b<c) · 7 세 합(a+b+c=v)
-   8 숫자 주인 분류(숫자 v는 팀/선수) · 9 홀짝 같음(a,b,v) · 10 3의 배수(a,v)
-   11 셋 중 최대(a) · 12 셋 중 최소(a) */
-function clueVars(c) {
-  if (c[0] === 0 || c[0] === 1 || c[0] === 10) return [c[1]];
-  if (c[0] === 8) return [];
-  if (c[0] === 6 || c[0] === 7 || c[0] === 11 || c[0] === 12) return [c[1], c[2], c[3]];
-  return [c[1], c[2]];
-}
-/* 클루 집합의 해(0~9 순열 배치) 개수를 cap까지 센다. 유일해 검증용. */
+const BOARD_CATEGORIES = ENTRIES.map(e => TEAM_SET.has(e) ? 'team' : 'player');
 function countClueSolutions(clues, cap) {
-  const val = new Int8Array(10).fill(-1);
-  const owner = new Int8Array(10).fill(-1);
-  let usedMask = 0, count = 0;
-  const domains = new Array(10).fill(0x3ff);
-  for (const c of clues) {
-    if (c[0] === 0) { let m = 0; for (let d = 0; d < 10; d++) if (d % 2 === c[2]) m |= 1 << d; domains[c[1]] &= m; }
-    if (c[0] === 1) { let m = 0; for (let d = c[2]; d <= c[3]; d++) m |= 1 << d; domains[c[1]] &= m; }
-    if (c[0] === 10) { let m = 0; for (let d = 0; d < 10; d++) if ((d % 3 === 0) === !!c[2]) m |= 1 << d; domains[c[1]] &= m; }
-    if (c[0] === 8) for (let i = 0; i < 10; i++)
-      if (TEAM_SET.has(ENTRIES[i]) !== !!c[2]) domains[i] &= ~(1 << c[1]);
-  }
-  const byVar = Array.from({ length: 10 }, () => []);
-  const catClues = [];
-  for (const c of clues) {
-    if (c[0] === 8) { catClues.push(c); continue; }
-    for (const v of new Set(clueVars(c))) byVar[v].push(c);
-  }
-  function ok(c) {
-    const A = val[c[1]], B = val[c[2]], C = val[c[3]];
-    switch (c[0]) {
-      case 0: case 1: case 10: return true; // 도메인으로 강제됨
-      case 2: return A < 0 || B < 0 || A > B;
-      case 3: return A < 0 || B < 0 || Math.abs(A - B) === 1;
-      case 4: return A < 0 || B < 0 || A - B === c[3];
-      case 5: return A < 0 || B < 0 || A + B === c[3];
-      case 6: return A < 0 || B < 0 || C < 0 || (A < B && B < C);
-      case 7: return A < 0 || B < 0 || C < 0 || A + B + C === c[4];
-      case 9: return A < 0 || B < 0 || (A % 2 === B % 2) === !!c[3];
-      case 11: return A < 0 || B < 0 || C < 0 || (A > B && A > C);
-      case 12: return A < 0 || B < 0 || C < 0 || (A < B && A < C);
-    }
-    return true;
-  }
-  const order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].sort((x, y) => byVar[y].length - byVar[x].length);
-  function bt(pos) {
-    if (count >= cap) return;
-    if (pos === 10) { count++; return; }
-    const i = order[pos];
-    let avail = domains[i] & ~usedMask;
-    while (avail) {
-      const bit = avail & -avail; avail ^= bit;
-      const d = 31 - Math.clz32(bit);
-      val[i] = d; owner[d] = i; usedMask |= bit;
-      let good = true;
-      for (const c of byVar[i]) if (!ok(c)) { good = false; break; }
-      if (good) for (const c of catClues) {
-        const o = owner[c[1]];
-        if (o >= 0 && TEAM_SET.has(ENTRIES[o]) !== !!c[2]) { good = false; break; }
-      }
-      if (good) bt(pos + 1);
-      val[i] = -1; owner[d] = -1; usedMask ^= bit;
-      if (count >= cap) return;
-    }
-  }
-  bt(0);
-  return count;
-}
-/* 정답 배치(sol: 이름 인덱스 -> 숫자)에 대해 참인 클루 후보 풀을 만든다.
-   어느 클루도 이름 하나의 숫자를 직접 말하지 않는다. */
-function genCluePool(sol) {
-  const pool = [];
-  for (let i = 0; i < 10; i++) {
-    pool.push([0, i, sol[i] % 2]);
-    const d = sol[i];
-    pool.push([1, i, d <= 2 ? 0 : d >= 7 ? 7 : 3, d <= 2 ? 2 : d >= 7 ? 9 : 6]);
-    pool.push([10, i, sol[i] % 3 === 0 ? 1 : 0]);
-  }
-  const pairs = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-    .flatMap(a => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(b => b !== a).map(b => [a, b])));
-  const seen = {};
-  const add = (key, clue, limit) => { seen[key] = (seen[key] || 0) + 1; if (seen[key] <= limit) pool.push(clue); };
-  for (const [a, b] of pairs) {
-    const d = sol[a] - sol[b];
-    if (d > 0) add('cmp', [2, a, b], 30);
-    if (Math.abs(d) === 1) add('adj', [3, a, b], 18);
-    if (d >= 2 && d <= 6) add('diff', [4, a, b, d], 30);
-    add('sum', [5, a, b, sol[a] + sol[b]], 30);
-    add('sp', [9, a, b, sol[a] % 2 === sol[b] % 2 ? 1 : 0], 16);
-  }
-  for (let t = 0; t < 60; t++) {
-    const [a, b, c] = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3).sort((x, y) => sol[x] - sol[y]);
-    pool.push([6, a, b, c]);
-    pool.push([7, a, b, c, sol[a] + sol[b] + sol[c]]);
-    pool.push([11, c, a, b]);
-    pool.push([12, a, b, c]);
-  }
-  for (let d = 0; d < 10; d++) pool.push([8, d, TEAM_SET.has(ENTRIES[sol.indexOf(d)]) ? 1 : 0]);
-  return pool;
-}
-const CLUE_KIND_CAP = { 0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 1, 8: 2, 9: 1, 10: 1, 11: 1, 12: 1 };
-/* 해를 가장 많이 줄이는 클루를 종류 균형을 지키며 탐욕 선택한다. */
-function pickCluesGreedy(pool) {
-  const chosen = [], kindCount = {};
-  let cur = 3628800;
-  while (chosen.length < 8) {
-    const byKind = {};
-    for (const c of pool) {
-      if (chosen.includes(c) || (kindCount[c[0]] || 0) >= CLUE_KIND_CAP[c[0]]) continue;
-      (byKind[c[0]] = byKind[c[0]] || []);
-      if (byKind[c[0]].length < 6) byKind[c[0]].push(c);
-    }
-    let best = null, bestScore = Infinity, bestCnt = Infinity;
-    for (const c of Object.values(byKind).flat()) {
-      const cnt = countClueSolutions([...chosen, c], Math.min(cur, 30000));
-      const score = Math.log2(cnt + 1) + (kindCount[c[0]] || 0) * 1.2;
-      if (score < bestScore) { bestScore = score; best = c; bestCnt = cnt; }
-    }
-    if (!best) break;
-    chosen.push(best);
-    kindCount[best[0]] = (kindCount[best[0]] || 0) + 1;
-    cur = bestCnt;
-    if (cur === 1 && chosen.length >= 6) break;
-  }
-  return chosen;
-}
-/* 종류 상한을 풀고 강한 클루 위주로 무작위 조합해 유일해를 찾는 예비 경로. */
-function pickCluesRandom(pool) {
-  const weight = { 0: 2, 1: 2, 2: 3, 3: 4, 4: 6, 5: 6, 6: 5, 7: 6, 8: 3, 9: 2, 10: 1, 11: 3, 12: 3 };
-  const bag = [];
-  pool.forEach(c => { for (let i = 0; i < weight[c[0]]; i++) bag.push(c); });
-  for (let t = 0; t < 3000; t++) {
-    const k = 7 + (t % 2);
-    const chosen = [], seenKeys = new Set();
-    while (chosen.length < k) {
-      const c = bag[rnd(bag.length)], key = c.join(',');
-      if (seenKeys.has(key)) continue;
-      seenKeys.add(key); chosen.push(c);
-    }
-    if (countClueSolutions(chosen, 2) === 1) return chosen;
-  }
-  return null;
-}
-const CLUE_KIND_NAME = ['parity', 'range', 'compare', 'adjacent', 'diff', 'sum', 'order3', 'sum3',
-  'catDigit', 'sameParity', 'mult3', 'maxOf3', 'minOf3'];
-/* 클루 문장. 한두 장은 넌센스 포장을 씌우되 숫자 관계는 분명하게 적는다. */
-function clueText(c, nonsense) {
-  const N = i => ENTRIES[i];
-  const a = N(c[1]), b = N(c[2]), d = N(c[3]);
-  switch (c[0]) {
-    case 0: return nonsense
-      ? `관리인이 속삭인다. ${a}의 타일은 ${c[2] ? '홀수' : '짝수'} 자리에서만 반짝인다.`
-      : `${a}의 숫자는 ${c[2] ? '홀수' : '짝수'}다.`;
-    case 1: return `${a}의 숫자는 ${c[2]}~${c[3]} 사이다.`;
-    case 2: return nonsense
-      ? `응원석에서 보면 ${iGa(a)} ${b}보다 한 칸이라도 앞에 서 있다. (${a}의 숫자 > ${b}의 숫자)`
-      : `${a}의 숫자는 ${b}의 숫자보다 크다.`;
-    case 3: return `${waGwa(a)} ${b}의 숫자는 이웃해 있다. (차이가 1)`;
-    case 4: return nonsense
-      ? `${eunNeun(a)} ${b}보다 ${c[3]}만큼 더 으스댄다. (${a}의 숫자 = ${b}의 숫자 + ${c[3]})`
-      : `${a}의 숫자는 ${b}의 숫자보다 ${c[3]} 크다.`;
-    case 5: return `${waGwa(a)} ${b}의 숫자를 더하면 ${c[3]}이다.`;
-    case 6: return `작은 숫자부터 ${a}, ${b}, ${d} 순서다.`;
-    case 7: return `${a}, ${b}, ${d} 세 숫자의 합은 ${c[4]}이다.`;
-    case 8: return `숫자 ${c[1]} 타일은 ${c[2] ? '팀 이름' : '선수 이름'} 옆에 있다.`;
-    case 9: return `${waGwa(a)} ${b}의 숫자는 ${c[3] ? '둘 다 홀수이거나 둘 다 짝수다' : '하나는 홀수, 하나는 짝수다'}.`;
-    case 10: return `${a}의 숫자는 3의 배수${c[2] ? '다' : '가 아니다'}.`;
-    case 11: return `${a}, ${b}, ${d} 중 가장 큰 숫자는 ${a}의 것이다.`;
-    case 12: return `${a}, ${b}, ${d} 중 가장 작은 숫자는 ${a}의 것이다.`;
-  }
-  return '';
-}
-/* 클라이언트용 클루 객체. 이름과 관계만 담고 정답 배치는 담지 않는다. */
-function publicClue(c, nonsense) {
-  const clue = { kind: CLUE_KIND_NAME[c[0]], text: clueText(c, nonsense) };
-  if (c[0] === 8) { clue.digit = c[1]; clue.cat = c[2] ? 'team' : 'player'; return clue; }
-  clue.a = ENTRIES[c[1]];
-  if ([2, 3, 4, 5, 9].includes(c[0])) clue.b = ENTRIES[c[2]];
-  if ([6, 7, 11, 12].includes(c[0])) { clue.b = ENTRIES[c[2]]; clue.c = ENTRIES[c[3]]; }
-  if (c[0] === 0 || c[0] === 10) clue.v = c[2];
-  if (c[0] === 1) { clue.lo = c[2]; clue.hi = c[3]; }
-  if (c[0] === 4 || c[0] === 5 || c[0] === 9) clue.v = c[3];
-  if (c[0] === 7) clue.v = c[4];
-  return clue;
+  return CodeBoard.countSolutions(clues, cap, BOARD_CATEGORIES);
 }
 function genCodeBoard(game, seed) {
-  return withRng(seed, () => genCodeBoardOnce(game));
-}
-function genCodeBoardOnce(game) {
-  const sol = ENTRIES.map(e => game.codeTable[e]);
-  for (let attempt = 0; attempt < 16; attempt++) {
-    const pool = shuffle(genCluePool(sol));
-    const clues = attempt < 12 ? pickCluesGreedy(pool) : pickCluesRandom(pool);
-    if (!clues || clues.length < 6 || clues.length > 8) continue;
-    if (countClueSolutions(clues, 2) !== 1) continue; // 유일해일 때만 채택
-    const nonsenseIdx = new Set(shuffle(clues.map((_, i) => i)).slice(0, 2));
-    return { clues: clues.map((c, i) => publicClue(c, nonsenseIdx.has(i))) };
-  }
-  /* 여기까지 오면 생성 실패다. 유일해가 보장되지 않은 판을 내보내지 않는다. */
-  throw new Error('코드판 클루 생성 실패');
+  return withRng(seed, () => {
+    const sol = ENTRIES.map(e => game.codeTable[e]);
+    const board = CodeBoard.generateBoard({
+      names: ENTRIES, solution: sol, categories: BOARD_CATEGORIES, rng: rnd,
+    });
+    return { clues: board.clues };
+  });
 }
 /* 같은 시드·같은 단계의 코드판은 언제나 같으므로 캐시한다.
    단계별 시드를 따로 써서 캐시 적중 여부가 다음 단계 판을 바꾸지 않는다. */

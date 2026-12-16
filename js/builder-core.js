@@ -4,10 +4,13 @@
    단, 숫자 코드는 경우의 수가 적어 링크를 가진 사람이 오프라인으로 대입할 수 있다.
    이것은 "눈에 바로 보이지 않게" 하는 장치이지 완전한 보안이 아니다. */
 (function (root, factory) {
-  const api = factory();
+  const codeBoard = typeof module === 'object' && module.exports
+    ? require('./codeboard-core.js')
+    : root.KboCodeBoard;
+  const api = factory(codeBoard);
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.KboBuilder = api;
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (CB) {
   const BACKGROUNDS = [
     { id: 'room-locker', title: '라커룸' },
     { id: 'room-manager', title: '감독실' },
@@ -25,7 +28,7 @@
     code: { title: '숫자 코드', desc: '단서를 보고 3~6자리 숫자를 입력' },
     calc: { title: '기록 계산', desc: '기록 식을 계산해 숫자를 입력' },
     word: { title: '단어 답', desc: '단서를 보고 단어를 입력' },
-    board: { title: '이름-숫자 코드판', desc: '이름 옆에 숫자 타일을 배치' },
+    board: { title: '이름-숫자 코드판', desc: '이름 10개를 넣으면 정답 배치와 유일해 클루를 자동 생성' },
     choice: { title: '선택지', desc: '보기 중 하나를 선택' },
     hidden: { title: '도구로 숨은 단서 찾기', desc: '맞는 도구를 골라 숨은 단서를 공개한 뒤 숫자 코드를 입력' },
   };
@@ -38,6 +41,7 @@
   };
   const MAX_STAGES = 8;
   const MAX_LINK_CHARS = 6000; // 메신저/브라우저에서 무리 없는 보수적 한계
+  const AUTO_BOARD_CLUE = '코드판 클루 카드를 모두 만족하게 숫자 타일 0~9를 이름 옆에 배치하라. 클루를 전부 조합하면 배치는 하나로 정해진다.';
 
   function bgUrl(id) { return 'assets/backgrounds/' + id + '.svg'; }
   function clean(s, max) { return String(s == null ? '' : s).trim().slice(0, max || 500); }
@@ -151,10 +155,29 @@
       }
       if (st.type === 'board') {
         const names = (st.names || []).map(x => clean(x, 20)).filter(Boolean);
-        if (names.length < 3 || names.length > 6) errors.push(n + ': 코드판 이름은 3~6개여야 합니다.');
+        if (names.length < 3 || names.length > 10) errors.push(n + ': 코드판 이름은 3~10개여야 합니다(자동 생성은 10개).');
         if (new Set(names).size !== names.length) errors.push(n + ': 코드판 이름이 중복됩니다.');
         if (!/^[0-9]+$/.test(ans) || ans.length !== names.length) errors.push(n + ': 코드판 숫자는 이름 개수와 같은 자릿수여야 합니다.');
         else if (new Set(ans.split('')).size !== ans.length) errors.push(n + ': 코드판 숫자는 서로 달라야 합니다(타일 중복 불가).');
+        if (st.boardAuto) {
+          if (names.length !== 10) errors.push(n + ': 자동 생성 코드판은 이름이 정확히 10개여야 합니다. 이름을 채우고 코드표 자동 생성을 다시 눌러주세요.');
+          else if (!Array.isArray(st.boardClues) || st.boardClues.length < 6 || st.boardClues.length > 8)
+            errors.push(n + ': 자동 생성 클루가 없습니다. 코드표 자동 생성을 눌러주세요.');
+          else if (!st.boardClues.every(c => isValidCompactClue(c, names.length)))
+            errors.push(n + ': 자동 생성 클루 형식이 올바르지 않습니다. 코드표 자동 생성을 다시 눌러주세요.');
+          else {
+            let unique = false, satisfied = false;
+            try {
+              unique = CB.countSolutions(st.boardClues, 2) === 1;
+              const placement = {}; names.forEach((name, i) => placement[name] = Number(ans[i]));
+              satisfied = CB.expandClues(names, st.boardClues).every(c => CB.clueSatisfied(c, placement));
+            } catch (e) { unique = false; }
+            if (!unique || !satisfied)
+              errors.push(n + ': 클루만으로 정답 배치가 하나로 정해지지 않습니다. 코드표 자동 생성을 다시 눌러주세요.');
+          }
+        } else {
+          warnings.push(n + ': 수동 코드판은 유일해가 보장되지 않습니다. 이름 10개로 자동 생성을 쓰면 클루만으로 배치가 하나로 정해집니다.');
+        }
       }
       if (st.type === 'choice') {
         const opts = (st.choices || []).map(x => clean(x, 60)).filter(Boolean);
@@ -197,7 +220,11 @@
           n: stageAnswer(st).length,
         };
         if (st.type === 'calc') out.e = clean(st.expression, 60);
-        if (st.type === 'board') out.names = (st.names || []).map(x => clean(x, 20)).filter(Boolean);
+        if (st.type === 'board') {
+          out.names = (st.names || []).map(x => clean(x, 20)).filter(Boolean);
+          /* 자동 생성 클루는 압축 배열로 링크에 넣는다. 정답 배치는 해시로만 들어간다. */
+          if (st.boardAuto && Array.isArray(st.boardClues)) out.bc = st.boardClues.map(c => [...c]);
+        }
         if (st.type === 'choice') out.opts = (st.choices || []).map(x => clean(x, 60)).filter(Boolean);
         if (st.type === 'hidden') { out.tool = st.tool; out.hiddenClue = clean(st.hiddenClue, 600); }
         return out;
@@ -243,6 +270,17 @@
       /* hidden은 나중에 추가된 틀이라 기존 g1 링크에는 없다. 있을 때만 검사한다. */
       if (st.y === 'hidden' && (!TOOLS[st.tool] || !clean(st.hiddenClue, 600)))
         throw new Error('게임 데이터가 올바르지 않습니다.');
+      if (st.y === 'board') {
+        const names = Array.isArray(st.names) ? st.names.map(x => clean(x, 20)).filter(Boolean) : [];
+        if (names.length < 3 || names.length > 10 || new Set(names).size !== names.length || st.n !== names.length)
+          throw new Error('게임 데이터가 올바르지 않습니다.');
+        st.names = names;
+        /* bc(자동 생성 클루)는 나중에 추가된 필드라 기존 g1 링크에는 없다. 있을 때만 검사한다. */
+        if (st.bc !== undefined &&
+            (!Array.isArray(st.bc) || st.bc.length < 6 || st.bc.length > 8 ||
+             !st.bc.every(c => isValidCompactClue(c, names.length))))
+          throw new Error('게임 데이터가 올바르지 않습니다.');
+      }
     });
     if (!BG_IDS.has(game.ib)) game.ib = 'room-locker';
     if (!BG_IDS.has(game.eb)) game.eb = 'room-dugout';
@@ -252,6 +290,52 @@
   function shareUrl(baseUrl, draft) {
     const token = encodeGame(draftToGame(draft));
     return { url: baseUrl + '#g=' + token, token, length: token.length, tooLong: token.length > MAX_LINK_CHARS };
+  }
+
+
+  /* 압축 클루 한 장의 형식 검사. 종류별 인자 개수와 이름 인덱스 범위를 본다. */
+  function isValidCompactClue(c, nameCount) {
+    if (!Array.isArray(c) || !c.every(x => Number.isInteger(x))) return false;
+    const idx = i => i >= 0 && i < nameCount;
+    switch (c[0]) {
+      case 0: case 10: return c.length === 3 && idx(c[1]) && (c[2] === 0 || c[2] === 1);
+      case 1: return c.length === 4 && idx(c[1]) && c[2] >= 0 && c[3] <= 9 && c[2] <= c[3];
+      case 2: case 3: return c.length === 3 && idx(c[1]) && idx(c[2]) && c[1] !== c[2];
+      case 4: case 5: case 9: return c.length === 4 && idx(c[1]) && idx(c[2]) && c[1] !== c[2] && c[3] >= -9 && c[3] <= 18;
+      case 6: case 11: case 12: return c.length === 4 && [c[1], c[2], c[3]].every(idx) && new Set([c[1], c[2], c[3]]).size === 3;
+      case 7: return c.length === 5 && [c[1], c[2], c[3]].every(idx) && new Set([c[1], c[2], c[3]]).size === 3 && c[4] >= 0 && c[4] <= 24;
+      case 8: return c.length === 3 && c[1] >= 0 && c[1] <= 9 && (c[2] === 0 || c[2] === 1);
+    }
+    return false;
+  }
+
+  /* 코드판 자동 생성: 이름 10개(없거나 모자라면 기본 실제 선수/구단)로
+     정답 배치와 유일해 보장 클루 6~8장을 만들어 단계에 채운다.
+     opts.solution을 주면 그 정답 배치를 고정하고 클루만 새로 뽑는다
+     (만드는 사람이 정답 배치를 직접 바꾼 경우). */
+  function autoBoardStage(stage, opts) {
+    if (!CB) throw new Error('코드판 생성 모듈이 로드되지 않았습니다.');
+    const o = opts || {};
+    const given = (stage.names || []).map(x => clean(x, 20)).filter(Boolean);
+    const names = given.length === 10 && new Set(given).size === 10 ? given : [...CB.DEFAULT_BOARD_NAMES];
+    const board = CB.generateBoard({ names, solution: o.solution });
+    stage.names = board.names;
+    stage.answer = board.answer;
+    stage.boardClues = board.compact;
+    stage.boardAuto = true;
+    if (!clean(stage.clue, 600)) stage.clue = AUTO_BOARD_CLUE;
+    return board;
+  }
+  /* 현재 이름·정답 배치를 유지하고 클루만 다시 뽑는다. */
+  function regenerateBoardClues(stage) {
+    return autoBoardStage(stage, { solution: stage.answer });
+  }
+  /* 자동 생성 클루를 현재 이름으로 읽은 문장 목록(미리보기 표시용). */
+  function boardClueTexts(stage) {
+    if (!stage || !Array.isArray(stage.boardClues)) return [];
+    const names = (stage.names || []).map(x => clean(x, 20)).filter(Boolean);
+    if (names.length !== 10) return [];
+    return CB.expandClues(names, stage.boardClues).map(c => c.text);
   }
 
   function defaultDraft() {
@@ -267,7 +351,9 @@
     };
   }
 
-  return { BACKGROUNDS, PUZZLE_TYPES, TOOLS, MAX_STAGES, MAX_LINK_CHARS, bgUrl, normalizeAnswer,
-    hashAnswer, evalExpression, stageAnswer, validateDraft, draftToGame, checkAnswer, revealHidden,
-    encodeGame, decodeGame, shareUrl, defaultDraft };
+  return { BACKGROUNDS, PUZZLE_TYPES, TOOLS, MAX_STAGES, MAX_LINK_CHARS, AUTO_BOARD_CLUE,
+    DEFAULT_BOARD_NAMES: CB ? CB.DEFAULT_BOARD_NAMES : [], CodeBoard: CB,
+    bgUrl, normalizeAnswer, hashAnswer, evalExpression, stageAnswer, validateDraft, draftToGame,
+    checkAnswer, revealHidden, encodeGame, decodeGame, shareUrl, defaultDraft,
+    autoBoardStage, regenerateBoardClues, boardClueTexts, isValidCompactClue };
 });
