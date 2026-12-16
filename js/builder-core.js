@@ -1,0 +1,241 @@
+'use strict';
+/* 게임 만들기 1단계 코어 — 브라우저와 Node 테스트가 함께 쓰는 순수 로직.
+   공유 링크에는 정답 원문을 넣지 않고 salt+반복 해시만 넣는다.
+   단, 숫자 코드는 경우의 수가 적어 링크를 가진 사람이 오프라인으로 대입할 수 있다.
+   이것은 "눈에 바로 보이지 않게" 하는 장치이지 완전한 보안이 아니다. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.KboBuilder = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  const BACKGROUNDS = [
+    { id: 'room-locker', title: '라커룸' },
+    { id: 'room-manager', title: '감독실' },
+    { id: 'room-equipment', title: '장비 보관실' },
+    { id: 'room-archive', title: '기록실' },
+    { id: 'room-bullpen', title: '불펜 통로' },
+    { id: 'room-dugout', title: '덕아웃' },
+    { id: 'room-training', title: '트레이닝룸' },
+    { id: 'room-meeting', title: '회의실' },
+    { id: 'room-corridor', title: '복도와 출구문' },
+    { id: 'room-safe', title: '금고 사무실' },
+  ];
+  const BG_IDS = new Set(BACKGROUNDS.map(b => b.id));
+  const PUZZLE_TYPES = {
+    code: { title: '숫자 코드', desc: '단서를 보고 3~6자리 숫자를 입력' },
+    calc: { title: '기록 계산', desc: '기록 식을 계산해 숫자를 입력' },
+    word: { title: '단어 답', desc: '단서를 보고 단어를 입력' },
+    board: { title: '이름-숫자 코드판', desc: '이름 옆에 숫자 타일을 배치' },
+    choice: { title: '선택지', desc: '보기 중 하나를 선택' },
+  };
+  const MAX_STAGES = 8;
+  const MAX_LINK_CHARS = 6000; // 메신저/브라우저에서 무리 없는 보수적 한계
+
+  function bgUrl(id) { return 'assets/backgrounds/' + id + '.svg'; }
+  function clean(s, max) { return String(s == null ? '' : s).trim().slice(0, max || 500); }
+  function normalizeAnswer(type, value) {
+    const s = String(value == null ? '' : value).trim();
+    if (type === 'word') return s.replace(/\s+/g, '').toLowerCase();
+    if (type === 'board') return s.replace(/[^0-9]/g, '');
+    return s.replace(/\s+/g, '');
+  }
+
+  /* cyrb53 기반 반복 해시. 암호학적 해시는 아니며, 짧은 숫자 코드는 대입에 약하다. */
+  function hashAnswer(answer, salt) {
+    let h1 = 0xdeadbeef ^ salt.length, h2 = 0x41c6ce57 ^ salt.length;
+    const input = salt + '|' + answer;
+    for (let round = 0; round < 64; round++) {
+      for (let i = 0; i < input.length; i++) {
+        const ch = input.charCodeAt(i) + round;
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    }
+    return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+  }
+  function makeSalt() {
+    let out = '';
+    const c = typeof crypto !== 'undefined' ? crypto : null;
+    if (c && c.getRandomValues) {
+      const buf = new Uint8Array(8); c.getRandomValues(buf);
+      buf.forEach(b => { out += b.toString(16).padStart(2, '0'); });
+      return out;
+    }
+    for (let i = 0; i < 16; i++) out += Math.floor(Math.random() * 16).toString(16);
+    return out;
+  }
+
+  /* 기록 계산 식 평가: 숫자, + - * / ( ) 만 허용하는 안전한 파서. eval 사용 금지. */
+  function evalExpression(expr) {
+    const s = String(expr || '').replace(/\s+/g, '').replace(/×/g, '*').replace(/÷/g, '/');
+    if (!s || s.length > 60 || !/^[0-9+\-*/().]+$/.test(s)) return null;
+    let pos = 0;
+    function parseExpr() {
+      let v = parseTerm();
+      while (s[pos] === '+' || s[pos] === '-') { const op = s[pos++]; const r = parseTerm(); v = op === '+' ? v + r : v - r; }
+      return v;
+    }
+    function parseTerm() {
+      let v = parseFactor();
+      while (s[pos] === '*' || s[pos] === '/') { const op = s[pos++]; const r = parseFactor(); v = op === '*' ? v * r : v / r; }
+      return v;
+    }
+    function parseFactor() {
+      if (s[pos] === '(') { pos++; const v = parseExpr(); if (s[pos] !== ')') throw new Error('paren'); pos++; return v; }
+      if (s[pos] === '-') { pos++; return -parseFactor(); }
+      const m = /^[0-9]+(\.[0-9]+)?/.exec(s.slice(pos));
+      if (!m) throw new Error('num');
+      pos += m[0].length; return Number(m[0]);
+    }
+    try {
+      const v = parseExpr();
+      if (pos !== s.length || !Number.isFinite(v)) return null;
+      return v;
+    } catch (e) { return null; }
+  }
+
+  function stageAnswer(stage) {
+    if (stage.type === 'calc') {
+      const v = evalExpression(stage.expression);
+      return v === null ? '' : String(Math.round(v));
+    }
+    if (stage.type === 'choice') {
+      const i = Number(stage.correctIndex);
+      return Number.isInteger(i) ? String(i) : '';
+    }
+    return normalizeAnswer(stage.type, stage.answer);
+  }
+
+  /* 초안(draft, 정답 포함) 검증. errors는 공유 불가, warnings는 풀 수 없을 수 있는 설정. */
+  function validateDraft(draft) {
+    const errors = [], warnings = [];
+    const d = draft || {};
+    if (!clean(d.title)) errors.push('게임 제목을 입력하세요.');
+    if (clean(d.title).length > 40) warnings.push('제목이 깁니다(40자 권장).');
+    const minutes = Number(d.minutes);
+    if (!Number.isFinite(minutes) || minutes < 3 || minutes > 60) errors.push('제한시간은 3~60분이어야 합니다.');
+    if (!BG_IDS.has(d.introBg)) errors.push('인트로 배경을 고르세요.');
+    if (!BG_IDS.has(d.endingBg)) errors.push('엔딩 배경을 고르세요.');
+    const stages = Array.isArray(d.stages) ? d.stages : [];
+    if (stages.length < 1) errors.push('단계가 최소 1개 필요합니다.');
+    if (stages.length > MAX_STAGES) errors.push('단계는 최대 ' + MAX_STAGES + '개까지 만들 수 있습니다(링크 길이 한계).');
+    stages.forEach((st, i) => {
+      const n = (i + 1) + '단계';
+      if (!BG_IDS.has(st.bg)) errors.push(n + ': 배경을 고르세요.');
+      if (!PUZZLE_TYPES[st.type]) errors.push(n + ': 퍼즐 틀을 고르세요.');
+      const clue = clean(st.clue, 600);
+      if (!clue) errors.push(n + ': 단서 문장이 비어 있습니다.');
+      else if (clue.length < 10) warnings.push(n + ': 단서가 너무 짧아 풀기 어려울 수 있습니다.');
+      const ans = stageAnswer(st);
+      if (st.type === 'code' && !/^[0-9]{3,6}$/.test(ans)) errors.push(n + ': 숫자 코드는 3~6자리여야 합니다.');
+      if (st.type === 'word' && ans.length < 2) errors.push(n + ': 단어 답은 2자 이상이어야 합니다.');
+      if (st.type === 'calc') {
+        const v = evalExpression(st.expression);
+        if (v === null) errors.push(n + ': 계산식을 확인하세요(숫자와 + - * / ( )만 가능).');
+        else {
+          if (Math.abs(v - Math.round(v)) > 1e-9) errors.push(n + ': 계산 결과가 정수가 아닙니다.');
+          if (v < 0 || v > 999999) warnings.push(n + ': 계산 결과가 음수이거나 너무 큽니다.');
+          if (clue && clue.replace(/\s+/g, '').includes(String(st.expression || '').replace(/\s+/g, '')) && clue.length < 30)
+            warnings.push(n + ': 단서가 계산식뿐이면 너무 쉽거나 맥락이 없을 수 있습니다.');
+        }
+      }
+      if (st.type === 'board') {
+        const names = (st.names || []).map(x => clean(x, 20)).filter(Boolean);
+        if (names.length < 3 || names.length > 6) errors.push(n + ': 코드판 이름은 3~6개여야 합니다.');
+        if (new Set(names).size !== names.length) errors.push(n + ': 코드판 이름이 중복됩니다.');
+        if (!/^[0-9]+$/.test(ans) || ans.length !== names.length) errors.push(n + ': 코드판 숫자는 이름 개수와 같은 자릿수여야 합니다.');
+        else if (new Set(ans.split('')).size !== ans.length) errors.push(n + ': 코드판 숫자는 서로 달라야 합니다(타일 중복 불가).');
+      }
+      if (st.type === 'choice') {
+        const opts = (st.choices || []).map(x => clean(x, 60)).filter(Boolean);
+        if (opts.length < 2 || opts.length > 5) errors.push(n + ': 선택지는 2~5개여야 합니다.');
+        if (new Set(opts).size !== opts.length) errors.push(n + ': 선택지가 중복됩니다.');
+        const ci = Number(st.correctIndex);
+        if (!Number.isInteger(ci) || ci < 0 || ci >= opts.length) errors.push(n + ': 정답 선택지를 고르세요.');
+      }
+      if (ans && clue && (st.type === 'code' || st.type === 'word' || st.type === 'board') &&
+          normalizeAnswer(st.type, clue).includes(ans))
+        warnings.push(n + ': 단서 안에 정답이 그대로 들어 있습니다.');
+      if (!clean(st.hint, 300)) warnings.push(n + ': 힌트가 없으면 막힌 플레이어가 포기할 수 있습니다.');
+    });
+    return { errors, warnings, ok: errors.length === 0 };
+  }
+
+  /* 초안 → 공유용 게임(정답 해시만). 링크 길이를 줄이려고 짧은 키를 쓴다. */
+  function draftToGame(draft) {
+    return {
+      v: 1,
+      t: clean(draft.title, 60),
+      i: clean(draft.intro, 400),
+      m: Number(draft.minutes) || 15,
+      ib: draft.introBg, eb: draft.endingBg,
+      s: (draft.stages || []).map(st => {
+        const salt = makeSalt();
+        const out = {
+          b: st.bg, l: clean(st.lock, 30) || '자물쇠', y: st.type,
+          c: clean(st.clue, 600), h: clean(st.hint, 300),
+          a: hashAnswer(stageAnswer(st), salt), k: salt,
+          n: stageAnswer(st).length,
+        };
+        if (st.type === 'calc') out.e = clean(st.expression, 60);
+        if (st.type === 'board') out.names = (st.names || []).map(x => clean(x, 20)).filter(Boolean);
+        if (st.type === 'choice') out.opts = (st.choices || []).map(x => clean(x, 60)).filter(Boolean);
+        return out;
+      }),
+    };
+  }
+  function checkAnswer(stage, input) {
+    const norm = stage.y === 'choice' ? String(input) : normalizeAnswer(stage.y, input);
+    return hashAnswer(norm, stage.k) === stage.a;
+  }
+
+  function utf8ToBase64Url(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function base64UrlToUtf8(s) {
+    const b64 = s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - s.length % 4) % 4);
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function encodeGame(game) { return 'g1.' + utf8ToBase64Url(JSON.stringify(game)); }
+  function decodeGame(token) {
+    if (!token || typeof token !== 'string' || !token.startsWith('g1.')) throw new Error('게임 링크 형식이 아닙니다.');
+    const game = JSON.parse(base64UrlToUtf8(token.slice(3)));
+    if (!game || game.v !== 1 || !Array.isArray(game.s) || !game.s.length) throw new Error('게임 데이터가 올바르지 않습니다.');
+    game.s.forEach(st => {
+      if (!BG_IDS.has(st.b) || !PUZZLE_TYPES[st.y] || typeof st.a !== 'string' || typeof st.k !== 'string')
+        throw new Error('게임 데이터가 올바르지 않습니다.');
+    });
+    if (!BG_IDS.has(game.ib)) game.ib = 'room-locker';
+    if (!BG_IDS.has(game.eb)) game.eb = 'room-dugout';
+    game.m = Math.min(60, Math.max(3, Number(game.m) || 15));
+    return game;
+  }
+  function shareUrl(baseUrl, draft) {
+    const token = encodeGame(draftToGame(draft));
+    return { url: baseUrl + '#g=' + token, token, length: token.length, tooLong: token.length > MAX_LINK_CHARS };
+  }
+
+  function defaultDraft() {
+    return {
+      title: '우리 방 탈출', intro: '경기 종료 후, 문이 잠겼다. 단서를 모아 탈출하자.', minutes: 15,
+      introBg: 'room-locker', endingBg: 'room-dugout',
+      stages: [
+        { bg: 'room-safe', lock: '금고', type: 'calc', clue: '트로피 선반 메모: 우승 횟수 6, 준우승 4, 그리고 첫 우승 연도의 끝자리 2를 더하면 금고 번호다.', hint: '6 + 4 + 2를 계산해 보세요.', expression: '6+4+2', answer: '' },
+        { bg: 'room-archive', lock: '서랍', type: 'code', clue: '기록 카드 세 장에 각각 3, 8, 0이 적혀 있다. 오래된 기록부터 순서대로 눌러라.', hint: '카드에 적힌 숫자를 순서대로 입력하세요.', answer: '380' },
+        { bg: 'room-corridor', lock: '출구 도어락', type: 'word', clue: '복도 포스터의 빈칸: "마지막 아웃을 잡으면 ___ 종료". 두 글자 단어를 입력하라.', hint: '야구 경기를 끝내는 말을 떠올리세요.', answer: '경기' },
+      ],
+    };
+  }
+
+  return { BACKGROUNDS, PUZZLE_TYPES, MAX_STAGES, MAX_LINK_CHARS, bgUrl, normalizeAnswer,
+    hashAnswer, evalExpression, stageAnswer, validateDraft, draftToGame, checkAnswer,
+    encodeGame, decodeGame, shareUrl, defaultDraft };
+});

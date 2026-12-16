@@ -624,7 +624,8 @@ function serveStatic(req, res, url) {
   if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT)
     return sendJson(res, 403, { error: '접근할 수 없습니다.' });
   const base = path.basename(filePath);
-  if (BLOCKED.has(base) || base.startsWith('.'))
+  const relPath = path.relative(ROOT, filePath);
+  if (BLOCKED.has(base) || base.startsWith('.') || relPath.startsWith('test' + path.sep) || relPath.startsWith('docs' + path.sep))
     return sendJson(res, 404, { error: '없는 파일입니다.' });
   const type = MIME[path.extname(filePath).toLowerCase()];
   if (!type) return sendJson(res, 404, { error: '없는 파일입니다.' });

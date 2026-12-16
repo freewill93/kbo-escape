@@ -110,7 +110,15 @@ const PROP_POS = [
   [[70, 11], [72, 52], [71, 76]],            // 모자 · 트로피 · 선수상
   [[95, 23], [84, 49], [95, 79]],            // 설계도 · 스위치 · 수건 바구니
 ];
+const STAGE_BACKGROUNDS = ['room-safe', 'room-archive', 'room-equipment', 'room-corridor'];
 function stages() { return S ? S.stages : PREVIEW_STAGES; }
+function applyStageBackground(cur) {
+  const room = $('#room');
+  const bg = STAGE_BACKGROUNDS[Math.min(Math.max(cur, 0), 3)];
+  room.style.backgroundImage = `url("assets/backgrounds/${bg}.svg")`;
+  room.style.backgroundPosition = 'center';
+  document.body.dataset.stageBg = bg;
+}
 function curStage() { return S ? S.stage : 0; }
 function focusZone(z) {
   const room = $('#room');
@@ -147,7 +155,7 @@ function renderAll() {
     $('#objDesc').textContent = '게임을 시작하면 서버가 이 판만의 코드표와 퍼즐을 만듭니다.';
     $('#attempts').textContent = '';
   }
-  renderHotspots(); renderClues(); focusZone(cur < 4 ? cur : -1);
+  applyStageBackground(cur); renderHotspots(); renderClues(); focusZone(cur < 4 ? cur : -1);
 }
 function renderHotspots() {
   const box = $('#hotspots'); box.innerHTML = '';

@@ -1,1 +1,12 @@
-{"description":"KBO 방탈출 — 아카이브 룸 v2 (서버 권위 판정)","engines":{"node":">=18"},"name":"kbo-escape","private":true,"scripts":{"start":"node server.js"}}
+{
+  "description": "KBO 방탈출 — 아카이브 룸 v2 (서버 권위 판정)",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "kbo-escape",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/builder-core.test.js"
+  }
+}

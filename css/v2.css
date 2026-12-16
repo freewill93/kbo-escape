@@ -351,3 +351,9 @@ body.lose .cover::before{filter:brightness(.34) saturate(.5)}
   .code-submit{padding:10px;font-size:16px;min-height:48px;margin-top:8px}
   .code-note{font-size:12px;margin-top:6px}
 }
+
+/* 배경 이미지 매핑: 인트로 라커룸, 단계별 방, 엔딩 덕아웃 */
+.cover::before{background-image:url("../assets/backgrounds/room-locker.svg")}
+body.win .cover::before{background-image:url("../assets/backgrounds/room-dugout.svg")}
+body.lose .cover::before{background-image:url("../assets/backgrounds/room-corridor.svg")}
+.room{transition:transform 1.25s cubic-bezier(.55,0,.18,1),background-image .6s ease}
