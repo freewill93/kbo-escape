@@ -6,6 +6,7 @@ let draft;
 try { draft = JSON.parse(localStorage.getItem('kbo-builder-draft') || 'null') || B.defaultDraft(); }
 catch (e) { draft = B.defaultDraft(); }
 if (!Array.isArray(draft.stages) || !draft.stages.length) draft = B.defaultDraft();
+if (!draft.codeTable || !Array.isArray(draft.codeTable.names)) draft.codeTable = JSON.parse(JSON.stringify(B.EXAMPLE_CODE_TABLE));
 
 function toast(msg, kind) {
   const t = document.createElement('div'); t.className = 'toast' + (kind ? ' ' + kind : ''); t.textContent = msg;
@@ -45,7 +46,10 @@ function renderCover() {
 }
 function typeFields(st, rerender) {
   const box = document.createElement('div');
-  if (st.type === 'code') box.appendChild(field('정답 숫자 코드 (3~6자리)', st.answer, v => st.answer = v, { type: 'text', maxlength: 6, placeholder: '예: 380' }));
+  if (st.type === 'code') {
+    box.appendChild(field('정답 숫자 코드 직접 입력 (3~6자리)', st.answer, v => st.answer = v, { type: 'text', maxlength: 6, placeholder: '예: 380' }));
+    box.appendChild(answerNamesHelper(st));
+  }
   if (st.type === 'word') box.appendChild(field('정답 단어', st.answer, v => st.answer = v, { type: 'text', maxlength: 30, placeholder: '예: 경기' }));
   if (st.type === 'calc') {
     box.appendChild(field('기록 계산식 (숫자와 + - * / ( )만)', st.expression, v => { st.expression = v; const el = box.querySelector('.calc-result'); if (el) el.textContent = calcText(st); }, { type: 'text', maxlength: 60, placeholder: '예: 54-22-24' }));
@@ -63,7 +67,8 @@ function typeFields(st, rerender) {
     sel.onchange = () => { st.tool = sel.value; save(); refreshShare(false); };
     l.appendChild(sel); box.appendChild(l);
     box.appendChild(field('숨은 단서 (맞는 도구를 골랐을 때만 공개)', st.hiddenClue, v => st.hiddenClue = v, { textarea: true, rows: 3, maxlength: 600, placeholder: '예: 패널 뒤 메모: 삼성 2점, 롯데 7점, NC 4점. 순서대로 눌러라.' }));
-    box.appendChild(field('숨은 단서 뒤 정답 숫자 코드 (3~6자리)', st.answer, v => st.answer = v, { type: 'text', maxlength: 6, placeholder: '예: 274' }));
+    box.appendChild(field('숨은 단서 뒤 정답 숫자 코드 직접 입력 (3~6자리)', st.answer, v => st.answer = v, { type: 'text', maxlength: 6, placeholder: '예: 274' }));
+    box.appendChild(answerNamesHelper(st));
   }
   if (st.type === 'choice') {
     const l = document.createElement('label'); l.textContent = '정답 선택지';
@@ -189,6 +194,126 @@ function calcText(st) {
   const v = B.evalExpression(st.expression);
   return v === null ? '계산식을 확인하세요.' : '계산 결과(정답): ' + Math.round(v);
 }
+function renderCodeTable() {
+  const box = $('#codeTableBox'); box.innerHTML = '';
+  const ct = draft.codeTable;
+  const selected = ct.names || [];
+  const poolLabel = document.createElement('p'); poolLabel.className = 'dim';
+  poolLabel.innerHTML = '<b>1) 이름 10개 선택</b> — 후보를 눌러 고르거나 빼세요. 지금 <b>' + selected.length + '/10</b>개 선택됨' +
+    (selected.length === 10 ? '' : ' (10개가 되면 조합을 생성할 수 있습니다)');
+  box.appendChild(poolLabel);
+  const pool = document.createElement('div'); pool.className = 'name-pool';
+  const poolNames = [...B.NAME_POOL.map(x => x.name), ...selected.filter(n => !B.NAME_POOL.some(x => x.name === n))];
+  poolNames.forEach(name => {
+    const kind = (B.NAME_POOL.find(x => x.name === name) || {}).kind || '직접 입력';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'name-chip' + (selected.includes(name) ? ' sel' : '');
+    b.textContent = (selected.includes(name) ? '✓ ' : '') + name + ' · ' + kind;
+    b.setAttribute('aria-pressed', selected.includes(name) ? 'true' : 'false');
+    b.onclick = () => {
+      if (selected.includes(name)) ct.names = selected.filter(n => n !== name);
+      else {
+        if (selected.length >= 10) return toast('이름은 10개까지 고를 수 있습니다. 하나를 빼고 고르세요.', 'bad');
+        ct.names = [...selected, name];
+      }
+      /* 구성이 바뀌면 이전 조합·클루는 무효다. 다시 생성해야 한다. */
+      ct.answer = ''; ct.clues = [];
+      save(); renderCodeTable(); renderStages(); refreshShare(false);
+    };
+    pool.appendChild(b);
+  });
+  box.appendChild(pool);
+  const customRow = document.createElement('div'); customRow.className = 'custom-name-row';
+  const customInput = document.createElement('input');
+  customInput.type = 'text'; customInput.maxLength = 20; customInput.placeholder = '직접 이름 추가 (예: 우리 팀 주장)';
+  const customBtn = document.createElement('button');
+  customBtn.type = 'button'; customBtn.className = 'btn'; customBtn.textContent = '이름 추가';
+  customBtn.onclick = () => {
+    const name = customInput.value.trim();
+    if (!name) return toast('추가할 이름을 입력하세요.', 'bad');
+    if (selected.includes(name)) return toast('이미 선택한 이름입니다.', 'bad');
+    if (selected.length >= 10) return toast('이름은 10개까지입니다. 하나를 빼고 추가하세요.', 'bad');
+    ct.names = [...selected, name]; ct.answer = ''; ct.clues = [];
+    save(); renderCodeTable(); renderStages(); refreshShare(false);
+  };
+  customRow.append(customInput, customBtn); box.appendChild(customRow);
+
+  const texts = B.codeTableClueTexts(draft);
+  const actions = document.createElement('div'); actions.className = 'actions board-actions';
+  const runGen = (btn, keepAnswer) => {
+    if ((ct.names || []).length !== 10) return toast('이름 10개를 먼저 선택하세요.', 'bad');
+    btn.disabled = true; btn.textContent = '생성 중…';
+    setTimeout(() => {
+      try {
+        if (keepAnswer) B.regenerateCodeTableClues(draft); else B.autoCodeTable(draft);
+        save(); renderCodeTable(); renderStages(); refreshShare(false);
+        toast('코드표 조합과 클루 카드를 만들었습니다. 미리보기로 확인하세요.', 'good');
+      } catch (e) { btn.disabled = false; toast(e.message || '생성에 실패했습니다.', 'bad'); renderCodeTable(); }
+    }, 30);
+  };
+  const genBtn = document.createElement('button');
+  genBtn.type = 'button'; genBtn.className = 'btn primary';
+  genBtn.textContent = texts.length ? '🎲 2) 코드표 조합 다시 뽑기 (새 정답+클루)' : '🎲 2) 코드표 조합 + 클루 카드 자동 생성';
+  genBtn.disabled = selected.length !== 10;
+  genBtn.onclick = () => runGen(genBtn, false);
+  actions.appendChild(genBtn);
+  if (texts.length) {
+    const clueBtn = document.createElement('button');
+    clueBtn.type = 'button'; clueBtn.className = 'btn'; clueBtn.textContent = '클루 카드만 다시 뽑기 (정답 배치 유지)';
+    clueBtn.onclick = () => runGen(clueBtn, true);
+    actions.appendChild(clueBtn);
+  }
+  box.appendChild(actions);
+
+  const preview = document.createElement('div'); preview.className = 'board-preview';
+  if (!texts.length) {
+    preview.innerHTML = '<p class="dim"><b>3) 미리보기</b> — 아직 조합이 없습니다. 이름 10개를 고르고 위 버튼을 누르면 정답 배치와 클루 카드가 여기 그대로 표시됩니다.</p>';
+  } else {
+    const rows = ct.names.map((n, i) => '<span class="ct-cell">' + esc(n) + ' <b>' + esc(ct.answer[i]) + '</b></span>').join('');
+    preview.innerHTML = '<p class="dim"><b>3) 미리보기 — 정답 배치</b> (만드는 사람만 봅니다. 플레이어에게는 아래 클루 카드만 보입니다)</p>' +
+      '<div class="ct-grid">' + rows + '</div>' +
+      '<p class="dim">클루 카드 ' + texts.length + '장 — 전부 조합하면 배치가 하나로 정해집니다(유일해 보장).</p>' +
+      '<div class="clue-cards">' + texts.map(t => '<div class="clue-card">' + esc(t) + '</div>').join('') + '</div>';
+  }
+  box.appendChild(preview);
+}
+
+/* 단계 정답 이름 조합 도우미: 코드표 이름을 눌러 순서대로 고르면 숫자로 자동 변환된다. */
+function answerNamesHelper(st) {
+  const box = document.createElement('div'); box.className = 'answer-names';
+  const names = draft.codeTable.names || [];
+  const chosen = Array.isArray(st.answerNames) ? st.answerNames : [];
+  const head = document.createElement('p'); head.className = 'dim';
+  head.innerHTML = chosen.length
+    ? '이름 조합 정답: <b>' + chosen.map(esc).join(' → ') + '</b> = 코드표 숫자 <b>' + esc(B.namesToCode(draft, chosen)) + '</b> (단서 문장에 이 이름들을 찾을 근거를 쓰세요)'
+    : '또는 코드표 이름 조합으로 정답을 고르세요. 이름을 순서대로 누르면 코드표 숫자로 자동 변환됩니다.';
+  box.appendChild(head);
+  const pool = document.createElement('div'); pool.className = 'name-pool';
+  names.forEach(name => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'name-chip small-chip';
+    const digit = B.codeTableMap(draft)[name];
+    b.textContent = name + (digit !== undefined ? ' (' + digit + ')' : '');
+    b.onclick = () => {
+      st.answerNames = Array.isArray(st.answerNames) ? st.answerNames : [];
+      if (st.answerNames.length >= 6) return toast('이름 조합은 최대 6개입니다.', 'bad');
+      st.answerNames.push(name); changed();
+    };
+    pool.appendChild(b);
+  });
+  box.appendChild(pool);
+  if (chosen.length) {
+    const row = document.createElement('div'); row.className = 'actions';
+    const undo = document.createElement('button'); undo.type = 'button'; undo.className = 'btn small ghost'; undo.textContent = '마지막 이름 빼기';
+    undo.onclick = () => { st.answerNames.pop(); if (!st.answerNames.length) delete st.answerNames; changed(); };
+    const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'btn small ghost'; clear.textContent = '이름 조합 지우고 숫자 직접 입력';
+    clear.onclick = () => { delete st.answerNames; changed(); };
+    row.append(undo, clear); box.appendChild(row);
+  }
+  return box;
+}
+
 function renderStages() {
   const box = $('#stages'); box.innerHTML = '';
   draft.stages.forEach((st, i) => {
@@ -217,6 +342,14 @@ function renderStages() {
     sec.appendChild(field('단서 문장', st.clue, v => st.clue = v, { textarea: true, rows: 3, maxlength: 600, placeholder: '플레이어가 읽고 정답을 추리할 단서를 쓰세요.' }));
     sec.appendChild(typeFields(st, () => changed(false)));
     sec.appendChild(field('힌트 (선택)', st.hint, v => st.hint = v, { type: 'text', maxlength: 300, placeholder: '막힌 사람을 위한 짧은 힌트' }));
+    const rewardBox = document.createElement('div'); rewardBox.className = 'reward-box';
+    const rewardHead = document.createElement('p'); rewardHead.className = 'dim';
+    rewardHead.innerHTML = '<b>🎁 이 단계를 열면 얻는 것 (다음 단계에서 활용)</b>' +
+      (i < draft.stages.length - 1 ? ' — 예: 금고 안 열쇠·메모가 서랍 단계 단서가 됩니다.' : ' — 마지막 단계 보상/엔딩 아이템입니다.');
+    rewardBox.appendChild(rewardHead);
+    rewardBox.appendChild(field('보상 아이템 이름', st.rewardTitle, v => st.rewardTitle = v, { type: 'text', maxlength: 40, placeholder: '예: 황동 열쇠와 메모' }));
+    rewardBox.appendChild(field('보상 내용 (다음 단계에 쓸 클루)', st.rewardBody, v => st.rewardBody = v, { textarea: true, rows: 2, maxlength: 400, placeholder: '예: 금고 안 메모: 서랍 코드 첫째 자리는 코드표에서 박철순의 숫자다.' }));
+    sec.appendChild(rewardBox);
     box.appendChild(sec);
   });
 }
@@ -270,7 +403,7 @@ function bindInfo() {
 }
 $('#addStage').onclick = () => {
   if (draft.stages.length >= B.MAX_STAGES) return toast('단계는 최대 ' + B.MAX_STAGES + '개입니다.', 'bad');
-  draft.stages.push({ bg: 'room-manager', lock: '자물쇠', type: 'code', clue: '', hint: '', answer: '123' });
+  draft.stages.push({ bg: 'room-manager', lock: '자물쇠', type: 'code', clue: '', hint: '', answer: '123', rewardTitle: '', rewardBody: '' });
   changed();
 };
 $('#validateBtn').onclick = () => refreshShare(true);
@@ -281,5 +414,5 @@ $('#copyBtn').onclick = async () => {
   try { await navigator.clipboard.writeText(url); toast('공유 링크를 복사했습니다.', 'good'); }
   catch (e) { $('#shareLink').select(); document.execCommand('copy'); toast('공유 링크를 복사했습니다.', 'good'); }
 };
-$('#resetBtn').onclick = () => { draft = B.defaultDraft(); bindInfo(); renderCover(); renderStages(); save(); refreshShare(false); toast('예시 게임으로 초기화했습니다.'); };
-bindInfo(); renderCover(); renderStages(); refreshShare(false);
+$('#resetBtn').onclick = () => { draft = B.defaultDraft(); bindInfo(); renderCover(); renderCodeTable(); renderStages(); save(); refreshShare(false); toast('예시 게임으로 초기화했습니다.'); };
+bindInfo(); renderCover(); renderCodeTable(); renderStages(); refreshShare(false);

@@ -42,6 +42,22 @@
   const MAX_STAGES = 8;
   const MAX_LINK_CHARS = 6000; // 메신저/브라우저에서 무리 없는 보수적 한계
   const AUTO_BOARD_CLUE = '코드판 클루 카드를 모두 만족하게 숫자 타일 0~9를 이름 옆에 배치하라. 클루를 전부 조합하면 배치는 하나로 정해진다.';
+  /* 코드표 이름 후보 풀: 만드는 사람이 여기서 10개를 고르거나 직접 이름을 추가한다.
+     실제 선수·구단 이름만 있고 로고·유니폼·얼굴 이미지는 쓰지 않는다. */
+  const NAME_POOL = [
+    { name: '박철순', kind: '선수' }, { name: '김영신', kind: '선수' }, { name: '김유동', kind: '선수' },
+    { name: '정수빈', kind: '선수' }, { name: '오재일', kind: '선수' }, { name: '김동주', kind: '선수' },
+    { name: '양의지', kind: '선수' }, { name: '김재호', kind: '선수' }, { name: '허경민', kind: '선수' },
+    { name: '삼성', kind: '구단' }, { name: '롯데', kind: '구단' }, { name: 'NC', kind: '구단' },
+    { name: '키움', kind: '구단' }, { name: '두산', kind: '구단' }, { name: 'LG', kind: '구단' },
+    { name: 'KT', kind: '구단' }, { name: 'SSG', kind: '구단' }, { name: '한화', kind: '구단' },
+  ];
+  /* 예시 코드표(고정값): 기본 이름 10개, 정답 배치와 유일해 클루가 이미 검증된 조합 */
+  const EXAMPLE_CODE_TABLE = {
+    names: ['박철순', '김영신', '김유동', '정수빈', '오재일', '김동주', '삼성', '롯데', 'NC', '키움'],
+    answer: '3801274569',
+    clues: [[0,4,0],[7,2,3,0,4],[5,2,6,4],[4,1,7,3],[1,8,3,6],[3,8,5],[2,1,5],[10,0,1]],
+  };
 
   function bgUrl(id) { return 'assets/backgrounds/' + id + '.svg'; }
   function clean(s, max) { return String(s == null ? '' : s).trim().slice(0, max || 500); }
@@ -108,7 +124,21 @@
     } catch (e) { return null; }
   }
 
-  function stageAnswer(stage) {
+  function codeTableMap(draft) {
+    const ct = draft && draft.codeTable;
+    if (!ct || !Array.isArray(ct.names) || typeof ct.answer !== 'string') return {};
+    const map = {};
+    ct.names.forEach((n, i) => { if (ct.answer[i] !== undefined) map[clean(n, 20)] = ct.answer[i]; });
+    return map;
+  }
+  /* 단계 정답을 이름 조합으로 고른 경우 코드표 숫자로 자동 변환한다. */
+  function namesToCode(draft, names) {
+    const map = codeTableMap(draft);
+    return (names || []).map(n => map[clean(n, 20)]).join('');
+  }
+  function stageAnswer(stage, draft) {
+    if (Array.isArray(stage.answerNames) && stage.answerNames.length)
+      return namesToCode(draft, stage.answerNames);
     if (stage.type === 'calc') {
       const v = evalExpression(stage.expression);
       return v === null ? '' : String(Math.round(v));
@@ -130,6 +160,23 @@
     if (!Number.isFinite(minutes) || minutes < 3 || minutes > 60) errors.push('제한시간은 3~60분이어야 합니다.');
     if (!BG_IDS.has(d.introBg)) errors.push('인트로 배경을 고르세요.');
     if (!BG_IDS.has(d.endingBg)) errors.push('엔딩 배경을 고르세요.');
+    /* 게임 전체 코드표: 이름 선택 -> 조합 -> 클루가 먼저 있어야 단계를 만들 수 있다. */
+    const ct = d.codeTable;
+    if (!ct || !Array.isArray(ct.names) || ct.names.length !== 10 || new Set(ct.names.map(x => clean(x, 20))).size !== 10)
+      errors.push('코드표: 선수/팀 이름 10개를 먼저 선택하세요.');
+    else if (!/^[0-9]{10}$/.test(String(ct.answer || '')) || new Set(String(ct.answer).split('')).size !== 10 ||
+             !Array.isArray(ct.clues) || ct.clues.length < 6 || ct.clues.length > 8 ||
+             !ct.clues.every(c => isValidCompactClue(c, 10)))
+      errors.push('코드표: 코드표 조합과 클루 카드를 자동 생성하세요.');
+    else {
+      let unique = false, satisfied = false;
+      try {
+        unique = CB.countSolutions(ct.clues, 2) === 1;
+        const placement = {}; ct.names.forEach((name, i) => placement[clean(name, 20)] = Number(ct.answer[i]));
+        satisfied = CB.expandClues(ct.names.map(x => clean(x, 20)), ct.clues).every(c => CB.clueSatisfied(c, placement));
+      } catch (e) { unique = false; }
+      if (!unique || !satisfied) errors.push('코드표: 클루만으로 배치가 하나로 정해지지 않습니다. 코드표 조합을 다시 생성하세요.');
+    }
     const stages = Array.isArray(d.stages) ? d.stages : [];
     if (stages.length < 1) errors.push('단계가 최소 1개 필요합니다.');
     if (stages.length > MAX_STAGES) errors.push('단계는 최대 ' + MAX_STAGES + '개까지 만들 수 있습니다(링크 길이 한계).');
@@ -140,8 +187,15 @@
       const clue = clean(st.clue, 600);
       if (!clue) errors.push(n + ': 단서 문장이 비어 있습니다.');
       else if (clue.length < 10) warnings.push(n + ': 단서가 너무 짧아 풀기 어려울 수 있습니다.');
-      const ans = stageAnswer(st);
-      if (st.type === 'code' && !/^[0-9]{3,6}$/.test(ans)) errors.push(n + ': 숫자 코드는 3~6자리여야 합니다.');
+      const ans = stageAnswer(st, d);
+      if (Array.isArray(st.answerNames) && st.answerNames.length) {
+        const map = codeTableMap(d);
+        if (st.answerNames.length < 3 || st.answerNames.length > 6)
+          errors.push(n + ': 이름 조합 정답은 이름 3~6개여야 합니다.');
+        else if (!st.answerNames.every(name => map[clean(name, 20)] !== undefined))
+          errors.push(n + ': 이름 조합에 코드표에 없는 이름이 있습니다. 코드표 구성을 확인하세요.');
+      }
+      if (st.type === 'code' && !/^[0-9]{3,6}$/.test(ans)) errors.push(n + ': 숫자 코드는 3~6자리여야 합니다(또는 이름 조합으로 고르세요).');
       if (st.type === 'word' && ans.length < 2) errors.push(n + ': 단어 답은 2자 이상이어야 합니다.');
       if (st.type === 'calc') {
         const v = evalExpression(st.expression);
@@ -191,13 +245,15 @@
         const hiddenClue = clean(st.hiddenClue, 600);
         if (!hiddenClue) errors.push(n + ': 도구로 공개할 숨은 단서가 비어 있습니다.');
         else if (hiddenClue.length < 10) warnings.push(n + ': 숨은 단서가 너무 짧아 코드로 이어지기 어려울 수 있습니다.');
-        if (!/^[0-9]{3,6}$/.test(ans)) errors.push(n + ': 숨은 단서 뒤 숫자 코드는 3~6자리여야 합니다.');
+        if (!/^[0-9]{3,6}$/.test(ans)) errors.push(n + ': 숨은 단서 뒤 숫자 코드는 3~6자리여야 합니다(또는 이름 조합으로 고르세요).');
         if (ans && hiddenClue && normalizeAnswer(st.type, hiddenClue).includes(ans))
           warnings.push(n + ': 숨은 단서 안에 정답 코드가 그대로 들어 있습니다. 추리 한 단계를 더해 보세요.');
       }
       if (ans && clue && (st.type === 'code' || st.type === 'word' || st.type === 'board' || st.type === 'hidden') &&
           normalizeAnswer(st.type, clue).includes(ans))
         warnings.push(n + ': 단서 안에 정답이 그대로 들어 있습니다.');
+      if (i < stages.length - 1 && (!clean(st.rewardTitle, 40) || !clean(st.rewardBody, 400)))
+        warnings.push(n + ': 이 단계를 열면 다음 단계에 쓸 아이템/클루(보상)를 넣어보세요. 단계가 이어지는 느낌이 생깁니다.');
       if (!clean(st.hint, 300)) warnings.push(n + ': 힌트가 없으면 막힌 플레이어가 포기할 수 있습니다.');
     });
     return { errors, warnings, ok: errors.length === 0 };
@@ -211,13 +267,19 @@
       i: clean(draft.intro, 400),
       m: Number(draft.minutes) || 15,
       ib: draft.introBg, eb: draft.endingBg,
+      /* 게임 전체 코드표: 이름과 클루만 링크에 넣고 정답 배치는 넣지 않는다.
+         플레이어는 처음 한 번 클루로 조합해 코드표를 확정한다. */
+      ct: draft.codeTable ? {
+        names: draft.codeTable.names.map(x => clean(x, 20)),
+        bc: (draft.codeTable.clues || []).map(c => [...c]),
+      } : undefined,
       s: (draft.stages || []).map(st => {
         const salt = makeSalt();
         const out = {
           b: st.bg, l: clean(st.lock, 30) || '자물쇠', y: st.type,
           c: clean(st.clue, 600), h: clean(st.hint, 300),
-          a: hashAnswer(stageAnswer(st), salt), k: salt,
-          n: stageAnswer(st).length,
+          a: hashAnswer(stageAnswer(st, draft), salt), k: salt,
+          n: stageAnswer(st, draft).length,
         };
         if (st.type === 'calc') out.e = clean(st.expression, 60);
         if (st.type === 'board') {
@@ -227,6 +289,9 @@
         }
         if (st.type === 'choice') out.opts = (st.choices || []).map(x => clean(x, 60)).filter(Boolean);
         if (st.type === 'hidden') { out.tool = st.tool; out.hiddenClue = clean(st.hiddenClue, 600); }
+        /* 단계 보상: 이 자물쇠를 열면 얻어 다음 단계에서 쓰는 아이템/클루(평문) */
+        if (clean(st.rewardTitle, 40) || clean(st.rewardBody, 400))
+          out.r = { t: clean(st.rewardTitle, 40) || '아이템', b: clean(st.rewardBody, 400) };
         return out;
       }),
     };
@@ -281,6 +346,19 @@
              !st.bc.every(c => isValidCompactClue(c, names.length))))
           throw new Error('게임 데이터가 올바르지 않습니다.');
       }
+    });
+    /* ct(게임 전체 코드표)와 단계 보상 r은 나중에 추가된 필드라 기존 g1 링크에는 없다. 있을 때만 검사한다. */
+    if (game.ct !== undefined) {
+      const names = game.ct && Array.isArray(game.ct.names) ? game.ct.names.map(x => clean(x, 20)).filter(Boolean) : [];
+      if (names.length !== 10 || new Set(names).size !== 10 ||
+          !Array.isArray(game.ct.bc) || game.ct.bc.length < 6 || game.ct.bc.length > 8 ||
+          !game.ct.bc.every(c => isValidCompactClue(c, 10)))
+        throw new Error('게임 데이터가 올바르지 않습니다.');
+      game.ct.names = names;
+    }
+    game.s.forEach(st => {
+      if (st.r !== undefined && (!st.r || typeof st.r.t !== 'string' || typeof st.r.b !== 'string'))
+        throw new Error('게임 데이터가 올바르지 않습니다.');
     });
     if (!BG_IDS.has(game.ib)) game.ib = 'room-locker';
     if (!BG_IDS.has(game.eb)) game.eb = 'room-dugout';
@@ -338,22 +416,44 @@
     return CB.expandClues(names, stage.boardClues).map(c => c.text);
   }
 
+  /* 게임 전체 코드표 자동 생성: 선택한 이름 10개로 정답 배치+유일해 클루를 만든다.
+     opts.solution을 주면 배치를 고정하고 클루만 다시 뽑는다. */
+  function autoCodeTable(draft, opts) {
+    if (!CB) throw new Error('코드판 생성 모듈이 로드되지 않았습니다.');
+    const o = opts || {};
+    const given = ((draft.codeTable && draft.codeTable.names) || []).map(x => clean(x, 20)).filter(Boolean);
+    const names = given.length === 10 && new Set(given).size === 10 ? given : [...CB.DEFAULT_BOARD_NAMES];
+    const board = CB.generateBoard({ names, solution: o.solution });
+    draft.codeTable = { names: board.names, answer: board.answer, clues: board.compact };
+    return board;
+  }
+  function regenerateCodeTableClues(draft) {
+    return autoCodeTable(draft, { solution: draft.codeTable && draft.codeTable.answer });
+  }
+  function codeTableClueTexts(draft) {
+    const ct = draft && draft.codeTable;
+    if (!ct || !Array.isArray(ct.names) || ct.names.length !== 10 || !Array.isArray(ct.clues)) return [];
+    return CB.expandClues(ct.names, ct.clues).map(c => c.text);
+  }
+
   function defaultDraft() {
     return {
       title: '우리 방 탈출', intro: '경기 종료 후, 문이 잠겼다. 단서를 모아 탈출하자.', minutes: 15,
       introBg: 'room-locker', endingBg: 'room-dugout',
+      codeTable: JSON.parse(JSON.stringify(EXAMPLE_CODE_TABLE)),
       stages: [
-        { bg: 'room-safe', lock: '금고', type: 'calc', clue: '트로피 선반 메모: 우승 횟수 6, 준우승 4, 그리고 첫 우승 연도의 끝자리 2를 더하면 금고 번호다.', hint: '6 + 4 + 2를 계산해 보세요.', expression: '6+4+2', answer: '' },
-        { bg: 'room-archive', lock: '서랍', type: 'code', clue: '기록 카드 세 장에 각각 3, 8, 0이 적혀 있다. 오래된 기록부터 순서대로 눌러라.', hint: '카드에 적힌 숫자를 순서대로 입력하세요.', answer: '380' },
-        { bg: 'room-equipment', lock: '장비함', type: 'hidden', clue: '장비함 안쪽 패널에 작은 나사가 네 개 보인다. 알맞은 도구로 패널을 열면 숨은 메모가 있을 것 같다.', hint: '나사를 돌릴 수 있는 도구를 골라 보세요.', tool: 'driver', hiddenClue: '패널 뒤 메모: 삼성 2점, 롯데 7점, NC 4점. 세 팀의 점수를 순서대로 눌러라.', answer: '274' },
-        { bg: 'room-corridor', lock: '출구 도어락', type: 'word', clue: '복도 포스터의 빈칸: "마지막 아웃을 잡으면 ___ 종료". 두 글자 단어를 입력하라.', hint: '야구 경기를 끝내는 말을 떠올리세요.', answer: '경기' },
+        { bg: 'room-safe', lock: '금고', type: 'calc', clue: '트로피 선반 메모: 우승 횟수 6, 준우승 4, 그리고 첫 우승 연도의 끝자리 2를 더하면 금고 번호다.', hint: '6 + 4 + 2를 계산해 보세요.', expression: '6+4+2', answer: '', rewardTitle: '황동 열쇠와 메모', rewardBody: '금고 안에 작은 황동 열쇠와 메모가 있다. 메모: 서랍 코드는 기록 카드 세 장의 숫자를 오래된 기록부터 순서대로 누른 것이다.' },
+        { bg: 'room-archive', lock: '서랍', type: 'code', clue: '기록 카드 세 장에 각각 3, 8, 0이 적혀 있다. 오래된 기록부터 순서대로 눌러라.', hint: '카드에 적힌 숫자를 순서대로 입력하세요.', answer: '380', rewardTitle: '드라이버', rewardBody: '서랍 바닥에 드라이버가 있다. 장비함 패널 나사를 돌릴 수 있겠다.' },
+        { bg: 'room-equipment', lock: '장비함', type: 'hidden', clue: '장비함 안쪽 패널에 작은 나사가 네 개 보인다. 알맞은 도구로 패널을 열면 숨은 메모가 있을 것 같다.', hint: '나사를 돌릴 수 있는 도구를 골라 보세요.', tool: 'driver', hiddenClue: '패널 뒤 메모: 삼성 2점, 롯데 7점, NC 4점. 세 팀의 점수를 순서대로 눌러라.', answer: '274', rewardTitle: '출구 포스터 조각', rewardBody: '장비함 안쪽에 포스터 조각이 붙어 있다. 빈칸에 들어갈 두 글자는 경기를 끝내는 말이다.' },
+        { bg: 'room-corridor', lock: '출구 도어락', type: 'word', clue: '복도 포스터의 빈칸: "마지막 아웃을 잡으면 ___ 종료". 두 글자 단어를 입력하라.', hint: '야구 경기를 끝내는 말을 떠올리세요.', answer: '경기', rewardTitle: '우승 기념 배지', rewardBody: '문이 열리고 복도 불빛이 쏟아진다.' },
       ],
     };
   }
 
-  return { BACKGROUNDS, PUZZLE_TYPES, TOOLS, MAX_STAGES, MAX_LINK_CHARS, AUTO_BOARD_CLUE,
+  return { BACKGROUNDS, PUZZLE_TYPES, TOOLS, MAX_STAGES, MAX_LINK_CHARS, AUTO_BOARD_CLUE, NAME_POOL, EXAMPLE_CODE_TABLE,
     DEFAULT_BOARD_NAMES: CB ? CB.DEFAULT_BOARD_NAMES : [], CodeBoard: CB,
     bgUrl, normalizeAnswer, hashAnswer, evalExpression, stageAnswer, validateDraft, draftToGame,
     checkAnswer, revealHidden, encodeGame, decodeGame, shareUrl, defaultDraft,
-    autoBoardStage, regenerateBoardClues, boardClueTexts, isValidCompactClue };
+    autoBoardStage, regenerateBoardClues, boardClueTexts, isValidCompactClue,
+    autoCodeTable, regenerateCodeTableClues, codeTableClueTexts, codeTableMap, namesToCode };
 });

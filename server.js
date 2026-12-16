@@ -4,7 +4,9 @@
    힌트 단계 공개, 제한시간 만료 판정은 전부 이 서버가 한다.
    실제 선수·구단 이름과 두산 우승/MVP 기록을 쓰는 팬 메이드 게임이다.
    로고·유니폼·선수 얼굴 이미지는 쓰지 않는다.
-   시드(seed)를 공유하면 같은 코드표·퍼즐·코드판 클루·숨은 단서가 재현된다.
+   시드(seed)를 공유하면 같은 코드표·퍼즐·코드판 클루·숨은 단서·보상이 재현된다.
+   코드표는 게임당 한 번만 조합하면 확정되어 이후 단계에서는 조회만 한다.
+   각 자물쇠를 열면 안에서 다음 단계에 쓸 아이템·클루(보상)가 나온다.
    클라이언트에는 단서 본문(열린 구역만), 코드표(방 안 단서로 의도된 표시),
    진행 상태만 내려간다. 정답 코드는 게임 종료 후에만 공개된다.
    의존성 없음: node server.js 로 실행. 세션은 서버 메모리에만 있어
@@ -176,7 +178,7 @@ function genGameOnce() {
             `${chain.y}년 MVP의 우승 상대를 코드표에서 찾고, 금고 첫째·캐비닛 셋째·그 숫자·서랍 둘째 순으로 눌러라.`] });
 
   stages.forEach(s => { s.code = s.exitDigits ? s.exitDigits.join('') : s.props.map(p => p.digit).join(''); });
-  return { codeTable, roster, stages, hidden: genHidden(stages) };
+  return { codeTable, roster, stages, hidden: genHidden(stages), rewards: genRewards(stages) };
 }
 
 /* ---------- 도구와 숨은 단서 ----------
@@ -208,13 +210,35 @@ function genHidden(stages) {
   });
 }
 
+/* ---------- 단계 보상 연쇄 ----------
+   자물쇠를 열면 안에서 다음 단계에 실제로 쓸 아이템·클루가 나온다.
+   보상은 다음 단계 한 자리가 어느 이름의 숫자인지 알려주므로,
+   앞 단계를 연 것이 다음 단계 추리를 직접 줄여준다. 정답 코드 자체는 담지 않는다. */
+function genRewards(stages) {
+  const posWord = ['첫째', '둘째', '셋째'];
+  return [
+    { icon: '🗝️', title: '황동 열쇠와 접힌 메모',
+      body: `금고 안쪽에 작은 황동 열쇠와 접힌 메모가 들어 있다. 열쇠는 서랍 책상 자물쇠에 맞는다.\n\n메모: “서랍 코드의 첫째 자리는 코드표에서 ‘${stages[1].props[0].name}’의 숫자다. 증언 카드에서 그 이름을 먼저 확인하라.”`,
+      helps: '서랍 단계 — 황동 열쇠로 서랍을 열고, 메모로 첫째 자리 이름을 확정할 수 있다.' },
+    { icon: '🔦', title: 'UV 잉크 펜과 캐비닛 메모',
+      body: `서랍 바닥에 UV 잉크 펜과 메모가 붙어 있다. 펜으로 캐비닛 유리를 비추면 글씨가 드러난다.\n\n메모: “캐비닛 코드의 둘째 자리는 코드표에서 ‘${stages[2].props[1].name}’의 숫자다. 깃발을 세기 전에 이 이름부터 대조하라.”`,
+      helps: '캐비닛 단계 — UV 잉크 펜과 메모로 둘째 자리 이름을 확정할 수 있다.' },
+    { icon: '🧩', title: '출구 규칙 카드 조각',
+      body: `캐비닛 선반 뒤에서 규칙 카드 조각이 떨어진다.\n\n조각: “도어락 셋째 자리는 코드표에서 ‘${stages[3].chainOpp}’의 숫자다. 나머지 자리는 이미 연 금고·캐비닛·서랍 코드에서 규칙 카드 순서대로 가져온다.”`,
+      helps: '출구 단계 — 방송 대본 사슬의 끝 이름을 바로 확정할 수 있다.' },
+    { icon: '🏆', title: '우승 기념 배지',
+      body: '도어락이 열리고 복도 불빛이 쏟아진다. 문 옆 선반에 우승 기념 배지가 놓여 있다.',
+      helps: '탈출 완료 — 기념 배지를 챙겼다.' },
+  ];
+}
+
 /* 단서 본문·힌트에 정답 코드 문자열이 우연히라도(연도 숫자 등) 들어가지 않게 재생성한다. */
 function genGame(seed) {
   return withRng(seed, () => {
     for (let t = 0; t < 100; t++) {
       const g = genGameOnce();
       const texts = [...g.stages.flatMap(s => [...s.props.map(p => p.body), ...s.hints]),
-        ...g.hidden.map(h => h.body)];
+        ...g.hidden.map(h => h.body), ...g.rewards.map(r => r.body)];
       if (!g.stages.some(s => texts.some(text => text.includes(s.code)))) return g;
     }
     return genGameOnce();
@@ -227,7 +251,7 @@ function genGame(seed) {
    생성·유일해 검증 로직은 빌더와 공유하는 js/codeboard-core.js에 있고,
    여기서는 본 게임 이름/분류와 시드 난수를 주입한다.
    진짜 이름-숫자 매핑은 서버에만 있고, 제출 판정은 서버가 한다.
-   자물쇠가 열릴 때마다 타일이 다시 흩어지고 새 클루로 다시 맞춰야 한다. */
+   게임당 한 번만 맞추면 코드표가 확정되어 이후 단계에서는 조회만 한다. */
 const TEAM_SET = new Set(TEAMS);
 const BOARD_CATEGORIES = ENTRIES.map(e => TEAM_SET.has(e) ? 'team' : 'player');
 function countClueSolutions(clues, cap) {
@@ -242,15 +266,14 @@ function genCodeBoard(game, seed) {
     return { clues: board.clues };
   });
 }
-/* 같은 시드·같은 단계의 코드판은 언제나 같으므로 캐시한다.
-   단계별 시드를 따로 써서 캐시 적중 여부가 다음 단계 판을 바꾸지 않는다. */
+/* 같은 시드의 코드판은 게임당 하나뿐이며 언제나 같으므로 캐시한다. */
 const codeBoardCache = new Map();
 const CODE_BOARD_CACHE_MAX = 256;
 function genCodeBoardForSeed(seed, stage, game) {
-  const key = `${seed}:${stage}`;
+  const key = `${seed}:board`;
   const hit = codeBoardCache.get(key);
   if (hit) return { clues: hit.map(c => ({ ...c })) };
-  const board = genCodeBoard(game, `${seed}:board:${stage}`);
+  const board = genCodeBoard(game, `${seed}:board:0`);
   if (codeBoardCache.size >= CODE_BOARD_CACHE_MAX)
     codeBoardCache.delete(codeBoardCache.keys().next().value);
   codeBoardCache.set(key, board.clues.map(c => ({ ...c })));
@@ -287,6 +310,7 @@ function createSession(minutes, seed) {
     over: false,
     win: false,
     hiddenFound: [false, false, false, false],
+    inventory: [], // 연 자물쇠에서 얻은 보상 인덱스
     codeAligned: false,
     codeBoard: genCodeBoardForSeed(finalSeed, 0, game),
     codeAttempts: 0,
@@ -327,6 +351,7 @@ function publicState(s) {
     maxAttempts: MAX_ATTEMPTS,
     lockoutSec: Math.max(0, Math.ceil((s.lockoutUntil - Date.now()) / 1000)),
     hiddenFound: [...s.hiddenFound],
+    inventory: s.inventory.map(i => ({ stage: i, ...s.game.rewards[i] })),
     tools: [...TOOLS],
     codeAligned: s.codeAligned,
     codeLockoutSec: Math.max(0, Math.ceil((s.codeLockoutUntil - Date.now()) / 1000)),
@@ -493,15 +518,16 @@ async function handleApi(req, res, url) {
         return sendJson(res, 400, { error: `${st.code.length}자리 숫자를 입력하세요.`, state: publicState(s) });
 
       if (code === st.code) {
+        const openedStage = s.stage;
+        if (!s.inventory.includes(openedStage)) s.inventory.push(openedStage);
         s.stage++;
         if (s.stage >= 4) { s.over = true; s.win = true; }
-        else { // 자물쇠가 열리는 충격으로 타일이 다시 흩어진다
-          s.codeAligned = false;
-          s.codeBoard = genCodeBoardForSeed(s.seed, s.stage, s.game);
-          s.codeAttempts = 0;
-          s.codeLockoutUntil = 0;
-        }
-        return sendJson(res, 200, { correct: true, state: publicState(s) });
+        /* 코드표는 한 번 확정하면 끝까지 유지된다. 단계마다 다시 조합하지 않는다. */
+        return sendJson(res, 200, {
+          correct: true,
+          reward: { stage: openedStage, ...s.game.rewards[openedStage] },
+          state: publicState(s),
+        });
       }
       s.wrong++;
       s.attempts[s.stage]++;

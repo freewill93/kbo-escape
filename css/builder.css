@@ -87,3 +87,16 @@ textarea{line-height:1.55;resize:vertical}input:focus,textarea:focus,select:focu
 .clue-card.ok{outline:3px solid var(--good)}
 .clue-mark{margin-right:6px}
 @media(max-width:760px){.clue-cards{grid-template-columns:1fr}}
+.name-pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.name-chip{background:#0d1420;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;min-height:44px}
+.name-chip.sel{border-color:var(--accent);background:#3a2a10;color:#ffd98a}
+.small-chip{padding:7px 11px;min-height:40px;font-size:14px}
+.custom-name-row{display:flex;gap:8px;align-items:stretch}.custom-name-row input{flex:1;margin:0}
+.ct-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.ct-cell{background:#0a101b;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:700}
+.ct-cell b{color:var(--accent);font-size:20px;margin-left:4px}
+.answer-names{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.reward-box{border:1px solid #5e4a1f;background:#171207;border-radius:12px;padding:6px 14px 12px;margin-top:14px}
+.inventory-box{border:1px solid #5e4a1f;background:#171207;border-radius:12px;padding:12px 14px;margin-top:12px;line-height:1.65}
+.codetable-box{margin-top:12px}.codetable-box summary{cursor:pointer;font-weight:800;color:var(--accent);padding:8px 0}
+@media(max-width:760px){.ct-grid{grid-template-columns:repeat(2,1fr)}.custom-name-row{flex-direction:column}}

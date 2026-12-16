@@ -257,3 +257,51 @@ test('기존 수동 코드판 g1 링크(bc 없음)는 그대로 열린다', () =
   assert.strictEqual(game.s[0].bc, undefined);
   assert.ok(B.checkAnswer(game.s[0], '3801'));
 });
+
+test('빌더 흐름: 이름 선택 -> 코드표 조합 -> 클루 -> 단계 이름 조합 활용', () => {
+  const draft = B.defaultDraft();
+  // 후보 풀에서 다른 이름 10개 선택
+  draft.codeTable = { names: ['양의지', '김재호', '허경민', '박철순', '정수빈', '두산', 'LG', 'KT', 'SSG', '한화'], answer: '', clues: [] };
+  assert.ok(B.validateDraft(draft).errors.some(e => e.includes('코드표')));
+  B.autoCodeTable(draft);
+  const texts = B.codeTableClueTexts(draft);
+  assert.ok(texts.length >= 6 && texts.length <= 8);
+  assert.strictEqual(B.CodeBoard.countSolutions(draft.codeTable.clues, 2), 1, '클루 유일해');
+  const placement = {};
+  draft.codeTable.names.forEach((n, i) => placement[n] = Number(draft.codeTable.answer[i]));
+  assert.ok(B.CodeBoard.expandClues(draft.codeTable.names, draft.codeTable.clues)
+    .every(c => B.CodeBoard.clueSatisfied(c, placement)), '클루가 정답 배치를 만족');
+  // 단계 정답을 이름 조합으로 고르면 코드표 숫자로 변환된다
+  draft.stages = [{
+    bg: 'room-safe', lock: '금고', type: 'code',
+    clue: '메모에 적힌 이름 세 개를 코드표 숫자로 바꿔라.', hint: '코드표를 조회하세요.',
+    answer: '', answerNames: ['양의지', '두산', 'LG'],
+    rewardTitle: '황동 열쇠', rewardBody: '금고 안 열쇠로 서랍을 열 수 있다.',
+  }, {
+    bg: 'room-archive', lock: '서랍', type: 'code',
+    clue: '열쇠로 연 서랍 안 카드 숫자를 순서대로 눌러라.', hint: '카드 순서대로.',
+    answer: '123', rewardTitle: '배지', rewardBody: '탈출했다.',
+  }];
+  assert.deepStrictEqual(B.validateDraft(draft).errors, []);
+  const expected = B.namesToCode(draft, ['양의지', '두산', 'LG']);
+  assert.strictEqual(expected.length, 3);
+  const game = B.decodeGame(B.encodeGame(B.draftToGame(draft)));
+  assert.deepStrictEqual(game.ct.names, draft.codeTable.names);
+  assert.deepStrictEqual(game.ct.bc, draft.codeTable.clues);
+  assert.strictEqual(game.ct.answer, undefined, '링크에 코드표 정답 배치가 들어가면 안 된다');
+  assert.ok(B.checkAnswer(game.s[0], expected));
+  assert.strictEqual(game.s[0].r.t, '황동 열쇠');
+  assert.ok(game.s[0].r.b.includes('서랍'));
+});
+
+test('코드표 없는 옛 초안은 코드표 구성을 요구하고, ct 없는 옛 링크는 열린다', () => {
+  const draft = B.defaultDraft();
+  delete draft.codeTable;
+  assert.ok(B.validateDraft(draft).errors.some(e => e.includes('코드표')));
+  const salt = '0123456789abcdef';
+  const legacy = { v: 1, t: '옛 게임', i: '', m: 15, ib: 'room-locker', eb: 'room-dugout',
+    s: [{ b: 'room-safe', l: '금고', y: 'code', c: '단서', h: '', a: B.hashAnswer('380', salt), k: salt, n: 3 }] };
+  const game = B.decodeGame(B.encodeGame(legacy));
+  assert.strictEqual(game.ct, undefined);
+  assert.ok(B.checkAnswer(game.s[0], '380'));
+});

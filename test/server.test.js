@@ -132,7 +132,7 @@ test('genCodeBoard(game, seed)는 결정적이고 세션 첫 코드판과 같다
   assert.deepStrictEqual(table.body.clues, board.clues);
 });
 
-test('자물쇠를 연 뒤의 새 코드판도 같은 seed면 같다', async () => {
+test('자물쇠를 열어도 코드판은 같은 판 하나로 유지된다', async () => {
   const a = await create('share-01');
   const b = await create('share-01');
   for (const { sessionId } of [a, b]) {
@@ -280,7 +280,7 @@ test('열리지 않은 구역 단서는 403이다', async () => {
   assert.strictEqual(r.status, 403);
 });
 
-test('정답 코드는 단계를 넘기고 코드판을 초기화한다', async () => {
+test('정답 코드는 단계를 넘기고 코드표 확정은 유지되며 보상을 준다', async () => {
   const { sessionId } = await create();
   const s = internal(sessionId);
   const placed = await req('POST', `/api/session/${sessionId}/codeboard`, { placement: s.game.codeTable });
@@ -289,7 +289,40 @@ test('정답 코드는 단계를 넘기고 코드판을 초기화한다', async 
   const r = await req('POST', `/api/session/${sessionId}/attempt`, { code: codeOf(sessionId, 0) });
   assert.strictEqual(r.body.correct, true);
   assert.strictEqual(r.body.state.stage, 1);
-  assert.strictEqual(r.body.state.codeAligned, false);
+  assert.strictEqual(r.body.state.codeAligned, true, '코드표는 한 번 확정하면 다시 조합하지 않는다');
+  const table = await req('GET', `/api/session/${sessionId}/codetable`);
+  assert.strictEqual(table.body.aligned, true);
+  assert.deepStrictEqual(table.body.codeTable, s.game.codeTable);
+  assert.ok(r.body.reward && r.body.reward.title.includes('황동 열쇠'));
+  assert.strictEqual(r.body.state.inventory.length, 1);
+  assert.strictEqual(r.body.state.inventory[0].stage, 0);
+});
+
+test('단계 보상 연쇄: 금고→서랍→캐비닛→출구 보상이 다음 단계를 돕는다', async () => {
+  const { sessionId } = await create('reward-01');
+  const s = internal(sessionId);
+  const expectedNames = [s.game.stages[1].props[0].name, s.game.stages[2].props[1].name, s.game.stages[3].chainOpp];
+  for (let stage = 0; stage < 3; stage++) {
+    const r = await req('POST', `/api/session/${sessionId}/attempt`, { code: codeOf(sessionId, stage) });
+    assert.strictEqual(r.body.correct, true);
+    assert.ok(r.body.reward.body.includes(expectedNames[stage]),
+      stage + '단계 보상은 다음 단계 이름 ' + expectedNames[stage] + '을 알려줘야 한다');
+    assert.ok(!r.body.reward.body.includes(codeOf(sessionId, stage + 1)), '보상에 다음 정답 코드가 있으면 안 된다');
+    assert.strictEqual(r.body.state.inventory.length, stage + 1);
+  }
+  const last = await req('POST', `/api/session/${sessionId}/attempt`, { code: codeOf(sessionId, 3) });
+  assert.strictEqual(last.body.state.win, true);
+  assert.strictEqual(last.body.state.inventory.length, 4);
+});
+
+test('여러 시드에서 보상 이름이 실제 다음 단계 정답 이름과 일치한다', () => {
+  for (let i = 0; i < 30; i++) {
+    const g = genGame('reward-seed-' + i);
+    assert.ok(g.rewards[0].body.includes(g.stages[1].props[0].name));
+    assert.ok(g.rewards[1].body.includes(g.stages[2].props[1].name));
+    assert.ok(g.rewards[2].body.includes(g.stages[3].chainOpp));
+    g.rewards.forEach((r, stage) => assert.ok(!r.body.includes(g.stages[stage].code)));
+  }
 });
 
 test('오답 코드는 30초 페널티와 wrong 카운트를 남긴다', async () => {

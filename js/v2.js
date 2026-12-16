@@ -93,7 +93,7 @@ async function newGame(minutes, seed) {
   document.body.classList.remove('tension');
   applyState(result.data.state);
   startTimer();
-  toast('🧩 먼저 코드판부터! 아래 코드판 버튼을 눌러 클루를 보고 숫자 타일을 배치하세요.', 'good', 5200);
+  toast('🧩 코드판은 한 번만 맞추면 확정됩니다. 아래 코드판 버튼을 눌러 클루를 보고 숫자 타일을 배치하세요.', 'good', 5200);
 }
 
 function startTimer() {
@@ -194,15 +194,19 @@ function renderAll() {
   if (S && cur < 4) {
     const s = st[cur];
     $('#objTitle').textContent = `${s.zone} — ${s.lock} 열기 (${s.codeLength}자리)`;
-    $('#objDesc').textContent = S.codeAligned
-      ? '단서 소품 3개를 모아 숫자를 확정하고 자물쇠를 눌러 입력하세요. 도구를 골라 탐색 지점을 살펴보면 숨은 단서도 얻을 수 있습니다.'
-      : '먼저 코드판 버튼을 눌러 클루 카드를 보고 숫자 타일을 이름 옆에 배치하세요. 배치를 맞추기 전에는 숫자를 조회할 수 없습니다.';
-    $('#codeBtn').textContent = S.codeAligned ? '📋 코드판' : '🧩 코드판 배치!';
+    const inv = Array.isArray(S.inventory) ? S.inventory : [];
+    const lastReward = inv.length ? inv[inv.length - 1] : null;
+    $('#objDesc').textContent = !S.codeAligned
+      ? '먼저 코드판 버튼을 눌러 클루 카드를 보고 숫자 타일을 이름 옆에 배치하세요. 한 번 맞추면 코드표가 확정되어 이후 단계에서는 조회만 하면 됩니다.'
+      : (lastReward && cur > 0
+        ? `보유 아이템: ${lastReward.icon} ${lastReward.title} — ${lastReward.helps} 코드표는 확정 상태라 조회만 하면 됩니다.`
+        : '코드표가 확정됐습니다. 단서 소품 3개를 모아 이름을 확정하고 코드표에서 숫자를 조회하세요.');
+    $('#codeBtn').textContent = S.codeAligned ? '📋 확정 코드표' : '🧩 코드판 배치!';
     $('#codeBtn').classList.toggle('alert', !S.codeAligned);
     const fab = $('#codeFab');
     fab.classList.toggle('hidden', S.over);
     fab.classList.toggle('alert', !S.codeAligned);
-    fab.textContent = S.codeAligned ? '📋 코드판 보기' : '🧩 코드판부터 풀기';
+    fab.textContent = S.codeAligned ? '📋 확정된 코드표 보기' : '🧩 코드판부터 풀기 (한 번만)';
     $('#attempts').textContent = `시도 ${S.attempts[cur]} / ${S.maxAttempts}회 · 힌트 ${S.hintLevel[cur]} / 3단 사용`
       + (hiddenFoundArr()[cur] ? ' · 숨은 단서 찾음 ✓' : ' · 숨은 단서 미발견');
   } else if (!S) {
@@ -261,11 +265,14 @@ function renderClues() {
   hiddenCache.forEach((h, z) => {
     if (h) list.push({ label: `${(TOOLS[h.tool] || {}).icon || '🔎'} ${h.title} (숨은 단서)`, kind: 'hidden', z });
   });
+  ((S && S.inventory) || []).forEach(r => {
+    list.push({ label: `${r.icon} ${r.title} (보유 아이템)`, kind: 'reward', reward: r });
+  });
   $('#clueCount').textContent = list.length + '개';
   $('#clueList').innerHTML = list.length ? '' : '<p class="dim">아직 없습니다. 소품을 눌러보세요.</p>';
   list.forEach(c => { const b = document.createElement('button');
     b.className = 'clue' + (c.kind === 'hidden' ? ' hidden-clue' : ''); b.textContent = c.label;
-    b.onclick = () => c.kind === 'hidden' ? openHidden(c.z) : openProp(c.z, c.p);
+    b.onclick = () => c.kind === 'hidden' ? openHidden(c.z) : c.kind === 'reward' ? openReward(c.reward) : openProp(c.z, c.p);
     $('#clueList').appendChild(b); });
 }
 function openHidden(z) {
@@ -273,6 +280,10 @@ function openHidden(z) {
   if (!h) { toast('이미 찾은 숨은 단서입니다.'); return; }
   const t = TOOLS[h.tool] || {};
   openSheet(`${t.icon || '🔎'} ${h.title}`, `숨은 단서 · ${t.name || h.tool || ''}로 발견`, esc(h.body));
+}
+function openReward(r) {
+  if (!r) return;
+  openSheet(`${r.icon} ${r.title}`, '자물쇠 안에서 얻은 아이템', `${esc(r.body)}\n\n▶ ${esc(r.helps)}`);
 }
 /* 도구 사용: 선택한 도구로 탐색 지점을 살펴본다. 판정은 서버가 한다. */
 async function useToolAt(stage, spot) {
@@ -383,7 +394,7 @@ $('#codeBtn').onclick = async () => {
   if (data.aligned) {
     const rows = Object.entries(data.codeTable)
       .map(([n, d]) => `<tr><td>${esc(n)}</td><td><b>${d}</b></td></tr>`).join('');
-    openSheet('📋 코드판 — 배치 완료!', '실제 기록과 무관 · 판마다 새로 생성',
+    openSheet('📋 코드표 확정 — 이후 단계는 조회만!', '실제 기록과 무관 · 판마다 새로 생성 · 다시 조합하지 않음',
       `<table><tr><th>이름</th><th>숫자</th></tr>${rows}</table>\n벽 명단 순서: ${data.roster.map(esc).join(' · ')}`);
     return;
   }
@@ -542,7 +553,7 @@ $('#codeBtn').onclick = async () => {
     }
     if (d.correct) {
       snd.ok(); applyState(d.state);
-      toast('🧩 코드판 배치 완료! 이제 숫자를 조회할 수 있다.', 'good');
+      toast('🧩 코드표 확정! 이제 모든 단계에서 조회만 하면 됩니다.', 'good');
       $('#codeBtn').click(); // 완성된 표를 바로 보여준다
     } else {
       snd.bad();
@@ -657,7 +668,10 @@ function openLock(zi) {
       const wasStage = S.stage;
       applyState(data.state);
       fxUnlock(wasStage);
-      if (!data.state.over) toast(`🔓 ${stages()[wasStage].lock} 열림! 쿵 — 코드판 타일이 또 흩어졌다. 아래 코드판 버튼으로 먼저 다시 맞추세요.`, 'good', 5200);
+      if (!data.state.over && data.reward) {
+        toast(`🔓 ${stages()[wasStage].lock} 열림! 안에서 아이템을 찾았다.`, 'good', 4200);
+        setTimeout(() => openReward(data.reward), 450);
+      }
     } else {
       snd.bad(); input = ''; digits = Array(st.codeLength).fill(0);
       document.body.classList.add('shake', 'alarm-flash');
@@ -682,6 +696,7 @@ function collectedTitles() {
     const prop = stages()[z] && stages()[z].props[p];
     if (prop) titles.push(`${prop.icon} ${prop.title}`); });
   hiddenCache.forEach(h => { if (h) titles.push(`${(TOOLS[h.tool] || {}).icon || '🔎'} ${h.title} (숨은 단서)`); });
+  ((S && S.inventory) || []).forEach(r => titles.push(`${r.icon} ${r.title} (보유 아이템)`));
   return titles;
 }
 function openMemo() {
