@@ -261,7 +261,7 @@
       stages: [
         { bg: 'room-safe', lock: '금고', type: 'calc', clue: '트로피 선반 메모: 우승 횟수 6, 준우승 4, 그리고 첫 우승 연도의 끝자리 2를 더하면 금고 번호다.', hint: '6 + 4 + 2를 계산해 보세요.', expression: '6+4+2', answer: '' },
         { bg: 'room-archive', lock: '서랍', type: 'code', clue: '기록 카드 세 장에 각각 3, 8, 0이 적혀 있다. 오래된 기록부터 순서대로 눌러라.', hint: '카드에 적힌 숫자를 순서대로 입력하세요.', answer: '380' },
-        { bg: 'room-equipment', lock: '장비함', type: 'hidden', clue: '장비함 안쪽 패널에 작은 나사가 네 개 보인다. 알맞은 도구로 패널을 열면 숨은 메모가 있을 것 같다.', hint: '나사를 돌릴 수 있는 도구를 골라 보세요.', tool: 'driver', hiddenClue: '패널 뒤 메모: 네이비팀 2점, 레드팀 7점, 그린팀 4점. 세 팀의 점수를 순서대로 눌러라.', answer: '274' },
+        { bg: 'room-equipment', lock: '장비함', type: 'hidden', clue: '장비함 안쪽 패널에 작은 나사가 네 개 보인다. 알맞은 도구로 패널을 열면 숨은 메모가 있을 것 같다.', hint: '나사를 돌릴 수 있는 도구를 골라 보세요.', tool: 'driver', hiddenClue: '패널 뒤 메모: 삼성 2점, 롯데 7점, NC 4점. 세 팀의 점수를 순서대로 눌러라.', answer: '274' },
         { bg: 'room-corridor', lock: '출구 도어락', type: 'word', clue: '복도 포스터의 빈칸: "마지막 아웃을 잡으면 ___ 종료". 두 글자 단어를 입력하라.', hint: '야구 경기를 끝내는 말을 떠올리세요.', answer: '경기' },
       ],
     };

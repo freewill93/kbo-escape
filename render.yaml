@@ -1,4 +1,4 @@
-# Render Blueprint — 야구 방탈출 웹 서비스
+# Render Blueprint — KBO 방탈출 웹 서비스 (팬 메이드)
 # 실제 배포(서비스 생성/연결/배포 실행)는 사용자 승인 후에만 진행한다. 절차는 docs/deploy.md 참고.
 services:
   - type: web

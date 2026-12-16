@@ -52,7 +52,7 @@ function typeFields(st, rerender) {
     const p = document.createElement('p'); p.className = 'dim calc-result'; p.textContent = calcText(st); box.appendChild(p);
   }
   if (st.type === 'board') {
-    box.appendChild(field('이름 목록 (쉼표로 구분, 3~6개) — 실제 구단명 대신 가상 이름 권장', (st.names || []).join(', '), v => st.names = v.split(',').map(x => x.trim()).filter(Boolean), { type: 'text', placeholder: '예: 네이비팀, 레드팀, 그린팀, 골드팀' }));
+    box.appendChild(field('이름 목록 (쉼표로 구분, 3~6개)', (st.names || []).join(', '), v => st.names = v.split(',').map(x => x.trim()).filter(Boolean), { type: 'text', placeholder: '예: 삼성, 롯데, NC, 키움' }));
     box.appendChild(field('이름 순서대로 정답 숫자 (서로 다르게)', st.answer, v => st.answer = v, { type: 'text', maxlength: 6, placeholder: '예: 3801' }));
   }
   if (st.type === 'hidden') {
@@ -65,7 +65,7 @@ function typeFields(st, rerender) {
     sel.value = B.TOOLS[st.tool] ? st.tool : 'magnifier';
     sel.onchange = () => { st.tool = sel.value; save(); refreshShare(false); };
     l.appendChild(sel); box.appendChild(l);
-    box.appendChild(field('숨은 단서 (맞는 도구를 골랐을 때만 공개)', st.hiddenClue, v => st.hiddenClue = v, { textarea: true, rows: 3, maxlength: 600, placeholder: '예: 패널 뒤 메모: 네이비팀 2점, 레드팀 7점, 그린팀 4점. 순서대로 눌러라.' }));
+    box.appendChild(field('숨은 단서 (맞는 도구를 골랐을 때만 공개)', st.hiddenClue, v => st.hiddenClue = v, { textarea: true, rows: 3, maxlength: 600, placeholder: '예: 패널 뒤 메모: 삼성 2점, 롯데 7점, NC 4점. 순서대로 눌러라.' }));
     box.appendChild(field('숨은 단서 뒤 정답 숫자 코드 (3~6자리)', st.answer, v => st.answer = v, { type: 'text', maxlength: 6, placeholder: '예: 274' }));
   }
   if (st.type === 'choice') {
@@ -120,10 +120,10 @@ function renderStages() {
   });
 }
 function ensureTypeDefaults(st) {
-  if (st.type === 'board') { st.names = st.names && st.names.length ? st.names : ['네이비팀', '레드팀', '그린팀', '골드팀']; st.answer = st.answer || '3801'; }
+  if (st.type === 'board') { st.names = st.names && st.names.length ? st.names : ['삼성', '롯데', 'NC', '키움']; st.answer = st.answer || '3801'; }
   if (st.type === 'hidden') {
     if (!B.TOOLS[st.tool]) st.tool = 'driver';
-    st.hiddenClue = st.hiddenClue || '패널 뒤 메모: 네이비팀 2점, 레드팀 7점, 그린팀 4점. 세 팀의 점수를 순서대로 눌러라.';
+    st.hiddenClue = st.hiddenClue || '패널 뒤 메모: 삼성 2점, 롯데 7점, NC 4점. 세 팀의 점수를 순서대로 눌러라.';
     if (!/^[0-9]{3,6}$/.test(String(st.answer || ''))) st.answer = '274';
   }
   if (st.type === 'choice') { st.choices = st.choices && st.choices.length ? st.choices : ['보기 1', '보기 2', '보기 3']; st.correctIndex = st.correctIndex || 0; }

@@ -347,7 +347,7 @@ async function openProp(z, p) {
 /* ---------- 코드판 드래그 배치 논리 퍼즐 ----------
    이름 옆 빈 칸에 숫자 타일 0~9를 드래그(또는 선택 후 탭)해 배치한다.
    클루 카드가 전부 성립하는 배치가 정답이며, 판정은 서버가 한다. */
-const TEAM_NAMES = new Set(['네이비팀', '레드팀', '그린팀', '골드팀']);
+const TEAM_NAMES = new Set(['삼성', '롯데', 'NC', '키움']);
 /* 현재 배치에서 클루가 성립하는지. 관련된 이름이 다 놓였을 때만 판정한다. */
 function clueSatisfied(clue, placement) {
   const A = placement[clue.a], B = placement[clue.b], C = placement[clue.c];

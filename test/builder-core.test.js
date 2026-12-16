@@ -34,7 +34,7 @@ test('계산식 파서는 안전하게 평가한다', () => {
 test('코드판/선택지 검증과 판정', () => {
   const draft = B.defaultDraft();
   draft.stages = [
-    { bg: 'room-locker', lock: '코드판', type: 'board', clue: '이름 옆 숫자를 단서대로 배치하라. 첫 이름이 가장 크다.', hint: '힌트', names: ['네이비팀', '레드팀', '그린팀', '골드팀'], answer: '3801' },
+    { bg: 'room-locker', lock: '코드판', type: 'board', clue: '이름 옆 숫자를 단서대로 배치하라. 첫 이름이 가장 크다.', hint: '힌트', names: ['삼성', '롯데', 'NC', '키움'], answer: '3801' },
     { bg: 'room-dugout', lock: '선택', type: 'choice', clue: '마지막 아웃을 잡는 포지션은?', hint: '힌트', choices: ['투수', '포수'], correctIndex: 1 },
   ];
   assert.deepStrictEqual(B.validateDraft(draft).errors, []);
@@ -68,10 +68,10 @@ test('깨진 토큰은 거부한다', () => {
   assert.throws(() => B.decodeGame('g1.!!!'));
 });
 
-test('기본 예시는 실제 구단명 없이 가상 팀명을 쓴다', () => {
+test('기본 예시는 실제 구단명을 쓴다', () => {
   const text = JSON.stringify(B.defaultDraft());
-  for (const real of ['삼성', '롯데', 'NC', '키움']) assert.ok(!text.includes(real), real + '가 기본 예시에 있으면 안 된다');
-  assert.ok(text.includes('네이비팀'));
+  for (const real of ['삼성', '롯데', 'NC']) assert.ok(text.includes(real), real + '가 기본 예시에 있어야 한다');
+  assert.ok(!text.includes('네이비팀'));
 });
 
 function hiddenDraft() {
@@ -80,7 +80,7 @@ function hiddenDraft() {
     bg: 'room-archive', lock: '기록함', type: 'hidden',
     clue: '기록 카드 뒷면에 희미한 자국이 있다. 알맞은 빛으로 비춰 숨은 메모를 확인하라.',
     hint: '보이지 않는 잉크를 드러내는 도구를 떠올리세요.',
-    tool: 'uv', hiddenClue: 'UV 아래 메모: 골드팀 5점, 네이비팀 1점, 레드팀 9점. 순서대로 눌러라.',
+    tool: 'uv', hiddenClue: 'UV 아래 메모: 키움 5점, 삼성 1점, 롯데 9점. 순서대로 눌러라.',
     answer: '519',
   }];
   return draft;
@@ -104,13 +104,13 @@ test('hidden 왕복과 도구 공개 로직', () => {
   const st = game.s[0];
   assert.strictEqual(st.y, 'hidden');
   assert.strictEqual(st.tool, 'uv');
-  assert.ok(st.hiddenClue.includes('골드팀'));
+  assert.ok(st.hiddenClue.includes('키움'));
   assert.strictEqual(st.n, 3);
   // 틀린 도구: 안내만 있고 숨은 단서는 결과에 담기지 않는다
   const wrong = B.revealHidden(st, 'magnifier');
   assert.strictEqual(wrong.ok, false);
   assert.ok(wrong.message.includes('돋보기'));
-  assert.ok(!JSON.stringify(wrong).includes('골드팀'));
+  assert.ok(!JSON.stringify(wrong).includes('키움'));
   assert.strictEqual(B.revealHidden(st, 'hammer').ok, false);
   // 맞는 도구: 숨은 단서 공개, 그 뒤 코드 판정
   const right = B.revealHidden(st, 'uv');

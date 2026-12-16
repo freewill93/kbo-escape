@@ -233,28 +233,30 @@ test('숨은 단서·단서·힌트 본문에 정답 코드가 들어가지 않�
   }
 });
 
-/* ---------- 저작권 정리 ---------- */
+/* ---------- 실명 정책 (팬 메이드, 로고/얼굴 없음) ---------- */
 
-test('팀·선수는 가상 이름만 쓴다', () => {
-  assert.deepStrictEqual(TEAMS, ['네이비팀', '레드팀', '그린팀', '골드팀']);
-  assert.deepStrictEqual(PLAYERS, ['한도윤', '서민재', '윤태오', '강하린', '문재혁', '오세준']);
+test('팀·선수는 실제 이름으로 복원됐다', () => {
+  assert.deepStrictEqual(TEAMS, ['삼성', '롯데', 'NC', '키움']);
+  assert.deepStrictEqual(PLAYERS, ['박철순', '김영신', '김유동', '정수빈', '오재일', '김동주']);
   assert.deepStrictEqual(ENTRIES, [...PLAYERS, ...TEAMS]);
 });
 
-test('단서·힌트·숨은 단서에 실제 구단명·선수명·상표성 문구가 없다', () => {
-  const banned = ['삼성', '롯데', '키움', 'NC', '박철순', '김영신', '김유동', '정수빈', '오재일', '김동주',
-    '한국시리즈', 'KBO'];
+test('단서에는 실제 이름이 있고 가상 이름이 남아 있지 않다', () => {
+  const virtual = ['네이비팀', '레드팀', '그린팀', '골드팀', '한도윤', '서민재', '윤태오', '강하린', '문재혁', '오세준'];
+  let sawReal = false;
   for (let i = 0; i < 10; i++) {
-    const g = genGame(`clean-${i}`);
+    const g = genGame(`real-${i}`);
     const texts = [...g.stages.flatMap(s => [...s.props.map(p => `${p.title} ${p.body}`), ...s.hints]),
       ...g.hidden.map(h => `${h.title} ${h.body}`), g.roster.join(' ')];
     for (const text of texts)
-      for (const word of banned) assert.ok(!text.includes(word), `${word} in: ${text}`);
+      for (const word of virtual) assert.ok(!text.includes(word), `${word} in: ${text}`);
+    if (texts.some(t => t.includes('삼성') || t.includes('박철순'))) sawReal = true;
   }
+  assert.ok(sawReal, '실제 구단/선수 이름이 단서에 보여야 한다');
 });
 
-test('초성 포스터는 가상 선수 이름의 초성을 쓴다', () => {
-  const initials = ['ㅎㄷㅇ', 'ㅅㅁㅈ', 'ㅇㅌㅇ', 'ㄱㅎㄹ', 'ㅁㅈㅎ', 'ㅇㅅㅈ'];
+test('초성 포스터는 실제 선수 이름의 초성을 쓴다', () => {
+  const initials = ['ㅂㅊㅅ', 'ㄱㅇㅅ', 'ㄱㅇㄷ', 'ㅈㅅㅂ', 'ㅇㅈㅇ', 'ㄱㄷㅈ'];
   for (let i = 0; i < 10; i++) {
     const body = genGame(`ini-${i}`).stages[0].props[2].body;
     assert.ok(initials.some(x => body.includes(`「 ${x} 」`)), body);

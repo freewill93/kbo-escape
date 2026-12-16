@@ -1,8 +1,9 @@
 'use strict';
-/* 아카이브 방탈출 v2 — 서버 권위 구조.
+/* KBO 방탈출 v2 — 두산 베어스 편, 서버 권위 구조.
    퍼즐 생성, 정답 코드 보관, 자물쇠 판정, 시도 제한, 오답/힌트 시간 페널티,
    힌트 단계 공개, 제한시간 만료 판정은 전부 이 서버가 한다.
-   팀·선수·우승/MVP 기록은 전부 가상 아카이브 설정이다(실제 구단·선수 없음).
+   실제 선수·구단 이름과 두산 우승/MVP 기록을 쓰는 팬 메이드 게임이다.
+   로고·유니폼·선수 얼굴 이미지는 쓰지 않는다.
    시드(seed)를 공유하면 같은 코드표·퍼즐·코드판 클루·숨은 단서가 재현된다.
    클라이언트에는 단서 본문(열린 구역만), 코드표(방 안 단서로 의도된 표시),
    진행 상태만 내려간다. 정답 코드는 게임 종료 후에만 공개된다.
@@ -65,14 +66,14 @@ function withRng(seedOrRng, fn) {
   try { return fn(); } finally { activeRng = prev; }
 }
 
-/* 아래 팀·선수·연도·기록은 전부 가상 아카이브 설정이다. */
-const TEAMS = ['네이비팀', '레드팀', '그린팀', '골드팀'];
-const PLAYERS = ['한도윤', '서민재', '윤태오', '강하린', '문재혁', '오세준'];
+/* 두산 베어스 한국시리즈 우승 기록과 코드판 이름 10개. */
+const TEAMS = ['삼성', '롯데', 'NC', '키움'];
+const PLAYERS = ['박철순', '김영신', '김유동', '정수빈', '오재일', '김동주'];
 const WINS = [
-  { y: 1982, opp: '네이비팀', mvp: '윤태오' }, { y: 1995, opp: '레드팀', mvp: null }, { y: 2001, opp: '네이비팀', mvp: null },
-  { y: 2015, opp: '네이비팀', mvp: '강하린' }, { y: 2016, opp: '그린팀', mvp: null }, { y: 2019, opp: '골드팀', mvp: '문재혁' }];
+  { y: 1982, opp: '삼성', mvp: '김유동' }, { y: 1995, opp: '롯데', mvp: null }, { y: 2001, opp: '삼성', mvp: null },
+  { y: 2015, opp: '삼성', mvp: '정수빈' }, { y: 2016, opp: 'NC', mvp: null }, { y: 2019, opp: '키움', mvp: '오재일' }];
 const MVPS = WINS.filter(w => w.mvp);
-const INITIALS = { '한도윤': 'ㅎㄷㅇ', '서민재': 'ㅅㅁㅈ', '윤태오': 'ㅇㅌㅇ', '강하린': 'ㄱㅎㄹ', '문재혁': 'ㅁㅈㅎ', '오세준': 'ㅇㅅㅈ' };
+const INITIALS = { '박철순': 'ㅂㅊㅅ', '김영신': 'ㄱㅇㅅ', '김유동': 'ㄱㅇㄷ', '정수빈': 'ㅈㅅㅂ', '오재일': 'ㅇㅈㅇ', '김동주': 'ㄱㄷㅈ' };
 const ENTRIES = [...PLAYERS, ...TEAMS];
 
 function genGameOnce() {
@@ -88,25 +89,23 @@ function genGameOnce() {
     const target = pick(WINS);
     const cands = shuffle([target, ...shuffle(WINS.filter(w => w !== target)).slice(0, 3)]);
     const clues = [];
-    clues.push(target.opp === '네이비팀' ? '결승 상대는 네이비팀이다.' : '결승 상대는 네이비팀이 아니다.');
-    clues.push(target.y >= 2000 ? '아카이브 우승 연도는 2000년 이후다.' : '아카이브 우승 연도는 2000년 이전이다.');
-    clues.push(target.y % 2 === 0 ? '아카이브 우승 연도는 짝수 해다.' : '아카이브 우승 연도는 홀수 해다.');
+    clues.push(target.opp === '삼성' ? '우승 상대는 삼성이다.' : '우승 상대는 삼성이 아니다.');
+    clues.push(target.y >= 2000 ? '우승 연도는 2000년 이후다.' : '우승 연도는 2000년 이전이다.');
+    clues.push(target.y % 2 === 0 ? '우승 연도는 짝수 해다.' : '우승 연도는 홀수 해다.');
     const left = cands.filter(w =>
-      (target.opp === '네이비팀' ? w.opp === '네이비팀' : w.opp !== '네이비팀') &&
+      (target.opp === '삼성' ? w.opp === '삼성' : w.opp !== '삼성') &&
       (target.y >= 2000 ? w.y >= 2000 : w.y < 2000) &&
       (w.y % 2 === target.y % 2));
     if (left.length === 1 && left[0] === target)
       s1a = { icon: '📰', title: '신문 스크랩 뭉치', type: '소거 추리',
-        body: `아카이브 우승 연도 후보가 네 장 붙어 있다.\n\n${cands.map(w => `· ${w.y}년`).join('\n')}\n\n메모: “${clues.join(' ')}”\n\n조건에 맞는 해는 하나뿐이다. 그 해의 결승 상대를 코드표에서 찾아라. 그 숫자가 금고 첫째 자리다.`,
+        body: `두산 우승 연도 후보가 네 장 붙어 있다.\n\n${cands.map(w => `· ${w.y}년`).join('\n')}\n\n메모: “${clues.join(' ')}”\n\n조건에 맞는 해는 하나뿐이다. 그 해의 우승 상대를 코드표에서 찾아라. 그 숫자가 금고 첫째 자리다.`,
         digit: D(target.opp), name: target.opp };
   }
-  const formulas = [['한도윤의 아카이브 기록 18승에서 16연승을 빼면', 2],
-    ['아카이브 우승 5회에서 18승과 16연승의 차이를 빼면', 3],
-    ['16연승에서 아카이브 우승 5회를 두 번 빼면', 6],
-    ['아카이브 영구결번 37에서 16연승과 18승을 빼면', 3],
-    ['18승에서 아카이브 우승 5회를 빼고 16연승을 다시 빼면', -3]];
+  const formulas = [['박철순의 24승에서 22연승을 빼면', 2], ['우승 6회에서 24승과 22연승의 차이를 빼면', 4],
+    ['22연승에서 우승 6회를 두 번 빼면', 10], ['영구결번 54에서 22연승과 24승을 빼면', 8],
+    ['24승에서 우승 6회를 빼고 22연승을 다시 빼면', -4]];
   const f = pick(formulas.filter(x => x[1] >= 1 && x[1] <= 10));
-  const s1b = { icon: '🧾', title: '아카이브 기록 계산 메모', type: '기록 셈',
+  const s1b = { icon: '🧾', title: '기록 계산 메모', type: '기록 셈',
     body: `“${f[0]} 몇이 되는가. 그 순서의 이름을 벽 명단에서 찾아라.”\n\n벽 명단:\n${roster.map((n, i) => `${i + 1}. ${n}`).join('\n')}\n\n찾은 이름을 코드표에서 조회한 숫자가 금고 둘째 자리다.`,
     digit: D(roster[f[1] - 1]), name: roster[f[1] - 1] };
   const iniName = pick(Object.keys(INITIALS));
@@ -123,16 +122,16 @@ function genGameOnce() {
   const wrongName = pick(MVPS.filter(m => m !== falseYear)).mvp;
   const cards = shuffle(MVPS.map(m => ({ y: m.y, name: m === falseYear ? wrongName : m.mvp, lie: m === falseYear })));
   const s2a = { icon: '🎙️', title: '선수 증언 카드 3장', type: '거짓말쟁이 한 명',
-    body: `아카이브 결승 MVP 증언 카드 세 장 중 딱 한 장만 거짓말이다.\n\n${cards.map((c, i) => `카드 ${'ABC'[i]}: “${c.y}년 아카이브 결승 MVP는 ${c.name}이다.”`).join('\n')}\n\n거짓 카드가 가리키는 해의 진짜 MVP를 코드표에서 조회하라. 서랍 첫째 자리다.\n(참고 명판: ${MVPS.map(m => `${m.y} ${m.mvp}`).join(' · ')})`,
+    body: `한국시리즈 MVP 증언 카드 세 장 중 딱 한 장만 거짓말이다.\n\n${cards.map((c, i) => `카드 ${'ABC'[i]}: “${c.y}년 한국시리즈 MVP는 ${c.name}이다.”`).join('\n')}\n\n거짓 카드가 가리키는 해의 진짜 MVP를 코드표에서 조회하라. 서랍 첫째 자리다.\n(참고 명판: ${MVPS.map(m => `${m.y} ${m.mvp}`).join(' · ')})`,
     digit: D(falseYear.mvp), name: falseYear.mvp };
   const subset = shuffle(WINS).slice(0, 4).sort((a, b) => a.y - b.y);
   const nth = 1 + rnd(4);
   const s2b = { icon: '🏆', title: '트로피 선반 메모', type: '순서 논리',
-    body: `트로피 네 개가 연도순이 아닌 순서로 놓여 있다: ${shuffle(subset).map(w => w.y + '년').join(', ')}.\n\n이 중 ${nth}번째로 이른 아카이브 우승의 결승 상대를 코드표에서 조회하라. 서랍 둘째 자리다.`,
+    body: `트로피 네 개가 연도순이 아닌 순서로 놓여 있다: ${shuffle(subset).map(w => w.y + '년').join(', ')}.\n\n이 중 ${nth}번째로 이른 우승의 상대를 코드표에서 조회하라. 서랍 둘째 자리다.`,
     digit: D(subset[nth - 1].opp), name: subset[nth - 1].opp };
   const rowYear = pick(MVPS);
   const s2c = { icon: '📊', title: '기록 좌표표', type: '좌표 읽기',
-    body: `표에서 ${rowYear.y}년 행과 MVP 열이 만나는 칸의 이름을 코드표에서 조회하라. 서랍 셋째 자리다.\n\n연도 | 결승 상대 | MVP\n${MVPS.map(m => `${m.y} | ${m.opp} | ${m.mvp}`).join('\n')}`,
+    body: `표에서 ${rowYear.y}년 행과 MVP 열이 만나는 칸의 이름을 코드표에서 조회하라. 서랍 셋째 자리다.\n\n연도 | 우승 상대 | MVP\n${MVPS.map(m => `${m.y} | ${m.opp} | ${m.mvp}`).join('\n')}`,
     digit: D(rowYear.mvp), name: rowYear.mvp };
   stages.push({ lock: '서랍', zone: '구역 2 · 서랍 책상', props: [s2a, s2b, s2c],
     hints: ['증언은 명판과 대조하면 거짓이 드러난다. 트로피는 연도순으로 다시 세워라.',
@@ -143,14 +142,14 @@ function genGameOnce() {
   const contra = pick(WINS);
   const fakeOpp = pick(TEAMS.filter(o => o !== contra.opp));
   const s3a = { icon: '🗞️', title: '어긋나는 두 기록', type: '모순 찾기',
-    body: `신문 스크랩: “${contra.y}년 아카이브 결승 상대는 ${fakeOpp}이었다.”\n명판: “${contra.y}년 아카이브 우승, 결승 상대 ${contra.opp}.”\n\n벽에 붙은 규칙: “신문과 명판이 어긋나면 명판이 맞다.”\n맞는 상대를 코드표에서 조회하라. 캐비닛 첫째 자리다.`,
+    body: `신문 스크랩: “${contra.y}년 한국시리즈 상대는 ${fakeOpp}이었다.”\n명판: “${contra.y}년 우승, 상대 ${contra.opp}.”\n\n벽에 붙은 규칙: “신문과 명판이 어긋나면 명판이 맞다.”\n맞는 상대를 코드표에서 조회하라. 캐비닛 첫째 자리다.`,
     digit: D(contra.opp), name: contra.opp };
   const flagCount = 3 + rnd(7);
   const s3b = { icon: '🚩', title: '응원 깃발 줄', type: '세기',
     body: `캐비닛 유리 너머로 응원 깃발이 줄지어 있다. 직접 세어라.\n\n${'🚩'.repeat(flagCount)}\n\n깃발 개수와 같은 순서의 이름을 벽 명단에서 찾아 코드표 숫자를 확인하라. 캐비닛 둘째 자리다.\n\n벽 명단:\n${roster.map((n, i) => `${i + 1}. ${n}`).join('\n')}`,
     digit: D(roster[flagCount - 1]), name: roster[flagCount - 1] };
   const icons = ['⚾', '🧤', '🏏'];
-  const iconNames = shuffle(['한도윤', '서민재', '오세준']);
+  const iconNames = shuffle(['박철순', '김영신', '김동주']);
   const seq = shuffle([0, 1, 2]);
   const s3c = { icon: '🔤', title: '아이콘 치환표', type: '치환 암호',
     body: `치환표:\n${icons.map((ic, i) => `${ic} = ${iconNames[i]}`).join('\n')}\n\n봉투에 적힌 순서: ${seq.map(i => icons[i]).join(' ')}\n\n가운데 아이콘이 가리키는 이름을 코드표에서 조회하라. 캐비닛 셋째 자리다.`,
@@ -167,13 +166,13 @@ function genGameOnce() {
   const s4a = { icon: '📜', title: '재배열 규칙 카드', type: '재배열 규칙',
     body: `“출구 도어락 네 자리는 새로 외울 게 아니다.\n첫째는 금고 코드의 첫째 자리,\n둘째는 캐비닛 코드의 셋째 자리,\n셋째는 방송 대본 사슬의 끝에서 코드표로 찾은 숫자,\n넷째는 서랍 코드의 둘째 자리다.”` };
   const s4b = { icon: '📻', title: '라디오 방송 대본', type: '연결 사슬',
-    body: `“${chain.y}년 아카이브 결승 MVP ${chain.mvp}의 그해 결승 상대는 누구였을까요?”\n\n사슬의 끝(결승 상대)을 코드표에서 조회한 숫자가 도어락 셋째 자리다.` };
+    body: `“${chain.y}년 한국시리즈 MVP ${chain.mvp}의 그해 우승 상대는 누구였을까요?”\n\n사슬의 끝(우승 상대)을 코드표에서 조회한 숫자가 도어락 셋째 자리다.` };
   const s4c = { icon: '✉️', title: '마지막 봉투', type: '기록 확인',
     body: `봉투 안에 빈 기록지가 들어 있다.\n\n지금까지 연 자물쇠의 코드는 네가 직접 눌러 연 숫자 그대로다.\n규칙 카드 순서대로 네 자리를 조립하라.` };
   stages.push({ lock: '출구 도어락', zone: '구역 4 · 출구', props: [s4a, s4b, s4c], exitDigits, chainOpp: chain.opp,
     hints: ['새 숫자는 방송 사슬 하나뿐이다. 나머지는 이미 연 코드에서 가져온다.',
             '규칙 카드의 순서가 곧 조립 순서다. 네가 연 코드들을 옆에 둬라.',
-            `${chain.y}년 MVP의 결승 상대를 코드표에서 찾고, 금고 첫째·캐비닛 셋째·그 숫자·서랍 둘째 순으로 눌러라.`] });
+            `${chain.y}년 MVP의 우승 상대를 코드표에서 찾고, 금고 첫째·캐비닛 셋째·그 숫자·서랍 둘째 순으로 눌러라.`] });
 
   stages.forEach(s => { s.code = s.exitDigits ? s.exitDigits.join('') : s.props.map(p => p.digit).join(''); });
   return { codeTable, roster, stages, hidden: genHidden(stages) };
@@ -787,7 +786,7 @@ setInterval(() => {
 
 if (require.main === module) {
   server.listen(PORT, () => {
-    console.log(`아카이브 방탈출 v2 서버 실행 중: http://localhost:${PORT}/v2.html`);
+    console.log(`KBO 방탈출 v2 서버 실행 중: http://localhost:${PORT}/v2.html`);
     console.log('세션은 서버 메모리에만 있습니다. 재시작하면 진행 중인 게임이 초기화됩니다.');
   });
 }
