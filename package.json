@@ -1,5 +1,5 @@
 {
-  "description": "KBO 방탈출 — 아카이브 룸 v2 (서버 권위 판정)",
+  "description": "야구 방탈출 — 아카이브 룸 v2 (서버 권위 판정)",
   "engines": {
     "node": ">=18"
   },
@@ -7,6 +7,6 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/builder-core.test.js"
+    "test": "node --test test/builder-core.test.js test/server.test.js"
   }
 }

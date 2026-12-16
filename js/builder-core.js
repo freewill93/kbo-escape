@@ -27,6 +27,14 @@
     word: { title: '단어 답', desc: '단서를 보고 단어를 입력' },
     board: { title: '이름-숫자 코드판', desc: '이름 옆에 숫자 타일을 배치' },
     choice: { title: '선택지', desc: '보기 중 하나를 선택' },
+    hidden: { title: '도구로 숨은 단서 찾기', desc: '맞는 도구를 골라 숨은 단서를 공개한 뒤 숫자 코드를 입력' },
+  };
+  /* hidden 틀의 도구 3종. 정답 도구 id는 공유 링크에 그대로 들어가므로
+     이것은 추리 장치이지 비밀이 아니다(숨은 단서 문장도 링크에 평문으로 들어간다). */
+  const TOOLS = {
+    magnifier: { title: '돋보기', desc: '작은 글씨와 흔적을 확대해 본다' },
+    uv: { title: 'UV 램프', desc: '보이지 않는 잉크와 자국을 드러낸다' },
+    driver: { title: '드라이버', desc: '나사와 패널을 열어 안쪽을 본다' },
   };
   const MAX_STAGES = 8;
   const MAX_LINK_CHARS = 6000; // 메신저/브라우저에서 무리 없는 보수적 한계
@@ -155,7 +163,16 @@
         const ci = Number(st.correctIndex);
         if (!Number.isInteger(ci) || ci < 0 || ci >= opts.length) errors.push(n + ': 정답 선택지를 고르세요.');
       }
-      if (ans && clue && (st.type === 'code' || st.type === 'word' || st.type === 'board') &&
+      if (st.type === 'hidden') {
+        if (!TOOLS[st.tool]) errors.push(n + ': 숨은 단서를 여는 도구를 고르세요(돋보기/UV 램프/드라이버).');
+        const hiddenClue = clean(st.hiddenClue, 600);
+        if (!hiddenClue) errors.push(n + ': 도구로 공개할 숨은 단서가 비어 있습니다.');
+        else if (hiddenClue.length < 10) warnings.push(n + ': 숨은 단서가 너무 짧아 코드로 이어지기 어려울 수 있습니다.');
+        if (!/^[0-9]{3,6}$/.test(ans)) errors.push(n + ': 숨은 단서 뒤 숫자 코드는 3~6자리여야 합니다.');
+        if (ans && hiddenClue && normalizeAnswer(st.type, hiddenClue).includes(ans))
+          warnings.push(n + ': 숨은 단서 안에 정답 코드가 그대로 들어 있습니다. 추리 한 단계를 더해 보세요.');
+      }
+      if (ans && clue && (st.type === 'code' || st.type === 'word' || st.type === 'board' || st.type === 'hidden') &&
           normalizeAnswer(st.type, clue).includes(ans))
         warnings.push(n + ': 단서 안에 정답이 그대로 들어 있습니다.');
       if (!clean(st.hint, 300)) warnings.push(n + ': 힌트가 없으면 막힌 플레이어가 포기할 수 있습니다.');
@@ -182,6 +199,7 @@
         if (st.type === 'calc') out.e = clean(st.expression, 60);
         if (st.type === 'board') out.names = (st.names || []).map(x => clean(x, 20)).filter(Boolean);
         if (st.type === 'choice') out.opts = (st.choices || []).map(x => clean(x, 60)).filter(Boolean);
+        if (st.type === 'hidden') { out.tool = st.tool; out.hiddenClue = clean(st.hiddenClue, 600); }
         return out;
       }),
     };
@@ -189,6 +207,16 @@
   function checkAnswer(stage, input) {
     const norm = stage.y === 'choice' ? String(input) : normalizeAnswer(stage.y, input);
     return hashAnswer(norm, stage.k) === stage.a;
+  }
+  /* hidden 틀 도구 판정(코어). 맞는 도구일 때만 숨은 단서를 돌려준다.
+     틀린 도구 결과에는 숨은 단서를 담지 않는다. 시간 페널티는 두지 않는다. */
+  function revealHidden(stage, toolId) {
+    if (!stage || stage.y !== 'hidden') return { ok: false, message: '이 단계에는 숨은 단서가 없습니다.' };
+    if (!TOOLS[toolId]) return { ok: false, message: '알 수 없는 도구입니다. 돋보기, UV 램프, 드라이버 중 하나를 고르세요.' };
+    if (toolId !== stage.tool)
+      return { ok: false, message: TOOLS[toolId].title + '로는 아무것도 드러나지 않는다. 단서를 다시 보고 다른 도구를 써 보자.' };
+    return { ok: true, tool: toolId, hiddenClue: stage.hiddenClue,
+      message: TOOLS[toolId].title + '로 숨은 단서를 찾았다!' };
   }
 
   function utf8ToBase64Url(str) {
@@ -212,6 +240,9 @@
     game.s.forEach(st => {
       if (!BG_IDS.has(st.b) || !PUZZLE_TYPES[st.y] || typeof st.a !== 'string' || typeof st.k !== 'string')
         throw new Error('게임 데이터가 올바르지 않습니다.');
+      /* hidden은 나중에 추가된 틀이라 기존 g1 링크에는 없다. 있을 때만 검사한다. */
+      if (st.y === 'hidden' && (!TOOLS[st.tool] || !clean(st.hiddenClue, 600)))
+        throw new Error('게임 데이터가 올바르지 않습니다.');
     });
     if (!BG_IDS.has(game.ib)) game.ib = 'room-locker';
     if (!BG_IDS.has(game.eb)) game.eb = 'room-dugout';
@@ -230,12 +261,13 @@
       stages: [
         { bg: 'room-safe', lock: '금고', type: 'calc', clue: '트로피 선반 메모: 우승 횟수 6, 준우승 4, 그리고 첫 우승 연도의 끝자리 2를 더하면 금고 번호다.', hint: '6 + 4 + 2를 계산해 보세요.', expression: '6+4+2', answer: '' },
         { bg: 'room-archive', lock: '서랍', type: 'code', clue: '기록 카드 세 장에 각각 3, 8, 0이 적혀 있다. 오래된 기록부터 순서대로 눌러라.', hint: '카드에 적힌 숫자를 순서대로 입력하세요.', answer: '380' },
+        { bg: 'room-equipment', lock: '장비함', type: 'hidden', clue: '장비함 안쪽 패널에 작은 나사가 네 개 보인다. 알맞은 도구로 패널을 열면 숨은 메모가 있을 것 같다.', hint: '나사를 돌릴 수 있는 도구를 골라 보세요.', tool: 'driver', hiddenClue: '패널 뒤 메모: 네이비팀 2점, 레드팀 7점, 그린팀 4점. 세 팀의 점수를 순서대로 눌러라.', answer: '274' },
         { bg: 'room-corridor', lock: '출구 도어락', type: 'word', clue: '복도 포스터의 빈칸: "마지막 아웃을 잡으면 ___ 종료". 두 글자 단어를 입력하라.', hint: '야구 경기를 끝내는 말을 떠올리세요.', answer: '경기' },
       ],
     };
   }
 
-  return { BACKGROUNDS, PUZZLE_TYPES, MAX_STAGES, MAX_LINK_CHARS, bgUrl, normalizeAnswer,
-    hashAnswer, evalExpression, stageAnswer, validateDraft, draftToGame, checkAnswer,
+  return { BACKGROUNDS, PUZZLE_TYPES, TOOLS, MAX_STAGES, MAX_LINK_CHARS, bgUrl, normalizeAnswer,
+    hashAnswer, evalExpression, stageAnswer, validateDraft, draftToGame, checkAnswer, revealHidden,
     encodeGame, decodeGame, shareUrl, defaultDraft };
 });

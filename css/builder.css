@@ -50,6 +50,13 @@ textarea{line-height:1.55;resize:vertical}input:focus,textarea:focus,select:focu
 .keypad button[data-k="입력"]{background:linear-gradient(#ffc35c,#f09a1f);color:#241600;font-size:20px}
 .code-display{font-size:40px;letter-spacing:14px;text-align:center;font-weight:900;font-family:"Courier New",monospace;color:var(--accent);background:#05070a;border:2px solid #26344a;border-radius:14px;padding:14px 6px 14px 20px;min-height:78px;margin-top:14px}
 .choice-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}.choice-list .btn{justify-content:flex-start;text-align:left}
+[hidden]{display:none!important}
+.tool-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tool-btn{flex-direction:column;gap:4px;padding:14px 10px;text-align:center}
+.tool-btn span{display:block;font-weight:400;font-size:13px;color:var(--dim);line-height:1.45}
+.tool-btn.tried{opacity:.55;border-color:var(--bad)}
+.tool-btn.sel{border-color:var(--good);box-shadow:0 0 0 2px #3ddc8455;opacity:1}
+.hidden-clue{border-style:dashed;margin-top:8px}
 .board-names{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
 .board-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d141f;border:1px solid var(--line);border-radius:12px;padding:7px 8px 7px 14px;font-weight:800}
 .board-slot{width:50px;height:50px;border-radius:10px;border:2px dashed #4a5d78;background:#0a101b;color:var(--accent);font-size:25px;font-weight:900;font-family:"Courier New",monospace}
@@ -64,6 +71,7 @@ textarea{line-height:1.55;resize:vertical}input:focus,textarea:focus,select:focu
   .bg-picker{grid-template-columns:repeat(3,1fr)}.card{padding:15px}.wrap{padding-bottom:40px}
   .actions .btn{min-width:calc(50% - 5px)}.play-hero{min-height:240px}.play-hero h1{font-size:30px}
   .board-names{grid-template-columns:1fr}.answer-row{flex-direction:column}.answer-row .btn{width:100%}
+  .tool-row{grid-template-columns:1fr}.tool-btn{min-height:56px}
 }
 @media(orientation:landscape) and (max-height:560px){
   .top{padding-top:12px}.top h1{font-size:26px}.play-hero{min-height:210px}.play-hero h1{font-size:30px}

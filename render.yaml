@@ -1,0 +1,19 @@
+# Render Blueprint — 야구 방탈출 웹 서비스
+# 실제 배포(서비스 생성/연결/배포 실행)는 사용자 승인 후에만 진행한다. 절차는 docs/deploy.md 참고.
+services:
+  - type: web
+    name: kbo-escape
+    runtime: node
+    plan: free
+    # 의존성이 없어 설치할 패키지가 없다. package.json이 바뀌면 이 명령을 다시 확인할 것.
+    buildCommand: npm install
+    startCommand: node server.js
+    # 서버가 이 경로에 200으로 응답해야 한다. 배포 전 로컬에서 /healthz 응답을 확인할 것.
+    healthCheckPath: /healthz
+    # 승인 없는 자동 배포를 막기 위해 수동 배포로 둔다. 자동 배포로 바꾸려면 사용자 승인이 필요하다.
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # PORT는 Render가 주입하는 환경변수를 그대로 쓴다(server.js가 process.env.PORT를 읽음).
+      # 여기에 고정값을 넣으면 플랫폼이 배정한 포트와 어긋날 수 있어 넣지 않는다.

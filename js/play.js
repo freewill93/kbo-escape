@@ -52,6 +52,14 @@ function renderStage() {
     answerHtml = '<div class="board-names" id="boardNames"></div><div class="tile-tray" id="tileTray"></div>' +
       '<div class="play-actions"><button class="btn primary" id="boardSubmit">배치 제출</button></div>' +
       '<p class="dim">숫자 타일을 누른 뒤 이름 옆 칸을 누르세요. 칸을 다시 누르면 타일이 돌아옵니다.</p>';
+  } else if (st.y === 'hidden') {
+    answerHtml = '<p class="dim">도구 상자에서 알맞은 도구를 골라 숨은 단서를 찾으세요.</p>' +
+      '<div class="tool-row">' + Object.entries(B.TOOLS).map(([id, t]) =>
+        '<button class="btn tool-btn" data-tool="' + id + '">' + esc(t.title) + '<span>' + esc(t.desc) + '</span></button>').join('') + '</div>' +
+      '<p class="dim" id="toolMsg" aria-live="polite"></p>' +
+      '<div id="hiddenClueBox" hidden><h2>숨은 단서</h2><div class="clue-paper hidden-clue" id="hiddenClueText"></div></div>' +
+      '<div id="hiddenCodeWrap" hidden><div class="code-display" id="codeDisplay">' + '·'.repeat(st.n) + '</div>' +
+      '<div class="keypad">' + [1,2,3,4,5,6,7,8,9,'지움',0,'입력'].map(k => '<button data-k="' + k + '">' + k + '</button>').join('') + '</div></div>';
   }
   root.innerHTML = hero(st.b, (stage + 1) + ' / ' + game.s.length + '단계', '🔒 ' + st.l, B.PUZZLE_TYPES[st.y].desc) + hud() +
     '<section class="card"><h2>단서</h2><div class="clue-paper">' + esc(st.c) + '</div>' +
@@ -75,6 +83,27 @@ function renderStage() {
   }
   if (st.y === 'choice') root.querySelectorAll('[data-choice]').forEach(b => b.onclick = () => attempt(st, b.dataset.choice));
   if (st.y === 'board') bindBoard(st);
+  if (st.y === 'hidden') bindHidden(st);
+}
+function bindHidden(st) {
+  bindKeypad(st); // 코드 입력칸은 숨은 단서가 공개될 때까지 hidden 상태
+  root.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => {
+    if (over) return;
+    const r = B.revealHidden(st, b.dataset.tool);
+    const msg = document.getElementById('toolMsg');
+    if (!r.ok) { // 틀린 도구: 안내만 하고 시간 페널티는 없다
+      msg.textContent = r.message;
+      b.classList.add('tried');
+      toast(r.message, 'bad');
+      return;
+    }
+    msg.textContent = r.message;
+    document.getElementById('hiddenClueText').textContent = r.hiddenClue;
+    document.getElementById('hiddenClueBox').hidden = false;
+    document.getElementById('hiddenCodeWrap').hidden = false;
+    root.querySelectorAll('[data-tool]').forEach(x => { x.disabled = true; x.classList.toggle('sel', x === b); });
+    toast(r.message, 'good');
+  });
 }
 function bindKeypad(st) {
   let input = '';

@@ -1,6 +1,5 @@
-/* KBO 방탈출 v2 — 시안 B 손그림 보도실 창고 장면 위에 핫스팟·연출을 얹은 화면.
-   방 그림은 css/v2-scene.css의 --scene-img, 인트로 배경은 --intro-img.
-   글자는 전부 화면에서 그린다(기획안 시안 B 결정 사항). */
+/* 야구장 방탈출 — 단계별 배경(assets/backgrounds) 위에 핫스팟·연출을 얹은 화면.
+   글자는 전부 화면에서 그린다. */
 :root{
   --bg:#07090e; --panel:#121a26; --panel2:#1a2434; --ink:#eef3fa; --dim:#a7b7ca;
   --accent:#ffb340; --brass:#d9a441; --good:#3ddc84; --bad:#ff5252; --line:#2b3a50;
@@ -357,3 +356,105 @@ body.lose .cover::before{filter:brightness(.34) saturate(.5)}
 body.win .cover::before{background-image:url("../assets/backgrounds/room-dugout.svg")}
 body.lose .cover::before{background-image:url("../assets/backgrounds/room-corridor.svg")}
 .room{transition:transform 1.25s cubic-bezier(.55,0,.18,1),background-image .6s ease}
+
+/* ---------- 도구 바 / 탐색 지점 / 숨은 단서 ---------- */
+.layout{padding-bottom:104px} /* 하단 도구 바·코드판 FAB에 가리지 않게 */
+.tool-bar{position:fixed;left:16px;bottom:16px;z-index:45;display:flex;align-items:center;gap:8px;
+  background:#0d1420e8;border:1px solid var(--line);border-radius:999px;padding:8px 10px;
+  box-shadow:0 14px 34px #000c;max-width:calc(100vw - 32px)}
+.tool-bar.hidden{display:none}
+.tool-bar.nudge{animation:toolnudge .45s}
+@keyframes toolnudge{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tool-bar-label{font-size:12px;font-weight:900;letter-spacing:2px;color:var(--dim);padding:0 2px 0 6px}
+.tool-btn{display:flex;align-items:center;gap:6px;min-height:48px;padding:8px 14px;border-radius:999px;
+  background:linear-gradient(#223148,#18243a);color:var(--ink);border:1.5px solid var(--line);
+  font-size:17px;font-weight:700;white-space:nowrap}
+.tool-btn span{font-size:14px}
+.tool-btn.sel{border-color:var(--accent);color:#ffd98a;background:linear-gradient(#4a3a14,#2a1f08);
+  box-shadow:0 0 16px #ffb34066}
+.tool-status{font-size:12.5px;font-weight:800;color:var(--dim);white-space:nowrap;padding-right:6px}
+.hot.search{width:42px;height:42px;font-size:17px;border-style:dashed;border-color:#9fc3e8;
+  background:radial-gradient(circle at 35% 30%,#ffffff2a,#00000066 70%);animation:none;opacity:.92}
+.hot.search .tag{font-size:11.5px;border-color:#33506e;color:#d6e8fa;background:#0a1420d9}
+.hot.search.armed{border-color:#7ee2ff;animation:ringpulse 1.4s ease-in-out infinite}
+.hot.search.tried{opacity:.45}
+.hot.search.found{border-style:solid;border-color:var(--good);color:#c9ffe0;animation:none}
+.hot.search.found .tag{border-color:#1e5c3a;color:#c9ffe0}
+.clue.hidden-clue{background:linear-gradient(#d9f2e2,#bfe6cd);border-color:#5c8a3a}
+/* 구역 이름표는 현재 구역 하나만, 화면 중앙 아래 */
+.zone-shade{left:0!important;width:100%!important;background:none!important;backdrop-filter:none!important}
+.zone-shade .zone-plate{bottom:3%}
+
+/* ---------- 다이얼 휠 / 도어락 ---------- */
+.dial-row{display:flex;gap:16px;justify-content:center;white-space:normal;margin:6px 0 4px}
+.dial-wheel{display:flex;flex-direction:column;align-items:center;gap:7px}
+.dial-btn{width:64px;min-height:46px;border-radius:12px;font-size:19px;color:#ffd98a;
+  background:linear-gradient(#33445e,#1a2639);border:1px solid #000;
+  box-shadow:0 4px 0 #05080d,inset 0 1px 0 #ffffff33}
+.dial-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #05080d}
+.dial-btn:disabled{opacity:.35}
+.dial-digit{width:74px;height:84px;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  font-size:52px;font-weight:900;font-family:"Courier New",monospace;color:#241600;
+  background:linear-gradient(#ffe9b8,#d9a441 45%,#8a6414 55%,#d9a441);
+  border:2px solid #5e420f;border-radius:14px;box-shadow:inset 0 10px 18px #0007,inset 0 -10px 18px #0007,0 6px 16px #000a;
+  user-select:none;-webkit-user-select:none}
+.lock-note{text-align:center;color:var(--dim);font-size:13.5px;margin:10px 0;white-space:normal}
+.lock-submit{padding:16px;font-size:17.5px;min-height:58px}
+.code-display.doorlock{color:#7ee2ff;text-shadow:0 0 8px #7ee2ffcc,0 0 22px #29b6f666;letter-spacing:20px}
+.keypad.doorlock button{border-radius:999px;background:linear-gradient(#2b3a50,#121c2a)}
+.keypad.doorlock button[data-k="입력"]{background:linear-gradient(#7ee2ff,#29b6f6);color:#06222e}
+.sheet.lock-sheet{width:min(480px,100%)}
+
+/* ---------- 메모장 / 시드 ---------- */
+.memo-text{width:100%;box-sizing:border-box;border:1px solid #b39b5e;border-radius:10px;
+  background:#fffaf0;color:var(--paper-ink);font:inherit;font-size:16px;line-height:1.65;
+  padding:12px 14px;resize:vertical;min-height:170px}
+.memo-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px;white-space:normal}
+.memo-saved{font-size:13px;opacity:.75}
+.memo-insert-label{margin:16px 0 8px;font-weight:800;font-size:14px}
+.memo-insert{display:flex;flex-wrap:wrap;gap:7px;white-space:normal}
+.memo-insert .btn{color:var(--paper-ink);background:#fffaf0aa;border-color:#b39b5e;min-height:42px}
+.seed-input{display:block;margin-top:18px;font-size:14px;font-weight:700;color:#d6e2f0}
+.seed-input input{display:block;width:100%;box-sizing:border-box;margin-top:8px;min-height:52px;
+  border-radius:12px;border:1px solid var(--line);background:#0d1420;color:var(--ink);
+  font:inherit;font-size:16px;padding:12px 14px}
+.seed-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0;
+  font-size:13.5px;color:var(--dim)}
+.seed-row.center{justify-content:center}
+.seed-row code{color:#ffd98a;font-family:"Courier New",monospace;font-size:15px;font-weight:800;
+  word-break:break-all;text-align:right}
+#copySeedBtn{min-height:46px;margin-bottom:10px}
+
+/* ---------- 모바일: 버튼 잘림·겹침 방지 ---------- */
+.hud-tools{flex-wrap:wrap;justify-content:flex-end}
+.ibtn{white-space:nowrap}
+@media(max-width:760px){
+  .layout{padding-bottom:158px}
+  .tool-bar{left:8px;right:8px;bottom:8px;justify-content:space-between;gap:5px;padding:7px 8px}
+  .tool-bar-label{display:none}
+  .tool-btn{flex:1;justify-content:center;padding:8px 4px;min-height:52px;font-size:16px}
+  .tool-btn span{font-size:12.5px}
+  .tool-status{display:none}
+  .code-fab{left:auto;right:12px;bottom:78px;padding:13px 18px;font-size:15.5px;min-height:54px}
+  #toasts{bottom:146px}
+  .cover-card{padding:24px 18px}
+  .cover-card h1{font-size:34px}
+  .diff-btn{flex:1 1 30%;padding:14px 6px;font-size:15px}
+  .hot{width:44px;height:44px}
+  .hot.lock{width:56px;height:56px}
+  .hot.search{width:40px;height:40px}
+  .scene{aspect-ratio:16/10}
+}
+@media(orientation:landscape) and (max-height:560px){
+  .layout{padding-bottom:86px}
+  .tool-bar{left:10px;bottom:10px;padding:6px 8px;gap:6px}
+  .tool-btn{min-height:44px;padding:6px 11px}
+  .code-fab{right:12px;bottom:10px;padding:12px 18px;min-height:52px;font-size:15.5px}
+  #toasts{bottom:76px}
+  .dial-digit{width:64px;height:68px;font-size:44px}
+  .dial-btn{min-height:40px}
+  .keypad button{min-height:52px;padding:11px 0}
+  .code-display{font-size:34px;min-height:64px;padding:9px 6px 9px 22px;margin-bottom:11px}
+  .sheet-b{padding:10px 18px 16px}
+}
+@media(prefers-reduced-motion:reduce){.tool-bar.nudge,.hot.search.armed{animation:none}}

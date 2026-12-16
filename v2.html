@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f16">
-<title>아카이브 룸 v2 — KBO 방탈출</title>
-<meta name="description" content="제한시간 안에 4개의 자물쇠를 풀고 보도실 창고를 탈출하는 KBO 방탈출 웹 게임. 판마다 코드표와 퍼즐이 바뀝니다.">
+<title>아카이브 룸 — 야구장 방탈출</title>
+<meta name="description" content="제한시간 안에 4개의 자물쇠를 풀고 야구장 기록 보관실을 탈출하는 방탈출 웹 게임. 판마다 코드표와 퍼즐이 바뀝니다.">
 <link rel="stylesheet" href="css/v2-scene.css">
 <link rel="stylesheet" href="css/v2.css">
 </head>
@@ -13,12 +13,13 @@
 <div id="rotate"><div><p class="rot-ico">📱↻</p><p>가로로 돌려주세요</p><button id="rotateOk" class="btn ghost">그래도 세로로 플레이</button></div></div>
 
 <header class="hud">
-  <div class="brand"><span>⚾</span><div><b>아카이브 룸 v2</b><small>보도실 창고 · 4개의 자물쇠</small></div></div>
+  <div class="brand"><span>⚾</span><div><b>아카이브 룸</b><small>야구장 기록 보관실 · 4개의 자물쇠</small></div></div>
   <ol id="ribbon" class="ribbon" aria-label="단계 진행"></ol>
   <div class="hud-tools">
     <span class="scoreboard"><small>남은 시간</small><span id="clock" class="clock" aria-label="남은 시간">20:00</span></span>
     <button class="ibtn" id="codeBtn">📋 코드표</button>
     <button class="ibtn" id="hintBtn">💡 힌트</button>
+    <button class="ibtn" id="memoBtn">📝 메모장</button>
     <button class="ibtn" id="soundBtn" aria-pressed="true">🔊</button>
   </div>
 </header>
@@ -27,10 +28,10 @@
   <section class="scene-wrap">
     <div class="scene" id="scene" aria-label="방 장면">
       <div class="room" id="room">
-        <div class="zone-shade" data-zone="0"><span class="zone-plate">구역 1 · 금고</span></div>
-        <div class="zone-shade" data-zone="1"><span class="zone-plate">구역 2 · 서랍 책상</span></div>
-        <div class="zone-shade" data-zone="2"><span class="zone-plate">구역 3 · 진열 캐비닛</span></div>
-        <div class="zone-shade" data-zone="3"><span class="zone-plate">구역 4 · 출구</span></div>
+        <div class="zone-shade" data-zone="0"><span class="zone-plate">구역 1 · 금고 사무실</span></div>
+        <div class="zone-shade" data-zone="1"><span class="zone-plate">구역 2 · 기록실</span></div>
+        <div class="zone-shade" data-zone="2"><span class="zone-plate">구역 3 · 장비 보관실</span></div>
+        <div class="zone-shade" data-zone="3"><span class="zone-plate">구역 4 · 복도 출구</span></div>
         <div id="hotspots"></div>
         <div id="burst"></div>
       </div>
@@ -39,7 +40,7 @@
       <div id="alarm"></div>
     </div>
     <div class="scene-tools">
-      <span class="dim">빛나는 소품을 눌러 단서를 모으고, 자물쇠를 눌러 입력하세요.</span>
+      <span class="dim">소품을 눌러 단서를 모으고, 아래 도구를 골라 탐색 지점을 살펴보세요. 자물쇠를 누르면 입력할 수 있습니다.</span>
       <button class="btn sm ghost" id="wideBtn">전체 방 보기</button>
     </div>
   </section>
@@ -58,6 +59,8 @@
     <section class="card">
       <div class="card-h"><span>기록</span></div>
       <p class="dim" id="bestRecord">아직 탈출 기록이 없습니다.</p>
+      <p class="seed-row"><span>이 판의 시드</span><code id="seedText">—</code></p>
+      <button class="btn wide ghost" id="copySeedBtn" type="button">🔗 같은 판 링크 복사</button>
       <button class="btn wide ghost" id="restartBtn">↺ 새 판 시작 (코드·퍼즐 재생성)</button>
     </section>
   </aside>
@@ -73,24 +76,30 @@
 
 <div class="cover" id="intro">
   <div class="cover-card">
-    <p class="kicker">KBO 방탈출 · 아카이브 룸 v2</p>
-    <h1>보도실 창고에<br>갇혔다</h1>
-    <p class="lead">경기 종료 후 불이 꺼진 보도실 창고. 출구는 도어락으로 잠겼고, 단서는 방 안 기록뿐이다.
-    금고 → 서랍 → 캐비닛 → 출구, <b>4개의 자물쇠</b>를 순서대로 열어라.
-    벽의 <b>코드표는 이 방만의 규칙</b>이라, 등번호를 외워도 답은 나오지 않는다. 판마다 코드와 퍼즐이 바뀐다.</p>
+    <p class="kicker">야구장 방탈출 · 아카이브 룸</p>
+    <h1>기록 보관실에<br>갇혔다</h1>
+    <p class="lead">경기 종료 후 불이 꺼진 야구장 기록 보관실. 출구는 도어락으로 잠겼고, 단서는 방 안 기록뿐이다.
+    금고 사무실 → 기록실 → 장비 보관실 → 복도 출구, <b>4개의 자물쇠</b>를 순서대로 열어라.
+    벽의 <b>코드표는 이 방만의 규칙</b>이라, 외운 기록으로는 답이 나오지 않는다. 판마다 코드와 퍼즐이 바뀐다.</p>
     <ul class="rules">
       <li>⏱ 제한시간 안에 탈출하지 못하면 실패</li>
       <li>💡 힌트는 단계마다 3단 사다리, 열 때마다 <b>-1분</b></li>
       <li>🔒 오답은 <b>-30초</b>, 자물쇠마다 시도 5회 — 넘기면 경보와 함께 30초 잠금</li>
       <li>🧩 코드판 숫자 타일은 흩어져 있다. 클루 카드를 보고 이름 옆에 배치해 맞춰야 숫자를 볼 수 있고, 자물쇠가 열릴 때마다 또 흩어진다</li>
+      <li>🔎 확대경·UV 손전등·드라이버 중 맞는 도구를 골라 탐색 지점을 살펴보면 숨은 단서가 나온다</li>
       <li>📱 가로 화면 권장</li>
     </ul>
+    <label class="seed-input">시드 (선택 — 같은 시드면 같은 판)
+      <input id="seedInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+        placeholder="비워 두면 무작위" maxlength="64">
+    </label>
     <div class="diff" role="group" aria-label="난이도">
       <button class="btn diff-btn" data-min="25">쉬움 · 25분</button>
       <button class="btn diff-btn primary" data-min="20">보통 · 20분</button>
       <button class="btn diff-btn" data-min="15">어려움 · 15분</button>
     </div>
-    <p class="dim tiny">정답 판정은 서버가 합니다. <code>node server.js</code> 실행 후 접속하세요.<br><a href="index.html">← 기존 프로토타입(두산 편)으로 돌아가기</a> · <a href="builder.html">🛠 나도 게임 만들기</a></p>
+    <p class="dim tiny">정답 판정은 서버가 합니다. <code>node server.js</code> 실행 후 접속하세요.<br><a href="builder.html">🛠 나도 게임 만들기</a></p>
+    <p class="dim tiny">특정 구단·리그와 무관한 창작 게임입니다.</p>
   </div>
 </div>
 
@@ -98,6 +107,13 @@
   <div class="cover-card" id="endingCard"></div>
 </div>
 
+<nav id="toolBar" class="tool-bar hidden" aria-label="탐색 도구">
+  <span class="tool-bar-label">도구</span>
+  <button type="button" class="tool-btn" data-tool="magnifier" aria-pressed="false">🔎<span>확대경</span></button>
+  <button type="button" class="tool-btn" data-tool="uv" aria-pressed="false">🔦<span>UV 손전등</span></button>
+  <button type="button" class="tool-btn" data-tool="driver" aria-pressed="false">🪛<span>드라이버</span></button>
+  <span class="tool-status" id="toolStatus">숨은 단서 0/4</span>
+</nav>
 <button id="codeFab" class="code-fab hidden" type="button">🧩 코드판부터 풀기</button>
 <div id="toasts" aria-live="polite"></div>
 <script src="js/v2.js"></script>

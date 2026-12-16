@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f16">
-<title>게임 만들기 — KBO 방탈출</title>
-<meta name="description" content="로그인 없이 배경과 퍼즐 틀을 골라 단서를 바꾸고, 링크로 공유하는 방탈출 게임 만들기.">
+<title>게임 만들기 — 야구 방탈출</title>
+<meta name="description" content="로그인 없이 배경과 퍼즐 틀(숫자 코드·계산·단어·코드판·선택지·도구로 숨은 단서 찾기)을 골라 단서를 바꾸고, 링크로 공유하는 방탈출 게임 만들기.">
 <link rel="stylesheet" href="css/builder.css">
 </head>
 <body>
 <header class="top">
-  <div><p class="kicker">KBO 방탈출 · 게임 만들기 1단계</p><h1>내 방탈출 게임 만들기</h1>
+  <div><p class="kicker">야구 방탈출 · 게임 만들기 1단계</p><h1>내 방탈출 게임 만들기</h1>
   <p class="dim">로그인 없이 배경과 퍼즐 틀을 고르고 단서만 바꾸면, 링크 하나로 친구가 바로 플레이합니다.</p></div>
   <nav><a class="btn ghost" href="v2.html">기존 게임</a></nav>
 </header>
@@ -27,7 +27,7 @@
 
   <section class="card">
     <div class="row between"><h2>2. 단계(방) 구성</h2><button class="btn" id="addStage">+ 단계 추가</button></div>
-    <p class="dim">단계마다 배경, 퍼즐 틀, 단서와 정답을 정하세요. 순서 버튼으로 방 순서를 바꿀 수 있습니다.</p>
+    <p class="dim">단계마다 배경, 퍼즐 틀, 단서와 정답을 정하세요. 순서 버튼으로 방 순서를 바꿀 수 있습니다. 퍼즐 틀에는 돋보기·UV 램프·드라이버 중 맞는 도구를 골라야 숨은 단서가 공개되는 틀도 있습니다. 팀·선수 이름은 실제 구단명 대신 네이비팀·레드팀 같은 가상 이름을 권장합니다.</p>
     <div id="stages"></div>
   </section>
 
@@ -42,7 +42,7 @@
       <button class="btn primary" id="copyBtn">공유 링크 복사</button>
       <button class="btn ghost" id="resetBtn">예시로 초기화</button>
     </div>
-    <p class="dim tiny">링크에는 정답 원문 대신 해시만 들어갑니다. 다만 숫자 코드는 경우의 수가 적어 링크를 가진 사람이 대입으로 알아낼 수 있으니, 중요한 비밀번호는 쓰지 마세요. 링크가 길어지면 일부 메신저에서 잘릴 수 있습니다.</p>
+    <p class="dim tiny">링크에는 정답 원문 대신 해시만 들어갑니다. 다만 숫자 코드는 경우의 수가 적어 링크를 가진 사람이 대입으로 알아낼 수 있으니, 중요한 비밀번호는 쓰지 마세요. 숨은 단서 문장과 정답 도구도 링크에 평문으로 들어가므로, 링크를 뜯어보는 사람에게는 비밀이 아닙니다. 링크가 길어지면 일부 메신저에서 잘릴 수 있습니다.</p>
   </section>
 </main>
 <div id="toasts" aria-live="polite"></div>
