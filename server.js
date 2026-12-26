@@ -9,8 +9,7 @@
    각 자물쇠를 열면 안에서 다음 단계에 쓸 아이템·클루(보상)가 나온다.
    클라이언트에는 단서 본문(열린 구역만), 코드표(방 안 단서로 의도된 표시),
    진행 상태만 내려간다. 정답 코드는 게임 종료 후에만 공개된다.
-   의존성 없음: node server.js 로 실행. 세션은 서버 메모리에만 있어
-   서버를 재시작하면 진행 중인 게임은 초기화된다. */
+   npm start로 실행. Atlas 모드에서는 게임 진행도 데이터베이스에 남는다. */
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -18,6 +17,7 @@ const crypto = require('node:crypto');
 const CodeBoard = require('./js/codeboard-core.js');
 const { createGoogleLogin } = require('./server/google-login.cjs');
 const { openRoomStore } = require('./server/room-store.cjs');
+const { createMemoryRuntime } = require('./server/runtime-store.cjs');
 const { createAuth } = require('./server/auth.cjs');
 const { createRooms } = require('./server/rooms.cjs');
 
@@ -284,18 +284,14 @@ function genCodeBoardForSeed(seed, stage, game) {
   return board;
 }
 
-/* ---------- 세션 (서버 메모리) ---------- */
+/* ---------- 세션 ---------- */
 const sessions = new Map();
+const defaultRuntime = createMemoryRuntime(sessions);
 
-function createSession(minutes, seed) {
+function newSession(minutes, seed) {
   if (seed !== undefined && seed !== null && !isValidSeed(seed))
     throw new RangeError('seed는 영숫자, -, _ 로 4~24자여야 합니다.');
   const finalSeed = seed ?? generateSeed();
-  if (sessions.size >= MAX_SESSIONS) {
-    const now = Date.now();
-    for (const [id, s] of sessions) if (now - s.createdAt > SESSION_TTL_MS) sessions.delete(id);
-    if (sessions.size >= MAX_SESSIONS) return null;
-  }
   const id = crypto.randomBytes(32).toString('base64url');
   const now = Date.now();
   const game = genGame(finalSeed);
@@ -321,8 +317,13 @@ function createSession(minutes, seed) {
     codeLockoutUntil: 0,
     createdAt: now,
   };
-  sessions.set(id, session);
   return session;
+}
+function createSession(minutes, seed) {
+  if (defaultRuntime.countGames('builtin', Date.now()) >= MAX_SESSIONS) return null;
+  const s = newSession(minutes, seed);
+  defaultRuntime.addGame('builtin', s.id, s, s.createdAt + SESSION_TTL_MS);
+  return sessions.get(s.id);
 }
 
 function remainingSec(s) {
@@ -401,7 +402,7 @@ function readJsonBody(req, limit = 16384) {
   });
 }
 
-async function handleApi(req, res, url) {
+async function handleApi(req, res, url, runtime) {
   const parts = url.pathname.split('/').filter(Boolean); // ['api', ...]
 
   if (req.method === 'POST' && url.pathname === '/api/session') {
@@ -410,14 +411,23 @@ async function handleApi(req, res, url) {
       return sendJson(res, 400, { error: 'minutes는 25, 20, 15 중 하나여야 합니다.' });
     if (body.seed !== undefined && body.seed !== null && !isValidSeed(body.seed))
       return sendJson(res, 400, { error: 'seed는 영숫자, -, _ 로 4~24자여야 합니다.' });
-    const s = createSession(body.minutes, body.seed ?? undefined);
-    if (!s) return sendJson(res, 503, { error: '세션이 가득 찼습니다. 잠시 후 다시 시도하세요.' });
+    if (await runtime.countGames('builtin', Date.now()) >= MAX_SESSIONS) return sendJson(res, 503, { error: '세션이 가득 찼습니다. 잠시 후 다시 시도하세요.' });
+    const s = newSession(body.minutes, body.seed ?? undefined);
+    await runtime.addGame('builtin', s.id, s, s.createdAt + SESSION_TTL_MS);
     return sendJson(res, 201, { sessionId: s.id, state: publicState(s) });
   }
 
   if (parts[1] === 'session' && parts[2]) {
-    const s = sessions.get(parts[2]);
-    if (!s) return sendJson(res, 404, { error: '세션을 찾을 수 없습니다. 서버가 재시작됐으면 새 판을 시작하세요.' });
+    const record = /^[A-Za-z0-9_-]{43}$/.test(parts[2]) && await runtime.getGame('builtin', parts[2], Date.now());
+    if (!record) return sendJson(res, 404, { error: '세션을 찾을 수 없습니다. 새 판을 시작하세요.' });
+    const s = record.state;
+    const commit = async extra => {
+      const state = publicState(s);
+      if (!(await runtime.updateGame('builtin', parts[2], record.revision, s, Date.now()))) {
+        return sendJson(res, 409, { error: '게임 상태가 바뀌었습니다. 잠시 뒤 다시 시도하세요.' });
+      }
+      return sendJson(res, 200, { ...extra, state });
+    };
     const action = parts[3];
 
     if (req.method === 'GET' && action === 'state') {
@@ -459,7 +469,7 @@ async function handleApi(req, res, url) {
       if (ENTRIES.every(e => placement[e] === s.game.codeTable[e])) {
         s.codeAligned = true;
         s.codeAttempts = 0;
-        return sendJson(res, 200, { correct: true, state: publicState(s) });
+        return commit({ correct: true });
       }
       s.codeAttempts++;
       let lockout = false;
@@ -469,7 +479,7 @@ async function handleApi(req, res, url) {
         lockout = true;
       }
       penalize(s, CODE_ALIGN_PENALTY_SEC);
-      return sendJson(res, 200, { correct: false, lockout, penaltySec: CODE_ALIGN_PENALTY_SEC, state: publicState(s) });
+      return commit({ correct: false, lockout, penaltySec: CODE_ALIGN_PENALTY_SEC });
     }
 
     /* 단서 본문은 이미 열린 구역(현재 단계 이하)만 내려준다. */
@@ -501,11 +511,7 @@ async function handleApi(req, res, url) {
       const hidden = s.game.hidden[stage];
       if (s.hiddenFound[stage] || tool === hidden.tool) {
         s.hiddenFound[stage] = true;
-        return sendJson(res, 200, {
-          found: true,
-          hidden: { title: hidden.title, body: hidden.body, tool: hidden.tool },
-          state: publicState(s),
-        });
+        return commit({ found: true, hidden: { title: hidden.title, body: hidden.body, tool: hidden.tool } });
       }
       return sendJson(res, 200, { found: false, message: TOOL_MISS[tool], state: publicState(s) });
     }
@@ -527,11 +533,7 @@ async function handleApi(req, res, url) {
         s.stage++;
         if (s.stage >= 4) { s.over = true; s.win = true; }
         /* 코드표는 한 번 확정하면 끝까지 유지된다. 단계마다 다시 조합하지 않는다. */
-        return sendJson(res, 200, {
-          correct: true,
-          reward: { stage: openedStage, ...s.game.rewards[openedStage] },
-          state: publicState(s),
-        });
+        return commit({ correct: true, reward: { stage: openedStage, ...s.game.rewards[openedStage] } });
       }
       s.wrong++;
       s.attempts[s.stage]++;
@@ -542,7 +544,7 @@ async function handleApi(req, res, url) {
         lockout = true;
       }
       penalize(s, WRONG_PENALTY_SEC);
-      return sendJson(res, 200, { correct: false, lockout, penaltySec: WRONG_PENALTY_SEC, state: publicState(s) });
+      return commit({ correct: false, lockout, penaltySec: WRONG_PENALTY_SEC });
     }
 
     if (req.method === 'POST' && action === 'hint') {
@@ -554,7 +556,7 @@ async function handleApi(req, res, url) {
       s.hintsUsed++;
       const hint = s.game.stages[s.stage].hints[lv];
       penalize(s, HINT_PENALTY_SEC);
-      return sendJson(res, 200, { hint, level: lv + 1, penaltySec: HINT_PENALTY_SEC, state: publicState(s) });
+      return commit({ hint, level: lv + 1, penaltySec: HINT_PENALTY_SEC });
     }
   }
 
@@ -590,10 +592,10 @@ function serveStatic(req, res, url) {
   });
 }
 
-function createApp({ origin = `http://localhost:${PORT}`, store, provider = null, now = Date.now } = {}) {
+function createApp({ origin = `http://localhost:${PORT}`, store, runtime = createMemoryRuntime(), provider = null, now = Date.now } = {}) {
   const db = store || openRoomStore(':memory:');
-  const auth = createAuth({ store: db, provider, origin, now });
-  const rooms = createRooms({ store: db, auth, now });
+  const auth = createAuth({ store: db, runtime, provider, origin, now });
+  const rooms = createRooms({ store: db, runtime, auth, now });
   const app = http.createServer({ requestTimeout: 20000, headersTimeout: 12000, maxHeaderSize: 8192 }, async (req, res) => {
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('X-Frame-Options', 'DENY');
@@ -604,6 +606,9 @@ function createApp({ origin = `http://localhost:${PORT}`, store, provider = null
       if (url.origin !== origin || !req.url.startsWith('/') || req.url.startsWith('//')) return sendJson(res, 400, { error: '잘못된 요청입니다.' });
       if (url.pathname === '/healthz') {
         if (req.method !== 'GET') return sendJson(res, 405, { error: '허용되지 않은 메서드입니다.' });
+        if (db.ping) {
+          try { await db.ping(); } catch { return sendJson(res, 503, { ok: false, service: 'archive-escape' }); }
+        }
         return sendJson(res, 200, { ok: true, service: 'archive-escape' });
       }
       if (url.pathname.startsWith('/account/') || url.pathname === '/api/account' || url.pathname.startsWith('/api/account/')) {
@@ -616,7 +621,7 @@ function createApp({ origin = `http://localhost:${PORT}`, store, provider = null
         const limit = url.pathname === '/api/maker/rooms' ? 49152 : 4096;
         return await rooms.handle(req, res, url, sendJson, request => readJsonBody(request, limit));
       }
-      if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
+      if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url, runtime);
       if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { error: '허용되지 않은 메서드입니다.' });
       return serveStatic(req, res, url);
     } catch (e) {
@@ -628,34 +633,42 @@ function createApp({ origin = `http://localhost:${PORT}`, store, provider = null
   return app;
 }
 
-function deployment(env) {
+async function deployment(env) {
   const origin = env.APP_ORIGIN || `http://localhost:${PORT}`;
   const parsed = new URL(origin);
   if (origin !== parsed.origin || !['http:', 'https:'].includes(parsed.protocol)) throw Error('APP_ORIGIN must be an origin, with no path or trailing slash');
   const production = env.NODE_ENV === 'production';
-  if (production && (parsed.protocol !== 'https:' || !env.KBO_DB_PATH || !path.isAbsolute(env.KBO_DB_PATH) || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET)) {
-    throw Error('Production requires HTTPS APP_ORIGIN, absolute KBO_DB_PATH and Google OAuth credentials');
+  if (production && (parsed.protocol !== 'https:' || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET ||
+      (!env.MONGODB_URI && (!env.KBO_DB_PATH || !path.isAbsolute(env.KBO_DB_PATH))))) {
+    throw Error('Production needs a public HTTPS origin, Google OAuth and MONGODB_URI or an absolute KBO_DB_PATH');
   }
   if (Boolean(env.GOOGLE_CLIENT_ID) !== Boolean(env.GOOGLE_CLIENT_SECRET)) throw Error('Both Google OAuth credentials are required');
   if (env.GOOGLE_CLIENT_ID && parsed.protocol === 'http:' && !['localhost','127.0.0.1','[::1]'].includes(parsed.hostname)) throw Error('Google OAuth requires HTTPS outside localhost');
-  return { origin, store: openRoomStore(env.KBO_DB_PATH || path.join(ROOT, '.data', 'kbo.sqlite')),
-    provider: createGoogleLogin({ clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, origin }), host: env.HOST || (production ? '0.0.0.0' : '127.0.0.1') };
+  let storage;
+  if (env.MONGODB_URI) {
+    try {
+      const { openMongoStore } = require('./server/mongo-store.cjs');
+      storage = await openMongoStore(env.MONGODB_URI, env.MONGODB_DB || 'kbo_escape');
+    } catch (_) { throw Error('MongoDB initialization failed; check MONGODB_URI, MONGODB_DB, network access and database permissions'); }
+  } else {
+    storage = { store: openRoomStore(env.KBO_DB_PATH || path.join(ROOT, '.data', 'kbo.sqlite')), runtime: createMemoryRuntime() };
+  }
+  return { ...storage, origin,
+    provider: createGoogleLogin({ clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, origin }),
+    host: env.HOST || (production ? '0.0.0.0' : '127.0.0.1'), mongo: Boolean(env.MONGODB_URI) };
 }
-const config = require.main === module ? deployment(process.env) : null;
-const server = createApp(config || undefined);
-if (config) server.once('close', () => config.store.close());
+const server = require.main === module ? null : createApp({ runtime: defaultRuntime });
 
-/* 만료된 세션 정리 */
-setInterval(() => {
-  const now = Date.now();
-  for (const [id, s] of sessions) if (now - s.createdAt > SESSION_TTL_MS) sessions.delete(id);
-}, 10 * 60 * 1000).unref();
-
-if (require.main === module) {
-  server.listen(PORT, config.host, () => {
-    console.log(`KBO 방탈출 v2 서버 실행 중: http://localhost:${PORT}/v2.html`);
-    console.log('세션은 서버 메모리에만 있습니다. 재시작하면 진행 중인 게임이 초기화됩니다.');
+async function start() {
+  const config = await deployment(process.env);
+  const app = createApp(config);
+  app.once('close', () => Promise.resolve(config.store.close()).catch(() => { process.exitCode = 1; }));
+  app.once('error', () => { console.error('KBO server could not listen on the configured host and port.'); process.exitCode = 1; app.close(); });
+  for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, () => app.close());
+  app.listen(PORT, config.host, () => {
+    console.log(`KBO server running on port ${PORT} (${config.mongo ? 'MongoDB' : 'SQLite'} storage).`);
   });
 }
+if (require.main === module) start().catch(error => { console.error(error.message); process.exitCode = 1; });
 
-module.exports = { server, createApp, sessions, genGame, genCodeBoard, countClueSolutions, createSession, publicState, ENTRIES, TEAMS, PLAYERS, TOOLS, isValidSeed, generateSeed, createSeededRng };
+module.exports = { server, createApp, deployment, sessions, genGame, genCodeBoard, countClueSolutions, createSession, publicState, ENTRIES, TEAMS, PLAYERS, TOOLS, isValidSeed, generateSeed, createSeededRng };
