@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f16">
+<title>KBO 방탈출 — 두산 베어스 아카이브 룸</title>
+<meta name="description" content="박철순 24승, 22연승, 두산 우승 기록이 단서가 되는 KBO 방탈출 웹 게임. 제한시간 안에 4개의 자물쇠를 풀고 기록 보관실을 탈출하세요.">
+<link rel="stylesheet" href="css/v2-scene.css">
+<link rel="stylesheet" href="css/v2.css">
+</head>
+<body>
+<div id="rotate"><div><p class="rot-ico">📱↻</p><p>가로로 돌려주세요</p><button id="rotateOk" class="btn ghost">그래도 세로로 플레이</button></div></div>
+
+<header class="hud">
+  <div class="brand"><span>⚾</span><div><b>KBO 방탈출</b><small>두산 베어스 아카이브 룸 · 4개의 자물쇠</small></div></div>
+  <ol id="ribbon" class="ribbon" aria-label="단계 진행"></ol>
+  <div class="hud-tools">
+    <span class="scoreboard"><small>남은 시간</small><span id="clock" class="clock" aria-label="남은 시간">20:00</span></span>
+    <button class="ibtn" id="codeBtn">📋 코드표</button>
+    <button class="ibtn" id="hintBtn">💡 힌트</button>
+    <button class="ibtn" id="memoBtn">📝 메모장</button>
+    <button class="ibtn" id="soundBtn" aria-pressed="true">🔊</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="scene-wrap">
+    <div class="scene" id="scene" aria-label="방 장면">
+      <div class="room" id="room">
+        <div class="zone-shade" data-zone="0"><span class="zone-plate">구역 1 · 금고 사무실</span></div>
+        <div class="zone-shade" data-zone="1"><span class="zone-plate">구역 2 · 기록실</span></div>
+        <div class="zone-shade" data-zone="2"><span class="zone-plate">구역 3 · 장비 보관실</span></div>
+        <div class="zone-shade" data-zone="3"><span class="zone-plate">구역 4 · 복도 출구</span></div>
+        <div id="hotspots"></div>
+        <div id="burst"></div>
+      </div>
+      <div id="torch"></div>
+      <div id="darkness"></div>
+      <div id="alarm"></div>
+    </div>
+    <div class="scene-tools">
+      <span class="dim">소품을 눌러 단서를 모으고, 아래 도구를 골라 탐색 지점을 살펴보세요. 자물쇠를 누르면 입력할 수 있습니다.</span>
+      <button class="btn sm ghost" id="wideBtn">전체 방 보기</button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <div class="card-h"><span>지금 할 일</span><span class="badge" id="stageBadge">1 / 4</span></div>
+      <p class="obj" id="objTitle">…</p>
+      <p class="dim" id="objDesc"></p>
+      <p class="attempts" id="attempts"></p>
+    </section>
+    <section class="card">
+      <div class="card-h"><span>수집한 단서 · 보유 아이템</span><span class="dim" id="clueCount">0</span></div>
+      <div id="clueList" class="clue-list"><p class="dim">아직 없습니다. 소품을 눌러보세요.</p></div>
+    </section>
+    <section class="card">
+      <div class="card-h"><span>기록</span></div>
+      <p class="dim" id="bestRecord">아직 탈출 기록이 없습니다.</p>
+      <p class="seed-row"><span>이 판의 시드</span><code id="seedText">—</code></p>
+      <button class="btn wide ghost" id="copySeedBtn" type="button">🔗 같은 판 링크 복사</button>
+      <button class="btn wide ghost" id="restartBtn">↺ 새 판 시작 (코드·퍼즐 재생성)</button>
+    </section>
+  </aside>
+</main>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-h"><div><h2 id="sheetTitle">—</h2><p id="sheetSub"></p></div>
+    <button class="x" id="sheetClose" aria-label="닫기">✕</button></div>
+    <div class="sheet-b" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="cover" id="intro">
+  <div class="cover-card">
+    <p class="kicker">KBO 방탈출 · 두산 베어스 편</p>
+    <h1>기록 보관실에<br>갇혔다</h1>
+    <p class="lead">경기 종료 후 불이 꺼진 두산 베어스 기록 보관실. 박철순의 24승과 22연승, 여섯 번의 우승 기록이 단서다. 출구는 도어락으로 잠겼고, 단서는 방 안 기록뿐이다.
+    금고 사무실 → 기록실 → 장비 보관실 → 복도 출구, <b>4개의 자물쇠</b>를 순서대로 열어라.
+    벽의 <b>코드표는 이 방만의 규칙</b>이라, 외운 기록으로는 답이 나오지 않는다. 판마다 코드와 퍼즐이 바뀐다.</p>
+    <ul class="rules">
+      <li>⏱ 제한시간 안에 탈출하지 못하면 실패</li>
+      <li>💡 힌트는 단계마다 3단 사다리, 열 때마다 <b>-1분</b></li>
+      <li>🔒 오답은 <b>-30초</b>, 자물쇠마다 시도 5회 — 넘기면 경보와 함께 30초 잠금</li>
+      <li>🧩 코드판은 <b>게임당 한 번만</b> 조합하면 코드표가 확정된다. 이후 단계에서는 이름→숫자 조회만 하면 된다</li>
+      <li>🗝️ 자물쇠를 열면 안에서 다음 단계에 쓸 열쇠·메모 같은 아이템이 나온다</li>
+      <li>🔎 확대경·UV 손전등·드라이버 중 맞는 도구를 골라 탐색 지점을 살펴보면 숨은 단서가 나온다</li>
+      <li>📱 가로 화면 권장</li>
+    </ul>
+    <label class="seed-input">시드 (선택 — 같은 시드면 같은 판)
+      <input id="seedInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+        placeholder="비워 두면 무작위" maxlength="64">
+    </label>
+    <div class="diff" role="group" aria-label="난이도">
+      <button class="btn diff-btn" data-min="25">쉬움 · 25분</button>
+      <button class="btn diff-btn primary" data-min="20">보통 · 20분</button>
+      <button class="btn diff-btn" data-min="15">어려움 · 15분</button>
+    </div>
+    <p class="dim tiny">정답 판정은 서버가 합니다. <code>node server.js</code> 실행 후 접속하세요.<br><a href="builder.html">🛠 나도 게임 만들기</a></p>
+    <p class="dim tiny">공식 게임이 아닌 팬 메이드 게임입니다. 구단·리그와 무관하며, 로고·유니폼·선수 얼굴은 사용하지 않습니다.</p>
+  </div>
+</div>
+
+<div class="cover hidden" id="ending">
+  <div class="cover-card" id="endingCard"></div>
+</div>
+
+<nav id="toolBar" class="tool-bar hidden" aria-label="탐색 도구">
+  <span class="tool-bar-label">도구</span>
+  <button type="button" class="tool-btn" data-tool="magnifier" aria-pressed="false">🔎<span>확대경</span></button>
+  <button type="button" class="tool-btn" data-tool="uv" aria-pressed="false">🔦<span>UV 손전등</span></button>
+  <button type="button" class="tool-btn" data-tool="driver" aria-pressed="false">🪛<span>드라이버</span></button>
+  <span class="tool-status" id="toolStatus">숨은 단서 0/4</span>
+</nav>
+<button id="codeFab" class="code-fab hidden" type="button">🧩 코드판부터 풀기</button>
+<div id="toasts" aria-live="polite"></div>
+<script src="js/v2.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "note": "방탈출 배경 이미지 10장. 팀 로고·구단명·선수 얼굴·브랜드·읽을 수 있는 글자/숫자 없이 네이비·화이트 색상과 일반 야구 소품만 사용. 각 SVG는 1280x720 JPEG를 data URI로 내장한 이미지 파일이다.",
+  "backgrounds": [
+    {
+      "id": "room-locker",
+      "title": "라커룸",
+      "file": "room-locker.svg",
+      "description": "네이비 락커 열, 벤치, 로고·번호 없는 plain 유니폼, 글러브·헬멧",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "room-manager",
+      "title": "감독실",
+      "file": "room-manager.svg",
+      "description": "책상, 글자 없는 화이트보드, 배트 거치대, 창밖 야구장 조명",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "room-equipment",
+      "title": "장비 보관실",
+      "file": "room-equipment.svg",
+      "description": "선반의 헬멧·글러브·공 바구니·배트 묶음, 무지 상자",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "room-archive",
+      "title": "기록실",
+      "file": "room-archive.svg",
+      "description": "파일 캐비닛, 서류 상자, 흐릿한 풍경 액자, 책상 램프",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "room-bullpen",
+      "title": "불펜 통로",
+      "file": "room-bullpen.svg",
+      "description": "그물망, 투구 연습 마운드, 공 바구니, 벤치",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "room-dugout",
+      "title": "덕아웃",
+      "file": "room-dugout.svg",
+      "description": "긴 벤치, 배트 거치대, 헬멧 선반, 그라운드와 숫자 없는 전광판 틀",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "room-training",
+      "title": "트레이닝룸",
+      "file": "room-training.svg",
+      "description": "운동 기구, 매트, 덤벨, 벽 거울, 야구공 바구니",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "room-meeting",
+      "title": "회의실",
+      "file": "room-meeting.svg",
+      "description": "긴 테이블, 의자, 글자 없는 빈 스크린, 창밖 야구장 조명",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "room-corridor",
+      "title": "복도와 출구문",
+      "file": "room-corridor.svg",
+      "description": "긴 복도, 잠긴 출구문과 도어락, 글자 없는 녹색 표시등",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "room-safe",
+      "title": "금고 사무실",
+      "file": "room-safe.svg",
+      "description": "큰 금고, 책상, 각인 없는 일반 트로피 진열장, 스탠드 조명",
+      "width": 1280,
+      "height": 720
+    }
+  ]
+}
