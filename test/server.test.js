@@ -34,12 +34,11 @@ const otherTool = tool => TOOLS.find(t => t !== tool);
 
 /* ---------- healthz / 기본 ---------- */
 
-test('GET /healthz는 ok와 서버 상태를 준다', async () => {
+test('GET /healthz는 공개 상태만 준다', async () => {
   const r = await req('GET', '/healthz');
   assert.strictEqual(r.status, 200);
   assert.strictEqual(r.body.ok, true);
-  assert.strictEqual(typeof r.body.uptimeSec, 'number');
-  assert.strictEqual(typeof r.body.sessions, 'number');
+  assert.deepEqual(r.body, { ok: true, service: 'archive-escape' });
 });
 
 test('잘못된 minutes는 400이다', async () => {

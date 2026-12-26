@@ -374,32 +374,78 @@ function ensureTypeDefaults(st) {
 }
 function move(i, d) { const j = i + d; if (j < 0 || j >= draft.stages.length) return; [draft.stages[i], draft.stages[j]] = [draft.stages[j], draft.stages[i]]; changed(); }
 function changed(rerender = true) { save(); if (rerender) renderStages(); refreshShare(false); }
-function playBase() { return location.href.replace(/builder\.html.*$/, 'play.html'); }
+let account = null, busy = false, share = '';
+function link(id) { return new URL('/play.html?room=' + encodeURIComponent(id), location.origin).href; }
+async function api(url, options) {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  if (!response.ok) throw Error((data.errors || [data.error]).filter(Boolean).join(' / ') || '다시 시도해 주세요.');
+  return data;
+}
 function refreshShare(showToast) {
   const v = B.validateDraft(draft);
   const box = $('#validation');
   let html = '';
   if (v.errors.length) html += '<div class="validation err"><b>공유 전에 고쳐야 해요.</b><ul>' + v.errors.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul></div>';
-  if (v.warnings.length) html += '<div class="validation warn"><b>풀 수 없을 수 있는 설정이에요.</b><ul>' + v.warnings.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul></div>';
+  if (v.warnings.length) html += '<div class="validation warn"><b>플레이 전 점검해 주세요.</b><ul>' + v.warnings.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul></div>';
   if (!v.errors.length && !v.warnings.length) html += '<div class="validation ok"><b>검증 통과.</b> 미리보기로 직접 풀어본 뒤 공유하세요.</div>';
   box.innerHTML = html;
-  if (v.ok) {
-    const s = B.shareUrl(playBase(), draft);
-    $('#shareLink').value = s.url;
-    $('#linkInfo').textContent = '링크 길이 ' + s.url.length + '자' + (s.tooLong ? ' — 너무 깁니다. 단서를 줄이거나 단계를 줄이세요.' : ' — 메신저 공유에 무리 없는 길이입니다.');
-    $('#copyBtn').disabled = s.tooLong; $('#previewBtn').disabled = false;
-  } else {
-    $('#shareLink').value = ''; $('#linkInfo').textContent = '';
-    $('#copyBtn').disabled = true; $('#previewBtn').disabled = true;
-  }
+  $('#previewBtn').disabled = $('#publishBtn').disabled = !v.ok || !account?.signedIn || busy;
+  $('#copyBtn').disabled = !share;
   if (showToast) toast(v.ok ? '검증 통과! 미리보기로 풀어보세요.' : '고쳐야 할 항목이 있습니다.', v.ok ? 'good' : 'bad');
   return v;
 }
+async function loadRooms() {
+  $('#myRooms').replaceChildren();
+  if (!account?.signedIn) { $('#myRoomsStatus').textContent = '로그인하면 표시됩니다.'; return; }
+  try {
+    const { rooms } = await api('/api/maker/rooms');
+    $('#myRoomsStatus').textContent = rooms.length ? rooms.length + '개 저장됨 · 최대 30개' : '아직 저장한 방이 없습니다.';
+    for (const r of rooms) {
+      const item = document.createElement('li'), a = document.createElement('a'), del = document.createElement('button');
+      a.href = link(r.id); a.textContent = (r.published ? '[공유] ' : '[나만] ') + r.title;
+      del.type = 'button'; del.className = 'btn small ghost'; del.textContent = '삭제';
+      del.addEventListener('click', async () => {
+        if (!confirm('이 방과 공유 링크를 삭제할까요?')) return;
+        try {
+          await api('/api/maker/rooms/' + encodeURIComponent(r.id), { method: 'DELETE' });
+          if (share === a.href) { share = ''; $('#shareLink').value = ''; $('#linkInfo').textContent = ''; refreshShare(false); }
+          await loadRooms();
+        } catch (e) { toast(e.message, 'bad'); }
+      });
+      item.append(a, ' ', del); $('#myRooms').append(item);
+    }
+  } catch (e) { $('#myRoomsStatus').textContent = e.message; }
+}
+async function loadAccount() {
+  try {
+    account = await api('/api/account');
+    const failed = new URLSearchParams(location.search).get('login') === 'failed';
+    $('#accountStatus').textContent = account.signedIn ? 'Google 로그인 완료 · 이름과 이메일은 게임에 표시되지 않습니다.' :
+      (failed ? '로그인이 완료되지 않았습니다. 다시 시도해 주세요.' : account.loginAvailable ? '저장하거나 공유하려면 Google로 로그인하세요. 초안은 이 브라우저에서 계속 편집할 수 있습니다.' : '이 서버에 Google 로그인이 아직 설정되지 않았습니다.');
+    $('#googleLogin').hidden = !account.loginAvailable || account.signedIn;
+    $('#signOut').hidden = !account.signedIn;
+  } catch (e) { account = null; $('#accountStatus').textContent = '서버에 연결할 수 없습니다. 새로고침해 주세요.'; }
+  refreshShare(false); await loadRooms();
+}
+async function saveRoom(published) {
+  if (busy || !account?.signedIn || !refreshShare(false).ok) return;
+  if (published && !confirm('링크를 아는 누구나 이 방을 열 수 있습니다. 지금 공유용 방을 만들까요?')) return;
+  busy = true; refreshShare(false);
+  try {
+    const r = await api('/api/maker/rooms', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ draft, published }) });
+    if (!published) { location.assign(link(r.id)); return; }
+    share = link(r.id); $('#shareLink').value = share;
+    $('#linkInfo').textContent = '공유용 방이 저장됐습니다. 링크를 받은 사람은 로그인 없이 열 수 있습니다.';
+    toast('공유용 방을 만들었습니다.', 'good'); await loadRooms();
+  } catch (e) { toast(e.message, 'bad'); }
+  finally { busy = false; refreshShare(false); }
+}
 function bindInfo() {
   $('#title').value = draft.title || ''; $('#intro').value = draft.intro || ''; $('#minutes').value = draft.minutes || 15;
-  $('#title').addEventListener('input', e => { draft.title = e.target.value; save(); refreshShare(false); });
-  $('#intro').addEventListener('input', e => { draft.intro = e.target.value; save(); refreshShare(false); });
-  $('#minutes').addEventListener('input', e => { draft.minutes = Number(e.target.value); save(); refreshShare(false); });
+  $('#title').oninput = e => { draft.title = e.target.value; save(); refreshShare(false); };
+  $('#intro').oninput = e => { draft.intro = e.target.value; save(); refreshShare(false); };
+  $('#minutes').oninput = e => { draft.minutes = Number(e.target.value); save(); refreshShare(false); };
 }
 $('#addStage').onclick = () => {
   if (draft.stages.length >= B.MAX_STAGES) return toast('단계는 최대 ' + B.MAX_STAGES + '개입니다.', 'bad');
@@ -407,12 +453,21 @@ $('#addStage').onclick = () => {
   changed();
 };
 $('#validateBtn').onclick = () => refreshShare(true);
-$('#previewBtn').onclick = () => { const v = refreshShare(false); if (!v.ok) return toast('검증을 먼저 통과하세요.', 'bad'); window.open($('#shareLink').value, '_blank'); };
+$('#previewBtn').onclick = () => saveRoom(false);
+$('#publishBtn').onclick = () => saveRoom(true);
 $('#copyBtn').onclick = async () => {
-  const v = refreshShare(false); if (!v.ok) return toast('검증을 먼저 통과하세요.', 'bad');
-  const url = $('#shareLink').value;
-  try { await navigator.clipboard.writeText(url); toast('공유 링크를 복사했습니다.', 'good'); }
-  catch (e) { $('#shareLink').select(); document.execCommand('copy'); toast('공유 링크를 복사했습니다.', 'good'); }
+  if (!share) return;
+  try { await navigator.clipboard.writeText(share); toast('공유 링크를 복사했습니다.', 'good'); }
+  catch (e) { $('#shareLink').select(); toast('선택된 링크를 복사하세요.', 'good'); }
+};
+$('#googleLogin').onclick = async () => {
+  $('#googleLogin').disabled = true;
+  try { location.assign((await api('/account/google/start', { method: 'POST' })).url); }
+  catch (e) { toast(e.message, 'bad'); $('#googleLogin').disabled = false; }
+};
+$('#signOut').onclick = async () => {
+  try { await api('/api/account/logout', { method: 'POST' }); share = ''; $('#shareLink').value = ''; $('#linkInfo').textContent = ''; await loadAccount(); }
+  catch (e) { toast(e.message, 'bad'); }
 };
 $('#resetBtn').onclick = () => { draft = B.defaultDraft(); bindInfo(); renderCover(); renderCodeTable(); renderStages(); save(); refreshShare(false); toast('예시 게임으로 초기화했습니다.'); };
-bindInfo(); renderCover(); renderCodeTable(); renderStages(); refreshShare(false);
+bindInfo(); renderCover(); renderCodeTable(); renderStages(); refreshShare(false); loadAccount();

@@ -100,3 +100,8 @@ textarea{line-height:1.55;resize:vertical}input:focus,textarea:focus,select:focu
 .inventory-box{border:1px solid #5e4a1f;background:#171207;border-radius:12px;padding:12px 14px;margin-top:12px;line-height:1.65}
 .codetable-box{margin-top:12px}.codetable-box summary{cursor:pointer;font-weight:800;color:var(--accent);padding:8px 0}
 @media(max-width:760px){.ct-grid{grid-template-columns:repeat(2,1fr)}.custom-name-row{flex-direction:column}}
+#myRooms{padding-left:22px} #myRooms li{margin:.5em 0} #myRooms a{color:var(--text,#ffedbd);overflow-wrap:anywhere}
+#revisitDialog,#memoDialog{width:min(90vw,560px);max-height:85dvh;overflow:auto;background:#172138;color:#ffedbd;border:1px solid #b99a5b;border-radius:12px;padding:20px}
+#revisitDialog::backdrop,#memoDialog::backdrop{background:#060b16c9} #revisitBody{white-space:pre-wrap;margin-bottom:12px}
+
+#memoDialog textarea{width:100%;margin:.5rem 0 .75rem} .play-root .hud [data-memo]{white-space:nowrap}

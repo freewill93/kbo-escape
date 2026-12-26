@@ -10,6 +10,8 @@
 </head>
 <body class="play-body">
 <main id="playRoot" class="play-root"></main>
+<dialog id="revisitDialog" aria-label="이전 단서"><h2>이전 단서</h2><div id="revisitBody" class="clue-paper"></div><form method="dialog"><button class="btn">닫기</button></form></dialog>
+<dialog id="memoDialog" aria-labelledby="memoTitle"><h2 id="memoTitle">플레이 메모</h2><p class="dim">지금 플레이 중에만 남으며 서버로 전송되지 않습니다.</p><label for="memoText">메모</label><textarea id="memoText" maxlength="2000" rows="5"></textarea><form method="dialog"><button class="btn">닫기</button></form></dialog>
 <div id="toasts" aria-live="polite"></div>
 <script src="js/codeboard-core.js"></script>
 <script src="js/builder-core.js"></script>

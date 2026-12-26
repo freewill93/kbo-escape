@@ -16,6 +16,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const CodeBoard = require('./js/codeboard-core.js');
+const { createGoogleLogin } = require('./server/google-login.cjs');
+const { openRoomStore } = require('./server/room-store.cjs');
+const { createAuth } = require('./server/auth.cjs');
+const { createRooms } = require('./server/rooms.cjs');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT = __dirname;
@@ -379,13 +383,13 @@ function sendJson(res, status, obj) {
   res.end(body);
 }
 
-function readJsonBody(req) {
+function readJsonBody(req, limit = 16384) {
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
     req.on('data', c => {
       size += c.length;
-      if (size > 16384) { reject(new Error('body too large')); req.destroy(); return; }
+      if (size > limit) { reject(new Error('body too large')); return; }
       chunks.push(c);
     });
     req.on('end', () => {
@@ -566,18 +570,16 @@ const MIME = {
   '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
   '.woff': 'font/woff', '.woff2': 'font/woff2',
 };
-/* 서버 소스와 설정 파일은 정적 서빙에서 제외한다. */
-const BLOCKED = new Set(['server.js', 'package.json', 'package-lock.json']);
-
+const WEB_PAGES = new Set(['v2.html', 'builder.html', 'play.html', 'privacy.html', 'index.html', 'og-image.jpg']);
 function serveStatic(req, res, url) {
-  let rel = decodeURIComponent(url.pathname);
+  let rel;
+  try { rel = decodeURIComponent(url.pathname); } catch (_) { return sendJson(res, 400, { error: '잘못된 경로입니다.' }); }
   if (rel === '/') rel = '/v2.html';
   const filePath = path.normalize(path.join(ROOT, rel));
-  if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT)
-    return sendJson(res, 403, { error: '접근할 수 없습니다.' });
-  const base = path.basename(filePath);
-  const relPath = path.relative(ROOT, filePath);
-  if (BLOCKED.has(base) || base.startsWith('.') || relPath.startsWith('test' + path.sep) || relPath.startsWith('docs' + path.sep))
+  if (!filePath.startsWith(ROOT + path.sep)) return sendJson(res, 403, { error: '접근할 수 없습니다.' });
+  const relative = path.relative(ROOT, filePath);
+  const pieces = relative.split(path.sep);
+  if (!WEB_PAGES.has(relative) && (pieces.length < 2 || !['assets', 'css', 'js', 'teams'].includes(pieces[0]) || pieces.some(p => p.startsWith('.'))))
     return sendJson(res, 404, { error: '없는 파일입니다.' });
   const type = MIME[path.extname(filePath).toLowerCase()];
   if (!type) return sendJson(res, 404, { error: '없는 파일입니다.' });
@@ -588,24 +590,60 @@ function serveStatic(req, res, url) {
   });
 }
 
-const server = http.createServer(async (req, res) => {
-  try {
-    const url = new URL(req.url, 'http://localhost');
-    if (url.pathname === '/healthz') {
-      if (req.method !== 'GET') return sendJson(res, 405, { error: '허용되지 않은 메서드입니다.' });
-      return sendJson(res, 200, {
-        ok: true, service: 'archive-escape',
-        uptimeSec: Math.floor(process.uptime()), sessions: sessions.size,
-      });
+function createApp({ origin = `http://localhost:${PORT}`, store, provider = null, now = Date.now } = {}) {
+  const db = store || openRoomStore(':memory:');
+  const auth = createAuth({ store: db, provider, origin, now });
+  const rooms = createRooms({ store: db, auth, now });
+  const app = http.createServer({ requestTimeout: 20000, headersTimeout: 12000, maxHeaderSize: 8192 }, async (req, res) => {
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'self' https://accounts.google.com; frame-ancestors 'none'; object-src 'none'");
+    try {
+      const url = new URL(req.url, origin);
+      if (url.origin !== origin || !req.url.startsWith('/') || req.url.startsWith('//')) return sendJson(res, 400, { error: '잘못된 요청입니다.' });
+      if (url.pathname === '/healthz') {
+        if (req.method !== 'GET') return sendJson(res, 405, { error: '허용되지 않은 메서드입니다.' });
+        return sendJson(res, 200, { ok: true, service: 'archive-escape' });
+      }
+      if (url.pathname.startsWith('/account/') || url.pathname === '/api/account' || url.pathname.startsWith('/api/account/')) {
+        return await auth.handle(req, res, url, sendJson);
+      }
+      if (url.pathname.startsWith('/api/maker/') || url.pathname.startsWith('/api/community/')) {
+        if (req.method === 'POST' && !/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) {
+          return sendJson(res, 415, { error: 'JSON 요청이 필요합니다.' });
+        }
+        const limit = url.pathname === '/api/maker/rooms' ? 49152 : 4096;
+        return await rooms.handle(req, res, url, sendJson, request => readJsonBody(request, limit));
+      }
+      if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
+      if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { error: '허용되지 않은 메서드입니다.' });
+      return serveStatic(req, res, url);
+    } catch (e) {
+      if (!res.headersSent) return sendJson(res, 500, { error: '서버 오류가 발생했습니다.' });
+      res.end();
     }
-    if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
-    if (req.method !== 'GET' && req.method !== 'HEAD')
-      return sendJson(res, 405, { error: '허용되지 않은 메서드입니다.' });
-    return serveStatic(req, res, url);
-  } catch (e) {
-    return sendJson(res, 500, { error: '서버 오류가 발생했습니다.' });
+  });
+  if (!store) app.once('close', () => db.close());
+  return app;
+}
+
+function deployment(env) {
+  const origin = env.APP_ORIGIN || `http://localhost:${PORT}`;
+  const parsed = new URL(origin);
+  if (origin !== parsed.origin || !['http:', 'https:'].includes(parsed.protocol)) throw Error('APP_ORIGIN must be an origin, with no path or trailing slash');
+  const production = env.NODE_ENV === 'production';
+  if (production && (parsed.protocol !== 'https:' || !env.KBO_DB_PATH || !path.isAbsolute(env.KBO_DB_PATH) || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET)) {
+    throw Error('Production requires HTTPS APP_ORIGIN, absolute KBO_DB_PATH and Google OAuth credentials');
   }
-});
+  if (Boolean(env.GOOGLE_CLIENT_ID) !== Boolean(env.GOOGLE_CLIENT_SECRET)) throw Error('Both Google OAuth credentials are required');
+  if (env.GOOGLE_CLIENT_ID && parsed.protocol === 'http:' && !['localhost','127.0.0.1','[::1]'].includes(parsed.hostname)) throw Error('Google OAuth requires HTTPS outside localhost');
+  return { origin, store: openRoomStore(env.KBO_DB_PATH || path.join(ROOT, '.data', 'kbo.sqlite')),
+    provider: createGoogleLogin({ clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, origin }), host: env.HOST || (production ? '0.0.0.0' : '127.0.0.1') };
+}
+const config = require.main === module ? deployment(process.env) : null;
+const server = createApp(config || undefined);
+if (config) server.once('close', () => config.store.close());
 
 /* 만료된 세션 정리 */
 setInterval(() => {
@@ -614,10 +652,10 @@ setInterval(() => {
 }, 10 * 60 * 1000).unref();
 
 if (require.main === module) {
-  server.listen(PORT, () => {
+  server.listen(PORT, config.host, () => {
     console.log(`KBO 방탈출 v2 서버 실행 중: http://localhost:${PORT}/v2.html`);
     console.log('세션은 서버 메모리에만 있습니다. 재시작하면 진행 중인 게임이 초기화됩니다.');
   });
 }
 
-module.exports = { server, sessions, genGame, genCodeBoard, countClueSolutions, createSession, publicState, ENTRIES, TEAMS, PLAYERS, TOOLS, isValidSeed, generateSeed, createSeededRng };
+module.exports = { server, createApp, sessions, genGame, genCodeBoard, countClueSolutions, createSession, publicState, ENTRIES, TEAMS, PLAYERS, TOOLS, isValidSeed, generateSeed, createSeededRng };
