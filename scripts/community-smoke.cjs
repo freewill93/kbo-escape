@@ -22,6 +22,7 @@ const app = createApp({origin, provider:{
  await maker.goto(origin+'/builder.html');
  await maker.getByRole('button',{name:'Google로 로그인'}).click();
  await maker.waitForFunction(() => document.querySelector('#accountStatus')?.textContent.includes('Google 로그인 완료'), null, {timeout:5000}).catch(async e=>{console.log(maker.url(),await maker.locator('#accountStatus').textContent().catch(()=>null));throw e;});
+ await maker.locator('#resetBtn').click();
  await maker.locator('#title').fill('우리 방 탈출 테스트');
  await capture(maker, 'kbo-maker.png');
  maker.once('dialog',d=>d.accept());

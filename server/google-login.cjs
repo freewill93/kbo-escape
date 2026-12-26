@@ -6,9 +6,9 @@ function createGoogleLogin({ clientId, clientSecret, origin }) {
   const redirectUri = new URL('/account/google/callback', origin).href;
   const client = new OAuth2Client({ clientId, clientSecret, redirectUri });
   return {
-    async start({ state, nonce }) {
+    async start({ state, nonce, roster = false }) {
       const { codeVerifier, codeChallenge } = await client.generateCodeVerifierAsync();
-      const url = new URL(client.generateAuthUrl({ scope: ['openid'], state, code_challenge: codeChallenge,
+      const url = new URL(client.generateAuthUrl({ scope: roster ? ['openid', 'email'] : ['openid'], state, code_challenge: codeChallenge,
         code_challenge_method: CodeChallengeMethod.S256, access_type: 'online' }));
       url.searchParams.set('nonce', nonce);
       return { url: url.href, verifier: codeVerifier };
@@ -21,7 +21,7 @@ function createGoogleLogin({ clientId, clientSecret, origin }) {
       if (!claims || claims.nonce !== nonce || typeof claims.sub !== 'string' || !claims.sub || claims.sub.length > 255) {
         throw new Error('Invalid Google login claims');
       }
-      return claims.sub;
+      return { sub: claims.sub, verifiedEmail: claims.email_verified === true && typeof claims.email === 'string' ? claims.email : undefined };
     },
   };
 }

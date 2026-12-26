@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>선수 명단 관리 | KBO 방탈출</title><link rel="stylesheet" href="css/builder.css"></head>
+<body><main class="wrap">
+<section class="card"><h1>선수 명단 관리</h1>
+<p id="adminStatus" role="status" class="dim">관리자 로그인 확인 중…</p>
+<div class="actions"><button id="adminLogin" class="btn primary" type="button" hidden>Google 관리자 로그인</button><button id="adminLogout" class="btn ghost" type="button" hidden>로그아웃</button><a class="btn ghost" href="builder.html">게임 만들기</a></div></section>
+<section id="adminPanel" class="card" hidden><h2>후보 명단 갱신</h2>
+<p>10개 구단 전체가 담긴 JSON을 올리면 새 후보 목록에 적용됩니다. 저장된 방과 기존 코드표는 바뀌지 않습니다.</p>
+<p><a href="api/rosters" download="kbo-rosters.json">현재 명단 JSON 내려받기</a></p>
+<label for="adminFile">명단 JSON</label><input id="adminFile" type="file" accept=".json,application/json">
+<p id="adminPreview" class="dim" role="status"></p>
+<div class="actions"><button id="adminApply" class="btn primary" type="button" disabled>명단 저장</button></div>
+</section></main>
+<script src="js/roster-core.js"></script><script src="js/roster-admin.js"></script>
+</body></html>
