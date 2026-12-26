@@ -10,6 +10,7 @@ async function openMongoStore(uri, name = 'kbo_escape') {
     await client.connect();
     const db = client.db(name);
     const rooms = db.collection('rooms');
+    const roster = db.collection('roster_snapshots');
     const logins = db.collection('login_sessions');
     const games = db.collection('games');
     const flows = db.collection('oauth_flows');
@@ -21,6 +22,8 @@ async function openMongoStore(uri, name = 'kbo_escape') {
     const validAt = now => ({ $gt: new Date(now) });
     const gameId = (kind, id) => `${kind}:${id}`;
     const store = {
+      async getRoster() { return (await roster.findOne({ _id: 'active' }))?.snapshot; },
+      setRoster: snapshot => roster.updateOne({ _id: 'active' }, { $set: { snapshot } }, { upsert: true }),
       addRoom: ({ id, ...room }) => rooms.insertOne({ _id: id, ...room }),
       rooms: owner => rooms.find({ owner }, { projection: { title: 1, created: 1, published: 1 } })
         .sort({ created: -1 }).limit(50).map(({ _id, ...room }) => ({ id: _id, ...room })).toArray(),
@@ -31,8 +34,8 @@ async function openMongoStore(uri, name = 'kbo_escape') {
         if (room) return { id, owner: room.owner, published: room.published, draft: room.draft };
       },
       async removeRoom(id, owner) { return (await rooms.deleteOne({ _id: id, owner })).deletedCount > 0; },
-      addSession: (id, owner, expires) => logins.insertOne({ _id: id, owner, expiresAt: new Date(expires) }),
-      async owner(id, now) { return (await logins.findOne({ _id: id, expiresAt: validAt(now) }))?.owner; },
+      addSession: (id, owner, expires, adminKey = null) => logins.insertOne({ _id: id, owner, adminKey, expiresAt: new Date(expires) }),
+      identity: (id, now) => logins.findOne({ _id: id, expiresAt: validAt(now) }, { projection: { owner: 1, adminKey: 1, _id: 0 } }),
       removeSession: id => logins.deleteOne({ _id: id }),
       prune: () => {}, // TTL indexes reclaim records; reads reject expired items immediately.
       ping: () => db.command({ ping: 1 }),

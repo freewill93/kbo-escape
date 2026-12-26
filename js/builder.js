@@ -1,12 +1,19 @@
 'use strict';
 const B = window.KboBuilder;
+const R = window.KboRoster;
+let roster = null, candidates = [], rosterError = false;
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+function freshDraft() {
+  const d = B.defaultDraft();
+  d.codeTable = { names: [], answer: '', clues: [] };
+  return d;
+}
 let draft;
-try { draft = JSON.parse(localStorage.getItem('kbo-builder-draft') || 'null') || B.defaultDraft(); }
-catch (e) { draft = B.defaultDraft(); }
-if (!Array.isArray(draft.stages) || !draft.stages.length) draft = B.defaultDraft();
-if (!draft.codeTable || !Array.isArray(draft.codeTable.names)) draft.codeTable = JSON.parse(JSON.stringify(B.EXAMPLE_CODE_TABLE));
+try { draft = JSON.parse(localStorage.getItem('kbo-builder-draft') || 'null') || freshDraft(); }
+catch (e) { draft = freshDraft(); }
+if (!Array.isArray(draft.stages) || !draft.stages.length) draft = freshDraft();
+if (!draft.codeTable || !Array.isArray(draft.codeTable.names)) draft.codeTable = freshDraft().codeTable;
 
 function toast(msg, kind) {
   const t = document.createElement('div'); t.className = 'toast' + (kind ? ' ' + kind : ''); t.textContent = msg;
@@ -198,32 +205,76 @@ function renderCodeTable() {
   const box = $('#codeTableBox'); box.innerHTML = '';
   const ct = draft.codeTable;
   const selected = ct.names || [];
-  const poolLabel = document.createElement('p'); poolLabel.className = 'dim';
-  poolLabel.innerHTML = '<b>1) 이름 10개 선택</b> — 후보를 눌러 고르거나 빼세요. 지금 <b>' + selected.length + '/10</b>개 선택됨' +
-    (selected.length === 10 ? '' : ' (10개가 되면 조합을 생성할 수 있습니다)');
-  box.appendChild(poolLabel);
-  const pool = document.createElement('div'); pool.className = 'name-pool';
-  const poolNames = [...B.NAME_POOL.map(x => x.name), ...selected.filter(n => !B.NAME_POOL.some(x => x.name === n))];
-  poolNames.forEach(name => {
-    const kind = (B.NAME_POOL.find(x => x.name === name) || {}).kind || '직접 입력';
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'name-chip' + (selected.includes(name) ? ' sel' : '');
-    b.textContent = (selected.includes(name) ? '✓ ' : '') + name + ' · ' + kind;
-    b.setAttribute('aria-pressed', selected.includes(name) ? 'true' : 'false');
-    b.onclick = () => {
-      if (selected.includes(name)) ct.names = selected.filter(n => n !== name);
-      else {
-        if (selected.length >= 10) return toast('이름은 10개까지 고를 수 있습니다. 하나를 빼고 고르세요.', 'bad');
-        ct.names = [...selected, name];
-      }
-      /* 구성이 바뀌면 이전 조합·클루는 무효다. 다시 생성해야 한다. */
-      ct.answer = ''; ct.clues = [];
-      save(); renderCodeTable(); renderStages(); refreshShare(false);
+  const choose = document.createElement('div'); choose.className = 'roster-picker';
+  const label = document.createElement('label'); label.htmlFor = 'rosterTeam'; label.textContent = '메인 구단';
+  const teamPicker = document.createElement('select'); teamPicker.id = 'rosterTeam';
+  teamPicker.append(new Option('구단을 선택하세요', ''));
+  for (const [id, name] of Object.entries(R.TEAMS)) teamPicker.append(new Option(name, id));
+  teamPicker.value = draft.rosterTeam || '';
+  const team = roster?.teams.find(t => t.id === teamPicker.value);
+  const teamStatus = document.createElement('p'); teamStatus.className = 'dim tiny'; teamStatus.id = 'rosterStatus';
+  teamStatus.textContent = rosterError ? '선수 명단을 불러올 수 없습니다. 직접 추가하거나 새로고침해 주세요.' :
+    !roster ? '선수 명단을 가져오는 중…' : team ? `${roster.asOf} 후보 명단 · 정식 등록 명단과 다를 수 있습니다.` : '먼저 구단을 선택하세요. 저장된 이름은 구단을 바꿔도 유지됩니다.';
+  teamPicker.setAttribute('aria-describedby', teamStatus.id);
+  teamPicker.onchange = () => {
+    draft.rosterTeam = teamPicker.value;
+    candidates = R.sample(roster?.teams.find(t => t.id === draft.rosterTeam)?.names || []);
+    save(); renderCodeTable(); $('#rosterTeam').focus();
+  };
+  choose.append(label, teamPicker, teamStatus); box.appendChild(choose);
+  const headings = (title, detail) => {
+    const h = document.createElement('p'); h.className = 'dim roster-heading';
+    const b = document.createElement('b'); b.textContent = title;
+    h.append(b, ' · ' + detail); box.append(h);
+  };
+  const applyNames = names => {
+    ct.names = names; ct.answer = ''; ct.clues = [];
+    save(); renderCodeTable(); renderStages(); refreshShare(false);
+  };
+  const chip = (name, chosen, onClick) => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'name-chip' + (chosen ? ' sel' : '');
+    b.textContent = (chosen ? '✓ ' : '') + name;
+    b.setAttribute('aria-pressed', String(chosen)); b.onclick = onClick;
+    return b;
+  };
+  if (team) {
+    const buttonRow = document.createElement('div'); buttonRow.className = 'roster-actions';
+    const reroll = document.createElement('button'); reroll.id = 'rerollRoster'; reroll.type = 'button'; reroll.className = 'btn small ghost'; reroll.textContent = '후보 다시 뽑기';
+    reroll.onclick = () => { candidates = R.sample(team.names); renderCodeTable(); $('#rerollRoster').focus(); };
+    const quick = document.createElement('button'); quick.type = 'button'; quick.className = 'btn small'; quick.textContent = selected.length ? '후보 10명으로 바꾸기' : '후보 10명 선택';
+    quick.onclick = () => {
+      if (selected.length && !confirm('지금 선택한 이름과 코드표 조합을 바꿀까요? 단계에서 쓰는 이름 조합도 다시 확인해 주세요.')) return;
+      applyNames(candidates.slice(0, 10));
     };
-    pool.appendChild(b);
-  });
-  box.appendChild(pool);
+    buttonRow.append(reroll, quick); box.appendChild(buttonRow);
+    headings('선수 후보', '이름을 눌러 추가');
+    const pool = document.createElement('div'); pool.className = 'name-pool'; pool.id = 'rosterCandidates';
+    for (const name of candidates) {
+      const chosen = selected.includes(name);
+      const b = chip(name, chosen, () => {
+        if (selected.length >= 10) return toast('선택한 이름에서 하나를 빼고 추가하세요.', 'bad');
+        applyNames([...selected, name]);
+      });
+      b.disabled = chosen;
+      pool.appendChild(b);
+    }
+    box.appendChild(pool);
+    const source = document.createElement('details'); source.className = 'dim tiny roster-sources';
+    const summary = document.createElement('summary'); summary.textContent = '명단 출처 및 이용 조건'; source.append(summary);
+    team.sources.forEach((url, index) => {
+      const link = document.createElement('a'); link.href = url; link.textContent = `출처 ${index + 1} (${new URL(url).hostname})`;
+      link.target = '_blank'; link.rel = 'noopener noreferrer'; source.append(link);
+    });
+    const license = document.createElement('a'); license.href = 'https://creativecommons.org/licenses/by-sa/4.0/'; license.textContent = 'CC BY-SA 4.0'; source.append(license);
+    box.appendChild(source);
+  }
+  headings('선택한 이름', `${selected.length}/10 · 누르면 빼기`);
+  if (selected.length) {
+    const pool = document.createElement('div'); pool.className = 'name-pool'; pool.id = 'rosterSelected';
+    selected.forEach(name => pool.append(chip(name, true, () => applyNames(selected.filter(n => n !== name)))));
+    box.appendChild(pool);
+  }
   const customRow = document.createElement('div'); customRow.className = 'custom-name-row';
   const customInput = document.createElement('input');
   customInput.type = 'text'; customInput.maxLength = 20; customInput.placeholder = '직접 이름 추가 (예: 우리 팀 주장)';
@@ -234,8 +285,7 @@ function renderCodeTable() {
     if (!name) return toast('추가할 이름을 입력하세요.', 'bad');
     if (selected.includes(name)) return toast('이미 선택한 이름입니다.', 'bad');
     if (selected.length >= 10) return toast('이름은 10개까지입니다. 하나를 빼고 추가하세요.', 'bad');
-    ct.names = [...selected, name]; ct.answer = ''; ct.clues = [];
-    save(); renderCodeTable(); renderStages(); refreshShare(false);
+    applyNames([...selected, name]);
   };
   customRow.append(customInput, customBtn); box.appendChild(customRow);
 
@@ -469,5 +519,12 @@ $('#signOut').onclick = async () => {
   try { await api('/api/account/logout', { method: 'POST' }); share = ''; $('#shareLink').value = ''; $('#linkInfo').textContent = ''; await loadAccount(); }
   catch (e) { toast(e.message, 'bad'); }
 };
-$('#resetBtn').onclick = () => { draft = B.defaultDraft(); bindInfo(); renderCover(); renderCodeTable(); renderStages(); save(); refreshShare(false); toast('예시 게임으로 초기화했습니다.'); };
+$('#resetBtn').onclick = () => { draft = B.defaultDraft(); candidates = []; bindInfo(); renderCover(); renderCodeTable(); renderStages(); save(); refreshShare(false); toast('예시 게임으로 초기화했습니다.'); };
 bindInfo(); renderCover(); renderCodeTable(); renderStages(); refreshShare(false); loadAccount();
+(async () => {
+  try {
+    roster = R.validate(await api('/api/rosters'));
+    candidates = R.sample(roster.teams.find(t => t.id === draft.rosterTeam)?.names || []);
+  } catch (_) { rosterError = true; }
+  renderCodeTable();
+})();

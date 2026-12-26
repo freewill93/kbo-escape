@@ -105,3 +105,6 @@ textarea{line-height:1.55;resize:vertical}input:focus,textarea:focus,select:focu
 #revisitDialog::backdrop,#memoDialog::backdrop{background:#060b16c9} #revisitBody{white-space:pre-wrap;margin-bottom:12px}
 
 #memoDialog textarea{width:100%;margin:.5rem 0 .75rem} .play-root .hud [data-memo]{white-space:nowrap}
+.roster-picker{max-width:480px}.roster-picker label{margin-bottom:2px}.roster-picker select{max-width:420px}
+.roster-heading{margin:14px 0 6px}.roster-actions{display:flex;gap:8px;flex-wrap:wrap}.roster-sources{margin-top:8px}.roster-sources a{display:inline-block;margin:4px 12px 4px 0;overflow-wrap:anywhere}
+#rosterCandidates .name-chip:disabled{opacity:.62;cursor:default}
