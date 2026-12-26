@@ -1,0 +1,13 @@
+/* 기본 게임과 공유 방에서 같은 카드 탐색 UI를 쓴다. */
+.clue-deck{display:grid;gap:8px;margin:0 0 12px;min-width:0;white-space:normal}
+.clue-deck-progress,.clue-deck-label{color:var(--dim);font-size:13px;font-weight:700;line-height:1.5}
+.clue-deck-progress{margin:0}
+.clue-deck-label{display:block;margin-bottom:4px;color:var(--ink)}
+.clue-deck .clue-card{min-height:48px;transform:none;overflow-wrap:anywhere}
+.clue-deck .clue-mark{margin-right:7px}
+.clue-deck-nav{display:flex;flex-wrap:wrap;gap:4px}
+.clue-deck-index{min-width:33px;min-height:42px;padding:0 6px;border-radius:8px;
+  border:1px solid #52647c;background:#172235;color:var(--ink);font-size:14px;font-weight:700}
+.clue-deck-index[aria-current]{background:#f0d098;border-color:#f0d098;color:#271b0b}
+.clue-deck .clue-deck-next{justify-self:start;min-height:44px;padding:7px 12px;font-size:14px}
+.clue-deck button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

@@ -113,7 +113,7 @@ function inventoryHtml() {
 function renderCodeTableGate() {
   const names = game.ct.names;
   boardState = { slots: Array(10).fill(null), selected: null,
-    clues: B.CodeBoard.expandClues(names, game.ct.bc) };
+    clues: B.CodeBoard.expandClues(names, game.ct.bc), deck: window.KboClueDeck.create() };
   root.innerHTML = hero(game.ib, '먼저 코드표 확정', '🧩 코드표 조합 (한 번만)',
     '클루 카드를 전부 만족하게 숫자 타일 0~9를 이름 옆에 배치하세요. 한 번 맞추면 코드표가 확정되어 이후 단계에서는 이름→숫자 조회만 하면 됩니다.') + hud() +
     '<section class="card"><h2>클루 카드</h2><div id="boardClues"></div>' +
@@ -214,11 +214,14 @@ function bindBoard(st, onSubmit) {
       const placement = {};
       st.names.forEach((name, i) => placement[name] = boardState.slots[i]);
       const ok = boardState.clues.map(c => B.CodeBoard.clueSatisfied(c, placement));
-      const okCount = ok.filter(Boolean).length;
-      clueBox.innerHTML = '<p class="dim">클루 ' + okCount + '/' + boardState.clues.length + ' 성립 중' +
-        (okCount === boardState.clues.length ? ' — 지금 제출하면 됩니다!' : ' — 클루를 전부 만족하는 배치는 하나뿐입니다.') + '</p>' +
-        '<div class="clue-cards">' + boardState.clues.map((c, i) =>
-          '<div class="clue-card' + (ok[i] ? ' ok' : '') + '"><span class="clue-mark">' + (ok[i] ? '✅' : '⬜') + '</span>' + esc(c.text) + '</div>').join('') + '</div>';
+      if (boardState.deck) window.KboClueDeck.render(clueBox, boardState.deck, boardState.clues, ok);
+      else {
+        const okCount = ok.filter(Boolean).length;
+        clueBox.innerHTML = '<p class="dim">클루 ' + okCount + '/' + boardState.clues.length + ' 성립 중' +
+          (okCount === boardState.clues.length ? ' — 지금 제출하면 됩니다!' : ' — 클루를 전부 만족하는 배치는 하나뿐입니다.') + '</p>' +
+          '<div class="clue-cards">' + boardState.clues.map((c, i) =>
+            '<div class="clue-card' + (ok[i] ? ' ok' : '') + '"><span class="clue-mark">' + (ok[i] ? '✅' : '⬜') + '</span>' + esc(c.text) + '</div>').join('') + '</div>';
+      }
     }
     document.getElementById('boardNames').innerHTML = st.names.map((name, i) =>
       '<div class="board-row"><span>' + esc(name) + '</span><button class="board-slot" data-slot="' + i + '">' + (boardState.slots[i] === null ? '·' : boardState.slots[i]) + '</button></div>').join('');
