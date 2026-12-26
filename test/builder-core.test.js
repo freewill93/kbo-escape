@@ -305,3 +305,23 @@ test('코드표 없는 옛 초안은 코드표 구성을 요구하고, ct 없는
   assert.strictEqual(game.ct, undefined);
   assert.ok(B.checkAnswer(game.s[0], '380'));
 });
+
+test('숫자 비교는 저장 형식과 상관없이 차이와 방향을 명확하게 표시한다', () => {
+  const { expandClues, clarifyClue, clueSatisfied } = B.CodeBoard;
+  const names = ['정수빈', '양의지'];
+  const clues = expandClues(names, [[0, 0, 1], [2, 0, 1], [4, 0, 1, 3]]);
+  assert.deepStrictEqual(clues.map(c => c.text), [
+    '정수빈의 숫자는 홀수다.',
+    '정수빈의 숫자는 양의지의 숫자보다 더 크다.',
+    '정수빈의 숫자는 양의지의 숫자보다 3만큼 더 크다.',
+  ]);
+  for (const c of clues) {
+    const stored = { ...c, text: '이전 표현' };
+    const mapped = clarifyClue(stored);
+    assert.deepStrictEqual(mapped, c);
+    assert.strictEqual(stored.text, '이전 표현');
+    assert.ok(clueSatisfied(mapped, { 정수빈: 7, 양의지: 4 }));
+  }
+  assert.strictEqual(clueSatisfied(clues[1], { 정수빈: 4, 양의지: 7 }), false);
+  assert.strictEqual(clueSatisfied(clues[2], { 정수빈: 7, 양의지: 3 }), false);
+});

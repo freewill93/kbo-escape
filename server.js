@@ -444,7 +444,7 @@ async function handleApi(req, res, url, runtime) {
       return sendJson(res, 200, {
         aligned: false,
         names: s.game.roster,
-        clues: s.codeBoard.clues,
+        clues: s.codeBoard.clues.map(CodeBoard.clarifyClue),
         attempts: s.codeAttempts,
         maxAttempts: CODE_ALIGN_MAX_ATTEMPTS,
         lockoutSec: Math.max(0, Math.ceil((s.codeLockoutUntil - Date.now()) / 1000)),
