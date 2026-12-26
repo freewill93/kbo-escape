@@ -257,18 +257,14 @@ body.lose .cover::before{filter:brightness(.34) saturate(.5)}
 .sheet.code-sheet .sheet-h{padding:13px 18px 0}
 .sheet.code-sheet .sheet-h h2{font-size:20px}
 .sheet.code-sheet .sheet-b{padding:10px 18px 14px;overflow:auto}
-.code-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.code-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start;white-space:normal}
 .code-side{min-width:0}.code-main{min-width:0}
 /* 클루 카드: 테이프 붙인 종이 메모 느낌 */
-.clue-cards{display:flex;flex-direction:column;gap:7px;margin-top:8px;white-space:normal}
 .clue-card{background:linear-gradient(#f3e8cf,#e7d7ae);color:var(--paper-ink);border:1px solid #b39b5e;
   border-radius:9px;padding:8px 11px;line-height:1.5;font-size:14.5px;font-weight:600;
   box-shadow:0 5px 13px #0009;transform:rotate(-.4deg)}
-.clue-card:nth-child(even){transform:rotate(.35deg)}
 .clue-card.ok{border-color:#5c8a3a;background:linear-gradient(#eef3cf,#dde7ae)}
 .clue-mark{margin-right:7px}
-.code-status{white-space:normal;font-size:15.5px;font-weight:800;margin:0;color:#ffd98a}
-.code-status.ok{color:#8fe388}
 /* 이름 칸 + 숫자 타일 */
 .code-board{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;white-space:normal;
   user-select:none;-webkit-user-select:none}
@@ -302,8 +298,7 @@ body.lose .cover::before{filter:brightness(.34) saturate(.5)}
 /* 제출 버튼이 팝업 아래로 잘리지 않게: 하단 조작 영역을 스크롤 하단에 고정 */
 .code-footer{position:sticky;bottom:-14px;padding-bottom:14px;
   background:linear-gradient(transparent,#0d141f 18%)}
-/* 좁은 세로 화면: 클루를 2열로 압축하고 클루 영역만 내부 스크롤시켜
-   이름 칸·타일·제출 버튼이 항상 같은 화면에 보이게 한다 */
+/* 좁은 세로 화면: 클루 탐색과 배치 영역을 위아래로 놓는다. */
 @media(max-width:760px){
   .modal{padding:8px}
   .sheet.code-sheet{max-height:96dvh}
@@ -311,9 +306,6 @@ body.lose .cover::before{filter:brightness(.34) saturate(.5)}
   .sheet.code-sheet .sheet-h h2{font-size:18px}
   .sheet.code-sheet .sheet-b{padding:8px 14px 12px}
   .code-layout{grid-template-columns:1fr;gap:8px}
-  .code-status{font-size:14px}
-  .clue-cards{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px;
-    max-height:27dvh;overflow:auto;padding:2px}
   .clue-card{font-size:12.5px;line-height:1.42;padding:6px 8px;transform:none}
   .code-board{gap:6px 10px}
   .code-row{padding:4px 6px 4px 11px;border-radius:9px}
@@ -336,9 +328,7 @@ body.lose .cover::before{filter:brightness(.34) saturate(.5)}
   .sheet.code-sheet .sheet-h h2{font-size:18px}
   .sheet.code-sheet .sheet-b{padding:8px 16px 12px}
   .code-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;align-items:start}
-  .clue-cards{gap:5px;margin-bottom:7px}
   .clue-card{font-size:13px;line-height:1.45;padding:6px 9px}
-  .code-status{font-size:14px}
   .code-board{gap:5px 10px}
   .code-row{padding:3px 6px 3px 11px;border-radius:9px}
   .code-name{font-size:14.5px}
