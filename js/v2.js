@@ -57,14 +57,6 @@ function renderTeamGrid() {
   grid.querySelectorAll('.team-btn').forEach(b => b.onclick = () => { selectedTeam = b.dataset.team; renderTeamGrid(); });
   const brand = $('#brandTeam'); if (brand) brand.textContent = `${teamName(selectedTeam)} 기록 보관실 · 4개의 자물쇠`;
 }
-function renderPartnersSlot(el) {
-  const cfg = window.KBO_COUPANG_PARTNERS || {};
-  if (!el || !cfg.url) return;
-  el.hidden = false;
-  el.innerHTML = `<a href="${esc(cfg.url)}" target="_blank" rel="sponsored noopener noreferrer">${esc(cfg.label || '쿠팡에서 보기')}</a>`
-    + '<span>이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</span>';
-}
-
 async function api(path, options) {
   const res = await fetch(path, {
     headers: { 'Content-Type': 'application/json' },
@@ -797,8 +789,7 @@ function endGame() {
       <button class="btn diff-btn" id="endRetryBtn" type="button">같은 판 다시 시작</button>
       <button class="btn diff-btn" id="endNewBtn" type="button">새 판 (무작위)</button>
     </div>
-    <aside class="partners-slot" id="coupangSlotEnd" hidden></aside>`;
-  renderPartnersSlot($('#coupangSlotEnd'));
+    `;
   const endCopy = $('#endCopyBtn'); if (endCopy) endCopy.onclick = copyShareLink;
   const endRetry = $('#endRetryBtn');
   if (endRetry) endRetry.onclick = () => newGame(gameMinutes(), seedText(), S && S.team && S.team.id);
@@ -847,7 +838,7 @@ sceneEl.addEventListener('pointermove', e => {
   sceneEl.style.setProperty('--ty', ((e.clientY - r.top) / r.height * 100) + '%');
 });
 /* 인트로 배경 미리보기 (세션 없이 자물쇠 이름만 표시) */
-renderTeamGrid(); renderPartnersSlot($('#coupangSlot')); renderAll(); tickClock();
+renderTeamGrid(); renderAll(); tickClock();
 /* 시드 공유 링크 (?seed=...&min=20) 로 열면 같은 판을 자동 시작한다 */
 (function initFromUrl() {
   const params = new URLSearchParams(location.search);

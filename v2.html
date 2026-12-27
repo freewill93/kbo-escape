@@ -98,13 +98,21 @@
       <button class="btn diff-btn" data-min="15">어려움 · 15분</button>
     </div>
     <p class="dim tiny"><a href="builder.html">🛠 나도 게임 만들기</a></p>
-    <aside class="partners-slot" id="coupangSlot" hidden></aside>
+    <aside class="partners-slot" aria-label="쿠팡 파트너스 배너">
+      <span class="partners-disclosure">이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</span>
+      <div class="partners-banner"><script src="https://ads-partners.coupang.com/g.js"></script><script>new PartnersCoupang.G({"id":1073081,"template":"carousel","trackingCode":"AF5516464","width":"680","height":"140","tsource":""});</script></div>
+    </aside>
     <p class="dim tiny">공식 게임이 아닌 팬 메이드 게임입니다. 구단·리그와 무관하며, 로고·유니폼·선수 얼굴은 사용하지 않습니다.</p>
   </div>
 </div>
 
 <div class="cover hidden" id="ending">
-  <div class="cover-card" id="endingCard"></div>
+  <div class="cover-card"><div id="endingCard"></div>
+    <aside class="partners-slot" aria-label="쿠팡 파트너스 배너">
+      <span class="partners-disclosure">이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</span>
+      <div class="partners-banner"><script src="https://ads-partners.coupang.com/g.js"></script><script>new PartnersCoupang.G({"id":1073081,"template":"carousel","trackingCode":"AF5516464","width":"680","height":"140","tsource":""});</script></div>
+    </aside>
+  </div>
 </div>
 
 <nav id="toolBar" class="tool-bar hidden" aria-label="탐색 도구">
@@ -116,7 +124,6 @@
 </nav>
 <button id="codeFab" class="code-fab hidden" type="button">🧩 코드판부터 풀기</button>
 <div id="toasts" aria-live="polite"></div>
-<script src="js/partners-config.js"></script>
 <script src="js/clue-deck.js"></script>
 <script src="js/v2.js"></script>
 </body>
