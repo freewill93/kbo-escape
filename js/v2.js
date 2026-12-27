@@ -819,8 +819,18 @@ function toast(msg, kind, ms) {
   $('#toasts').appendChild(t); setTimeout(() => t.remove(), ms || 3400);
 }
 $('#codeFab').onclick = () => $('#codeBtn').click();
+let selectedMinutes = 20;
+function selectDifficulty(minutes) {
+  selectedMinutes = [15, 20, 25].includes(minutes) ? minutes : 20;
+  document.querySelectorAll('.diff-btn[data-min]').forEach(b => {
+    const on = +b.dataset.min === selectedMinutes;
+    b.classList.toggle('primary', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
 document.querySelectorAll('.diff-btn[data-min]').forEach(b => b.onclick =
-  () => newGame(+b.dataset.min, '', selectedTeam));
+  () => selectDifficulty(+b.dataset.min));
+$('#startBtn').onclick = () => newGame(selectedMinutes, '', selectedTeam);
 $('#restartBtn').onclick = () => { location.href = location.pathname; };
 $('#memoBtn').onclick = () => { if (!S) { toast('게임을 먼저 시작하세요.'); return; } openMemo(); };
 $('#copySeedBtn').onclick = copyShareLink;
@@ -832,7 +842,6 @@ document.querySelectorAll('.tool-btn').forEach(b => b.onclick = () => {
 });
 $('#wideBtn').onclick = () => focusZone(-1);
 $('#soundBtn').onclick = e => { soundOn = !soundOn; e.target.textContent = soundOn ? '🔊' : '🔇'; e.target.setAttribute('aria-pressed', soundOn); };
-$('#rotateOk').onclick = () => document.body.classList.add('portrait-ok');
 document.addEventListener('visibilitychange', () => { if (!document.hidden) syncState(); });
 try { const best = JSON.parse(localStorage.getItem('baseball-escape-best') || 'null');
   if (best) $('#bestRecord').textContent = `최고 기록: 남은 시간 ${fmt(best.left)} · 힌트 ${best.hints}회 · 오답 ${best.wrong}회 (${best.date})`; } catch (e) {}
@@ -861,7 +870,6 @@ renderTeamGrid(); renderAll(); tickClock();
   const minutes = [15, 20, 25].includes(minRaw) ? minRaw : 20;
   const team = (params.get('team') || '').trim();
   if (TEAM_OPTIONS.some(t => t[0] === team)) { selectedTeam = team; renderTeamGrid(); }
-  document.querySelectorAll('.diff-btn[data-min]').forEach(b =>
-    b.classList.toggle('primary', +b.dataset.min === minutes));
+  selectDifficulty(minutes);
   if (seed) newGame(minutes, seed, selectedTeam);
 })();

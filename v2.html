@@ -15,8 +15,6 @@
 <link rel="stylesheet" href="css/clue-deck.css">
 </head>
 <body>
-<div id="rotate"><div><p class="rot-ico">📱↻</p><p>가로로 돌려주세요</p><button id="rotateOk" class="btn ghost">그래도 세로로 플레이</button></div></div>
-
 <header class="hud">
   <div class="brand"><span>⚾</span><div><b>KBO 방탈출</b><small id="brandTeam">구단을 골라 시작하세요 · 4개의 자물쇠</small></div></div>
   <ol id="ribbon" class="ribbon" aria-label="단계 진행"></ol>
@@ -91,13 +89,14 @@
       <li>🧩 먼저 코드판에서 이름 옆 숫자 타일을 맞추면 코드표가 확정됩니다</li>
       <li>⏱ 제한시간 안에 탈출 · 힌트 -1분 · 오답 -30초</li>
       <li>🗝️ 자물쇠를 열면 다음 단계에 쓸 아이템이 나옵니다</li>
-      <li>📱 가로 화면 권장</li>
+      <li>📱 세로 화면에 최적화돼 있습니다</li>
     </ul>
     <div class="diff" role="group" aria-label="난이도">
-      <button class="btn diff-btn" data-min="25">쉬움 · 25분</button>
-      <button class="btn diff-btn primary" data-min="20">보통 · 20분</button>
-      <button class="btn diff-btn" data-min="15">어려움 · 15분</button>
+      <button type="button" class="btn diff-btn" data-min="25" aria-pressed="false">쉬움 · 25분</button>
+      <button type="button" class="btn diff-btn primary" data-min="20" aria-pressed="true">보통 · 20분</button>
+      <button type="button" class="btn diff-btn" data-min="15" aria-pressed="false">어려움 · 15분</button>
     </div>
+    <button type="button" class="btn primary start-btn" id="startBtn">▶ 이 난이도로 시작하기</button>
     <p class="dim tiny"><a href="builder.html">🛠 나도 게임 만들기</a></p>
     <aside class="partners-slot" aria-label="쿠팡 파트너스 배너">
       <span class="partners-disclosure">이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</span>
