@@ -44,6 +44,26 @@ let triedSpots = new Set(); // '단계-지점-도구' — 이미 살펴본 조�
 let toolPending = false;
 let endingShown = false;
 let timerInt = null, heartInt = null, syncInt = null;
+const TEAM_OPTIONS = [
+  ['kia','KIA 타이거즈'],['kt','KT 위즈'],['lg','LG 트윈스'],['nc','NC 다이노스'],['ssg','SSG 랜더스'],
+  ['doosan','두산 베어스'],['lotte','롯데 자이언츠'],['samsung','삼성 라이온즈'],['kiwoom','키움 히어로즈'],['hanwha','한화 이글스'],
+];
+let selectedTeam = 'doosan';
+function teamName(id) { const t = TEAM_OPTIONS.find(x => x[0] === id); return t ? t[1] : '두산 베어스'; }
+function renderTeamGrid() {
+  const grid = $('#teamGrid'); if (!grid) return;
+  grid.innerHTML = TEAM_OPTIONS.map(([id, name]) =>
+    `<button type="button" class="team-btn${id === selectedTeam ? ' sel' : ''}" role="radio" aria-checked="${id === selectedTeam}" data-team="${id}">${name}</button>`).join('');
+  grid.querySelectorAll('.team-btn').forEach(b => b.onclick = () => { selectedTeam = b.dataset.team; renderTeamGrid(); });
+  const brand = $('#brandTeam'); if (brand) brand.textContent = `${teamName(selectedTeam)} 기록 보관실 · 4개의 자물쇠`;
+}
+function renderPartnersSlot(el) {
+  const cfg = window.KBO_COUPANG_PARTNERS || {};
+  if (!el || !cfg.url) return;
+  el.hidden = false;
+  el.innerHTML = `<a href="${esc(cfg.url)}" target="_blank" rel="sponsored noopener noreferrer">${esc(cfg.label || '쿠팡에서 보기')}</a>`
+    + '<span>이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</span>';
+}
 
 async function api(path, options) {
   const res = await fetch(path, {
@@ -70,15 +90,15 @@ async function syncState() {
   } catch (e) { /* 일시적 연결 문제는 다음 동기화에서 회복 */ }
 }
 
-async function newGame(minutes, seed) {
+async function newGame(minutes, seed, team) {
   const cleanSeed = typeof seed === 'string' ? seed.trim() : '';
   let result;
   try {
-    const payload = { minutes };
+    const payload = { minutes, team: team || selectedTeam };
     if (cleanSeed) payload.seed = cleanSeed;
     result = await api('/api/session', { method: 'POST', body: JSON.stringify(payload) });
   } catch (e) {
-    toast('서버에 연결할 수 없습니다. node server.js 로 서버를 먼저 실행하세요.', 'bad');
+    toast('서버에 연결할 수 없습니다. 잠시 뒤 다시 시도하세요.', 'bad');
     return;
   }
   if (result.status !== 201) {
@@ -156,7 +176,8 @@ function gameMinutes() { return S && S.totalSec ? Math.round(S.totalSec / 60) : 
 function shareLink() {
   const seed = seedText();
   if (!seed) return '';
-  return `${location.origin}${location.pathname}?seed=${encodeURIComponent(seed)}&min=${gameMinutes()}`;
+  const team = (S && S.team && S.team.id) || selectedTeam;
+  return `${location.origin}${location.pathname}?seed=${encodeURIComponent(seed)}&min=${gameMinutes()}&team=${encodeURIComponent(team)}`;
 }
 async function copyShareLink() {
   const link = shareLink();
@@ -775,10 +796,12 @@ function endGame() {
       <button class="btn primary diff-btn" id="endCopyBtn" type="button">🔗 같은 판 링크 복사</button>
       <button class="btn diff-btn" id="endRetryBtn" type="button">같은 판 다시 시작</button>
       <button class="btn diff-btn" id="endNewBtn" type="button">새 판 (무작위)</button>
-    </div>`;
+    </div>
+    <aside class="partners-slot" id="coupangSlotEnd" hidden></aside>`;
+  renderPartnersSlot($('#coupangSlotEnd'));
   const endCopy = $('#endCopyBtn'); if (endCopy) endCopy.onclick = copyShareLink;
   const endRetry = $('#endRetryBtn');
-  if (endRetry) endRetry.onclick = () => newGame(gameMinutes(), seedText());
+  if (endRetry) endRetry.onclick = () => newGame(gameMinutes(), seedText(), S && S.team && S.team.id);
   const endNew = $('#endNewBtn');
   if (endNew) endNew.onclick = () => { location.href = location.pathname; };
   $('#ending').classList.remove('hidden');
@@ -792,7 +815,7 @@ function toast(msg, kind, ms) {
 }
 $('#codeFab').onclick = () => $('#codeBtn').click();
 document.querySelectorAll('.diff-btn[data-min]').forEach(b => b.onclick =
-  () => newGame(+b.dataset.min, $('#seedInput').value));
+  () => newGame(+b.dataset.min, '', selectedTeam));
 $('#restartBtn').onclick = () => { location.href = location.pathname; };
 $('#memoBtn').onclick = () => { if (!S) { toast('게임을 먼저 시작하세요.'); return; } openMemo(); };
 $('#copySeedBtn').onclick = copyShareLink;
@@ -824,15 +847,16 @@ sceneEl.addEventListener('pointermove', e => {
   sceneEl.style.setProperty('--ty', ((e.clientY - r.top) / r.height * 100) + '%');
 });
 /* 인트로 배경 미리보기 (세션 없이 자물쇠 이름만 표시) */
-renderAll(); tickClock();
+renderTeamGrid(); renderPartnersSlot($('#coupangSlot')); renderAll(); tickClock();
 /* 시드 공유 링크 (?seed=...&min=20) 로 열면 같은 판을 자동 시작한다 */
 (function initFromUrl() {
   const params = new URLSearchParams(location.search);
   const seed = (params.get('seed') || '').trim();
   const minRaw = parseInt(params.get('min') || '', 10);
   const minutes = [15, 20, 25].includes(minRaw) ? minRaw : 20;
-  if (seed) $('#seedInput').value = seed;
+  const team = (params.get('team') || '').trim();
+  if (TEAM_OPTIONS.some(t => t[0] === team)) { selectedTeam = team; renderTeamGrid(); }
   document.querySelectorAll('.diff-btn[data-min]').forEach(b =>
     b.classList.toggle('primary', +b.dataset.min === minutes));
-  if (seed) newGame(minutes, seed);
+  if (seed) newGame(minutes, seed, selectedTeam);
 })();

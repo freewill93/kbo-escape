@@ -21,6 +21,8 @@ const { createMemoryRuntime } = require('./server/runtime-store.cjs');
 const { createAuth } = require('./server/auth.cjs');
 const { createRooms } = require('./server/rooms.cjs');
 const { createRosters } = require('./server/rosters.cjs');
+const RosterCore = require('./js/roster-core.js');
+const ROSTER_SEED = RosterCore.validate(require('./assets/data/kbo-rosters.json'));
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT = __dirname;
@@ -186,6 +188,84 @@ function genGameOnce() {
   return { codeTable, roster, stages, hidden: genHidden(stages), rewards: genRewards(stages) };
 }
 
+/* 두산 외 구단: 실제 명단에서 뽑은 선수 10명으로 같은 구조의 퍼즐을 만든다.
+   구단 기록을 지어내지 않고, 벽 명단 순서·초성·가나다순처럼 방 안에서
+   확인 가능한 정보만 단서로 쓴다. */
+const TEAM_OPTIONS = Object.entries(RosterCore.TEAMS).map(([id, name]) => ({ id, name }));
+const TEAM_IDS = new Set(TEAM_OPTIONS.map(t => t.id));
+const CHOSEONG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const initialsOf = name => [...name].map(ch => {
+  const c = ch.charCodeAt(0);
+  return c >= 0xac00 && c <= 0xd7a3 ? CHOSEONG[Math.floor((c - 0xac00) / 588)] : ch;
+}).join('');
+function genTeamGameOnce(teamId) {
+  const label = RosterCore.TEAMS[teamId];
+  const pool = ROSTER_SEED.teams.find(t => t.id === teamId).names;
+  const entries = shuffle(pool).slice(0, 10);
+  const digits = shuffle([0,1,2,3,4,5,6,7,8,9]);
+  const codeTable = {}; entries.forEach((e,i)=>codeTable[e]=digits[i]);
+  const roster = shuffle(entries);
+  const D = e => codeTable[e];
+  const wall = roster.map((n,i)=>`${i+1}. ${n}`).join('\n');
+  const byPos = pos => roster[pos-1];
+  const stages = [];
+  const posA = 2 + rnd(8);
+  const iniCands = entries.filter(n => entries.filter(m => initialsOf(m) === initialsOf(n)).length === 1);
+  const iniName = iniCands.length ? pick(iniCands) : entries[0];
+  const revPos = 2 + rnd(8);
+  stages.push({ lock:'금고', zone:'구역 1 · 금고', props:[
+    { icon:'🧾', title:'명단 메모', type:'순서 찾기', digit:D(byPos(posA)), name:byPos(posA),
+      body:`${label} 기록 보관실 벽 명단에서 ${posA}번째 이름을 찾아 코드표 숫자를 확인하라. 금고 첫째 자리다.\n\n벽 명단:\n${wall}` },
+    { icon:'🪧', title:'초성 포스터', type:'초성 복원', digit:D(iniName), name:iniName,
+      body:`포스터에 초성만 적혀 있다.\n\n「 ${initialsOf(iniName)} 」\n\n벽 명단에서 이 초성의 이름을 찾아 코드표 숫자를 확인하라. 금고 둘째 자리다.\n\n벽 명단:\n${wall}` },
+    { icon:'🔁', title:'뒤집힌 명단', type:'역순 찾기', digit:D(roster[10-revPos]), name:roster[10-revPos],
+      body:`벽 명단을 거꾸로 읽어 ${revPos}번째 이름을 찾아 코드표 숫자를 확인하라. 금고 셋째 자리다.\n\n벽 명단:\n${wall}` },
+  ], hints:['세 단서는 모두 벽 명단에서 이름 하나를 확정한다.','순서·초성·역순으로 이름을 찾고 코드표를 봐라.','이름을 확정하면 숫자는 코드표에서 나온다.'] });
+  const sorted = [...entries].sort((a,b)=>a.localeCompare(b,'ko'));
+  const sortPos = 2 + rnd(8);
+  const midCands = entries.filter(n => n.length >= 2 && entries.filter(m => m[1] === n[1]).length === 1);
+  const midName = midCands.length ? pick(midCands) : entries[1];
+  const firstCands = entries.filter(n => entries.filter(m => m[0] === n[0]).length === 1);
+  const firstName = firstCands.length ? pick(firstCands) : entries[2];
+  stages.push({ lock:'서랍', zone:'구역 2 · 서랍 책상', props:[
+    { icon:'🔤', title:'가나다순 카드', type:'정렬 논리', digit:D(sorted[sortPos-1]), name:sorted[sortPos-1],
+      body:`벽 명단 이름 10개를 가나다순으로 세웠을 때 ${sortPos}번째 이름을 찾아 코드표 숫자를 확인하라. 서랍 첫째 자리다.\n\n벽 명단:\n${wall}` },
+    { icon:'🎙️', title:'가운데 글자 메모', type:'글자 찾기', digit:D(midName), name:midName,
+      body:`메모: “가운데 글자가 ‘${midName[1]}’인 이름은 벽 명단에 하나뿐이다.”\n\n그 이름을 찾아 코드표 숫자를 확인하라. 서랍 둘째 자리다.\n\n벽 명단:\n${wall}` },
+    { icon:'🃏', title:'첫 글자 카드', type:'소거 추리', digit:D(firstName), name:firstName,
+      body:`카드: “‘${firstName[0]}’로 시작하는 이름은 벽 명단에 하나뿐이다.”\n\n그 이름을 찾아 코드표 숫자를 확인하라. 서랍 셋째 자리다.\n\n벽 명단:\n${wall}` },
+  ], hints:['가나다순 정렬과 글자 위치가 단서다.','벽 명단 10개 안에서만 찾으면 된다.','이름을 확정하고 코드표 숫자를 조회하라.'] });
+  const contra = pick(entries);
+  const fake = pick(entries.filter(n=>n!==contra));
+  const flagCount = 3 + rnd(7);
+  const icons = ['⚾','🧤','🏏'];
+  const iconNames = shuffle(entries).slice(0,3);
+  const seq = shuffle([0,1,2]);
+  stages.push({ lock:'캐비닛', zone:'구역 3 · 진열 캐비닛', props:[
+    { icon:'🗞️', title:'어긋나는 두 메모', type:'모순 찾기', digit:D(contra), name:contra,
+      body:`신문 메모: “오늘의 주인공은 ${fake}이다.”\n명판: “오늘의 주인공은 ${contra}이다.”\n\n벽 규칙: “신문과 명판이 어긋나면 명판이 맞다.”\n맞는 이름을 코드표에서 조회하라. 캐비닛 첫째 자리다.` },
+    { icon:'🚩', title:'응원 깃발 줄', type:'세기', digit:D(byPos(flagCount)), name:byPos(flagCount),
+      body:`캐비닛 유리 너머로 응원 깃발이 줄지어 있다. 직접 세어라.\n\n${'🚩'.repeat(flagCount)}\n\n깃발 개수와 같은 순서의 이름을 벽 명단에서 찾아 코드표 숫자를 확인하라. 캐비닛 둘째 자리다.\n\n벽 명단:\n${wall}` },
+    { icon:'🔤', title:'아이콘 치환표', type:'치환 암호', digit:D(iconNames[seq[1]]), name:iconNames[seq[1]],
+      body:`치환표:\n${icons.map((ic,i)=>`${ic} = ${iconNames[i]}`).join('\n')}\n\n봉투에 적힌 순서: ${seq.map(i=>icons[i]).join(' ')}\n\n가운데 아이콘이 가리키는 이름을 코드표에서 조회하라. 캐비닛 셋째 자리다.` },
+  ], hints:['모순은 규칙이 판정한다. 깃발은 눈으로 세라.','명판이 맞는 기록이다. 치환표는 가운데만 보면 된다.','세 이름 모두 코드표 숫자로 바꿔라.'] });
+  const chainName = pick(entries);
+  const chainPos = roster.indexOf(chainName) + 1;
+  const prevCodes = stages.map(st => st.props.map(pr=>pr.digit).join(''));
+  const exitDigits = [prevCodes[0][0], prevCodes[2][2], String(D(chainName)), prevCodes[1][1]];
+  stages.push({ lock:'출구 도어락', zone:'구역 4 · 출구', exitDigits, chainOpp: chainName, props:[
+    { icon:'📜', title:'재배열 규칙 카드', type:'재배열 규칙',
+      body:`“출구 도어락 네 자리는 새로 외울 게 아니다.\n첫째는 금고 코드의 첫째 자리,\n둘째는 캐비닛 코드의 셋째 자리,\n셋째는 방송 대본 사슬의 끝에서 코드표로 찾은 숫자,\n넷째는 서랍 코드의 둘째 자리다.”` },
+    { icon:'📻', title:'라디오 방송 대본', type:'연결 사슬',
+      body:`“벽 명단 ${chainPos}번째 이름의 코드표 숫자는 무엇일까요?”\n\n사슬의 끝 이름을 코드표에서 조회한 숫자가 도어락 셋째 자리다.\n\n벽 명단:\n${wall}` },
+    { icon:'✉️', title:'마지막 봉투', type:'기록 확인',
+      body:`봉투 안에 빈 기록지가 들어 있다.\n\n지금까지 연 자물쇠의 코드는 네가 직접 눌러 연 숫자 그대로다.\n규칙 카드 순서대로 네 자리를 조립하라.` },
+  ], hints:['새 숫자는 방송 사슬 하나뿐이다.','규칙 카드 순서가 곧 조립 순서다.','금고 첫째·캐비닛 셋째·사슬 숫자·서랍 둘째 순으로 눌러라.'] });
+  stages.forEach(st => { st.code = st.exitDigits ? st.exitDigits.join('') : st.props.map(pr=>pr.digit).join(''); });
+  return { teamId, teamName: label, entries, categories: null, codeTable, roster, stages,
+    hidden: genHidden(stages), rewards: genRewards(stages) };
+}
+
 /* ---------- 도구와 숨은 단서 ----------
    단계마다 숨은 단서 1개, 맞는 도구는 magnifier/uv/driver 중 하나다.
    배치는 시드 기반이며 네 단계에 세 도구가 모두 등장한다(하나만 두 번).
@@ -238,15 +318,20 @@ function genRewards(stages) {
 }
 
 /* 단서 본문·힌트에 정답 코드 문자열이 우연히라도(연도 숫자 등) 들어가지 않게 재생성한다. */
-function genGame(seed) {
-  return withRng(seed, () => {
+function genGame(seed, teamId = 'doosan') {
+  if (!TEAM_IDS.has(teamId)) throw new RangeError('team은 10개 구단 중 하나여야 합니다.');
+  return withRng(teamId === 'doosan' ? seed : `${seed}:${teamId}`, () => {
     for (let t = 0; t < 100; t++) {
-      const g = genGameOnce();
+      const g = teamId === 'doosan'
+        ? { teamId, teamName: RosterCore.TEAMS.doosan, entries: ENTRIES, categories: BOARD_CATEGORIES, ...genGameOnce() }
+        : genTeamGameOnce(teamId);
       const texts = [...g.stages.flatMap(s => [...s.props.map(p => p.body), ...s.hints]),
         ...g.hidden.map(h => h.body), ...g.rewards.map(r => r.body)];
       if (!g.stages.some(s => texts.some(text => text.includes(s.code)))) return g;
     }
-    return genGameOnce();
+    return teamId === 'doosan'
+      ? { teamId, teamName: RosterCore.TEAMS.doosan, entries: ENTRIES, categories: BOARD_CATEGORIES, ...genGameOnce() }
+      : genTeamGameOnce(teamId);
   });
 }
 
@@ -264,9 +349,10 @@ function countClueSolutions(clues, cap) {
 }
 function genCodeBoard(game, seed) {
   return withRng(seed, () => {
-    const sol = ENTRIES.map(e => game.codeTable[e]);
+    const names = game.entries || ENTRIES;
+    const sol = names.map(e => game.codeTable[e]);
     const board = CodeBoard.generateBoard({
-      names: ENTRIES, solution: sol, categories: BOARD_CATEGORIES, rng: rnd,
+      names, solution: sol, categories: game.categories || undefined, rng: rnd,
     });
     return { clues: board.clues };
   });
@@ -275,7 +361,7 @@ function genCodeBoard(game, seed) {
 const codeBoardCache = new Map();
 const CODE_BOARD_CACHE_MAX = 256;
 function genCodeBoardForSeed(seed, stage, game) {
-  const key = `${seed}:board`;
+  const key = `${seed}:${game.teamId || 'doosan'}:board`;
   const hit = codeBoardCache.get(key);
   if (hit) return { clues: hit.map(c => ({ ...c })) };
   const board = genCodeBoard(game, `${seed}:board:0`);
@@ -289,13 +375,13 @@ function genCodeBoardForSeed(seed, stage, game) {
 const sessions = new Map();
 const defaultRuntime = createMemoryRuntime(sessions);
 
-function newSession(minutes, seed) {
+function newSession(minutes, seed, teamId = 'doosan') {
   if (seed !== undefined && seed !== null && !isValidSeed(seed))
     throw new RangeError('seed는 영숫자, -, _ 로 4~24자여야 합니다.');
   const finalSeed = seed ?? generateSeed();
   const id = crypto.randomBytes(32).toString('base64url');
   const now = Date.now();
-  const game = genGame(finalSeed);
+  const game = genGame(finalSeed, teamId);
   const session = {
     id,
     seed: finalSeed,
@@ -320,9 +406,9 @@ function newSession(minutes, seed) {
   };
   return session;
 }
-function createSession(minutes, seed) {
+function createSession(minutes, seed, teamId) {
   if (defaultRuntime.countGames('builtin', Date.now()) >= MAX_SESSIONS) return null;
-  const s = newSession(minutes, seed);
+  const s = newSession(minutes, seed, teamId);
   defaultRuntime.addGame('builtin', s.id, s, s.createdAt + SESSION_TTL_MS);
   return sessions.get(s.id);
 }
@@ -347,6 +433,7 @@ function publicState(s) {
   checkExpiry(s);
   const state = {
     seed: s.seed,
+    team: { id: s.game.teamId || 'doosan', name: s.game.teamName || RosterCore.TEAMS.doosan },
     stage: s.stage,
     totalSec: s.totalSec,
     remainingSec: remainingSec(s),
@@ -412,8 +499,11 @@ async function handleApi(req, res, url, runtime) {
       return sendJson(res, 400, { error: 'minutes는 25, 20, 15 중 하나여야 합니다.' });
     if (body.seed !== undefined && body.seed !== null && !isValidSeed(body.seed))
       return sendJson(res, 400, { error: 'seed는 영숫자, -, _ 로 4~24자여야 합니다.' });
+    const teamId = body.team === undefined || body.team === null ? 'doosan' : body.team;
+    if (!TEAM_IDS.has(teamId))
+      return sendJson(res, 400, { error: 'team은 10개 구단 중 하나여야 합니다.' });
     if (await runtime.countGames('builtin', Date.now()) >= MAX_SESSIONS) return sendJson(res, 503, { error: '세션이 가득 찼습니다. 잠시 후 다시 시도하세요.' });
-    const s = newSession(body.minutes, body.seed ?? undefined);
+    const s = newSession(body.minutes, body.seed ?? undefined, teamId);
     await runtime.addGame('builtin', s.id, s, s.createdAt + SESSION_TTL_MS);
     return sendJson(res, 201, { sessionId: s.id, state: publicState(s) });
   }
@@ -461,13 +551,14 @@ async function handleApi(req, res, url, runtime) {
       if (Date.now() < s.codeLockoutUntil)
         return sendJson(res, 429, { error: '코드판이 잠겼습니다. 잠시 뒤에 다시 배치하세요.', state: publicState(s) });
       const placement = body && body.placement && typeof body.placement === 'object' ? body.placement : null;
-      const digits = placement ? ENTRIES.map(e => placement[e]) : [];
+      const entries = s.game.entries || ENTRIES;
+      const digits = placement ? entries.map(e => placement[e]) : [];
       const isPermutation = digits.length === 10 &&
         digits.every(d => Number.isInteger(d) && d >= 0 && d <= 9) &&
         new Set(digits).size === 10;
       if (!isPermutation)
         return sendJson(res, 400, { error: '숫자 타일 0~9를 이름마다 하나씩 배치하세요.', state: publicState(s) });
-      if (ENTRIES.every(e => placement[e] === s.game.codeTable[e])) {
+      if (entries.every(e => placement[e] === s.game.codeTable[e])) {
         s.codeAligned = true;
         s.codeAttempts = 0;
         return commit({ correct: true });
@@ -678,4 +769,4 @@ async function start() {
 }
 if (require.main === module) start().catch(error => { console.error(error.message); process.exitCode = 1; });
 
-module.exports = { server, createApp, deployment, sessions, genGame, genCodeBoard, countClueSolutions, createSession, publicState, ENTRIES, TEAMS, PLAYERS, TOOLS, isValidSeed, generateSeed, createSeededRng };
+module.exports = { server, createApp, deployment, sessions, genGame, genCodeBoard, countClueSolutions, createSession, publicState, ENTRIES, TEAMS, PLAYERS, TOOLS, TEAM_OPTIONS, isValidSeed, generateSeed, createSeededRng };

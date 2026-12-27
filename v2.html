@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f16">
-<title>KBO 방탈출 — 두산 베어스 아카이브 룸</title>
-<meta name="description" content="박철순 24승, 22연승, 두산 우승 기록이 단서가 되는 KBO 방탈출 웹 게임. 제한시간 안에 4개의 자물쇠를 풀고 기록 보관실을 탈출하세요.">
+<title>KBO 방탈출 — 구단을 골라 탈출하세요</title>
+<meta name="description" content="좋아하는 구단을 골라 기록 보관실에 갇히는 KBO 방탈출 웹 게임. 제한시간 안에 4개의 자물쇠를 풀고 탈출하세요.">
 <link rel="stylesheet" href="css/v2-scene.css">
 <link rel="stylesheet" href="css/v2.css">
 <link rel="stylesheet" href="css/clue-deck.css">
@@ -14,7 +14,7 @@
 <div id="rotate"><div><p class="rot-ico">📱↻</p><p>가로로 돌려주세요</p><button id="rotateOk" class="btn ghost">그래도 세로로 플레이</button></div></div>
 
 <header class="hud">
-  <div class="brand"><span>⚾</span><div><b>KBO 방탈출</b><small>두산 베어스 아카이브 룸 · 4개의 자물쇠</small></div></div>
+  <div class="brand"><span>⚾</span><div><b>KBO 방탈출</b><small id="brandTeam">구단을 골라 시작하세요 · 4개의 자물쇠</small></div></div>
   <ol id="ribbon" class="ribbon" aria-label="단계 진행"></ol>
   <div class="hud-tools">
     <span class="scoreboard"><small>남은 시간</small><span id="clock" class="clock" aria-label="남은 시간">20:00</span></span>
@@ -77,30 +77,24 @@
 
 <div class="cover" id="intro">
   <div class="cover-card">
-    <p class="kicker">KBO 방탈출 · 두산 베어스 편</p>
+    <p class="kicker">KBO 방탈출</p>
     <h1>기록 보관실에<br>갇혔다</h1>
-    <p class="lead">경기 종료 후 불이 꺼진 두산 베어스 기록 보관실. 박철순의 24승과 22연승, 여섯 번의 우승 기록이 단서다. 출구는 도어락으로 잠겼고, 단서는 방 안 기록뿐이다.
-    금고 사무실 → 기록실 → 장비 보관실 → 복도 출구, <b>4개의 자물쇠</b>를 순서대로 열어라.
-    벽의 <b>코드표는 이 방만의 규칙</b>이라, 외운 기록으로는 답이 나오지 않는다. 판마다 코드와 퍼즐이 바뀐다.</p>
+    <p class="lead">좋아하는 구단을 고르세요. 그 구단 선수 명단이 단서가 되고, 금고 → 서랍 → 캐비닛 → 출구, <b>4개의 자물쇠</b>를 순서대로 열어야 탈출합니다.</p>
+    <p class="team-label" id="teamLabel">구단 선택</p>
+    <div class="team-grid" id="teamGrid" role="radiogroup" aria-labelledby="teamLabel"></div>
     <ul class="rules">
-      <li>⏱ 제한시간 안에 탈출하지 못하면 실패</li>
-      <li>💡 힌트는 단계마다 3단 사다리, 열 때마다 <b>-1분</b></li>
-      <li>🔒 오답은 <b>-30초</b>, 자물쇠마다 시도 5회 — 넘기면 경보와 함께 30초 잠금</li>
-      <li>🧩 코드판은 <b>게임당 한 번만</b> 조합하면 코드표가 확정된다. 이후 단계에서는 이름→숫자 조회만 하면 된다</li>
-      <li>🗝️ 자물쇠를 열면 안에서 다음 단계에 쓸 열쇠·메모 같은 아이템이 나온다</li>
-      <li>🔎 확대경·UV 손전등·드라이버 중 맞는 도구를 골라 탐색 지점을 살펴보면 숨은 단서가 나온다</li>
+      <li>🧩 먼저 코드판에서 이름 옆 숫자 타일을 맞추면 코드표가 확정됩니다</li>
+      <li>⏱ 제한시간 안에 탈출 · 힌트 -1분 · 오답 -30초</li>
+      <li>🗝️ 자물쇠를 열면 다음 단계에 쓸 아이템이 나옵니다</li>
       <li>📱 가로 화면 권장</li>
     </ul>
-    <label class="seed-input">시드 (선택 — 같은 시드면 같은 판)
-      <input id="seedInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
-        placeholder="비워 두면 무작위" maxlength="64">
-    </label>
     <div class="diff" role="group" aria-label="난이도">
       <button class="btn diff-btn" data-min="25">쉬움 · 25분</button>
       <button class="btn diff-btn primary" data-min="20">보통 · 20분</button>
       <button class="btn diff-btn" data-min="15">어려움 · 15분</button>
     </div>
-    <p class="dim tiny">정답 판정은 서버가 합니다. <code>node server.js</code> 실행 후 접속하세요.<br><a href="builder.html">🛠 나도 게임 만들기</a></p>
+    <p class="dim tiny"><a href="builder.html">🛠 나도 게임 만들기</a></p>
+    <aside class="partners-slot" id="coupangSlot" hidden></aside>
     <p class="dim tiny">공식 게임이 아닌 팬 메이드 게임입니다. 구단·리그와 무관하며, 로고·유니폼·선수 얼굴은 사용하지 않습니다.</p>
   </div>
 </div>
@@ -118,6 +112,7 @@
 </nav>
 <button id="codeFab" class="code-fab hidden" type="button">🧩 코드판부터 풀기</button>
 <div id="toasts" aria-live="polite"></div>
+<script src="js/partners-config.js"></script>
 <script src="js/clue-deck.js"></script>
 <script src="js/v2.js"></script>
 </body>

@@ -472,3 +472,16 @@ test('네 단계를 모두 열면 승리로 끝나고 코드가 공개된다', a
   assert.deepStrictEqual(last.body.state.codes.map(c => c.code),
     internal(sessionId).game.stages.map(s => s.code));
 });
+
+test('10개 구단 모두 세션을 만들 수 있고 코드판 이름이 10개다', () => {
+  const { TEAM_OPTIONS, genGame, genCodeBoard } = require('../server.js');
+  assert.equal(TEAM_OPTIONS.length, 10);
+  for (const t of TEAM_OPTIONS) {
+    const g = genGame('team-seed-1', t.id);
+    assert.equal(g.teamId, t.id);
+    assert.equal(g.entries.length, 10);
+    assert.equal(new Set(g.entries).size, 10);
+    assert.equal(g.stages.length, 4);
+    assert.ok(genCodeBoard(g, 'team-board').clues.length >= 6);
+  }
+});

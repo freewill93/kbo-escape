@@ -448,3 +448,11 @@ body.lose .cover::before{background-image:url("../assets/backgrounds/room-corrid
   .sheet-b{padding:10px 18px 16px}
 }
 @media(prefers-reduced-motion:reduce){.tool-bar.nudge,.hot.search.armed{animation:none}}
+
+.team-label{font-weight:800;margin:18px 0 8px}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.team-btn{min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;font-weight:700;cursor:pointer;padding:8px}
+.team-btn.sel{background:var(--accent,#f5c542);color:#141414;border-color:transparent}
+.partners-slot{margin:14px 0;padding:12px;border:1px solid rgba(255,255,255,.18);border-radius:12px;display:grid;gap:6px}
+.partners-slot a{font-weight:800}
+.partners-slot span{font-size:12px;opacity:.75}
