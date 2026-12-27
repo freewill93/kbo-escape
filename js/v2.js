@@ -422,6 +422,18 @@ function clueSatisfied(clue, placement) {
   }
   return false;
 }
+/* 코드판 화면 자체에 구단 서사를 보여주는 기록 명판 */
+function storyPlaque(story) {
+  if (!story) return '';
+  const chips = [story.symbol && `상징 ${story.symbol}`, story.stadium]
+    .filter(Boolean).map(c => `<span class="plaque-chip">${esc(c)}</span>`).join('');
+  return `<div class="story-plaque">
+    <div class="plaque-head"><span class="plaque-badge">${esc(story.symbol || '기록')}</span>
+      <b>${esc(story.headline || '')}</b></div>
+    ${story.archive ? `<p class="plaque-archive">${esc(story.archive)}</p>` : ''}
+    ${chips ? `<div class="plaque-chips">${chips}</div>` : ''}
+  </div>`;
+}
 $('#codeBtn').onclick = async () => {
   if (!sessionId) { toast('게임을 먼저 시작하세요.'); return; }
   let data;
@@ -434,7 +446,7 @@ $('#codeBtn').onclick = async () => {
     const rows = Object.entries(data.codeTable)
       .map(([n, d]) => `<tr><td>${esc(n)}</td><td><b>${d}</b></td></tr>`).join('');
     openSheet('📋 코드표 확정 — 이후 단계는 조회만!', '실제 기록과 무관 · 판마다 새로 생성 · 다시 조합하지 않음',
-      `<table><tr><th>이름</th><th>숫자</th></tr>${rows}</table>\n벽 명단 순서: ${data.roster.map(esc).join(' · ')}`);
+      `${storyPlaque(data.story)}<table><tr><th>이름</th><th>숫자</th></tr>${rows}</table>\n벽 명단 순서: ${data.roster.map(esc).join(' · ')}`);
     return;
   }
   const placement = {};           // 이름 -> 숫자 타일 (없으면 null)
@@ -452,11 +464,11 @@ $('#codeBtn').onclick = async () => {
     const clueOk = data.clues.map(c => clueSatisfied(c, placement));
     const allPlaced = placedCount() === 10;
     openSheet('🧩 코드판 타일이 흩어졌다!', data.story ? `${data.story.headline} · 기록실 열쇠부터 보세요` : '클루를 보고 숫자 타일을 이름 옆에 배치하세요',
-      `<div class="code-layout">
+      `${storyPlaque(data.story)}<div class="code-layout">
          <div class="code-side" id="codeClueDeck"></div>
          <div class="code-main">
-           <div class="code-board" id="codeBoard">${data.names.map(n =>
-             `<div class="code-row"><span class="code-name">${esc(n)}</span>
+           <div class="code-board" id="codeBoard">${data.names.map((n, i) =>
+             `<div class="code-row"><span class="code-name"><small>벽 명단 ${i + 1}번째</small>${esc(n)}</span>
                 <button class="code-slot ${placement[n] !== null ? 'filled' : ''}" data-name="${esc(n)}"
                   aria-label="${esc(n)} 칸">${placement[n] !== null
                     ? `<span class="code-tile ${selected === placement[n] ? 'sel' : ''}" data-digit="${placement[n]}">${placement[n]}</span>`

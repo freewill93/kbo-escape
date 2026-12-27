@@ -249,6 +249,17 @@ body.lose .cover::before{filter:brightness(.34) saturate(.5)}
 .sheet.code-sheet .sheet-h{padding:13px 18px 0}
 .sheet.code-sheet .sheet-h h2{font-size:20px}
 .sheet.code-sheet .sheet-b{padding:10px 18px 14px;overflow:auto}
+/* 코드판 상단 구단 기록 명판 */
+.story-plaque{white-space:normal;background:linear-gradient(135deg,#2a2113,#171208);
+  border:1px solid #8a6a2a;border-radius:12px;padding:10px 13px;margin-bottom:12px;
+  box-shadow:inset 0 1px 0 #ffe9b833,0 6px 16px #0008}
+.plaque-head{display:flex;align-items:center;gap:9px;font-size:15.5px;line-height:1.35}
+.plaque-badge{flex:none;background:linear-gradient(#ffe9b8,#d9a441);color:#241600;
+  font-weight:900;font-size:12.5px;border-radius:999px;padding:3px 10px}
+.plaque-archive{margin:6px 0 0;color:#e8dcc0;font-size:13.5px;line-height:1.55}
+.plaque-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.plaque-chip{font-size:12px;font-weight:700;color:#f3d98b;border:1px solid #8a6a2a;
+  border-radius:999px;padding:2px 9px;background:#0006}
 .code-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start;white-space:normal}
 .code-side{min-width:0}.code-main{min-width:0}
 /* 클루 카드: 테이프 붙인 종이 메모 느낌 */
@@ -263,7 +274,8 @@ body.lose .cover::before{filter:brightness(.34) saturate(.5)}
 .code-row{display:flex;align-items:center;justify-content:space-between;gap:10px;
   background:#0d141f;border:1px solid #2b3a50;border-radius:11px;padding:6px 8px 6px 14px;
   box-shadow:inset 0 2px 8px #000}
-.code-name{font-size:16.5px;font-weight:700}
+.code-name{font-size:16.5px;font-weight:700;line-height:1.25}
+.code-name small{display:block;font-size:10.5px;font-weight:700;color:#a98d4f;letter-spacing:.4px}
 .code-slot{width:48px;height:48px;border-radius:10px;border:2px dashed #4a5d78;background:#0a101bcc;
   display:flex;align-items:center;justify-content:center;padding:0;touch-action:none}
 .code-slot.filled{border-style:solid;border-color:#8a6a2a}
@@ -507,6 +519,13 @@ html,body{overflow-x:hidden;max-width:100%}
   .sheet{max-height:94dvh;width:100%}
   .sheet-b{padding:12px 14px calc(16px + env(safe-area-inset-bottom));font-size:15.5px}
   .x{min-width:48px;min-height:48px}
+  .story-plaque{padding:8px 10px;margin-bottom:8px;border-radius:10px}
+  .plaque-head{font-size:13.5px;gap:7px}
+  .plaque-badge{font-size:11px;padding:2px 8px}
+  .plaque-archive{font-size:12px;line-height:1.45;margin-top:4px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .plaque-chips{margin-top:6px;gap:5px}
+  .plaque-chip{font-size:11px;padding:1px 8px}
   .code-board{grid-template-columns:1fr 1fr;gap:6px}
   .code-row{padding:3px 5px 3px 10px}
   .code-name{font-size:14.5px}
