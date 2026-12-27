@@ -1,7 +1,7 @@
 {
   "description": "KBO 방탈출 — 두산 베어스 아카이브 룸 v2 (서버 권위 판정, 팬 메이드)",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.24.0"
   },
   "name": "kbo-escape",
   "private": true,
@@ -10,6 +10,7 @@
     "test": "node --test test/*.test.js tests/*.test.cjs"
   },
   "dependencies": {
-    "google-auth-library": "11.4.1"
+    "google-auth-library": "11.4.1",
+    "mongodb": "8.0.0"
   }
 }

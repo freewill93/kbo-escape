@@ -49,17 +49,16 @@ function publicStage(s, i) {
   const view = { b: st.bg, l: st.lock || '자물쇠', y: st.type, c: st.clue, hasHint: Boolean(st.hint), n: B.stageAnswer(st, d).length,
     ...(st.type === 'calc' ? { e: st.expression } : {}), ...(st.type === 'choice' ? { opts: st.choices.filter(Boolean) } : {}),
     ...(st.type === 'board' ? { names: st.names.filter(Boolean), bc: st.boardAuto ? st.boardClues : [] } : {}),
-    ...(s.hints.has(i) ? { hint: st.hint } : {}), ...(s.hidden.has(i) ? { hiddenClue: st.hiddenClue } : {}) };
+    ...(s.hints.includes(i) ? { hint: st.hint } : {}), ...(s.hidden.includes(i) ? { hiddenClue: st.hiddenClue } : {}) };
   return view;
 }
 
-function createRooms({ store, auth, now = Date.now }) {
-  const sessions = new Map();
+function createRooms({ store, runtime, auth, now = Date.now }) {
   const publishAttempts = new Map();
   function state(s) {
     const ms = Math.max(0, s.end - now());
     return { stage: s.stage, remainingSec: Math.ceil(ms / 1000), win: s.win, expired: !s.win && ms === 0,
-      wrong: s.wrong, hints: s.hints.size, lockedSec: Math.max(0, Math.ceil((s.locked - now()) / 1000)),
+      wrong: s.wrong, hints: s.hints.length, lockedSec: Math.max(0, Math.ceil((s.locked - now()) / 1000)),
       active: !s.win && ms > 0 ? publicStage(s, s.stage) : null, inventory: s.inventory,
       ...(s.board ? { placement: s.room.draft.codeTable.answer.split('').map(Number) } : {}) };
   }
@@ -69,51 +68,59 @@ function createRooms({ store, auth, now = Date.now }) {
     const pathname = url.pathname, method = req.method;
     if (method !== 'GET' && method !== 'POST' && method !== 'DELETE') return bad(res, json, 405);
     if (method !== 'GET' && !auth.sameOrigin(req)) return bad(res, json, 403);
-    const owner = auth.owner(req);
+    const owner = await auth.owner(req);
     if (pathname === '/api/maker/rooms') {
       if (!owner) return json(res, 401, { error: 'Google 계정으로 먼저 로그인하세요.' });
-      if (method === 'GET') return json(res, 200, { rooms: store.rooms(owner) });
+      if (method === 'GET') return json(res, 200, { rooms: await store.rooms(owner) });
       if (method !== 'POST') return bad(res, json, 405);
       for (const [key, t] of publishAttempts) if (now() - t > 2500) publishAttempts.delete(key);
       if (publishAttempts.has(owner) || publishAttempts.size >= 1000) return bad(res, json, 429);
       publishAttempts.set(owner, now());
-      const total = store.totalRooms();
-      if (store.countRooms(owner) >= 30 || total >= 50_000) return json(res, 409, { error: '저장 한도에 도달했습니다. 기존 방을 지우고 다시 시도하세요.' });
+      const total = await store.totalRooms();
+      if (await store.countRooms(owner) >= 30 || total >= 50_000) return json(res, 409, { error: '저장 한도에 도달했습니다. 기존 방을 지우고 다시 시도하세요.' });
       let body; try { body = await read(req); } catch (_) { return bad(res, json, 400); }
       if (!object(body) || typeof body.published !== 'boolean') return bad(res, json);
       const result = normalizeDraft(body.draft);
       if (!result.draft) return json(res, 422, { error: '초안을 고쳐주세요.', errors: result.errors });
-      if (store.countRooms(owner) >= 30 || store.totalRooms() >= 50_000) return bad(res, json, 409);
+      if (await store.countRooms(owner) >= 30 || await store.totalRooms() >= 50_000) return bad(res, json, 409);
       const id = opaque().slice(0, 22);
-      store.addRoom({ id, owner, title: result.draft.title, draft: result.draft, created: now(), published: body.published });
+      await store.addRoom({ id, owner, title: result.draft.title, draft: result.draft, created: now(), published: body.published });
       return json(res, 201, { id, published: body.published });
     }
     const roomPath = /^\/api\/(maker\/rooms|community\/rooms)\/([^/]+)(\/session)?$/.exec(pathname);
     if (roomPath && ID.test(roomPath[2])) {
-      const room = store.getRoom(roomPath[2]);
+      const room = await store.getRoom(roomPath[2]);
       if (!room) return notFound(res, json);
       if (roomPath[1] === 'maker/rooms') {
         if (room.owner !== owner || roomPath[3]) return notFound(res, json);
         if (method !== 'DELETE') return bad(res, json, 405);
-        store.removeRoom(room.id, owner);
-        for (const [key, s] of sessions) if (s.room.id === room.id) sessions.delete(key);
+        if (!(await store.removeRoom(room.id, owner))) return notFound(res, json);
         return json(res, 200, { deleted: true });
       }
       if (!room.published && room.owner !== owner) return notFound(res, json);
       if (!roomPath[3] && method === 'GET') return json(res, 200, intro(room));
       if (!roomPath[3] || method !== 'POST') return bad(res, json, 405);
-      for (const [key, s] of sessions) if (now() > s.expires) sessions.delete(key);
-      if (sessions.size >= 5000) return json(res, 503, { error: '서버가 바쁩니다. 잠시 뒤 다시 시도하세요.' });
+      if (await runtime.countGames('community', now()) >= 5000) return json(res, 503, { error: '서버가 바쁩니다. 잠시 뒤 다시 시도하세요.' });
       const sid = opaque();
-      const s = { room, stage: 0, end: now() + room.draft.minutes * WORD_MS, expires: now() + 2 * 60 * WORD_MS,
-        hints: new Set(), hidden: new Set(), locked: 0, wrong: 0, misses: 0, board: false, win: false, inventory: [] };
-      sessions.set(sid, s);
-      return json(res, 201, { sid, state: state(s) });
+      const s = { roomId: room.id, stage: 0, end: now() + room.draft.minutes * WORD_MS,
+        hints: [], hidden: [], locked: 0, wrong: 0, misses: 0, board: false, win: false, inventory: [] };
+      await runtime.addGame('community', sid, s, now() + 2 * 60 * WORD_MS);
+      return json(res, 201, { sid, state: state({ ...s, room }) });
     }
     const match = /^\/api\/community\/sessions\/([^/]+)(?:\/(board|guess|hint|tool|revisit))?$/.exec(pathname);
     if (!match || !SID.test(match[1])) return notFound(res, json);
-    const s = sessions.get(match[1]);
-    if (!s || s.expires <= now() || (!s.room.published && s.room.owner !== owner)) return notFound(res, json);
+    const record = await runtime.getGame('community', match[1], now());
+    if (!record) return notFound(res, json);
+    const room = await store.getRoom(record.state.roomId);
+    if (!room || (!room.published && room.owner !== owner)) return notFound(res, json);
+    const s = { ...record.state, room };
+    const commit = async (result, extra = {}) => {
+      const { room: snapshot, ...progress } = s;
+      if (!(await runtime.updateGame('community', match[1], record.revision, progress, now()))) {
+        return bad(res, json, 409);
+      }
+      return json(res, 200, { result, ...extra, state: state(s) });
+    };
     const action = match[2];
     if (!action && method === 'GET') return json(res, 200, { state: state(s) });
     if (!action || method !== 'POST') return bad(res, json, 405);
@@ -128,16 +135,16 @@ function createRooms({ store, auth, now = Date.now }) {
     if (body.stage !== s.stage) return json(res, 409, { error: '현재 단계가 바뀌었습니다.', state: state(s) });
     if (action !== 'board' && !s.board) return bad(res, json, 409);
     if (action === 'hint') {
-      if (st.hint && !s.hints.has(s.stage)) { s.hints.add(s.stage); s.end -= WORD_MS; }
-      return json(res, 200, { result: 'hint', state: state(s) });
+      if (st.hint && !s.hints.includes(s.stage)) { s.hints.push(s.stage); s.end -= WORD_MS; }
+      return commit('hint');
     }
     if (action === 'tool') {
       if (st.type !== 'hidden' || typeof body.tool !== 'string' || !Object.hasOwn(B.TOOLS, body.tool)) return bad(res, json);
-      if (st.tool === body.tool) s.hidden.add(s.stage);
-      return json(res, 200, { result: s.hidden.has(s.stage) ? 'found' : 'miss', state: state(s) });
+      if (st.tool === body.tool && !s.hidden.includes(s.stage)) s.hidden.push(s.stage);
+      return commit(s.hidden.includes(s.stage) ? 'found' : 'miss');
     }
     if (s.locked > now()) return json(res, 200, { result: 'locked', state: state(s) });
-    if (action === 'guess' && st.type === 'hidden' && !s.hidden.has(s.stage)) return bad(res, json, 409);
+    if (action === 'guess' && st.type === 'hidden' && !s.hidden.includes(s.stage)) return bad(res, json, 409);
     if (action === 'guess' && (typeof body.answer !== 'string' || body.answer.length > 80)) return bad(res, json);
     if (action === 'board' && s.board) return json(res, 200, { result: 'correct', state: state(s) });
     if (action === 'board' && (!Array.isArray(body.placement) || body.placement.length !== 10 || !body.placement.every(n => Number.isInteger(n) && n >= 0 && n <= 9))) return bad(res, json);
@@ -160,7 +167,7 @@ function createRooms({ store, auth, now = Date.now }) {
       s.end -= action === 'board' ? 15000 : 30000;
       if (++s.misses >= (action === 'board' ? 3 : 5)) { s.locked = now() + 30000; s.misses = 0; }
     }
-    return json(res, 200, { result: correct ? 'correct' : 'wrong', ...(reward ? { reward } : {}), state: state(s) });
+    return commit(correct ? 'correct' : 'wrong', reward ? { reward } : {});
   }
   return { handle };
 }
