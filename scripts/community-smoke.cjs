@@ -22,6 +22,7 @@ const app = createApp({origin, provider:{
  await maker.goto(origin+'/builder.html');
  await maker.getByRole('button',{name:'Google로 로그인'}).click();
  await maker.waitForFunction(() => document.querySelector('#accountStatus')?.textContent.includes('Google 로그인 완료'), null, {timeout:5000}).catch(async e=>{console.log(maker.url(),await maker.locator('#accountStatus').textContent().catch(()=>null));throw e;});
+ await maker.locator('#resetBtn').click();
  await maker.locator('#title').fill('우리 방 탈출 테스트');
  await capture(maker, 'kbo-maker.png');
  maker.once('dialog',d=>d.accept());
@@ -34,6 +35,28 @@ const app = createApp({origin, provider:{
  await guest.goto(link); await guest.getByRole('heading',{name:'우리 방 탈출 테스트'}).waitFor();
  await guest.locator('#startBtn').click();
  const draft=defaultDraft();
+ const deck = guest.locator('#boardClues');
+ const card = deck.locator('.clue-card');
+ const nextClue = deck.getByRole('button', {name:'다음 클루 열기'});
+ const expectedClues = require('../js/builder-core.js').CodeBoard.expandClues(draft.codeTable.names, draft.codeTable.clues);
+ await card.waitFor();
+ assert.equal(await card.count(), 1);
+ assert.ok((await card.innerText()).includes(expectedClues[0].text));
+ assert.equal(await deck.getByRole('button', {name:'클루 2 다시 보기'}).count(), 0);
+ await nextClue.click();
+ assert.equal(await card.count(), 1);
+ assert.ok((await card.innerText()).includes(expectedClues[1].text));
+ await deck.getByRole('button', {name:'클루 1 다시 보기'}).click();
+ assert.ok((await card.innerText()).includes(expectedClues[0].text));
+ if (screenshots) await deck.screenshot({path:join(screenshots, 'kbo-guest-clue-deck.png')});
+ for(let i=2;i<expectedClues.length;i++) {
+   await nextClue.click();
+   assert.equal(await card.count(), 1);
+   assert.ok((await card.innerText()).includes(expectedClues[i].text));
+ }
+ assert.equal(await nextClue.count(), 0);
+ await deck.getByRole('button', {name:'클루 1 다시 보기'}).click();
+ assert.ok((await card.innerText()).includes(expectedClues[0].text));
  for(const [i,d] of [...draft.codeTable.answer].entries()) { await guest.locator(`[data-tile="${d}"]`).click(); await guest.locator(`[data-slot="${i}"]`).click(); }
  await guest.locator('#boardSubmit').click();
  await guest.getByRole("button",{name:"메모"}).click(); await guest.locator("#memoText").fill("첫 단서: 금고"); await guest.locator("#memoDialog button").click();
@@ -52,6 +75,6 @@ const app = createApp({origin, provider:{
  await guest.getByRole('heading',{name:'탈출 성공! 🎉'}).waitFor();
  await capture(guest, 'kbo-victory.png');
  assert.deepEqual(errors,[]);
- console.log('Browser passed: creator login with test provider, publish, mobile guest, board, hint, prior clue, tool, victory.');
+ console.log('Browser passed: creator login with test provider, publish, mobile guest, one-at-a-time clue reveal and revisit, board, hint, prior clue, tool, victory.');
  } finally { await browser.close(); app.close(); }
 })().catch(e=>{app.close();console.error(e);process.exitCode=1;});

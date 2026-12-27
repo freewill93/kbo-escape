@@ -32,6 +32,7 @@ const TOOLS = {
   driver: { icon: '🪛', name: '드라이버' },
 };
 let sessionId = null;
+let codeClueDeck = window.KboClueDeck.create();
 let S = null;              // 서버가 내려준 상태
 let displayLeft = 1200;    // 화면 표시용 남은 시간(초)
 let seen = new Set();      // 열어본 단서 (표시용)
@@ -85,6 +86,7 @@ async function newGame(minutes, seed) {
     return;
   }
   sessionId = result.data.sessionId;
+  codeClueDeck = window.KboClueDeck.create();
   seen = new Set(); propCache = new Map(); codeTableCache = null;
   selectedTool = null; hiddenCache = [null, null, null, null];
   triedSpots = new Set(); toolPending = false; endingShown = false;
@@ -327,14 +329,24 @@ async function useToolAt(stage, spot) {
 }
 
 /* ---------- 모달 ---------- */
+let sheetTrigger = null;
 function openSheet(title, sub, bodyHTML, kind) {
   $('#sheetTitle').textContent = title; $('#sheetSub').textContent = sub || '';
   $('#sheetBody').innerHTML = bodyHTML;
   document.querySelector('.sheet').className = 'sheet ' + (kind || 'paper');
-  const m = $('#modal'); m.classList.remove('open'); void m.offsetWidth; // 팝업 애니메이션 재시작
+  const m = $('#modal');
+  if (!m.classList.contains('open')) sheetTrigger = document.activeElement;
+  m.classList.remove('open'); void m.offsetWidth; // 팝업 애니메이션 재시작
   m.classList.add('open');
+  m.removeAttribute('aria-hidden');
 }
-function closeSheet() { $('#modal').classList.remove('open'); }
+function closeSheet() {
+  const modal = $('#modal');
+  if (modal.contains(document.activeElement)) sheetTrigger?.focus({ preventScroll: true });
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  sheetTrigger = null;
+}
 $('#sheetClose').onclick = closeSheet;
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeSheet(); });
 
@@ -407,21 +419,14 @@ $('#codeBtn').onclick = async () => {
   const placedCount = () => Object.values(placement).filter(v => v !== null).length;
 
   const draw = () => {
-    const sheetEl = document.querySelector('.sheet');
+    const sheetEl = document.querySelector('.code-sheet .sheet-b');
     const prevScroll = sheetEl ? sheetEl.scrollTop : 0;
     const locked = data.lockoutSec > 0;
     const clueOk = data.clues.map(c => clueSatisfied(c, placement));
-    const okCount = clueOk.filter(Boolean).length;
     const allPlaced = placedCount() === 10;
-    const allOk = okCount === data.clues.length;
     openSheet('🧩 코드판 타일이 흩어졌다!', '클루를 보고 숫자 타일을 이름 옆에 배치하세요',
       `<div class="code-layout">
-         <div class="code-side">
-           <p class="code-status ${allOk ? 'ok' : ''}">클루 ${okCount}/${data.clues.length} 성립 중${allOk ? ' — 지금 제출하면 됩니다!' : ''}</p>
-           <div class="clue-cards">${data.clues.map((c, i) =>
-             `<div class="clue-card ${clueOk[i] ? 'ok' : ''}"><span class="clue-mark">${clueOk[i] ? '✅' : '⬜'}</span>${esc(c.text)}</div>`).join('')}
-           </div>
-         </div>
+         <div class="code-side" id="codeClueDeck"></div>
          <div class="code-main">
            <div class="code-board" id="codeBoard">${data.names.map(n =>
              `<div class="code-row"><span class="code-name">${esc(n)}</span>
@@ -445,7 +450,8 @@ $('#codeBtn').onclick = async () => {
          </div>
        </div>`,
       'metal code-sheet');
-    document.querySelector('.sheet').scrollTop = prevScroll;
+    window.KboClueDeck.render($('#codeClueDeck'), codeClueDeck, data.clues, clueOk);
+    document.querySelector('.sheet-b').scrollTop = prevScroll;
     bindBoard();
   };
 

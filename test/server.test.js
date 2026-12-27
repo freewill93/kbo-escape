@@ -385,6 +385,21 @@ test('코드판 배치 전에는 코드표가 내려가지 않는다', async () 
   assert.deepStrictEqual([...r.body.names].sort(), [...ENTRIES].sort());
 });
 
+test('저장된 코드판의 비교 문구만 새 표현으로 표시한다', async () => {
+  const { sessionId } = await create('clarity-check');
+  const s = internal(sessionId);
+  const old = s.codeBoard.clues.find(c => c.kind === 'diff');
+  assert.ok(old);
+  const saved = { ...old, text: '저장된 이전 표현' };
+  Object.assign(old, saved);
+  const r = await req('GET', `/api/session/${sessionId}/codetable`);
+  assert.strictEqual(r.status, 200);
+  assert.deepStrictEqual(r.body.clues.find(c => c.kind === 'diff'), {
+    ...saved, text: `${saved.a}의 숫자는 ${saved.b}의 숫자보다 ${saved.v}만큼 더 크다.`,
+  });
+  assert.deepStrictEqual(old, saved);
+});
+
 test('코드판 오답 배치는 15초 페널티, 정답 배치는 코드표를 공개한다', async () => {
   const { sessionId } = await create();
   const s = internal(sessionId);

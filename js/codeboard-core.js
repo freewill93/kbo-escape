@@ -29,8 +29,6 @@
     const c = w.charCodeAt(w.length - 1);
     return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 !== 0;
   };
-  const eunNeun = w => w + (hasBatchim(w) ? '은' : '는');
-  const iGa = w => w + (hasBatchim(w) ? '이' : '가');
   const waGwa = w => w + (hasBatchim(w) ? '과' : '와');
 
   function makeTools(rng) {
@@ -194,22 +192,28 @@
     return null;
   }
 
-  /* 클루 문장. 한두 장은 넌센스 포장을 씌우되 숫자 관계는 분명하게 적는다. */
-  function clueText(c, names, nonsense) {
+  const parityText = (name, odd) => `${name}의 숫자는 ${odd ? '홀수' : '짝수'}다.`;
+  const comparisonText = (a, b, difference) => `${a}의 숫자는 ${b}의 숫자보다 ${difference === undefined ? '' : `${difference}만큼 `}더 크다.`;
+
+  /* 플레이 중인 저장 세션에도 같은 문구를 보여 주되, 클루 관계는 바꾸지 않는다. */
+  function clarifyClue(clue) {
+    switch (clue.kind) {
+      case 'parity': return { ...clue, text: parityText(clue.a, clue.v) };
+      case 'compare': return { ...clue, text: comparisonText(clue.a, clue.b) };
+      case 'diff': return { ...clue, text: comparisonText(clue.a, clue.b, clue.v) };
+      default: return clue;
+    }
+  }
+
+  function clueText(c, names) {
     const N = i => names[i];
     const a = N(c[1]), b = N(c[2]), d = N(c[3]);
     switch (c[0]) {
-      case 0: return nonsense
-        ? `관리인이 속삭인다. ${a}의 타일은 ${c[2] ? '홀수' : '짝수'} 자리에서만 반짝인다.`
-        : `${a}의 숫자는 ${c[2] ? '홀수' : '짝수'}다.`;
+      case 0: return parityText(a, c[2]);
       case 1: return `${a}의 숫자는 ${c[2]}~${c[3]} 사이다.`;
-      case 2: return nonsense
-        ? `응원석에서 보면 ${iGa(a)} ${b}보다 한 칸이라도 앞에 서 있다. (${a}의 숫자 > ${b}의 숫자)`
-        : `${a}의 숫자는 ${b}의 숫자보다 크다.`;
+      case 2: return comparisonText(a, b);
       case 3: return `${waGwa(a)} ${b}의 숫자는 이웃해 있다. (차이가 1)`;
-      case 4: return nonsense
-        ? `${eunNeun(a)} ${b}보다 ${c[3]}만큼 더 으스댄다. (${a}의 숫자 = ${b}의 숫자 + ${c[3]})`
-        : `${a}의 숫자는 ${b}의 숫자보다 ${c[3]} 크다.`;
+      case 4: return comparisonText(a, b, c[3]);
       case 5: return `${waGwa(a)} ${b}의 숫자를 더하면 ${c[3]}이다.`;
       case 6: return `작은 숫자부터 ${a}, ${b}, ${d} 순서다.`;
       case 7: return `${a}, ${b}, ${d} 세 숫자의 합은 ${c[4]}이다.`;
@@ -223,8 +227,8 @@
   }
 
   /* 클라이언트용 클루 객체. 이름과 관계만 담고 정답 배치는 담지 않는다. */
-  function publicClue(c, names, nonsense) {
-    const clue = { kind: CLUE_KIND_NAME[c[0]], text: clueText(c, names, nonsense) };
+  function publicClue(c, names) {
+    const clue = { kind: CLUE_KIND_NAME[c[0]], text: clueText(c, names) };
     if (c[0] === 8) { clue.digit = c[1]; clue.cat = c[2] ? 'team' : 'player'; return clue; }
     clue.a = names[c[1]];
     if ([2, 3, 4, 5, 9].includes(c[0])) clue.b = names[c[2]];
@@ -238,7 +242,7 @@
 
   /* 압축 클루 목록(링크 저장용)을 플레이 화면용 객체 목록으로 편다. */
   function expandClues(names, compact) {
-    return (compact || []).map(c => publicClue(c, names, false));
+    return (compact || []).map(c => publicClue(c, names));
   }
 
   /* 현재 배치(이름 -> 숫자)에서 클루가 성립하는지. 관련된 이름이 다 놓였을 때만 판정한다. */
@@ -305,13 +309,12 @@
         : pickCluesRandom(pool, categories, tools);
       if (!clues || clues.length < 6 || clues.length > 8) continue;
       if (countSolutions(clues, 2, categories) !== 1) continue; // 유일해일 때만 채택
-      const nonsenseIdx = new Set(tools.shuffle(clues.map((_, i) => i)).slice(0, 2));
       return {
         names,
         answer: sol.join(''),
         solution: [...sol],
         compact: clues.map(c => [...c]),
-        clues: clues.map((c, i) => publicClue(c, names, nonsenseIdx.has(i))),
+        clues: clues.map(c => publicClue(c, names)),
         solutionCount: 1,
       };
     }
@@ -321,7 +324,7 @@
 
   return {
     DEFAULT_BOARD_NAMES, DEFAULT_TEAM_NAMES, DEFAULT_PLAYER_NAMES, CLUE_KIND_NAME,
-    generateBoard, countSolutions, clueText, publicClue, expandClues, clueSatisfied,
+    generateBoard, countSolutions, clueText, clarifyClue, publicClue, expandClues, clueSatisfied,
     normalizeNames, normalizeSolution,
   };
 });

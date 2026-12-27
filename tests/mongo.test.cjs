@@ -8,9 +8,10 @@ const { defaultDraft } = require('../js/builder-core.js');
 
 const uri = process.env.KBO_TEST_MONGODB_URI;
 const origin = 'https://escape.example.test';
+const adminEmail = 'roster-owner@example.test';
 const provider = {
   async start({ state, nonce }) { return { url: `https://accounts.example.test/?state=${state}`, verifier: nonce }; },
-  async complete({ verifier, nonce }) { assert.equal(verifier, nonce); return 'mongo-test-creator'; },
+  async complete({ verifier, nonce, code }) { assert.equal(verifier, nonce); return { sub: 'mongo-test-creator', verifiedEmail: code === 'roster-admin' ? adminEmail : undefined }; },
 };
 
 async function serve(config, now) {
@@ -33,7 +34,7 @@ test('MongoDB stores login, rooms and both game modes across app restarts', { sk
   // Restrict this disposable, destructive integration suite to a local development process.
   assert.match(uri, /^mongodb:\/\/(127\.0\.0\.1|localhost):[0-9]+\/?$/, 'Use an isolated local MongoDB process for this test.');
   const name = 'kbo_test_' + randomUUID().replace(/-/g, '');
-  const env = { NODE_ENV: 'production', APP_ORIGIN: origin, GOOGLE_CLIENT_ID: 'local-test', GOOGLE_CLIENT_SECRET: 'local-test', MONGODB_URI: uri, MONGODB_DB: name };
+  const env = { NODE_ENV: 'production', APP_ORIGIN: origin, GOOGLE_CLIENT_ID: 'local-test', GOOGLE_CLIENT_SECRET: 'local-test', MONGODB_URI: uri, MONGODB_DB: name, KBO_ROSTER_ADMIN_EMAIL: adminEmail };
   const clock = { value: Date.now() };
   const connect = async () => {
     const config = await deployment(env);
@@ -98,6 +99,17 @@ test('MongoDB stores login, rooms and both game modes across app restarts', { sk
   assert.equal((await call('/api/maker/rooms/' + published.data.id, { method: 'DELETE', cookie: login })).status, 200);
   assert.equal((await call(room)).status, 404);
   assert.equal((await another.request(game)).status, 404);
+  const adminStart = await post('/account/google/start?mode=roster');
+  const adminState = new URL(adminStart.data.url).searchParams.get('state');
+  const adminFlow = adminStart.headers.getSetCookie()[0].split(';')[0];
+  const adminReply = await call(`/account/google/callback?state=${adminState}&code=roster-admin`, { cookie: adminFlow });
+  assert.equal(adminReply.headers.get('location'), '/roster-admin.html');
+  const admin = adminReply.headers.getSetCookie().find(c => c.startsWith('__Host-kbo_login=')).split(';')[0];
+  assert.equal((await another.request('/api/roster-admin/account', { cookie: admin })).data.authorized, true);
+  const { data: roster } = await call('/api/rosters');
+  roster.teams[0].names[0] = '테스트선수';
+  assert.equal((await post('/api/roster-admin/snapshot', roster, admin)).status, 200);
+  assert.equal((await another.request('/api/rosters')).data.teams[0].names[0], '테스트선수');
   assert.equal((await post('/api/community/rooms/' + preview.data.id + '/session', {})).status, 404);
   const previewGame = await post('/api/community/rooms/' + preview.data.id + '/session', {}, login);
   assert.equal(previewGame.status, 201);

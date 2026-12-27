@@ -8,6 +8,7 @@
 <meta name="description" content="박철순 24승, 22연승, 두산 우승 기록이 단서가 되는 KBO 방탈출 웹 게임. 제한시간 안에 4개의 자물쇠를 풀고 기록 보관실을 탈출하세요.">
 <link rel="stylesheet" href="css/v2-scene.css">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/clue-deck.css">
 </head>
 <body>
 <div id="rotate"><div><p class="rot-ico">📱↻</p><p>가로로 돌려주세요</p><button id="rotateOk" class="btn ghost">그래도 세로로 플레이</button></div></div>
@@ -67,7 +68,7 @@
 </main>
 
 <div class="modal" id="modal" aria-hidden="true">
-  <div class="sheet" role="dialog" aria-modal="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-h"><div><h2 id="sheetTitle">—</h2><p id="sheetSub"></p></div>
     <button class="x" id="sheetClose" aria-label="닫기">✕</button></div>
     <div class="sheet-b" id="sheetBody"></div>
@@ -117,6 +118,7 @@
 </nav>
 <button id="codeFab" class="code-fab hidden" type="button">🧩 코드판부터 풀기</button>
 <div id="toasts" aria-live="polite"></div>
+<script src="js/clue-deck.js"></script>
 <script src="js/v2.js"></script>
 </body>
 </html>

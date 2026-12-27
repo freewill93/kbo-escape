@@ -20,6 +20,7 @@ const { openRoomStore } = require('./server/room-store.cjs');
 const { createMemoryRuntime } = require('./server/runtime-store.cjs');
 const { createAuth } = require('./server/auth.cjs');
 const { createRooms } = require('./server/rooms.cjs');
+const { createRosters } = require('./server/rosters.cjs');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT = __dirname;
@@ -443,7 +444,7 @@ async function handleApi(req, res, url, runtime) {
       return sendJson(res, 200, {
         aligned: false,
         names: s.game.roster,
-        clues: s.codeBoard.clues,
+        clues: s.codeBoard.clues.map(CodeBoard.clarifyClue),
         attempts: s.codeAttempts,
         maxAttempts: CODE_ALIGN_MAX_ATTEMPTS,
         lockoutSec: Math.max(0, Math.ceil((s.codeLockoutUntil - Date.now()) / 1000)),
@@ -572,7 +573,7 @@ const MIME = {
   '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
   '.woff': 'font/woff', '.woff2': 'font/woff2',
 };
-const WEB_PAGES = new Set(['v2.html', 'builder.html', 'play.html', 'privacy.html', 'index.html', 'og-image.jpg']);
+const WEB_PAGES = new Set(['v2.html', 'builder.html', 'play.html', 'privacy.html', 'roster-admin.html', 'index.html', 'og-image.jpg']);
 function serveStatic(req, res, url) {
   let rel;
   try { rel = decodeURIComponent(url.pathname); } catch (_) { return sendJson(res, 400, { error: '잘못된 경로입니다.' }); }
@@ -592,9 +593,10 @@ function serveStatic(req, res, url) {
   });
 }
 
-function createApp({ origin = `http://localhost:${PORT}`, store, runtime = createMemoryRuntime(), provider = null, now = Date.now } = {}) {
+function createApp({ origin = `http://localhost:${PORT}`, store, runtime = createMemoryRuntime(), provider = null, adminEmail, now = Date.now } = {}) {
   const db = store || openRoomStore(':memory:');
-  const auth = createAuth({ store: db, runtime, provider, origin, now });
+  const auth = createAuth({ store: db, runtime, provider, origin, adminEmail, now });
+  const rosters = createRosters({ store: db, auth, now });
   const rooms = createRooms({ store: db, runtime, auth, now });
   const app = http.createServer({ requestTimeout: 20000, headersTimeout: 12000, maxHeaderSize: 8192 }, async (req, res) => {
     res.setHeader('Referrer-Policy', 'no-referrer');
@@ -610,6 +612,10 @@ function createApp({ origin = `http://localhost:${PORT}`, store, runtime = creat
           try { await db.ping(); } catch { return sendJson(res, 503, { ok: false, service: 'archive-escape' }); }
         }
         return sendJson(res, 200, { ok: true, service: 'archive-escape' });
+      }
+      if (url.pathname === '/api/roster-admin/account') return await auth.handle(req, res, url, sendJson);
+      if (url.pathname === '/api/rosters' || url.pathname === '/api/roster-admin/snapshot') {
+        return await rosters(req, res, url, sendJson, request => readJsonBody(request, 131072));
       }
       if (url.pathname.startsWith('/account/') || url.pathname === '/api/account' || url.pathname.startsWith('/api/account/')) {
         return await auth.handle(req, res, url, sendJson);
@@ -655,6 +661,7 @@ async function deployment(env) {
   }
   return { ...storage, origin,
     provider: createGoogleLogin({ clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, origin }),
+    adminEmail: env.KBO_ROSTER_ADMIN_EMAIL,
     host: env.HOST || (production ? '0.0.0.0' : '127.0.0.1'), mongo: Boolean(env.MONGODB_URI) };
 }
 const server = require.main === module ? null : createApp({ runtime: defaultRuntime });
