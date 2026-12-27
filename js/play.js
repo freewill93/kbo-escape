@@ -5,6 +5,17 @@ const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g,
 let game = null, stage = 0, left = 0, timer = null, wrong = 0, hints = 0, startedAt = 0, over = false;
 let boardState = null, session = null, state = null, deadline = 0, busy = false;
 const room = new URLSearchParams(location.search).get('room');
+const REPORT_ISSUES = 'https://github.com/freewill93/kbo-escape/issues/new';
+function reportUrl(roomId) {
+  const id = typeof roomId === 'string' && /^[A-Za-z0-9_-]{22}$/.test(roomId) ? roomId : '';
+  const title = id ? '[신고] 공유 방 ' + id + ' 콘텐츠 신고' : '[신고] 공유 방 콘텐츠 신고';
+  const body = ['방 ID: ' + (id || '(플레이 화면 주소의 room 값)'),
+    '방 링크: ' + (id ? location.origin + location.pathname + '?room=' + id : '(play.html?room=... 주소 전체)'),
+    '문제 내용과 사유: ', '결과 받을 연락 방법(이슈 댓글 또는 이메일): '].join('\n');
+  return REPORT_ISSUES + '?' + new URLSearchParams({ title, body }).toString();
+}
+const reportLink = document.getElementById('reportLink');
+if (reportLink) reportLink.href = reportUrl(room);
 async function api(url, body) {
   const response = await fetch(url, body === undefined ? undefined : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const data = await response.json();

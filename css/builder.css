@@ -108,3 +108,5 @@ textarea{line-height:1.55;resize:vertical}input:focus,textarea:focus,select:focu
 .roster-picker{max-width:480px}.roster-picker label{margin-bottom:2px}.roster-picker select{max-width:420px}
 .roster-heading{margin:14px 0 6px}.roster-actions{display:flex;gap:8px;flex-wrap:wrap}.roster-sources{margin-top:8px}.roster-sources a{display:inline-block;margin:4px 12px 4px 0;overflow-wrap:anywhere}
 #rosterCandidates .name-chip:disabled{opacity:.62;cursor:default}
+.play-footer{max-width:1080px;margin:0 auto;padding:2px 16px 28px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;color:var(--dim)}
+.play-footer a{color:var(--dim);text-decoration:underline;text-underline-offset:3px;padding:8px 4px;display:inline-block}
