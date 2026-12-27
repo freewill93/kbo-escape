@@ -22,6 +22,7 @@ window.KboClueDeck = (() => {
     const mark = node('span', 'clue-mark', checks[deck.current] ? '✅' : '⬜');
     mark.setAttribute('aria-label', checks[deck.current] ? '성립' : '아직 성립하지 않음');
     card.append(mark, document.createTextNode(clues[deck.current].text));
+    if (clues[deck.current].stamp) card.append(node('small', 'clue-stamp', `📎 ${clues[deck.current].stamp}에 적힌 메모`));
     view.append(label, card);
     const nav = node('div', 'clue-deck-nav');
     nav.setAttribute('role', 'group');

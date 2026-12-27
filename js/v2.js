@@ -48,6 +48,18 @@ const TEAM_OPTIONS = [
   ['kia','KIA 타이거즈'],['kt','KT 위즈'],['lg','LG 트윈스'],['nc','NC 다이노스'],['ssg','SSG 랜더스'],
   ['doosan','두산 베어스'],['lotte','롯데 자이언츠'],['samsung','삼성 라이온즈'],['kiwoom','키움 히어로즈'],['hanwha','한화 이글스'],
 ];
+const TEAM_HEADLINES = {
+  kia: '한국시리즈에 오르면 반드시 우승했던 호랑이의 기록실 · 광주-기아 챔피언스 필드',
+  kt: '창단 8년 만에 통합우승을 이룬 마법사의 기록실 · 수원 케이티 위즈 파크',
+  lg: '29년의 기다림을 끝낸 쌍둥이의 잠실 기록실 · 서울 잠실야구장',
+  nc: '창원에서 공룡이 정상에 오른 2020년의 기록실 · 창원 NC 파크',
+  ssg: '와이어투와이어 우승까지, 인천 상륙의 기록실 · 인천 SSG 랜더스필드',
+  doosan: '원년 우승부터 화수분 야구까지, 곰의 잠실 기록실 · 서울 잠실야구장',
+  lotte: '최동원의 4승과 사직의 함성, 갈매기의 기록실 · 부산 사직야구장',
+  samsung: '4년 연속 우승의 왕조, 사자의 대구 기록실 · 대구 삼성 라이온즈 파크',
+  kiwoom: '아직 오지 않은 첫 우승을 기다리는 영웅의 기록실 · 서울 고척 스카이돔',
+  hanwha: '1999년의 우승과 새 둥지, 독수리의 대전 기록실 · 대전 한화생명 볼파크',
+};
 let selectedTeam = 'doosan';
 function teamName(id) { const t = TEAM_OPTIONS.find(x => x[0] === id); return t ? t[1] : '두산 베어스'; }
 function renderTeamGrid() {
@@ -56,6 +68,7 @@ function renderTeamGrid() {
     `<button type="button" class="team-btn${id === selectedTeam ? ' sel' : ''}" role="radio" aria-checked="${id === selectedTeam}" data-team="${id}">${name}</button>`).join('');
   grid.querySelectorAll('.team-btn').forEach(b => b.onclick = () => { selectedTeam = b.dataset.team; renderTeamGrid(); });
   const brand = $('#brandTeam'); if (brand) brand.textContent = `${teamName(selectedTeam)} 기록 보관실 · 4개의 자물쇠`;
+  const storyEl = $('#teamStory'); if (storyEl) storyEl.textContent = TEAM_HEADLINES[selectedTeam] || '';
 }
 async function api(path, options) {
   const res = await fetch(path, {
@@ -211,11 +224,12 @@ function renderAll() {
     $('#objTitle').textContent = `${s.zone} — ${s.lock} 열기 (${s.codeLength}자리)`;
     const inv = Array.isArray(S.inventory) ? S.inventory : [];
     const lastReward = inv.length ? inv[inv.length - 1] : null;
+    const chapter = S.story && S.story.chapters && S.story.chapters[cur];
     $('#objDesc').textContent = !S.codeAligned
-      ? '먼저 코드판 버튼을 눌러 클루 카드를 보고 숫자 타일을 이름 옆에 배치하세요. 한 번 맞추면 코드표가 확정되어 이후 단계에서는 조회만 하면 됩니다.'
-      : (lastReward && cur > 0
-        ? `보유 아이템: ${lastReward.icon} ${lastReward.title} — ${lastReward.helps} 코드표는 확정 상태라 조회만 하면 됩니다.`
-        : '코드표가 확정됐습니다. 단서 소품 3개를 모아 이름을 확정하고 코드표에서 숫자를 조회하세요.');
+      ? `${S.story ? S.story.archive + ' ' : ''}먼저 코드판 버튼을 눌러 기록실 열쇠와 클루 카드를 보고 숫자 타일을 이름 옆에 배치하세요.`
+      : (chapter ? chapter.body + ' ' : '') + (lastReward && cur > 0
+        ? `보유 아이템: ${lastReward.icon} ${lastReward.title} — ${lastReward.helps}`
+        : '단서 소품 3개를 모아 이름을 확정하고 코드표에서 숫자를 조회하세요.');
     $('#codeBtn').textContent = S.codeAligned ? '📋 확정 코드표' : '🧩 코드판 배치!';
     $('#codeBtn').classList.toggle('alert', !S.codeAligned);
     const fab = $('#codeFab');
@@ -389,7 +403,7 @@ function clueSatisfied(clue, placement) {
   const A = placement[clue.a], B = placement[clue.b], C = placement[clue.c];
   const has = x => x !== undefined && x !== null;
   switch (clue.kind) {
-    case 'parity': return has(A) && A % 2 === clue.v;
+    case 'parity': case 'story': return has(A) && A % 2 === clue.v;
     case 'range': return has(A) && A >= clue.lo && A <= clue.hi;
     case 'mult3': return has(A) && (A % 3 === 0) === !!clue.v;
     case 'compare': return has(A) && has(B) && A > B;
@@ -437,7 +451,7 @@ $('#codeBtn').onclick = async () => {
     const locked = data.lockoutSec > 0;
     const clueOk = data.clues.map(c => clueSatisfied(c, placement));
     const allPlaced = placedCount() === 10;
-    openSheet('🧩 코드판 타일이 흩어졌다!', '클루를 보고 숫자 타일을 이름 옆에 배치하세요',
+    openSheet('🧩 코드판 타일이 흩어졌다!', data.story ? `${data.story.headline} · 기록실 열쇠부터 보세요` : '클루를 보고 숫자 타일을 이름 옆에 배치하세요',
       `<div class="code-layout">
          <div class="code-side" id="codeClueDeck"></div>
          <div class="code-main">

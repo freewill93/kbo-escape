@@ -128,7 +128,10 @@ test('genCodeBoard(game, seed)는 결정적이고 세션 첫 코드판과 같다
   assert.deepStrictEqual(again.clues, board.clues);
   const { sessionId } = await create('share-01');
   const table = await req('GET', `/api/session/${sessionId}/codetable`);
-  assert.deepStrictEqual(table.body.clues, board.clues);
+  assert.strictEqual(table.body.clues[0].kind, 'story');
+  assert.match(table.body.clues[0].text, /기록실 열쇠/);
+  assert.deepStrictEqual(table.body.clues.slice(1).map(({ stamp, ...c }) => c), board.clues);
+  assert.ok(table.body.clues.slice(1).every(c => c.stamp));
 });
 
 test('자물쇠를 열어도 코드판은 같은 판 하나로 유지된다', async () => {
@@ -394,7 +397,10 @@ test('저장된 코드판의 비교 문구만 새 표현으로 표시한다', as
   Object.assign(old, saved);
   const r = await req('GET', `/api/session/${sessionId}/codetable`);
   assert.strictEqual(r.status, 200);
-  assert.deepStrictEqual(r.body.clues.find(c => c.kind === 'diff'), {
+  const shown = r.body.clues.find(c => c.kind === 'diff');
+  assert.ok(shown.stamp);
+  const { stamp, ...shownClue } = shown;
+  assert.deepStrictEqual(shownClue, {
     ...saved, text: `${saved.a}의 숫자는 ${saved.b}의 숫자보다 ${saved.v}만큼 더 크다.`,
   });
   assert.deepStrictEqual(old, saved);
@@ -483,5 +489,8 @@ test('10개 구단 모두 세션을 만들 수 있고 코드판 이름이 10개�
     assert.equal(new Set(g.entries).size, 10);
     assert.equal(g.stages.length, 4);
     assert.ok(genCodeBoard(g, 'team-board').clues.length >= 6);
+    assert.ok(g.story && g.story.headline && g.story.stadium && g.story.chapters.length === 4);
+    assert.ok(g.stages.every(st => st.zone.includes('구역')));
+    assert.ok(g.stages.flatMap(st => st.props).every(p => p.body && p.body.length > 20));
   }
 });

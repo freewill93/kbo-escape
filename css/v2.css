@@ -457,3 +457,5 @@ body.lose .cover::before{background-image:url("../assets/backgrounds/room-corrid
 .partners-disclosure{font-size:12px;line-height:1.5;opacity:.85}
 .partners-banner{width:min(680px,100%);max-width:100%;margin:0 auto;overflow:hidden}
 .partners-banner iframe,.partners-banner img,.partners-banner ins{max-width:100%!important}
+
+.team-story{margin:10px 2px 0;color:var(--dim,#aeb8c6);font-size:14px;line-height:1.55}
