@@ -540,3 +540,32 @@ html,body{overflow-x:hidden;max-width:100%}
   .dial-btn{min-height:48px}
   .stats{grid-template-columns:repeat(2,1fr);gap:8px}
 }
+
+/* 가이드 단순화: 지금 할 일 하나, 작은 코드표 한 화면 */
+.guide-steps{display:flex;gap:8px;list-style:none;padding:0;margin:14px 0 6px;flex-wrap:wrap}
+.guide-steps li{background:#16202f;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:700}
+.guide-steps b{color:#f0d098}
+.more-card summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;white-space:normal}
+.ct-cell{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;font-weight:700}
+.ct-cell.history-row{background:#1a1408;border-color:#8a6a2a}
+.ct-cell b{font-size:20px;color:#f0d098}
+@media(max-width:760px){
+  .sheet.code-sheet .sheet-h{padding:8px 12px 0}
+  .sheet.code-sheet .sheet-b{padding:6px 12px 10px}
+  .code-layout{gap:6px}
+  .code-board{grid-template-columns:1fr 1fr;gap:5px}
+  .code-row{padding:2px 4px 2px 8px;gap:4px;border-radius:8px}
+  .code-name{font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+  .code-slot{width:36px;height:36px;flex:none}
+  .code-tile{width:32px;height:32px;font-size:18px}
+  .tile-tray{gap:5px;margin-top:6px;padding:6px;min-height:0}
+  .tray-label{display:none}
+  .code-submit{padding:10px;min-height:48px;margin-top:6px}
+  .code-note{margin-top:4px}
+  .clue-deck{gap:5px;margin:0}
+  .clue-deck .clue-card{min-height:0;padding:7px 9px;font-size:13px}
+  .clue-deck-index{min-width:36px;min-height:36px}
+  .clue-deck .clue-deck-next{min-height:40px;padding:5px 10px}
+  .obj{font-size:19px}
+}

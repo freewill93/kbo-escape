@@ -43,7 +43,6 @@
       <div id="alarm"></div>
     </div>
     <div class="scene-tools">
-      <span class="dim">소품을 눌러 단서를 모으고, 아래 도구를 골라 탐색 지점을 살펴보세요. 자물쇠를 누르면 입력할 수 있습니다.</span>
       <button class="btn sm ghost" id="wideBtn">전체 방 보기</button>
     </div>
   </section>
@@ -59,13 +58,12 @@
       <div class="card-h"><span>수집한 단서 · 보유 아이템</span><span class="dim" id="clueCount">0</span></div>
       <div id="clueList" class="clue-list"><p class="dim">아직 없습니다. 소품을 눌러보세요.</p></div>
     </section>
-    <section class="card">
-      <div class="card-h"><span>기록</span></div>
+    <details class="card more-card"><summary>기록 · 링크 · 새 판</summary>
       <p class="dim" id="bestRecord">아직 탈출 기록이 없습니다.</p>
       <p class="seed-row"><span>이 판의 시드</span><code id="seedText">—</code></p>
       <button class="btn wide ghost" id="copySeedBtn" type="button">🔗 같은 판 링크 복사</button>
-      <button class="btn wide ghost" id="restartBtn">↺ 새 판 시작 (코드·퍼즐 재생성)</button>
-    </section>
+      <button class="btn wide ghost" id="restartBtn">↺ 새 판 시작</button>
+    </details>
   </aside>
 </main>
 
@@ -81,16 +79,14 @@
   <div class="cover-card">
     <p class="kicker">KBO 방탈출</p>
     <h1>기록 보관실에<br>갇혔다</h1>
-    <p class="lead">좋아하는 구단을 고르세요. 그 구단의 역사·홈구장·우승 기록이 단서가 되고, 금고 → 서랍 → 캐비닛 → 출구, <b>4개의 자물쇠</b>를 순서대로 열어야 탈출합니다.</p>
+    <p class="lead">구단을 고르고, 안내를 따라 <b>자물쇠 4개</b>를 여세요.</p>
     <p class="team-label" id="teamLabel">구단 선택</p>
     <div class="team-grid" id="teamGrid" role="radiogroup" aria-labelledby="teamLabel"></div>
     <p class="team-story" id="teamStory"></p>
-    <ul class="rules">
-      <li>🧩 먼저 코드판에서 이름 옆 숫자 타일을 맞추면 코드표가 확정됩니다</li>
-      <li>⏱ 제한시간 안에 탈출 · 힌트 -1분 · 오답 -30초</li>
-      <li>🗝️ 자물쇠를 열면 다음 단계에 쓸 아이템이 나옵니다</li>
-      <li>📱 세로 화면에 최적화돼 있습니다</li>
-    </ul>
+    <ol class="guide-steps">
+      <li><b>1</b> 코드표 맞추기</li><li><b>2</b> 단서 3개 보기</li><li><b>3</b> 자물쇠 열기</li>
+    </ol>
+    <p class="dim tiny">힌트 -1분 · 오답 -30초</p>
     <div class="diff" role="group" aria-label="난이도">
       <button type="button" class="btn diff-btn" data-min="25" aria-pressed="false">쉬움 · 25분</button>
       <button type="button" class="btn diff-btn primary" data-min="20" aria-pressed="true">보통 · 20분</button>

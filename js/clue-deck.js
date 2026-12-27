@@ -14,7 +14,7 @@ window.KboClueDeck = (() => {
     };
     box.classList.add('clue-deck');
     const progress = node('p', 'clue-deck-progress',
-      `클루 카드 ${deck.opened}/${clues.length} 공개 · 공개한 카드 중 ${checks.slice(0, deck.opened).filter(Boolean).length}개 성립`);
+      `클루 ${deck.opened}/${clues.length}`);
     const view = node('div', 'clue-deck-view');
     view.setAttribute('aria-live', 'polite');
     const label = node('span', 'clue-deck-label', `클루 ${deck.current + 1}`);
@@ -22,7 +22,6 @@ window.KboClueDeck = (() => {
     const mark = node('span', 'clue-mark', checks[deck.current] ? '✅' : '⬜');
     mark.setAttribute('aria-label', checks[deck.current] ? '성립' : '아직 성립하지 않음');
     card.append(mark, document.createTextNode(clues[deck.current].text));
-    if (clues[deck.current].stamp) card.append(node('small', 'clue-stamp', `📎 ${clues[deck.current].stamp}에 적힌 메모`));
     view.append(label, card);
     const nav = node('div', 'clue-deck-nav');
     nav.setAttribute('role', 'group');

@@ -211,7 +211,7 @@ function genTeamGameOnce(teamId) {
   const codeTable = {}; entries.forEach((e,i)=>codeTable[e]=digits[i]);
   const roster = shuffle(entries);
   const D = e => codeTable[e];
-  const wall = roster.map((n,i)=>`${i+1}. ${n}`).join('\n');
+  const wall = roster.map((n,i)=>`${i+1} ${n}`).join(' · ');
   const byPos = pos => roster[((pos - 1) % 10 + 10) % 10];
   const stages = [];
   /* 우승(키움은 준우승) 연표에서 연도 하나를 소거로 확정하고,
@@ -234,37 +234,36 @@ function genTeamGameOnce(teamId) {
     if (left.length === 1 && left[0] === target) {
       const pos = target % 10 + 1;
       yearProp = { icon:'📰', title:`${recordWord} 연표 스크랩`, type:'역사 소거 추리', digit:D(byPos(pos)), name:byPos(pos),
-        body:`${story.chapters[0].body}\n\n${label} ${recordWord} 연도 후보가 네 장 붙어 있다.\n\n${cands.map(y => `· ${y}년`).join('\n')}\n\n메모: “${clues.join(' ')}”\n\n조건에 맞는 해는 하나뿐이다. 그 연도의 끝자리에 1을 더한 순서의 항목을 벽 기록판에서 찾아 코드표 숫자를 확인하라. 금고 첫째 자리다.\n\n벽 기록판:\n${wall}` };
+        body:`${label} ${recordWord} 연도 후보가 네 장 붙어 있다.\n\n${cands.map(y => `· ${y}년`).join('\n')}\n\n메모: “${clues.join(' ')}”\n\n조건에 맞는 해는 하나뿐이다. 그 연도의 끝자리에 1을 더한 순서의 항목을 벽 기록판에서 찾아 코드표 숫자를 확인하라. 금고 첫째 자리다.\n벽 순서: ${wall}` };
     }
   }
-  const foundedSum = String(story.founded).split('').reduce((a, c) => a + Number(c), 0);
-  const foundedPos = foundedSum % 10 + 1;
+  const foundedPos = story.founded % 10 + 1;
   const iniCands = players.filter(n => players.filter(m => initialsOf(m) === initialsOf(n)).length === 1);
   const iniName = iniCands.length ? pick(iniCands) : players[0];
   stages.push({ lock:'금고', zone:`구역 1 · ${story.chapters[0].title}`, props:[
     yearProp,
     { icon:'🧾', title:'창단 기록 메모', type:'역사 기록 셈', digit:D(byPos(foundedPos)), name:byPos(foundedPos),
-      body:`${label}은 ${story.origin}.\n\n“창단 연도 ${story.founded}의 네 자리 숫자를 모두 더하고, 그 합의 끝자리에 1을 더한 순서의 항목을 벽 기록판에서 찾아라.”\n\n찾은 항목을 코드표에서 조회한 숫자가 금고 둘째 자리다.\n\n벽 기록판:\n${wall}` },
+      body:`창단 연도는 ${story.founded}년이다.\n끝자리에 1을 더한 순서의 항목을 벽 순서에서 찾아 코드표 숫자를 확인하라. 금고 둘째 자리다.\n벽 순서: ${wall}` },
     { icon:'🪧', title:`${story.symbol} 초성 포스터`, type:'초성 복원', digit:D(iniName), name:iniName,
-      body:`${story.symbol} 그림 아래 초성만 적혀 있다.\n\n「 ${initialsOf(iniName)} 」\n\n벽 기록판에서 이 초성의 이름을 찾아 코드표 숫자를 확인하라. 금고 셋째 자리다.\n\n벽 기록판:\n${wall}` },
+      body:`${story.symbol} 그림 아래 초성만 적혀 있다.\n\n「 ${initialsOf(iniName)} 」\n\n벽 기록판에서 이 초성의 이름을 찾아 코드표 숫자를 확인하라. 금고 셋째 자리다.\n벽 순서: ${wall}` },
   ], hints:[`${story.chapters[0].title} — 연표 소거, 창단 연도 셈, 초성 복원이 각각 한 자리씩을 정한다.`,
-    '연도는 기록 연도 목록과 대조하고, 창단 연도는 자리수 합을 구하라.',
+    '연도는 기록 연도 목록과 대조하라.',
     '이름을 먼저 확정하고 코드표 숫자를 조회하라.'] });
   const sorted = [...entries].sort((a,b)=>a.localeCompare(b,'ko'));
   const sortPos = 2 + rnd(8);
   const titleCount = story.titles || story.runnerUpYears.length;
-  const stadiumPos = (titleCount + story.stadiumYear % 10) % 10 + 1;
+  const stadiumPos = story.stadiumYear % 10 + 1;
   const midCands = players.filter(n => n.length >= 2 && players.filter(m => m[1] === n[1]).length === 1);
   const midName = midCands.length ? pick(midCands) : players[1];
   stages.push({ lock:'서랍', zone:`구역 2 · ${story.chapters[1].title}`, props:[
     { icon:'🏟️', title:'홈구장 명판 계산', type:'구장 기록 셈', digit:D(byPos(stadiumPos)), name:byPos(stadiumPos),
-      body:`${story.chapters[1].body}\n\n명판: “${story.stadium} · ${story.stadiumYear}년”\n기록: “${label} ${recordWord} ${titleCount}회”\n\n${recordWord} 횟수와 홈구장 연도의 끝자리를 더하고, 그 합의 끝자리에 1을 더한 순서의 항목을 벽 기록판에서 찾아 코드표 숫자를 확인하라. 서랍 첫째 자리다.\n\n벽 기록판:\n${wall}` },
+      body:`홈구장은 ${story.stadium} (${story.stadiumYear}년).\n연도 끝자리에 1을 더한 순서의 항목을 벽 순서에서 찾아 코드표 숫자를 확인하라. 서랍 첫째 자리다.\n벽 순서: ${wall}` },
     { icon:'🔤', title:'가나다순 명단 카드', type:'정렬 논리', digit:D(sorted[sortPos-1]), name:sorted[sortPos-1],
-      body:`${story.stadium} 전광판에 항목이 가나다순으로 뜬다.\n\n벽 기록판 항목 10개를 가나다순으로 세웠을 때 ${sortPos}번째 항목을 찾아 코드표 숫자를 확인하라. 서랍 둘째 자리다.\n\n벽 기록판:\n${wall}` },
+      body:`${story.stadium} 전광판에 항목이 가나다순으로 뜬다.\n\n벽 기록판 항목 10개를 가나다순으로 세웠을 때 ${sortPos}번째 항목을 찾아 코드표 숫자를 확인하라. 서랍 둘째 자리다.\n벽 순서: ${wall}` },
     { icon:'🎙️', title:'가운데 글자 메모', type:'글자 찾기', digit:D(midName), name:midName,
-      body:`메모: “가운데 글자가 ‘${midName[1]}’인 이름은 벽 기록판에 하나뿐이다.”\n\n그 이름을 찾아 코드표 숫자를 확인하라. 서랍 셋째 자리다.\n\n벽 기록판:\n${wall}` },
+      body:`메모: “가운데 글자가 ‘${midName[1]}’인 이름은 벽 기록판에 하나뿐이다.”\n\n그 이름을 찾아 코드표 숫자를 확인하라. 서랍 셋째 자리다.\n벽 순서: ${wall}` },
   ], hints:[`${story.chapters[1].title} — 홈구장 명판 셈, 가나다순 정렬, 가운데 글자가 단서다.`,
-    '우승(준우승) 횟수와 구장 연도 끝자리를 더하라.',
+    '구장 연도 끝자리를 보라.',
     '이름을 확정하고 코드표 숫자를 조회하라.'] });
   const fakeYear = pick([1982, 1990, 1999, 2007, 2014, 2019, 2021, 2024].filter(y => y !== story.founded));
   const contraPos = story.founded % 10 + 1;
@@ -274,9 +273,9 @@ function genTeamGameOnce(teamId) {
   const seq = shuffle([0,1,2]);
   stages.push({ lock:'캐비닛', zone:`구역 3 · ${story.chapters[2].title}`, props:[
     { icon:'🗞️', title:'어긋나는 두 기록', type:'역사 모순 찾기', digit:D(byPos(contraPos)), name:byPos(contraPos),
-      body:`신문 스크랩: “${label}의 창단은 ${fakeYear}년이다.”\n명판: “${label}은 ${story.origin}.”\n\n벽에 붙은 규칙: “신문과 명판이 어긋나면 명판이 맞다.”\n맞는 창단 연도의 끝자리에 1을 더한 순서의 항목을 벽 기록판에서 찾아 코드표 숫자를 확인하라. 캐비닛 첫째 자리다.\n\n벽 기록판:\n${wall}` },
+      body:`신문 스크랩: “${label}의 창단은 ${fakeYear}년이다.”\n명판: “${label}은 ${story.origin}.”\n\n벽에 붙은 규칙: “신문과 명판이 어긋나면 명판이 맞다.”\n맞는 창단 연도의 끝자리에 1을 더한 순서의 항목을 벽 기록판에서 찾아 코드표 숫자를 확인하라. 캐비닛 첫째 자리다.\n벽 순서: ${wall}` },
     { icon:'🚩', title:`${story.symbol} 응원 깃발 줄`, type:'세기', digit:D(byPos(flagCount)), name:byPos(flagCount),
-      body:`${story.chapters[2].body}\n\n캐비닛 유리 너머로 응원 깃발이 줄지어 있다. 직접 세어라.\n\n${'🚩'.repeat(flagCount)}\n\n깃발 개수와 같은 순서의 항목을 벽 기록판에서 찾아 코드표 숫자를 확인하라. 캐비닛 둘째 자리다.\n\n벽 기록판:\n${wall}` },
+      body:`캐비닛 유리 너머로 응원 깃발이 줄지어 있다. 직접 세어라.\n\n${'🚩'.repeat(flagCount)}\n\n깃발 개수와 같은 순서의 항목을 벽 기록판에서 찾아 코드표 숫자를 확인하라. 캐비닛 둘째 자리다.\n벽 순서: ${wall}` },
     { icon:'🔤', title:'아이콘 치환표', type:'치환 암호', digit:D(iconNames[seq[1]]), name:iconNames[seq[1]],
       body:`치환표:\n${icons.map((ic,i)=>`${ic} = ${iconNames[i]}`).join('\n')}\n\n봉투에 적힌 순서: ${seq.map(i=>icons[i]).join(' ')}\n\n가운데 아이콘이 가리키는 이름을 코드표에서 조회하라. 캐비닛 셋째 자리다.` },
   ], hints:[`${story.chapters[2].title} — 모순은 명판이 판정하고, 깃발은 눈으로 세라.`,
@@ -291,7 +290,7 @@ function genTeamGameOnce(teamId) {
     { icon:'📜', title:'재배열 규칙 카드', type:'재배열 규칙',
       body:`“출구 도어락 네 자리는 새로 외울 게 아니다.\n첫째는 금고 코드의 첫째 자리,\n둘째는 캐비닛 코드의 셋째 자리,\n셋째는 방송 대본 사슬의 끝에서 코드표로 찾은 숫자,\n넷째는 서랍 코드의 둘째 자리다.”` },
     { icon:'📻', title:'라디오 방송 대본', type:'역사 연결 사슬',
-      body:`${story.chapters[3].body}\n\n“${label}의 가장 최근 ${recordWord} 연도(${lastYear}년) 끝자리에 1을 더한 순서, 벽 기록판 ${chainPos}번째 항목의 코드표 숫자는 무엇일까요?”\n\n사슬의 끝 항목을 코드표에서 조회한 숫자가 도어락 셋째 자리다.\n\n벽 기록판:\n${wall}` },
+      body:`“${label}의 가장 최근 ${recordWord} 연도(${lastYear}년) 끝자리에 1을 더한 순서, 벽 기록판 ${chainPos}번째 항목의 코드표 숫자는 무엇일까요?”\n\n사슬의 끝 항목을 코드표에서 조회한 숫자가 도어락 셋째 자리다.\n벽 순서: ${wall}` },
     { icon:'✉️', title:'마지막 봉투', type:'기록 확인',
       body:`봉투 안에 ${story.stamps[3]}가 들어 있다.\n\n지금까지 연 자물쇠의 코드는 네가 직접 눌러 연 숫자 그대로다.\n규칙 카드 순서대로 네 자리를 조립하라.` },
   ], hints:['새 숫자는 방송 사슬 하나뿐이다.','규칙 카드 순서가 곧 조립 순서다.',
@@ -581,7 +580,7 @@ async function handleApi(req, res, url, runtime) {
       const keyPos = recordCount % 10 + 1;
       const keyName = s.game.roster[keyPos - 1];
       const storyClue = { kind: 'story', a: keyName, v: s.game.codeTable[keyName] % 2,
-        text: `기록실 열쇠: ${s.game.teamName} ${recordWord} ${recordCount}회의 끝자리에 1을 더한 순서, 벽 기록판 ${keyPos}번째 항목 ‘${keyName}’의 숫자는 ${s.game.codeTable[keyName] % 2 ? '홀수' : '짝수'}다. (${story.stamps[0]})` };
+        text: `${s.game.teamName} ${recordWord} ${recordCount}회 — ‘${keyName}’의 숫자는 ${s.game.codeTable[keyName] % 2 ? '홀수' : '짝수'}다.` };
       return sendJson(res, 200, {
         aligned: false,
         names: s.game.roster,

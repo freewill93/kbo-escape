@@ -120,7 +120,7 @@ async function newGame(minutes, seed, team) {
   document.body.classList.remove('tension');
   applyState(result.data.state);
   startTimer();
-  toast('🧩 코드판은 한 번만 맞추면 확정됩니다. 아래 코드판 버튼을 눌러 클루를 보고 숫자 타일을 배치하세요.', 'good', 5200);
+  toast('🧩 1단계 · 아래 버튼을 눌러 코드표부터 맞추세요.', 'good', 4200);
 }
 
 function startTimer() {
@@ -221,26 +221,24 @@ function renderAll() {
   $('#toolBar').classList.toggle('hidden', !S || S.over);
   if (S && cur < 4) {
     const s = st[cur];
-    $('#objTitle').textContent = `${s.zone} — ${s.lock} 열기 (${s.codeLength}자리)`;
-    const inv = Array.isArray(S.inventory) ? S.inventory : [];
-    const lastReward = inv.length ? inv[inv.length - 1] : null;
-    const chapter = S.story && S.story.chapters && S.story.chapters[cur];
-    $('#objDesc').textContent = !S.codeAligned
-      ? `${S.story ? S.story.archive + ' ' : ''}먼저 코드판 버튼을 눌러 기록실 열쇠와 클루 카드를 보고 숫자 타일을 이름 옆에 배치하세요.`
-      : (chapter ? chapter.body + ' ' : '') + (lastReward && cur > 0
-        ? `보유 아이템: ${lastReward.icon} ${lastReward.title} — ${lastReward.helps}`
-        : '단서 소품 3개를 모아 이름을 확정하고 코드표에서 숫자를 조회하세요.');
-    $('#codeBtn').textContent = S.codeAligned ? '📋 확정 코드표' : '🧩 코드판 배치!';
+    const seenHere = [0,1,2].filter(i => seen.has(cur + '-' + i)).length;
+    const guide = !S.codeAligned
+      ? ['1단계 · 코드표 맞추기', '아래 버튼을 눌러 클루대로 숫자 타일을 놓으세요.']
+      : seenHere < 3
+        ? [`2단계 · 단서 보기 (${seenHere}/3)`, '방 안 소품 3개를 눌러 각 자리 숫자를 찾으세요.']
+        : ['3단계 · 자물쇠 열기', `${s.lock}를 눌러 찾은 ${s.codeLength}자리를 입력하세요.`];
+    $('#objTitle').textContent = guide[0];
+    $('#objDesc').textContent = guide[1];
+    $('#codeBtn').textContent = S.codeAligned ? '📋 코드표' : '🧩 코드표 맞추기';
     $('#codeBtn').classList.toggle('alert', !S.codeAligned);
     const fab = $('#codeFab');
     fab.classList.toggle('hidden', S.over);
     fab.classList.toggle('alert', !S.codeAligned);
-    fab.textContent = S.codeAligned ? '📋 확정된 코드표 보기' : '🧩 코드판부터 풀기 (한 번만)';
-    $('#attempts').textContent = `시도 ${S.attempts[cur]} / ${S.maxAttempts}회 · 힌트 ${S.hintLevel[cur]} / 3단 사용`
-      + (hiddenFoundArr()[cur] ? ' · 숨은 단서 찾음 ✓' : ' · 숨은 단서 미발견');
+    fab.textContent = S.codeAligned ? '📋 코드표 보기' : '🧩 1단계 · 코드표 맞추기';
+    $('#attempts').textContent = '';
   } else if (!S) {
-    $('#objTitle').textContent = '난이도를 골라 시작하세요';
-    $('#objDesc').textContent = '게임을 시작하면 서버가 이 판만의 코드표와 퍼즐을 만듭니다.';
+    $('#objTitle').textContent = '구단과 난이도를 골라 시작하세요';
+    $('#objDesc').textContent = '';
     $('#attempts').textContent = '';
   }
   applyStageBackground(cur); renderHotspots(); renderClues(); focusZone(cur < 4 ? cur : -1);
@@ -426,18 +424,6 @@ function clueSatisfied(clue, placement) {
   }
   return false;
 }
-/* 코드판 화면 자체에 구단 서사를 보여주는 기록 명판 */
-function storyPlaque(story) {
-  if (!story) return '';
-  const chips = [story.symbol && `상징 ${story.symbol}`, story.stadium]
-    .filter(Boolean).map(c => `<span class="plaque-chip">${esc(c)}</span>`).join('');
-  return `<div class="story-plaque">
-    <div class="plaque-head"><span class="plaque-badge">${esc(story.symbol || '기록')}</span>
-      <b>${esc(story.headline || '')}</b></div>
-    ${story.archive ? `<p class="plaque-archive">${esc(story.archive)}</p>` : ''}
-    ${chips ? `<div class="plaque-chips">${chips}</div>` : ''}
-  </div>`;
-}
 $('#codeBtn').onclick = async () => {
   if (!sessionId) { toast('게임을 먼저 시작하세요.'); return; }
   let data;
@@ -450,9 +436,9 @@ $('#codeBtn').onclick = async () => {
     const kindByName = {};
     (data.roster || []).forEach((n, i) => kindByName[n] = (data.kinds || [])[i] || 'player');
     const rows = Object.entries(data.codeTable)
-      .map(([n, d]) => `<tr class="${kindByName[n] === 'player' ? '' : 'history-row'}"><td>${esc(n)} <small>${KIND_LABEL[kindByName[n]] || ''}</small></td><td><b>${d}</b></td></tr>`).join('');
-    openSheet('📋 코드표 확정 — 이후 단계는 조회만!', '실제 기록과 무관 · 판마다 새로 생성 · 다시 조합하지 않음',
-      `${storyPlaque(data.story)}<table><tr><th>항목</th><th>숫자</th></tr>${rows}</table>\n벽 기록판 순서: ${data.roster.map(esc).join(' · ')}`);
+      .map(([n, d]) => `<div class="ct-cell ${kindByName[n] === 'player' ? '' : 'history-row'}"><span>${esc(n)}</span><b>${d}</b></div>`).join('');
+    openSheet('📋 코드표', '단서에서 찾은 이름의 숫자를 확인하세요',
+      `<div class="ct-grid">${rows}</div>`);
     return;
   }
   const placement = {};           // 항목 -> 숫자 타일 (없으면 null)
@@ -470,12 +456,12 @@ $('#codeBtn').onclick = async () => {
     const locked = data.lockoutSec > 0;
     const clueOk = data.clues.map(c => clueSatisfied(c, placement));
     const allPlaced = placedCount() === 10;
-    openSheet('🧩 코드판 타일이 흩어졌다!', data.story ? `${data.story.headline} · 기록실 열쇠부터 보세요` : '클루를 보고 숫자 타일을 이름 옆에 배치하세요',
-      `${storyPlaque(data.story)}<div class="code-layout">
+    openSheet('🧩 1단계 · 코드표 맞추기', '클루를 보고 숫자 타일을 이름 옆에 놓으세요',
+      `<div class="code-layout">
          <div class="code-side" id="codeClueDeck"></div>
          <div class="code-main">
            <div class="code-board" id="codeBoard">${data.names.map((n, i) =>
-             `<div class="code-row ${boardKinds[n] === 'player' ? '' : 'history-row'}"><span class="code-name"><small>벽 기록판 ${i + 1}번째 · ${KIND_LABEL[boardKinds[n]] || '선수'}</small>${esc(n)}</span>
+             `<div class="code-row ${boardKinds[n] === 'player' ? '' : 'history-row'}"><span class="code-name">${esc(n)}</span>
                 <button class="code-slot ${placement[n] !== null ? 'filled' : ''}" data-name="${esc(n)}"
                   aria-label="${esc(n)} 칸">${placement[n] !== null
                     ? `<span class="code-tile ${selected === placement[n] ? 'sel' : ''}" data-digit="${placement[n]}">${placement[n]}</span>`

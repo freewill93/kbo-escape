@@ -129,7 +129,7 @@ test('genCodeBoard(game, seed)는 결정적이고 세션 첫 코드판과 같다
   const { sessionId } = await create('share-01');
   const table = await req('GET', `/api/session/${sessionId}/codetable`);
   assert.strictEqual(table.body.clues[0].kind, 'story');
-  assert.match(table.body.clues[0].text, /기록실 열쇠/);
+  assert.match(table.body.clues[0].text, /우승 6회/);
   assert.deepStrictEqual(table.body.clues.slice(1).map(({ stamp, ...c }) => c), board.clues);
   assert.ok(table.body.clues.slice(1).every(c => c.stamp));
 });
