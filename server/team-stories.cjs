@@ -144,4 +144,11 @@ const TEAM_STORIES = {
     stamps: ['1999년 우승 신문 여백', '대전 볼파크 개장 명판', '독수리 응원 카드 뒷면', '새 둥지 기념 봉투'],
   },
 };
-module.exports = { TEAM_STORIES };
+/* 코드표에 선수와 섞어 넣는 구단 역사 항목 4개: 창단·홈구장·상징·최근 우승(키움은 준우승). */
+function historyEntries(story) {
+  const years = story.titleYears.length ? story.titleYears : story.runnerUpYears;
+  const word = story.titleYears.length ? '우승' : '준우승';
+  return [`${story.founded}년 창단`, story.stadium, `${story.symbol} 상징`,
+    `${years[years.length - 1]}년 ${word}`];
+}
+module.exports = { TEAM_STORIES, historyEntries };

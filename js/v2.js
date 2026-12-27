@@ -398,6 +398,8 @@ async function openProp(z, p) {
    이름 옆 빈 칸에 숫자 타일 0~9를 드래그(또는 선택 후 탭)해 배치한다.
    클루 카드가 전부 성립하는 배치가 정답이며, 판정은 서버가 한다. */
 const TEAM_NAMES = new Set(['삼성', '롯데', 'NC', '키움']);
+let boardKinds = {}; // 항목 -> 'player'|'team'|'history' (서버가 내려준다)
+const KIND_LABEL = { player: '선수', team: '상대 팀', history: '구단 역사' };
 /* 현재 배치에서 클루가 성립하는지. 관련된 이름이 다 놓였을 때만 판정한다. */
 function clueSatisfied(clue, placement) {
   const A = placement[clue.a], B = placement[clue.b], C = placement[clue.c];
@@ -417,7 +419,9 @@ function clueSatisfied(clue, placement) {
     case 'minOf3': return has(A) && has(B) && has(C) && A < B && A < C;
     case 'catDigit': {
       const owner = Object.keys(placement).find(n => placement[n] === clue.digit);
-      return !!owner && TEAM_NAMES.has(owner) === (clue.cat === 'team');
+      if (!owner) return false;
+      const kind = boardKinds[owner] || (TEAM_NAMES.has(owner) ? 'team' : 'player');
+      return kind === clue.cat;
     }
   }
   return false;
@@ -443,14 +447,17 @@ $('#codeBtn').onclick = async () => {
     data = r.data;
   } catch (e) { toast('서버에 연결할 수 없습니다.', 'bad'); return; }
   if (data.aligned) {
+    const kindByName = {};
+    (data.roster || []).forEach((n, i) => kindByName[n] = (data.kinds || [])[i] || 'player');
     const rows = Object.entries(data.codeTable)
-      .map(([n, d]) => `<tr><td>${esc(n)}</td><td><b>${d}</b></td></tr>`).join('');
+      .map(([n, d]) => `<tr class="${kindByName[n] === 'player' ? '' : 'history-row'}"><td>${esc(n)} <small>${KIND_LABEL[kindByName[n]] || ''}</small></td><td><b>${d}</b></td></tr>`).join('');
     openSheet('📋 코드표 확정 — 이후 단계는 조회만!', '실제 기록과 무관 · 판마다 새로 생성 · 다시 조합하지 않음',
-      `${storyPlaque(data.story)}<table><tr><th>이름</th><th>숫자</th></tr>${rows}</table>\n벽 명단 순서: ${data.roster.map(esc).join(' · ')}`);
+      `${storyPlaque(data.story)}<table><tr><th>항목</th><th>숫자</th></tr>${rows}</table>\n벽 기록판 순서: ${data.roster.map(esc).join(' · ')}`);
     return;
   }
-  const placement = {};           // 이름 -> 숫자 타일 (없으면 null)
-  data.names.forEach(n => placement[n] = null);
+  const placement = {};           // 항목 -> 숫자 타일 (없으면 null)
+  boardKinds = {};
+  data.names.forEach((n, i) => { placement[n] = null; boardKinds[n] = (data.kinds || [])[i] || 'player'; });
   let selected = null;            // 선택된 타일 숫자 (탭 배치용)
   let pending = false;
   const trayDigits = () => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -468,7 +475,7 @@ $('#codeBtn').onclick = async () => {
          <div class="code-side" id="codeClueDeck"></div>
          <div class="code-main">
            <div class="code-board" id="codeBoard">${data.names.map((n, i) =>
-             `<div class="code-row"><span class="code-name"><small>벽 명단 ${i + 1}번째</small>${esc(n)}</span>
+             `<div class="code-row ${boardKinds[n] === 'player' ? '' : 'history-row'}"><span class="code-name"><small>벽 기록판 ${i + 1}번째 · ${KIND_LABEL[boardKinds[n]] || '선수'}</small>${esc(n)}</span>
                 <button class="code-slot ${placement[n] !== null ? 'filled' : ''}" data-name="${esc(n)}"
                   aria-label="${esc(n)} 칸">${placement[n] !== null
                     ? `<span class="code-tile ${selected === placement[n] ? 'sel' : ''}" data-digit="${placement[n]}">${placement[n]}</span>`

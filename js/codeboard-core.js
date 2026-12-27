@@ -5,7 +5,7 @@
    클루 6~8장을 전부 만족하는 배치가 정확히 하나(유일해)일 때만 채택한다.
    어느 클루도 이름 하나의 숫자를 직접 말하지 않는다.
    rng는 0 이상 n 미만 정수를 주는 함수로 주입할 수 있다(서버 시드 재현용).
-   categories를 주면 '숫자 타일은 팀/선수 이름 옆에 있다' 분류 클루도 섞고,
+   categories를 주면 '숫자 타일은 선수/팀/구단 역사 항목 옆에 있다' 분류 클루도 섞고,
    주지 않으면(빌더에서 이름을 바꿀 수 있는 경우) 분류 클루는 만들지 않는다. */
 (function (root, factory) {
   const api = factory();
@@ -19,7 +19,7 @@
   /* 클루 내부 표현(숫자 배열): [종류, ...인자]
      0 홀짝(a,v) · 1 범위(a,lo,hi) · 2 대소(a>b) · 3 이웃(|a-b|=1)
      4 차이(a-b=v) · 5 합(a+b=v) · 6 순서(a<b<c) · 7 세 합(a+b+c=v)
-     8 숫자 주인 분류(숫자 v는 팀/선수) · 9 홀짝 같음(a,b,v) · 10 3의 배수(a,v)
+     8 숫자 주인 분류(숫자 v는 선수0/팀1/구단 역사2) · 9 홀짝 같음(a,b,v) · 10 3의 배수(a,v)
      11 셋 중 최대(a) · 12 셋 중 최소(a) */
   const CLUE_KIND_NAME = ['parity', 'range', 'compare', 'adjacent', 'diff', 'sum', 'order3', 'sum3',
     'catDigit', 'sameParity', 'mult3', 'maxOf3', 'minOf3'];
@@ -49,7 +49,7 @@
   }
 
   /* 클루 집합의 해(0~9 순열 배치) 개수를 cap까지 센다. 유일해 검증용.
-     categories: 이름 인덱스별 'team'|'player' 배열(분류 클루가 있을 때만 필요). */
+     categories: 이름 인덱스별 'player'|'team'|'history' 배열(분류 클루가 있을 때만 필요). */
   function countSolutions(clues, cap, categories) {
     const limit = cap || 2;
     const val = new Int8Array(10).fill(-1);
@@ -62,8 +62,9 @@
       if (c[0] === 10) { let m = 0; for (let d = 0; d < 10; d++) if ((d % 3 === 0) === !!c[2]) m |= 1 << d; domains[c[1]] &= m; }
       if (c[0] === 8) {
         if (!categories) throw new Error('분류 클루 검증에는 이름 분류가 필요합니다.');
+        const want = ['player', 'team', 'history'][c[2]];
         for (let i = 0; i < 10; i++)
-          if ((categories[i] === 'team') !== !!c[2]) domains[i] &= ~(1 << c[1]);
+          if (categories[i] !== want) domains[i] &= ~(1 << c[1]);
       }
     }
     const byVar = Array.from({ length: 10 }, () => []);
@@ -102,7 +103,7 @@
         for (const c of byVar[i]) if (!ok(c)) { good = false; break; }
         if (good) for (const c of catClues) {
           const o = owner[c[1]];
-          if (o >= 0 && (categories[o] === 'team') !== !!c[2]) { good = false; break; }
+          if (o >= 0 && categories[o] !== ['player', 'team', 'history'][c[2]]) { good = false; break; }
         }
         if (good) bt(pos + 1);
         val[i] = -1; owner[d] = -1; usedMask ^= bit;
@@ -143,7 +144,7 @@
       pool.push([12, a, b, c]);
     }
     if (categories) for (let d = 0; d < 10; d++)
-      pool.push([8, d, categories[sol.indexOf(d)] === 'team' ? 1 : 0]);
+      pool.push([8, d, ['player', 'team', 'history'].indexOf(categories[sol.indexOf(d)])]);
     return pool;
   }
 
@@ -217,7 +218,7 @@
       case 5: return `${waGwa(a)} ${b}의 숫자를 더하면 ${c[3]}이다.`;
       case 6: return `작은 숫자부터 ${a}, ${b}, ${d} 순서다.`;
       case 7: return `${a}, ${b}, ${d} 세 숫자의 합은 ${c[4]}이다.`;
-      case 8: return `숫자 ${c[1]} 타일은 ${c[2] ? '팀 이름' : '선수 이름'} 옆에 있다.`;
+      case 8: return `숫자 ${c[1]} 타일은 ${['선수 이름', '팀 이름', '구단 역사 항목'][c[2]]} 옆에 있다.`;
       case 9: return `${waGwa(a)} ${b}의 숫자는 ${c[3] ? '둘 다 홀수이거나 둘 다 짝수다' : '하나는 홀수, 하나는 짝수다'}.`;
       case 10: return `${a}의 숫자는 3의 배수${c[2] ? '다' : '가 아니다'}.`;
       case 11: return `${a}, ${b}, ${d} 중 가장 큰 숫자는 ${a}의 것이다.`;
@@ -229,7 +230,7 @@
   /* 클라이언트용 클루 객체. 이름과 관계만 담고 정답 배치는 담지 않는다. */
   function publicClue(c, names) {
     const clue = { kind: CLUE_KIND_NAME[c[0]], text: clueText(c, names) };
-    if (c[0] === 8) { clue.digit = c[1]; clue.cat = c[2] ? 'team' : 'player'; return clue; }
+    if (c[0] === 8) { clue.digit = c[1]; clue.cat = ['player', 'team', 'history'][c[2]]; return clue; }
     clue.a = names[c[1]];
     if ([2, 3, 4, 5, 9].includes(c[0])) clue.b = names[c[2]];
     if ([6, 7, 11, 12].includes(c[0])) { clue.b = names[c[2]]; clue.c = names[c[3]]; }
@@ -266,7 +267,7 @@
       case 'minOf3': return has(A) && has(B) && has(C) && A < B && A < C;
       case 'catDigit': {
         const owner = Object.keys(placement).find(n => placement[n] === clue.digit);
-        return !!owner && teamSet.has(owner) === (clue.cat === 'team');
+        return !!owner && teamSet.has(owner) === (clue.cat !== 'player');
       }
     }
     return false;
@@ -290,7 +291,7 @@
   /* 코드판 한 판 생성.
      opts.names: 이름 10개(기본값 실제 선수/구단)
      opts.solution: 정답 배치 고정(문자열 또는 배열). 없으면 무작위로 뽑는다.
-     opts.categories: 이름별 'team'|'player'. 전부 있을 때만 분류 클루를 섞는다.
+     opts.categories: 이름별 'player'|'team'|'history'. 전부 있을 때만 분류 클루를 섞는다.
      opts.rng: 0 이상 n 미만 정수 난수 함수(서버 시드 재현용)
      반환: { names, answer, solution, clues(공개 객체), compact(압축 클루), solutionCount: 1 } */
   function generateBoard(opts) {
@@ -301,7 +302,7 @@
       ? normalizeSolution(o.solution)
       : tools.shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
     const categories = Array.isArray(o.categories) && o.categories.length === 10 &&
-      o.categories.every(c => c === 'team' || c === 'player') ? o.categories : null;
+      o.categories.every(c => ['player', 'team', 'history'].includes(c)) ? o.categories : null;
     for (let attempt = 0; attempt < 16; attempt++) {
       const pool = tools.shuffle(genCluePool(sol, categories, tools));
       const clues = attempt < 12
