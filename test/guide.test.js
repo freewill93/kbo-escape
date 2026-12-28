@@ -31,4 +31,9 @@ test('클루 전체 표시: 한 장씩 열지 않고 전부 한 화면에', () =
   assert.match(css, /@media\(max-width:760px\)[\s\S]*\.clue-deck-list\{grid-template-columns:1fr 1fr/);
   const v2 = read('css/v2.css');
   assert.match(v2, /\.code-side\{min-height:0;overflow-y:auto/);
+  // 모바일 겹침 수정: 클루 영역이 코드판 경계에서 잘리지 않게
+  // 클루 전체를 압축해 한 화면에 넣고 넘치면 시트 전체가 스크롤한다.
+  assert.match(v2, /\.sheet\.code-sheet \.code-side\{min-height:0;overflow:visible/);
+  assert.match(v2, /\.sheet\.code-sheet \.sheet-b\{display:block;overflow-y:auto/);
+  assert.match(v2, /\.sheet\.code-sheet \.clue-deck \.clue-card\{padding:3px 5px;font-size:11px/);
 });
