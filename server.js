@@ -580,7 +580,7 @@ async function handleApi(req, res, url, runtime) {
       const keyPos = recordCount % 10 + 1;
       const keyName = s.game.roster[keyPos - 1];
       const storyClue = { kind: 'story', a: keyName, v: s.game.codeTable[keyName] % 2,
-        text: `${s.game.teamName} ${recordWord} ${recordCount}회 — ‘${keyName}’의 숫자는 ${s.game.codeTable[keyName] % 2 ? '홀수' : '짝수'}다.` };
+        text: `${keyName}의 숫자는 ${s.game.codeTable[keyName] % 2 ? '홀수' : '짝수'}다.` };
       return sendJson(res, 200, {
         aligned: false,
         names: s.game.roster,
@@ -745,7 +745,7 @@ function createApp({ origin = `http://localhost:${PORT}`, store, runtime = creat
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' https://ads-partners.coupang.com https://partners.coupangcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://logs-partners.coupang.com https://ads-partners.coupang.com; connect-src 'self' https://logs-partners.coupang.com https://ads-partners.coupang.com; frame-src https://ads-partners.coupang.com; font-src 'self'; base-uri 'none'; form-action 'self' https://accounts.google.com; frame-ancestors 'none'; object-src 'none'");
+    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' https://ads-partners.coupang.com 'sha256-5GdTo/uI0JkPhfR+MCzjldVt/V5OS132PBDtCoyTEoM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.coupangcdn.com https://*.coupang.com; connect-src 'self' https://ads-partners.coupang.com https://*.coupang.com; frame-src https://ads-partners.coupang.com https://*.coupang.com; font-src 'self'; base-uri 'none'; form-action 'self' https://accounts.google.com; frame-ancestors 'none'; object-src 'none'");
     try {
       const url = new URL(req.url, origin);
       if (url.origin !== origin || !req.url.startsWith('/') || req.url.startsWith('//')) return sendJson(res, 400, { error: '잘못된 요청입니다.' });

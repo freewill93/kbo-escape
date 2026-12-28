@@ -5,8 +5,8 @@
    클루 6~8장을 전부 만족하는 배치가 정확히 하나(유일해)일 때만 채택한다.
    어느 클루도 이름 하나의 숫자를 직접 말하지 않는다.
    rng는 0 이상 n 미만 정수를 주는 함수로 주입할 수 있다(서버 시드 재현용).
-   categories를 주면 '숫자 타일은 선수/팀/구단 역사 항목 옆에 있다' 분류 클루도 섞고,
-   주지 않으면(빌더에서 이름을 바꿀 수 있는 경우) 분류 클루는 만들지 않는다. */
+   클루는 이름 기반 순수 논리 단서만 만든다. categories는 기존 세션의
+   분류 클루 판정 호환용으로만 남기고, 새 판 생성에는 쓰지 않는다. */
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -143,8 +143,6 @@
       pool.push([11, c, a, b]);
       pool.push([12, a, b, c]);
     }
-    if (categories) for (let d = 0; d < 10; d++)
-      pool.push([8, d, ['player', 'team', 'history'].indexOf(categories[sol.indexOf(d)])]);
     return pool;
   }
 
