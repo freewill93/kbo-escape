@@ -11,8 +11,8 @@
 <meta property="og:description" content="좋아하는 구단을 골라 기록 보관실에 갇히는 KBO 방탈출 웹 게임. 제한시간 안에 4개의 자물쇠를 풀고 탈출하세요.">
 <meta property="og:url" content="https://kbo-escape-production.up.railway.app/">
 <link rel="stylesheet" href="css/v2-scene.css">
-<link rel="stylesheet" href="css/v2.css">
 <link rel="stylesheet" href="css/clue-deck.css">
+<link rel="stylesheet" href="css/v2.css">
 </head>
 <body>
 <header class="hud">
@@ -78,7 +78,7 @@
 <div class="cover" id="intro">
   <div class="cover-card">
     <p class="kicker">KBO 방탈출</p>
-    <h1>기록 보관실에<br>갇혔다</h1>
+    <h1>기록 보관실에 갇혔다</h1>
     <p class="lead">구단을 고르고, 안내를 따라 <b>자물쇠 4개</b>를 여세요.</p>
     <p class="team-label" id="teamLabel">구단 선택</p>
     <div class="team-grid" id="teamGrid" role="radiogroup" aria-labelledby="teamLabel"></div>
@@ -94,20 +94,18 @@
     </div>
     <button type="button" class="btn primary start-btn" id="startBtn">▶ 이 난이도로 시작하기</button>
     <p class="dim tiny"><a href="builder.html">🛠 나도 게임 만들기</a></p>
-    <aside class="partners-slot" aria-label="쿠팡 파트너스 배너">
+    <aside class="partners-slot" id="partnersSlot" aria-label="쿠팡 파트너스 배너">
       <span class="partners-disclosure">이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</span>
-      <div class="partners-banner"><script src="https://ads-partners.coupang.com/g.js"></script><script>new PartnersCoupang.G({"id":1073081,"template":"carousel","trackingCode":"AF5516464","width":"680","height":"140","tsource":""});</script></div>
+      <div class="partners-banner" id="partnersBanner"></div>
     </aside>
+    <div id="introPartnersAnchor" hidden></div>
     <p class="dim tiny">공식 게임이 아닌 팬 메이드 게임입니다. 구단·리그와 무관하며, 로고·유니폼·선수 얼굴은 사용하지 않습니다.</p>
   </div>
 </div>
 
 <div class="cover hidden" id="ending">
   <div class="cover-card"><div id="endingCard"></div>
-    <aside class="partners-slot" aria-label="쿠팡 파트너스 배너">
-      <span class="partners-disclosure">이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</span>
-      <div class="partners-banner"><script src="https://ads-partners.coupang.com/g.js"></script><script>new PartnersCoupang.G({"id":1073081,"template":"carousel","trackingCode":"AF5516464","width":"680","height":"140","tsource":""});</script></div>
-    </aside>
+    <div id="endingPartnersAnchor"></div>
   </div>
 </div>
 
@@ -120,6 +118,7 @@
 </nav>
 <button id="codeFab" class="code-fab hidden" type="button">🧩 코드판부터 풀기</button>
 <div id="toasts" aria-live="polite"></div>
+<script src="js/partners.js"></script>
 <script src="js/clue-deck.js"></script>
 <script src="js/v2.js"></script>
 </body>
