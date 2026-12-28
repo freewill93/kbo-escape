@@ -21,3 +21,14 @@ test('가이드: 지금 할 일 하나만 안내하고 코드표는 작게 한 �
   assert.doesNotMatch(server, /횟수와 홈구장 연도의 끝자리를 더하고/);
   assert.doesNotMatch(server, /chapters\[\d\]\.body/);
 });
+
+test('클루 전체 표시: 한 장씩 열지 않고 전부 한 화면에', () => {
+  const deck = read('js/clue-deck.js');
+  assert.doesNotMatch(deck, /다음 클루 열기/);
+  assert.match(deck, /clues\.forEach/);
+  assert.match(deck, /전부 표시/);
+  const css = read('css/clue-deck.css');
+  assert.match(css, /@media\(max-width:760px\)[\s\S]*\.clue-deck-list\{grid-template-columns:1fr 1fr/);
+  const v2 = read('css/v2.css');
+  assert.match(v2, /\.code-side\{min-height:0;overflow-y:auto/);
+});
