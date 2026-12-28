@@ -116,6 +116,7 @@ async function newGame(minutes, seed, team) {
   selectedTool = null; hiddenCache = [null, null, null, null];
   triedSpots = new Set(); toolPending = false; endingShown = false;
   document.body.classList.remove('win', 'lose');
+  placePartnersBanner('intro');
   $('#intro').classList.add('hidden'); $('#ending').classList.add('hidden');
   document.body.classList.remove('tension');
   applyState(result.data.state);
@@ -177,6 +178,16 @@ function hiddenFoundArr() {
   return (S && Array.isArray(S.hiddenFound)) ? S.hiddenFound : [false, false, false, false];
 }
 function seedText() { return (S && S.seed !== undefined && S.seed !== null) ? String(S.seed) : ''; }
+/* 쿠팡 파트너스 배너 자리 하나를 첫 화면·탈출 화면이 함께 쓴다 (탐색 한 번만). */
+function placePartnersBanner(where) {
+  const slot = document.getElementById('partnersSlot'); if (!slot) return;
+  if (where === 'ending') {
+    const anchor = document.getElementById('endingPartnersAnchor'); if (anchor) anchor.appendChild(slot);
+  } else {
+    const anchor = document.getElementById('introPartnersAnchor');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(slot, anchor);
+  }
+}
 function gameMinutes() { return S && S.totalSec ? Math.round(S.totalSec / 60) : 20; }
 function shareLink() {
   const seed = seedText();
@@ -200,7 +211,7 @@ async function copyShareLink() {
 function renderAll() {
   const st = stages(), cur = curStage();
   $('#ribbon').innerHTML = st.map((s, i) =>
-    `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${i < cur ? '🔓' : '🔒'} ${esc(s.lock)}</li>`).join('');
+    `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${i < cur ? '🔓' : '🔒'} <span class="rb-t">${esc(s.lock)}</span></li>`).join('');
   /* 배경이 단계마다 바뀌므로 구역 덮개는 현재 구역 이름표만 남긴다 */
   document.querySelectorAll('.zone-shade').forEach((el, i) => {
     el.style.display = i === Math.min(cur, 3) ? '' : 'none';
@@ -234,7 +245,7 @@ function renderAll() {
     const fab = $('#codeFab');
     fab.classList.toggle('hidden', S.over);
     fab.classList.toggle('alert', !S.codeAligned);
-    fab.textContent = S.codeAligned ? '📋 코드표 보기' : '🧩 1단계 · 코드표 맞추기';
+    fab.textContent = S.codeAligned ? '📋 코드표 보기' : '🧩 코드표 맞추기';
     $('#attempts').textContent = '';
   } else if (!S) {
     $('#objTitle').textContent = '구단과 난이도를 골라 시작하세요';
@@ -781,6 +792,7 @@ function endGame() {
   const win = S.win;
   document.body.classList.add(win ? 'win' : 'lose');
   document.body.classList.remove('lockout');
+  placePartnersBanner('ending');
   const used = S.totalSec - S.remainingSec;
   let best = null;
   try { best = JSON.parse(localStorage.getItem('baseball-escape-best') || 'null');
